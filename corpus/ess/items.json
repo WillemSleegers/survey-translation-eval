@@ -1,0 +1,137 @@
+[
+  {
+    "item_id": "ess10_a1_en",
+    "survey_id": "ess10_en",
+    "question_text": "On a typical day, about how much time do you spend watching, reading or listening to news about politics and current affairs? Please give your answer in hours and minutes.",
+    "response_options": [],
+    "instructions": "Interviewer: if no time spent, enter 00 00.",
+    "translator_guidance": "'About politics and current affairs' means issues to do with governance and public policy, and the people connected with these affairs.",
+    "topic": "Media and internet use",
+    "notes": "ESS Round 10 source questionnaire, Section A.",
+    "translations": [
+      {
+        "item_id": "ess10_a1_nl",
+        "survey_id": "ess10_nl",
+        "question_text": "Hoeveel tijd besteedt u op een doorsnee dag ongeveer aan het bekijken, lezen of beluisteren van nieuws over politiek en actualiteiten? Geef uw antwoord in uren en minuten.",
+        "response_options": [],
+        "instructions": "Interviewer: als er geen tijd aan besteed wordt, vul dan 00 00 in.",
+        "notes": "ESS Round 10 Netherlands fieldwork questionnaire, Section A."
+      }
+    ]
+  },
+  {
+    "item_id": "ess10_a2_en",
+    "survey_id": "ess10_en",
+    "question_text": "People can use the internet on different devices such as computers, tablets and smartphones. How often do you use the internet on these or any other devices, whether for work or personal use?",
+    "response_options": ["Never", "Only occasionally", "A few times a week", "Most days", "Every day"],
+    "instructions": "Showcard 1 used.",
+    "topic": "Media and internet use",
+    "notes": "ESS Round 10 source questionnaire, Section A.",
+    "translations": [
+      {
+        "item_id": "ess10_a2_nl",
+        "survey_id": "ess10_nl",
+        "question_text": "Mensen kunnen het internet gebruiken op verschillende apparaten, zoals computers, tablets en smartphones. Hoe vaak gebruikt u het internet op deze of op andere apparaten, voor werk of persoonlijk gebruik?",
+        "response_options": ["Nooit", "Slechts af en toe", "Een paar keer per week", "Bijna elke dag", "Elke dag"],
+        "instructions": "Toon kaart 1.",
+        "notes": "ESS Round 10 Netherlands fieldwork questionnaire, Section A."
+      }
+    ]
+  },
+  {
+    "item_id": "ess10_a4_en",
+    "survey_id": "ess10_en",
+    "question_text": "Using this card, generally speaking, would you say that most people can be trusted, or that you can't be too careful in dealing with people? Please tell me on a score of 0 to 10, where 0 means you can't be too careful and 10 means that most people can be trusted.",
+    "response_options": ["0 – You can't be too careful", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Most people can be trusted"],
+    "instructions": "Showcard 2 used.",
+    "translator_guidance": "'Can't be too careful': need to be wary or always somewhat suspicious.",
+    "topic": "Social trust",
+    "notes": "ESS Round 10 source questionnaire, Section A. Known in ESS documentation as ppltrst.",
+    "translations": [
+      {
+        "item_id": "ess10_a4_nl",
+        "survey_id": "ess10_nl",
+        "question_text": "Denkt u, in het algemeen, dat de meeste mensen te vertrouwen zijn, of dat je niet voorzichtig genoeg kunt zijn in de omgang met mensen? Wilt u een antwoord geven van 0 tot 10 aan de hand van deze kaart, waarbij 0 betekent dat je niet voorzichtig genoeg kunt zijn en 10 dat de meeste mensen te vertrouwen zijn.",
+        "response_options": ["0 – Je kunt niet voorzichtig genoeg zijn", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – De meeste mensen zijn te vertrouwen"],
+        "instructions": "Toon kaart 2.",
+        "notes": "ESS Round 10 Netherlands fieldwork questionnaire, Section A. Known in ESS documentation as ppltrst."
+      }
+    ]
+  },
+  {
+    "item_id": "ess10_a5_en",
+    "survey_id": "ess10_en",
+    "question_text": "Using this card, do you think that most people would try to take advantage of you if they got the chance, or would they try to be fair?",
+    "response_options": ["0 – Most people would try to take advantage of me", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Most people would try to be fair"],
+    "instructions": "Showcard 3 used.",
+    "translator_guidance": "'Take advantage': exploit or cheat. 'Fair': in the sense of treat appropriately and straightforwardly.",
+    "topic": "Social trust",
+    "notes": "ESS Round 10 source questionnaire, Section A. Known in ESS documentation as pplfair.",
+    "translations": [
+      {
+        "item_id": "ess10_a5_nl",
+        "survey_id": "ess10_nl",
+        "question_text": "Wilt u nu deze kaart gebruiken? Denkt u dat de meeste mensen zouden proberen misbruik van u te maken als zij daartoe de kans krijgen, of zouden zij proberen eerlijk te zijn?",
+        "response_options": ["0 – De meeste mensen zouden proberen misbruik van mij te maken", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – De meeste mensen zouden proberen eerlijk te zijn"],
+        "instructions": "Toon kaart 3.",
+        "notes": "ESS Round 10 Netherlands fieldwork questionnaire, Section A. Known in ESS documentation as pplfair."
+      }
+    ]
+  },
+  {
+    "item_id": "ess10_a6_en",
+    "survey_id": "ess10_en",
+    "question_text": "Would you say that most of the time people try to be helpful or that they are mostly looking out for themselves? Please use this card.",
+    "response_options": ["0 – People mostly look out for themselves", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – People mostly try to be helpful"],
+    "instructions": "Showcard 4 used.",
+    "translator_guidance": "The intended contrast is between self-interest and altruistic helpfulness.",
+    "topic": "Social trust",
+    "notes": "ESS Round 10 source questionnaire, Section A. Known in ESS documentation as pplhlp.",
+    "translations": [
+      {
+        "item_id": "ess10_a6_nl",
+        "survey_id": "ess10_nl",
+        "question_text": "Denkt u dat mensen meestal behulpzaam proberen te zijn of denkt u dat zij meestal aan zichzelf denken? Wilt u nu gebruik maken van deze kaart?",
+        "response_options": ["0 – Mensen denken meestal aan zichzelf", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Mensen proberen meestal behulpzaam te zijn"],
+        "instructions": "Toon kaart 4.",
+        "notes": "ESS Round 10 Netherlands fieldwork questionnaire, Section A. Known in ESS documentation as pplhlp."
+      }
+    ]
+  },
+  {
+    "item_id": "ess10_b1_en",
+    "survey_id": "ess10_en",
+    "question_text": "How interested would you say you are in politics – are you very interested, quite interested, hardly interested, or not at all interested?",
+    "response_options": ["Very interested", "Quite interested", "Hardly interested", "Not at all interested"],
+    "topic": "Political interest",
+    "notes": "ESS Round 10 source questionnaire, Section B. Known in ESS documentation as polintr.",
+    "translations": [
+      {
+        "item_id": "ess10_b1_nl",
+        "survey_id": "ess10_nl",
+        "question_text": "Hoe geïnteresseerd bent u in de politiek? Bent u heel erg geïnteresseerd, tamelijk geïnteresseerd, nauwelijks geïnteresseerd, of, helemaal niet geïnteresseerd?",
+        "response_options": ["Heel erg geïnteresseerd", "Tamelijk geïnteresseerd", "Nauwelijks geïnteresseerd", "Helemaal niet geïnteresseerd"],
+        "notes": "ESS Round 10 Netherlands fieldwork questionnaire, Section B. Known in ESS documentation as polintr."
+      }
+    ]
+  },
+  {
+    "item_id": "ess10_b2_en",
+    "survey_id": "ess10_en",
+    "question_text": "Using this card, how much would you say the political system in [country] allows people like you to have a say in what the government does?",
+    "response_options": ["Not at all", "Very little", "Some", "A lot", "A great deal"],
+    "instructions": "Showcard 5 used.",
+    "topic": "Political efficacy",
+    "notes": "ESS Round 10 source questionnaire, Section B.",
+    "translations": [
+      {
+        "item_id": "ess10_b2_nl",
+        "survey_id": "ess10_nl",
+        "question_text": "In hoeverre zou u zeggen dat het politieke systeem in Nederland mensen zoals u in staat stelt om inspraak te hebben in wat de overheid doet?",
+        "response_options": ["Helemaal niet", "Nauwelijks", "Een beetje", "Veel", "Heel veel"],
+        "instructions": "Toon kaart 5.",
+        "notes": "ESS Round 10 Netherlands fieldwork questionnaire, Section B."
+      }
+    ]
+  }
+]
