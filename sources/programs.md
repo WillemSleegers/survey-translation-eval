@@ -31,6 +31,17 @@ Checked 2026-09-24 via web search — verify current terms before importing at s
 - No explicit reuse license found for the questionnaire text itself (data/documentation
   said to be "available free of charge", not under a stated CC license). Attribute and
   cite ISSP and the round; don't treat as clearly open-licensed.
+- **Pulled in (2026-09-26)**: all 64 items of ISSP 2014 Citizenship II (60 core plus the
+  4 optional media items), English source + Dutch (NL). `license` records that no license
+  is stated.
+  - English source: https://access.gesis.org/dbk/58833. This is the "version voted April
+    30, 2013"; a later corrected edition may exist, not found.
+  - Dutch (NL): https://access.gesis.org/dbk/58879, a self-completion paper questionnaire
+    (VU Amsterdam) that fields National Identity III (section K) and Citizenship II
+    (section L, `L1a`… mapping onto Q1–Q64) together.
+  - The source's `(COUNTRY)` is normalised to `[country]`. The source's interviewer notes
+    go into `translator_guidance`, marked `Interviewer note:`, since the Dutch
+    self-completion version has no interviewer.
 
 ## LISS panel (CentERdata, Dutch)
 

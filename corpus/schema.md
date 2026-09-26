@@ -89,6 +89,7 @@ Placeholders in use:
 | `[country]`     | `the Netherlands`            | The country as a noun. |
 | `[nationality]` | `Dutch`                      | The country as an adjective: `the [nationality] government`, `most [nationality] people`. |
 | `[month/year]`  | `March 2021`                 | ESS10 B13: date of the last national election. |
+| `[national parliament]` | `parliament`        | ISSP 2014 Q41–42: the national legislature (printed as `[appropriate national legislature]`). |
 
 The corpus may reword around a placeholder so it reads grammatically once filled. A
 program's own placeholder is normalised to these names (ISSP `(COUNTRY)` → `[country]`),
@@ -123,6 +124,9 @@ quotes, `…`), with these exceptions:
   end of the question (`are you… READ OUT…` → `very interested,` … `or, not at all
   interested?`), the commas and question mark are part of what is said and are kept.
 - **Multiple instructions are separated by a newline**, in printed order.
+- **Grid layout is flattened.** A column header stacked over several lines is joined with
+  spaces (`Nu Lid` / `Actieve deelname` → `Nu Lid Actieve deelname`), and a bulleted list
+  inside a question is run into the sentence.
 - **Battery instructions are per item.** The first item carries the stem's instructions
   (`CARD 9`, `READ OUT…`); later items carry the reminder printed for them
   (`STILL CARD 9 (IF NECESSARY: …) READ OUT…`), without the CAPI `[Display before …]`

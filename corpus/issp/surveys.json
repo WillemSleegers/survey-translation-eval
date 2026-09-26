@@ -1,0 +1,23 @@
+[
+  {
+    "survey_id": "issp2014_en",
+    "program": "issp",
+    "round": "ISSP2014",
+    "language": "en",
+    "source_url": "https://access.gesis.org/dbk/58833",
+    "license": "No stated license (ISSP documentation via GESIS, ZA6670); cite ISSP Research Group (2016), International Social Survey Programme: Citizenship II - ISSP 2014"
+  },
+  {
+    "survey_id": "issp2014_nl",
+    "program": "issp",
+    "round": "ISSP2014",
+    "language": "nl",
+    "country": "NL",
+    "placeholders": {
+      "[country]": "the Netherlands",
+      "[national parliament]": "parliament"
+    },
+    "source_url": "https://access.gesis.org/dbk/58879",
+    "license": "No stated license (ISSP documentation via GESIS, ZA6670); cite ISSP Research Group (2016), International Social Survey Programme: Citizenship II - ISSP 2014"
+  }
+]

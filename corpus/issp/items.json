@@ -1,0 +1,1470 @@
+[
+  {
+    "item_id": "issp2014_q1_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q1",
+    "stem": "There are different opinions as to what it takes to be a good citizen. As far as you are concerned personally on a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
+    "question_text": "Always to vote in elections",
+    "response_options": ["1 – Not at all Important", "2", "3", "4", "5", "6", "7 – Very Important", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "translator_guidance": "Elections refer to those held for public officials.",
+    "topic": "Citizenship norms",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q1_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Er bestaan uiteenlopende meningen over wat men moet doen om een goede burger te zijn. Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
+        "question_text": "Altijd uw stem uitbrengen bij verkiezingen",
+        "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q2_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q2",
+    "stem": "There are different opinions as to what it takes to be a good citizen. As far as you are concerned personally on a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
+    "question_text": "Never to try to evade taxes",
+    "response_options": ["1 – Not at all Important", "2", "3", "4", "5", "6", "7 – Very Important", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "translator_guidance": "Evade has the connotation of illegality in not paying taxes owed, and does not mean “avoid”, since “tax avoidance” is not illegal.",
+    "topic": "Citizenship norms",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q2_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Er bestaan uiteenlopende meningen over wat men moet doen om een goede burger te zijn. Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
+        "question_text": "Nooit proberen belastingen te ontduiken",
+        "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q3_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q3",
+    "stem": "There are different opinions as to what it takes to be a good citizen. As far as you are concerned personally on a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
+    "question_text": "Always to obey laws and regulations",
+    "response_options": ["1 – Not at all Important", "2", "3", "4", "5", "6", "7 – Very Important", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "translator_guidance": "Regulations refers to the operationalization of laws into specific provisions having direct applicability to everyday life.",
+    "topic": "Citizenship norms",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q3_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Er bestaan uiteenlopende meningen over wat men moet doen om een goede burger te zijn. Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
+        "question_text": "Altijd de wetten en regelgevingen naleven",
+        "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q4_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q4",
+    "stem": "There are different opinions as to what it takes to be a good citizen. As far as you are concerned personally on a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
+    "question_text": "To keep watch on the actions of government",
+    "response_options": ["1 – Not at all Important", "2", "3", "4", "5", "6", "7 – Very Important", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "translator_guidance": "Keep watch means exercise vigilance in observing government, with a view to pointing out unwarranted actions or ensuring that proper actions are conducted. Government refers to elected and non-elected state authorities. It is not specific to “The Government” in places where that refers to the party in power.",
+    "topic": "Citizenship norms",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q4_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Er bestaan uiteenlopende meningen over wat men moet doen om een goede burger te zijn. Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
+        "question_text": "Kritisch in de gaten houden wat de overheid doet",
+        "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q5_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q5",
+    "stem": "There are different opinions as to what it takes to be a good citizen. As far as you are concerned personally on a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
+    "question_text": "To be active in social or political associations",
+    "response_options": ["1 – Not at all Important", "2", "3", "4", "5", "6", "7 – Very Important", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Citizenship norms",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q5_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Er bestaan uiteenlopende meningen over wat men moet doen om een goede burger te zijn. Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
+        "question_text": "Actief zijn in sociale of politieke organisaties",
+        "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q6_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q6",
+    "stem": "There are different opinions as to what it takes to be a good citizen. As far as you are concerned personally on a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
+    "question_text": "To try to understand the reasoning of people with other opinions",
+    "response_options": ["1 – Not at all Important", "2", "3", "4", "5", "6", "7 – Very Important", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Citizenship norms",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q6_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Er bestaan uiteenlopende meningen over wat men moet doen om een goede burger te zijn. Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
+        "question_text": "Mensen met een andere mening proberen te begrijpen",
+        "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q7_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q7",
+    "stem": "There are different opinions as to what it takes to be a good citizen. As far as you are concerned personally on a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
+    "question_text": "To choose products for political, ethical or environmental reasons, even if they cost a bit more.",
+    "response_options": ["1 – Not at all Important", "2", "3", "4", "5", "6", "7 – Very Important", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Citizenship norms",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q7_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Er bestaan uiteenlopende meningen over wat men moet doen om een goede burger te zijn. Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
+        "question_text": "Producten kiezen vanwege politieke, morele of milieuoverwegingen, ook al zijn die wat duurder",
+        "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q8_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q8",
+    "stem": "There are different opinions as to what it takes to be a good citizen. As far as you are concerned personally on a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
+    "question_text": "To help people in [country] who are worse off than yourself",
+    "response_options": ["1 – Not at all Important", "2", "3", "4", "5", "6", "7 – Very Important", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "translator_guidance": "Worse off means having a lower standard of living.",
+    "topic": "Citizenship norms",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q8_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Er bestaan uiteenlopende meningen over wat men moet doen om een goede burger te zijn. Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
+        "question_text": "Mensen in Nederland helpen die het slechter hebben dan uzelf",
+        "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q9_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q9",
+    "stem": "There are different opinions as to what it takes to be a good citizen. As far as you are concerned personally on a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
+    "question_text": "To help people in the rest of the world who are worse off than yourself",
+    "response_options": ["1 – Not at all Important", "2", "3", "4", "5", "6", "7 – Very Important", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "translator_guidance": "Worse off means having a lower standard of living.",
+    "topic": "Citizenship norms",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q9_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Er bestaan uiteenlopende meningen over wat men moet doen om een goede burger te zijn. Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
+        "question_text": "Mensen in de rest van de wereld helpen die het slechter hebben dan uzelf",
+        "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q10_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q10",
+    "stem": "There are a number of groups in society. What do you think about the following groups holding public meetings?",
+    "question_text": "Should religious extremists be allowed to hold public meetings?",
+    "response_options": ["Should definitely be allowed", "Should probably be allowed", "Should probably not be allowed", "Should definitely not be allowed", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "translator_guidance": "Religious extremists means people who have religious beliefs far from the mainstream. The term usually means these people are not content to simply hold these beliefs, but try to impose them on others.",
+    "topic": "Tolerance",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q10_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Er zijn verschillende groepen in de samenleving. In welke mate moet men volgende groepen toestaan openbare bijeenkomsten te houden?",
+        "question_text": "Religieuze extremisten",
+        "response_options": ["Moet zeker worden toegestaan", "Moet misschien worden toegestaan", "Moet misschien niet worden toegestaan", "Moet zeker niet worden toegestaan", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q11_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q11",
+    "stem": "There are a number of groups in society. What do you think about the following groups holding public meetings?",
+    "question_text": "Should people who want to overthrow the government by force be allowed to hold public meetings?",
+    "response_options": ["Should definitely be allowed", "Should probably be allowed", "Should probably not be allowed", "Should definitely not be allowed", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Tolerance",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q11_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Er zijn verschillende groepen in de samenleving. In welke mate moet men volgende groepen toestaan openbare bijeenkomsten te houden?",
+        "question_text": "Mensen die de regering door middel van geweld willen omverwerpen",
+        "response_options": ["Moet zeker worden toegestaan", "Moet misschien worden toegestaan", "Moet misschien niet worden toegestaan", "Moet zeker niet worden toegestaan", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q12_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q12",
+    "stem": "There are a number of groups in society. What do you think about the following groups holding public meetings?",
+    "question_text": "Should people prejudiced against any racial or ethnic group be allowed to hold public meetings?",
+    "response_options": ["Should definitely be allowed", "Should probably be allowed", "Should probably not be allowed", "Should definitely not be allowed", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "translator_guidance": "any means one or more",
+    "topic": "Tolerance",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q12_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Er zijn verschillende groepen in de samenleving. In welke mate moet men volgende groepen toestaan openbare bijeenkomsten te houden?",
+        "question_text": "Mensen met raciale- of etnische vooroordelen",
+        "response_options": ["Moet zeker worden toegestaan", "Moet misschien worden toegestaan", "Moet misschien niet worden toegestaan", "Moet zeker niet worden toegestaan", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q13_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q13",
+    "stem": "Here are some different forms of political and social action that people can take. Please indicate, for each one, whether you have done any of these things in the past year, whether you have done it in the more distant past, whether you have not done it but might do it or have not done it and would never, under any circumstances, do it.",
+    "question_text": "Signed a petition",
+    "response_options": ["Have done it in the past year", "Have done it in the more distant past", "Have not done it but might do it", "Have not done it and would never do it", "Can’t choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "translator_guidance": "Preamble to 13-20. Social action means public activity intended to produce some kind of impact on the society at large, or a segment of it.\nInterviewer note: Q13 to Q19 if done by internet count as yes",
+    "topic": "Political participation",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q13_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Er zijn verschillende manieren waarop mensen sociaal of politiek actief kunnen zijn. Kunt u aangeven of u ooit aan de navolgende activiteiten hebt deelgenomen of dat in de toekomst zou doen? Ook participatie via het internet telt mee.",
+        "question_text": "Meedoen aan een handtekeningenactie",
+        "response_options": ["Heb ik afgelopen jaar gedaan", "Heb ik langer geleden gedaan", "Nooit gedaan, maar zal het misschien doen", "Nooit gedaan en zal het ook nooit doen", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q14_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q14",
+    "stem": "Here are some different forms of political and social action that people can take. Please indicate, for each one, whether you have done any of these things in the past year, whether you have done it in the more distant past, whether you have not done it but might do it or have not done it and would never, under any circumstances, do it.",
+    "question_text": "Boycotted, or deliberately bought, certain products for political, ethical or environmental reasons",
+    "response_options": ["Have done it in the past year", "Have done it in the more distant past", "Have not done it but might do it", "Have not done it and would never do it", "Can’t choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "translator_guidance": "Preamble to 13-20. Social action means public activity intended to produce some kind of impact on the society at large, or a segment of it.\nInterviewer note: Q13 to Q19 if done by internet count as yes",
+    "topic": "Political participation",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q14_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Er zijn verschillende manieren waarop mensen sociaal of politiek actief kunnen zijn. Kunt u aangeven of u ooit aan de navolgende activiteiten hebt deelgenomen of dat in de toekomst zou doen? Ook participatie via het internet telt mee.",
+        "question_text": "Boycotten of bewust kopen van bepaalde producten vanwege van politieke redenen, ethische redenen of milieuredenen",
+        "response_options": ["Heb ik afgelopen jaar gedaan", "Heb ik langer geleden gedaan", "Nooit gedaan, maar zal het misschien doen", "Nooit gedaan en zal het ook nooit doen", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q15_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q15",
+    "stem": "Here are some different forms of political and social action that people can take. Please indicate, for each one, whether you have done any of these things in the past year, whether you have done it in the more distant past, whether you have not done it but might do it or have not done it and would never, under any circumstances, do it.",
+    "question_text": "Took part in a demonstration",
+    "response_options": ["Have done it in the past year", "Have done it in the more distant past", "Have not done it but might do it", "Have not done it and would never do it", "Can’t choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "translator_guidance": "Preamble to 13-20. Social action means public activity intended to produce some kind of impact on the society at large, or a segment of it.\nInterviewer note: Q13 to Q19 if done by internet count as yes\nInterviewer note: any kind of demonstration",
+    "topic": "Political participation",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q15_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Er zijn verschillende manieren waarop mensen sociaal of politiek actief kunnen zijn. Kunt u aangeven of u ooit aan de navolgende activiteiten hebt deelgenomen of dat in de toekomst zou doen? Ook participatie via het internet telt mee.",
+        "question_text": "Deelnemen aan een demonstratie",
+        "response_options": ["Heb ik afgelopen jaar gedaan", "Heb ik langer geleden gedaan", "Nooit gedaan, maar zal het misschien doen", "Nooit gedaan en zal het ook nooit doen", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q16_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q16",
+    "stem": "Here are some different forms of political and social action that people can take. Please indicate, for each one, whether you have done any of these things in the past year, whether you have done it in the more distant past, whether you have not done it but might do it or have not done it and would never, under any circumstances, do it.",
+    "question_text": "Attended a political meeting or rally",
+    "response_options": ["Have done it in the past year", "Have done it in the more distant past", "Have not done it but might do it", "Have not done it and would never do it", "Can’t choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "translator_guidance": "Preamble to 13-20. Social action means public activity intended to produce some kind of impact on the society at large, or a segment of it.\nInterviewer note: Q13 to Q19 if done by internet count as yes",
+    "topic": "Political participation",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q16_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Er zijn verschillende manieren waarop mensen sociaal of politiek actief kunnen zijn. Kunt u aangeven of u ooit aan de navolgende activiteiten hebt deelgenomen of dat in de toekomst zou doen? Ook participatie via het internet telt mee.",
+        "question_text": "Bijwonen van een politieke vergadering of bijeenkomst",
+        "response_options": ["Heb ik afgelopen jaar gedaan", "Heb ik langer geleden gedaan", "Nooit gedaan, maar zal het misschien doen", "Nooit gedaan en zal het ook nooit doen", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q17_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q17",
+    "stem": "Here are some different forms of political and social action that people can take. Please indicate, for each one, whether you have done any of these things in the past year, whether you have done it in the more distant past, whether you have not done it but might do it or have not done it and would never, under any circumstances, do it.",
+    "question_text": "Contacted, or attempted to contact, a politician or a civil servant to express your views",
+    "response_options": ["Have done it in the past year", "Have done it in the more distant past", "Have not done it but might do it", "Have not done it and would never do it", "Can’t choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "translator_guidance": "Preamble to 13-20. Social action means public activity intended to produce some kind of impact on the society at large, or a segment of it.\nCivil servant should be translated with the appropriate term for the public service. Do not use the term “bureaucrat.”\nInterviewer note: Q13 to Q19 if done by internet count as yes",
+    "topic": "Political participation",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q17_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Er zijn verschillende manieren waarop mensen sociaal of politiek actief kunnen zijn. Kunt u aangeven of u ooit aan de navolgende activiteiten hebt deelgenomen of dat in de toekomst zou doen? Ook participatie via het internet telt mee.",
+        "question_text": "Contact opnemen met een politicus of ambtenaar om uw mening te uiten (of geprobeerd contact op te nemen)",
+        "response_options": ["Heb ik afgelopen jaar gedaan", "Heb ik langer geleden gedaan", "Nooit gedaan, maar zal het misschien doen", "Nooit gedaan en zal het ook nooit doen", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q18_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q18",
+    "stem": "Here are some different forms of political and social action that people can take. Please indicate, for each one, whether you have done any of these things in the past year, whether you have done it in the more distant past, whether you have not done it but might do it or have not done it and would never, under any circumstances, do it.",
+    "question_text": "Donated money or raised funds for a social or political activity",
+    "response_options": ["Have done it in the past year", "Have done it in the more distant past", "Have not done it but might do it", "Have not done it and would never do it", "Can’t choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "translator_guidance": "Preamble to 13-20. Social action means public activity intended to produce some kind of impact on the society at large, or a segment of it.\nInterviewer note: Q13 to Q19 if done by internet count as yes",
+    "topic": "Political participation",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q18_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Er zijn verschillende manieren waarop mensen sociaal of politiek actief kunnen zijn. Kunt u aangeven of u ooit aan de navolgende activiteiten hebt deelgenomen of dat in de toekomst zou doen? Ook participatie via het internet telt mee.",
+        "question_text": "Het geven of inzamelen van geld voor een sociale of politieke activiteit",
+        "response_options": ["Heb ik afgelopen jaar gedaan", "Heb ik langer geleden gedaan", "Nooit gedaan, maar zal het misschien doen", "Nooit gedaan en zal het ook nooit doen", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q19_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q19",
+    "stem": "Here are some different forms of political and social action that people can take. Please indicate, for each one, whether you have done any of these things in the past year, whether you have done it in the more distant past, whether you have not done it but might do it or have not done it and would never, under any circumstances, do it.",
+    "question_text": "Contacted or appeared in the media to express your views",
+    "response_options": ["Have done it in the past year", "Have done it in the more distant past", "Have not done it but might do it", "Have not done it and would never do it", "Can’t choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "translator_guidance": "Preamble to 13-20. Social action means public activity intended to produce some kind of impact on the society at large, or a segment of it.\nInterviewer note: Q13 to Q19 if done by internet count as yes",
+    "topic": "Political participation",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q19_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Er zijn verschillende manieren waarop mensen sociaal of politiek actief kunnen zijn. Kunt u aangeven of u ooit aan de navolgende activiteiten hebt deelgenomen of dat in de toekomst zou doen? Ook participatie via het internet telt mee.",
+        "question_text": "Contact leggen met de media of verschijnen in de media om uw mening te uiten",
+        "response_options": ["Heb ik afgelopen jaar gedaan", "Heb ik langer geleden gedaan", "Nooit gedaan, maar zal het misschien doen", "Nooit gedaan en zal het ook nooit doen", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q20_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q20",
+    "stem": "Here are some different forms of political and social action that people can take. Please indicate, for each one, whether you have done any of these things in the past year, whether you have done it in the more distant past, whether you have not done it but might do it or have not done it and would never, under any circumstances, do it.",
+    "question_text": "Expressed political views on the internet",
+    "response_options": ["Have done it in the past year", "Have done it in the more distant past", "Have not done it but might do it", "Have not done it and would never do it", "Can’t choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "translator_guidance": "Preamble to 13-20. Social action means public activity intended to produce some kind of impact on the society at large, or a segment of it.\nInterviewer note: expression could be public or private in nature",
+    "topic": "Political participation",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q20_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Er zijn verschillende manieren waarop mensen sociaal of politiek actief kunnen zijn. Kunt u aangeven of u ooit aan de navolgende activiteiten hebt deelgenomen of dat in de toekomst zou doen? Ook participatie via het internet telt mee.",
+        "question_text": "Uiten van politieke meningen op het internet",
+        "response_options": ["Heb ik afgelopen jaar gedaan", "Heb ik langer geleden gedaan", "Nooit gedaan, maar zal het misschien doen", "Nooit gedaan en zal het ook nooit doen", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q21_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q21",
+    "question_text": "How often do you use the media, including television, newspapers, radio and the internet, to get political news or information?",
+    "response_options": ["Several times a day", "Once a day", "5-6 days a week", "3-4 days a week", "1-2 days a week", "Less than 1 day a week", "Never", "Can’t choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Media and internet use",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q21_nl",
+        "survey_id": "issp2014_nl",
+        "question_text": "Hoe vaak gebruikt u de media, met inbegrip van televisie, kranten, radio en internet, om politiek nieuws of informatie te verkrijgen?",
+        "response_options": ["Meerdere keren op een dag", "Eén keer per dag", "5 of 6 dagen per week", "3 of 4 dagen per week", "1 of 2 dagen per week", "Minder dan 1 dag per week", "Nooit", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q22_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q22",
+    "question_text": "On average, about how many people do you have contact with in a typical week day, including people you live with. We are interested in contact on a one-to-one basis, including everyone with whom you chat, talk, or discuss matters. This can be face-to-face, by telephone, by mail, or on the internet. Please include only people you know. Please select one from the following categories that best matches your estimate.",
+    "response_options": ["0-4 persons", "5-9", "10-19", "20-49", "50 or more", "Can’t choose"],
+    "answer_type": "choice",
+    "instructions": "(PLEASE TICK ONE BOX ONLY)",
+    "topic": "Social contacts",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q22_nl",
+        "survey_id": "issp2014_nl",
+        "question_text": "Gemiddeld genomen, met hoeveel mensen heeft u contact op een gewone weekdag? Tel hierbij ook de mensen met wie u samenleeft. We zijn geïnteresseerd in alle individuele contacten met mensen met wie u praat om wat dan ook te bespreken. Het kan zowel om persoonlijk contact gaan als om contact via de telefoon, per e-mail of op internet. Alleen mensen meerekenen die u daadwerkelijk kent.",
+        "response_options": ["0-4 personen", "5-9 personen", "10-19 personen", "20-49 personen", "50 of meer personen", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q23_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q23",
+    "stem": "People sometimes belong to different kinds of groups or associations. For each type of group, please indicate whether you, belong and actively participate, belong but don’t actively participate, used to belong but do not any more, or have never belonged to it.",
+    "question_text": "A political party",
+    "response_options": ["Belong and actively participate", "Belong but don’t participate", "Used to belong", "Never belonged", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Associational membership",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q23_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Mensen kunnen tot verschillende groepen of verenigingen behoren. Kan u voor elke groep of vereniging aangeven of u ooit lid bent geweest? Indien u nu lid bent, geef aan of u actief of niet actief deelneemt aan de activiteiten.",
+        "question_text": "Een politieke partij",
+        "response_options": ["Nu Lid Actieve deelname", "Nu Lid Geen actieve deelname", "Vroeger lid", "Nooit lid geweest", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q24_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q24",
+    "stem": "People sometimes belong to different kinds of groups or associations. For each type of group, please indicate whether you, belong and actively participate, belong but don’t actively participate, used to belong but do not any more, or have never belonged to it.",
+    "question_text": "A trade union, business, or professional association",
+    "response_options": ["Belong and actively participate", "Belong but don’t participate", "Used to belong", "Never belonged", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Associational membership",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q24_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Mensen kunnen tot verschillende groepen of verenigingen behoren. Kan u voor elke groep of vereniging aangeven of u ooit lid bent geweest? Indien u nu lid bent, geef aan of u actief of niet actief deelneemt aan de activiteiten.",
+        "question_text": "Een vakbond, organisatie voor zelfstandigen of beroepsvereniging",
+        "response_options": ["Nu Lid Actieve deelname", "Nu Lid Geen actieve deelname", "Vroeger lid", "Nooit lid geweest", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q25_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q25",
+    "stem": "People sometimes belong to different kinds of groups or associations. For each type of group, please indicate whether you, belong and actively participate, belong but don’t actively participate, used to belong but do not any more, or have never belonged to it.",
+    "question_text": "A church or other religious organization",
+    "response_options": ["Belong and actively participate", "Belong but don’t participate", "Used to belong", "Never belonged", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Associational membership",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q25_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Mensen kunnen tot verschillende groepen of verenigingen behoren. Kan u voor elke groep of vereniging aangeven of u ooit lid bent geweest? Indien u nu lid bent, geef aan of u actief of niet actief deelneemt aan de activiteiten.",
+        "question_text": "Een kerk of andere religieuze organisatie",
+        "response_options": ["Nu Lid Actieve deelname", "Nu Lid Geen actieve deelname", "Vroeger lid", "Nooit lid geweest", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q26_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q26",
+    "stem": "People sometimes belong to different kinds of groups or associations. For each type of group, please indicate whether you, belong and actively participate, belong but don’t actively participate, used to belong but do not any more, or have never belonged to it.",
+    "question_text": "A sports, leisure or cultural group",
+    "response_options": ["Belong and actively participate", "Belong but don’t participate", "Used to belong", "Never belonged", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Associational membership",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q26_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Mensen kunnen tot verschillende groepen of verenigingen behoren. Kan u voor elke groep of vereniging aangeven of u ooit lid bent geweest? Indien u nu lid bent, geef aan of u actief of niet actief deelneemt aan de activiteiten.",
+        "question_text": "Een sport-, vrijetijds- of culturele vereniging",
+        "response_options": ["Nu Lid Actieve deelname", "Nu Lid Geen actieve deelname", "Vroeger lid", "Nooit lid geweest", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q27_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q27",
+    "stem": "People sometimes belong to different kinds of groups or associations. For each type of group, please indicate whether you, belong and actively participate, belong but don’t actively participate, used to belong but do not any more, or have never belonged to it.",
+    "question_text": "Another voluntary association",
+    "response_options": ["Belong and actively participate", "Belong but don’t participate", "Used to belong", "Never belonged", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Associational membership",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q27_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Mensen kunnen tot verschillende groepen of verenigingen behoren. Kan u voor elke groep of vereniging aangeven of u ooit lid bent geweest? Indien u nu lid bent, geef aan of u actief of niet actief deelneemt aan de activiteiten.",
+        "question_text": "Een andere vrijwilligersorganisatie",
+        "response_options": ["Nu Lid Actieve deelname", "Nu Lid Geen actieve deelname", "Vroeger lid", "Nooit lid geweest", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q28_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q28",
+    "stem": "There are different opinions about people's rights in a democracy. On a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
+    "question_text": "That all citizens have an adequate standard of living",
+    "response_options": ["1 – Not at all Important", "2", "3", "4", "5", "6", "7 – Very Important", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Rights in a democracy",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q28_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Er bestaan verschillende meningen over de rechten van burgers in een democratie Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
+        "question_text": "Dat alle burgers een goede levensstandaard hebben",
+        "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q29_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q29",
+    "stem": "There are different opinions about people's rights in a democracy. On a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
+    "question_text": "That government authorities respect and protect the rights of minorities",
+    "response_options": ["1 – Not at all Important", "2", "3", "4", "5", "6", "7 – Very Important", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "translator_guidance": "Government authorities refers to public officials, both elected and non-elected (i.e. employees).\nMinorities are those groups which, because of their lesser numbers in society, are often identified as needing special attention.",
+    "topic": "Rights in a democracy",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q29_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Er bestaan verschillende meningen over de rechten van burgers in een democratie Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
+        "question_text": "Dat overheden de rechten van minderheden respecteren en beschermen",
+        "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q30_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q30",
+    "stem": "There are different opinions about people's rights in a democracy. On a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
+    "question_text": "That people be given more opportunities to participate in public decision-making",
+    "response_options": ["1 – Not at all Important", "2", "3", "4", "5", "6", "7 – Very Important", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Rights in a democracy",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q30_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Er bestaan verschillende meningen over de rechten van burgers in een democratie Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
+        "question_text": "Dat mensen meer kansen krijgen om deel te nemen aan publieke besluitvorming",
+        "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q31_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q31",
+    "stem": "There are different opinions about people's rights in a democracy. On a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
+    "question_text": "That citizens may engage in acts of civil disobedience when they oppose government actions.",
+    "response_options": ["1 – Not at all Important", "2", "3", "4", "5", "6", "7 – Very Important", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Rights in a democracy",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q31_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Er bestaan verschillende meningen over de rechten van burgers in een democratie Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
+        "question_text": "Dat burgers mogen overgaan tot burgerlijke ongehoorzaamheid als zij het niet eens zijn met de overheid",
+        "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q32_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q32",
+    "stem": "There are different opinions about people's rights in a democracy. On a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
+    "question_text": "That governments respect democratic rights whatever the circumstances",
+    "response_options": ["1 – Not at all Important", "2", "3", "4", "5", "6", "7 – Very Important", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "translator_guidance": "Governments is meant to be the whole apparatus of the state.",
+    "topic": "Rights in a democracy",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q32_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Er bestaan verschillende meningen over de rechten van burgers in een democratie Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
+        "question_text": "Dat de overheden democratische rechten respecteren, ongeacht de omstandigheden",
+        "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q33_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q33",
+    "stem": "There are different opinions about people's rights in a democracy. On a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
+    "question_text": "That people convicted of serious crimes lose their citizen rights",
+    "response_options": ["1 – Not at all Important", "2", "3", "4", "5", "6", "7 – Very Important", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Rights in a democracy",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q33_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Er bestaan verschillende meningen over de rechten van burgers in een democratie Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
+        "question_text": "Dat mensen die veroordeeld zijn voor ernstige misdaden hun burgerrechten verliezen",
+        "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q34_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q34",
+    "stem": "There are different opinions about people's rights in a democracy. On a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
+    "question_text": "That long-term residents of a country, who are not citizens, have the right to vote in that country’s national elections",
+    "response_options": ["1 – Not at all Important", "2", "3", "4", "5", "6", "7 – Very Important", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Rights in a democracy",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q34_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Er bestaan verschillende meningen over de rechten van burgers in een democratie Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
+        "question_text": "Dat mensen die al lang in een land verblijven maar niet de nationaliteit hebben, het recht hebben om te stemmen tijdens de landelijke verkiezingen",
+        "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q35_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q35",
+    "stem": "There are different opinions about people's rights in a democracy. On a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
+    "question_text": "That citizens have the right not to vote",
+    "response_options": ["1 – Not at all Important", "2", "3", "4", "5", "6", "7 – Very Important", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Rights in a democracy",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q35_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Er bestaan verschillende meningen over de rechten van burgers in een democratie Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
+        "question_text": "Dat burgers het recht hebben om niet te stemmen",
+        "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q36_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q36",
+    "stem": "There are different opinions about people's rights in a democracy. On a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
+    "question_text": "That health care be provided for everyone",
+    "response_options": ["1 – Not at all Important", "2", "3", "4", "5", "6", "7 – Very Important", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Rights in a democracy",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q36_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Er bestaan verschillende meningen over de rechten van burgers in een democratie Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
+        "question_text": "Dat gezondheidszorg voor iedereen beschikbaar moet zijn",
+        "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q37_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q37",
+    "stem": "To what extent do you agree or disagree with the following statements?",
+    "question_text": "People like me don’t have any say about what the government does",
+    "response_options": ["Strongly Agree", "Agree", "Neither Agree nor Disagree", "Disagree", "Strongly Disagree", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Political efficacy",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q37_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "In welke mate bent u het eens of oneens met de volgende bewering?",
+        "question_text": "Mensen zoals ik hebben helemaal geen zeggenschap over wat de overheid doet",
+        "response_options": ["Sterk mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Sterk mee oneens", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q38_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q38",
+    "stem": "To what extent do you agree or disagree with the following statements?",
+    "question_text": "I don’t think the government cares much what people like me think",
+    "response_options": ["Strongly Agree", "Agree", "Neither Agree nor Disagree", "Disagree", "Strongly Disagree", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Political efficacy",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q38_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "In welke mate bent u het eens of oneens met de volgende beweringen?",
+        "question_text": "Ik geloof niet dat het de overheid iets uitmaakt wat mensen zoals ik denken",
+        "response_options": ["Sterk mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Sterk mee oneens", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q39_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q39",
+    "stem": "To what extent do you agree or disagree with the following statements?",
+    "question_text": "I feel I have a pretty good understanding of the important political issues facing [country].",
+    "response_options": ["Strongly Agree", "Agree", "Neither Agree nor Disagree", "Disagree", "Strongly Disagree", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Political efficacy",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q39_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "In welke mate bent u het eens of oneens met de volgende beweringen?",
+        "question_text": "Ik heb het gevoel dat ik redelijk goed begrijp wat de belangrijke politieke vraagstukken in Nederland zijn",
+        "response_options": ["Sterk mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Sterk mee oneens", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q40_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q40",
+    "stem": "To what extent do you agree or disagree with the following statements?",
+    "question_text": "I think most people in [country] are better informed about politics and government than I am.",
+    "response_options": ["Strongly Agree", "Agree", "Neither Agree nor Disagree", "Disagree", "Strongly Disagree", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Political efficacy",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q40_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "In welke mate bent u het eens of oneens met de volgende beweringen?",
+        "question_text": "Ik denk dat de meeste mensen in Nederland beter geïnformeerd zijn over de overheid en de politiek dan ik",
+        "response_options": ["Sterk mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Sterk mee oneens", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q41_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q41",
+    "stem": "Suppose a law were being considered by [national parliament] that you considered to be unjust or harmful.",
+    "question_text": "If such a case arose, how likely is it that you, acting alone or together with others, would be able to try to do something about it?",
+    "response_options": ["Very likely", "Fairly likely", "Not very likely", "Not at all likely", "Can’t choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Political efficacy",
+    "notes": "Printed as ‘[appropriate national legislature]’; renamed to [national parliament].",
+    "translations": [
+      {
+        "item_id": "issp2014_q41_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Stel u voor dat het parlement een wet in overweging neemt die u als onrechtvaardig of schadelijk beschouwt",
+        "question_text": "Als dat het geval zou zijn: Hoe waarschijnlijk is het dat u alleen of met anderen er iets aan zou trachten te doen?",
+        "response_options": ["Heel waarschijnlijk", "Redelijk waarschijnlijk", "Niet erg waarschijnlijk", "Heel onwaarschijnlijk", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q42_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q42",
+    "stem": "Suppose a law were being considered by [national parliament] that you considered to be unjust or harmful.",
+    "question_text": "If you made such an effort, how likely is it that [national parliament] would give serious attention to your demands?",
+    "response_options": ["Very likely", "Fairly likely", "Not very likely", "Not at all likely", "Can’t choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Political efficacy",
+    "notes": "Printed as ‘[appropriate national legislature]’; renamed to [national parliament].",
+    "translations": [
+      {
+        "item_id": "issp2014_q42_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Stel u voor dat het parlement een wet in overweging neemt die u als onrechtvaardig of schadelijk beschouwt",
+        "question_text": "En als u zoiets zou doen: Hoe waarschijnlijk is het dat het parlement serieuze aandacht zou hebben voor uw eisen?",
+        "response_options": ["Heel waarschijnlijk", "Redelijk waarschijnlijk", "Niet erg waarschijnlijk", "Heel onwaarschijnlijk", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q43_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q43",
+    "question_text": "How interested would you say you personally are in politics?",
+    "response_options": ["Very interested", "Fairly interested", "Not very interested", "Not at all interested", "Can’t choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Political interest",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q43_nl",
+        "survey_id": "issp2014_nl",
+        "question_text": "Hoe geïnteresseerd bent u persoonlijk in politiek?",
+        "response_options": ["Heel erg geïnteresseerd", "Tamelijk geïnteresseerd", "Niet erg geïnteresseerd", "Helemaal niet geïnteresseerd", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q44_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q44",
+    "question_text": "In politics people sometimes talk of left and right. Where would you place yourself on a scale from 0 to 10 where 0 means the left and 10 means the right?",
+    "response_options": ["0 – Left", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Right", "Can’t choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Political orientation",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q44_nl",
+        "survey_id": "issp2014_nl",
+        "question_text": "In de politiek wordt soms over links en rechts gesproken. Waar zou u zichzelf plaatsen op een schaal van 0 tot 10, waarbij ’0’ links en ’10’ rechts aangeeft?",
+        "response_options": ["0 – Links", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Rechts", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q45_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q45",
+    "stem": "To what extent do you agree or disagree with the following statements?",
+    "question_text": "Most of the time we can trust people in government to do what is right",
+    "response_options": ["Strongly Agree", "Agree", "Neither Agree nor Disagree", "Disagree", "Strongly Disagree", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Political trust",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q45_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "In hoeverre bent u het eens of oneens met de volgende beweringen?",
+        "question_text": "Meestal kun je erop vertrouwen dat de mensen bij de overheid het juiste doen",
+        "response_options": ["Sterk mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Sterk mee oneens", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q46_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q46",
+    "stem": "To what extent do you agree or disagree with the following statements?",
+    "question_text": "Most politicians are in politics only for what they can get out of it personally",
+    "response_options": ["Strongly Agree", "Agree", "Neither Agree nor Disagree", "Disagree", "Strongly Disagree", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Political trust",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q46_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "In hoeverre bent u het eens of oneens met de volgende beweringen?",
+        "question_text": "De meeste politici zitten alleen in de politiek uit eigenbelang",
+        "response_options": ["Sterk mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Sterk mee oneens", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q47_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q47",
+    "question_text": "How often do you think that people would try to take advantage of you if they got the chance, and how often would they try to be fair?",
+    "response_options": ["Try to take advantage almost all of the time", "Try to take advantage most of the time", "Try to be fair most of the time", "Try to be fair almost all of the time", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Social trust",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q47_nl",
+        "survey_id": "issp2014_nl",
+        "question_text": "Hoe vaak denkt u dat mensen proberen misbruik van u te maken als ze daartoe de kans krijgen, en hoe vaak denkt u dat ze u juist eerlijk proberen te behandelen?",
+        "response_options": ["Bijna altijd probeert men misbruik van mij te maken", "Meestal probeert men misbruik van mij te maken", "Meestal probeert men eerlijk te zijn", "Bijna altijd probeert men eerlijk te zijn", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q48_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q48",
+    "question_text": "Generally speaking, would you say that people can be trusted or that you can’t be too careful in dealing with people?",
+    "response_options": ["People can almost always be trusted", "People can usually be trusted", "You usually can’t be too careful in dealing with people", "You almost always can’t be too careful in dealing with people", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Social trust",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q48_nl",
+        "survey_id": "issp2014_nl",
+        "question_text": "Algemeen genomen, vindt u dat mensen te vertrouwen zijn of dat men niet voorzichtig genoeg kan zijn in de omgang met mensen?",
+        "response_options": ["De mensen zijn bijna altijd te vertrouwen", "De mensen zijn meestal te vertrouwen", "Men kan meestal niet voorzichtig genoeg zijn in de omgang met mensen", "Men kan nooit voorzichtig genoeg zijn in de omgang met mensen", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q49_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q49",
+    "question_text": "When you get together with your friends, relatives or fellow workers, how often do you discuss politics?",
+    "response_options": ["Often", "Sometimes", "Rarely", "Never", "Can’t choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Political discussion",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q49_nl",
+        "survey_id": "issp2014_nl",
+        "question_text": "Als u vrienden, familie of collega’s ontmoet, hoe vaak praat u dan over politiek?",
+        "response_options": ["Vaak", "Soms", "Zelden", "Nooit", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q50_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q50",
+    "question_text": "When you hold a strong opinion about politics, how often do you try to persuade your friends, relatives or fellow workers to share your views?",
+    "response_options": ["Often", "Sometimes", "Rarely", "Never", "Can’t choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Political discussion",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q50_nl",
+        "survey_id": "issp2014_nl",
+        "question_text": "Als u een uitgesproken mening hebt over een politieke kwestie, hoe vaak probeert u vrienden, familie of collega’s dan te overtuigen van uw mening?",
+        "response_options": ["Vaak", "Soms", "Zelden", "Nooit", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q51_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q51",
+    "stem": "Thinking now about politics in [country], to what extent do you agree or disagree with the following statements?",
+    "question_text": "Political parties encourage people to become active in politics",
+    "response_options": ["Strongly Agree", "Agree", "Neither Agree nor Disagree", "Disagree", "Strongly Disagree", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Political parties",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q51_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Wat betreft de Nederlandse politiek: In hoeverre bent u het eens of oneens met de volgende beweringen?",
+        "question_text": "De politieke partijen moedigen de mensen aan om politiek actief te worden",
+        "response_options": ["Sterk mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Sterk mee oneens", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q52_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q52",
+    "stem": "Thinking now about politics in [country], to what extent do you agree or disagree with the following statements?",
+    "question_text": "Political parties do not give voters real policy choices",
+    "response_options": ["Strongly Agree", "Agree", "Neither Agree nor Disagree", "Disagree", "Strongly Disagree", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Political parties",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q52_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Wat betreft de Nederlandse politiek: In hoeverre bent u het eens of oneens met de volgende beweringen?",
+        "question_text": "De politieke partijen leggen de kiezers geen echte beleidskeuzes voor",
+        "response_options": ["Sterk mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Sterk mee oneens", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q53_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q53",
+    "stem": "Thinking now about politics in [country], to what extent do you agree or disagree with the following statements?",
+    "question_text": "Referendums are a good way to decide important political questions.",
+    "response_options": ["Strongly Agree", "Agree", "Neither Agree nor Disagree", "Disagree", "Strongly Disagree", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Political parties",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q53_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Wat betreft de Nederlandse politiek: In hoeverre bent u het eens of oneens met de volgende beweringen?",
+        "question_text": "Referenda zijn een goede manier om over belangrijke politieke kwesties te beslissen",
+        "response_options": ["Sterk mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Sterk mee oneens", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q54_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q54",
+    "question_text": "Thinking of the last national election in [country], how honest was it regarding the counting and reporting of the votes?",
+    "response_options": ["Very honest", "Somewhat honest", "Neither honest nor dishonest", "Somewhat dishonest", "Very dishonest", "Can’t choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Elections",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q54_nl",
+        "survey_id": "issp2014_nl",
+        "question_text": "Als u denkt aan de laatste landelijke verkiezing in Nederland (12 september 2012), hoe eerlijk is volgens u toen de telling van de stemmen verlopen?",
+        "response_options": ["Heel eerlijk", "Behoorlijk eerlijk", "Niet eerlijk en niet oneerlijk", "Behoorlijk oneerlijk", "Heel oneerlijk", "Weet niet"],
+        "instructions": "",
+        "notes": "Adds the date of the election (12 september 2012), which the source leaves to the fielding."
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q55_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q55",
+    "question_text": "Thinking of the last national election in [country], how fair was it regarding the opportunities of the candidates and parties to campaign?",
+    "response_options": ["Very fair", "Somewhat fair", "Neither fair nor unfair", "Somewhat unfair", "Very unfair", "Can’t choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Elections",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q55_nl",
+        "survey_id": "issp2014_nl",
+        "question_text": "Als u denkt aan de laatste landelijke verkiezing in Nederland (12 september 2012), hoe eerlijk waren de mogelijkheden voor de kandidaten en de partijen om campagne te voeren?",
+        "response_options": ["Heel eerlijk", "Behoorlijk eerlijk", "Niet eerlijk en niet oneerlijk", "Behoorlijk oneerlijk", "Heel oneerlijk", "Weet niet"],
+        "instructions": "",
+        "notes": "Adds the date of the election (12 september 2012), which the source leaves to the fielding."
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q56_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q56",
+    "question_text": "Thinking of the public service in [country], how committed is it to serve the people?",
+    "response_options": ["Very committed", "Somewhat committed", "Not very committed", "Not at all committed", "Can’t choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "translator_guidance": "Public service should be translated with the appropriate term (see note on 17) for government officials. Do not use the term “bureaucracy.”",
+    "topic": "Public services",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q56_nl",
+        "survey_id": "issp2014_nl",
+        "question_text": "Als u denkt aan de overheid in Nederland, hoe toegewijd is die om de mensen van dienst te zijn?",
+        "response_options": ["Heel toegewijd", "Redelijk toegewijd", "Niet erg toegewijd", "Helemaal niet toegewijd", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q57_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q57",
+    "question_text": "How widespread do you think corruption is in the public service in [country]?",
+    "response_options": ["Hardly anyone is involved", "A small number of people are involved", "A moderate number of people are involved", "A lot of people are involved", "Almost everyone is involved", "Can’t choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "translator_guidance": "Public service should be translated with the appropriate term (see note on 17) for government officials. Do not use the term “bureaucracy.”",
+    "topic": "Public services",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q57_nl",
+        "survey_id": "issp2014_nl",
+        "question_text": "Hoe wijdverspreid is volgens u corruptie bij de overheid in Nederland?",
+        "response_options": ["Daar is nauwelijks iemand bij betrokken", "Een klein aantal mensen is daarbij betrokken", "Een behoorlijk aantal mensen is daarbij betrokken", "Veel mensen zijn daarbij betrokken", "Bijna iedereen is daarbij betrokken", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q58_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q58",
+    "stem": "On the whole, on a scale of 0 to 10 where 0 is very poorly and 10 is very well.",
+    "question_text": "How well does democracy work in [country] today?",
+    "response_options": ["0 – Very Poorly", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Very Well", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Democracy",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q58_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Kunt u op een schaal van 0 tot 10 aangeven hoe goed volgens u de democratie in Nederland werkt?",
+        "question_text": "Hoe goed werkt de democratie in Nederland op dit moment?",
+        "response_options": ["0 – Heel slecht", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Heel goed", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q59_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q59",
+    "stem": "On the whole, on a scale of 0 to 10 where 0 is very poorly and 10 is very well.",
+    "question_text": "And what about 10 years ago? How well did democracy work in [country] then?",
+    "response_options": ["0 – Very Poorly", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Very Well", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Democracy",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q59_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Kunt u op een schaal van 0 tot 10 aangeven hoe goed volgens u de democratie in Nederland werkt?",
+        "question_text": "Hoe goed werkte de democratie in Nederland 10 jaar geleden?",
+        "response_options": ["0 – Heel slecht", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Heel goed", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q60_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q60",
+    "stem": "On the whole, on a scale of 0 to 10 where 0 is very poorly and 10 is very well.",
+    "question_text": "And how about 10 years from now? How well do you think democracy will work in [country] then?",
+    "response_options": ["0 – Very Poorly", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Very Well", "Can’t Choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Democracy",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "issp2014_q60_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Kunt u op een schaal van 0 tot 10 aangeven hoe goed volgens u de democratie in Nederland werkt?",
+        "question_text": "Hoe goed zal de democratie in Nederland over 10 jaar werken?",
+        "response_options": ["0 – Heel slecht", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Heel goed", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q61_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q61",
+    "stem": "On average, how often do you:",
+    "question_text": "Read the political content of a newspaper",
+    "response_options": ["Several times a day", "Once a day", "5-6 days a week", "3-4 days a week", "1-2 days a week", "Less than 1 day a week", "Never", "Can’t choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Media and internet use",
+    "notes": "Optional item in the source questionnaire.",
+    "translations": [
+      {
+        "item_id": "issp2014_q61_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Hoe vaak doet u, over het algemeen genomen, het volgende?",
+        "question_text": "Lezen over politiek in de krant",
+        "response_options": ["Meerdere keren op een dag", "Eén keer per dag", "5 of 6 dagen per week", "3 of 4 dagen per week", "1-2 dagen per week", "Minder dan 1 dag per week", "Nooit", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q62_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q62",
+    "stem": "On average, how often do you:",
+    "question_text": "Watch political news on television",
+    "response_options": ["Several times a day", "Once a day", "5-6 days a week", "3-4 days a week", "1-2 days a week", "Less than 1 day a week", "Never", "Can’t choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Media and internet use",
+    "notes": "Optional item in the source questionnaire.",
+    "translations": [
+      {
+        "item_id": "issp2014_q62_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Hoe vaak doet u, over het algemeen genomen, het volgende?",
+        "question_text": "Kijken naar politiek nieuws op televisie",
+        "response_options": ["Meerdere keren op een dag", "Eén keer per dag", "5 of 6 dagen per week", "3 of 4 dagen per week", "1-2 dagen per week", "Minder dan 1 dag per week", "Nooit", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q63_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q63",
+    "stem": "On average, how often do you:",
+    "question_text": "Listen to political news on the radio",
+    "response_options": ["Several times a day", "Once a day", "5-6 days a week", "3-4 days a week", "1-2 days a week", "Less than 1 day a week", "Never", "Can’t choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Media and internet use",
+    "notes": "Optional item in the source questionnaire.",
+    "translations": [
+      {
+        "item_id": "issp2014_q63_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Hoe vaak doet u, over het algemeen genomen, het volgende?",
+        "question_text": "Luisteren naar politiek nieuws op de radio",
+        "response_options": ["Meerdere keren op een dag", "Eén keer per dag", "5 of 6 dagen per week", "3 of 4 dagen per week", "1-2 dagen per week", "Minder dan 1 dag per week", "Nooit", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "issp2014_q64_en",
+    "survey_id": "issp2014_en",
+    "question_number": "Q64",
+    "stem": "On average, how often do you:",
+    "question_text": "Use the Internet to get political news or information",
+    "response_options": ["Several times a day", "Once a day", "5-6 days a week", "3-4 days a week", "1-2 days a week", "Less than 1 day a week", "Never", "Can’t choose"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Media and internet use",
+    "notes": "Optional item in the source questionnaire.",
+    "translations": [
+      {
+        "item_id": "issp2014_q64_nl",
+        "survey_id": "issp2014_nl",
+        "stem": "Hoe vaak doet u, over het algemeen genomen, het volgende?",
+        "question_text": "Via internet politiek nieuws of politieke informatie verkrijgen",
+        "response_options": ["Meerdere keren op een dag", "Eén keer per dag", "5 of 6 dagen per week", "3 of 4 dagen per week", "1-2 dagen per week", "Minder dan 1 dag per week", "Nooit", "Weet niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  }
+]
