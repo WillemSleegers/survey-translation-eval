@@ -1,8 +1,16 @@
 import { useMemo, useState } from 'react'
 import { SearchX } from 'lucide-react'
-import { items, surveys, languageName, hasPlaceholder, PLACEHOLDER, type Item } from '@/corpus'
+import {
+  items,
+  surveys,
+  languageName,
+  hasPlaceholder,
+  PLACEHOLDER,
+  type Item,
+  type Survey,
+  type Translation,
+} from '@/corpus'
 import ItemCard from '@/ItemCard'
-import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import {
@@ -13,14 +21,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
-import { Separator } from '@/components/ui/separator'
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from '@/components/ui/empty'
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
 
 const collectTopics = () =>
   [...new Set(items.map((i) => i.topic).filter((t): t is string => Boolean(t)))].sort()
@@ -37,15 +38,11 @@ const collectTargetLanguages = () => {
   return [...codes].sort()
 }
 
-const allLanguages = new Set(Object.values(surveys).map((s) => s.language))
-
 const searchText = (item: Item) =>
   [
     item.item_id,
     item.question_text,
     item.topic,
-    item.instructions,
-    item.translator_guidance,
     ...item.response_options,
     ...item.translations.flatMap((t) => [t.item_id, t.question_text, ...t.response_options]),
   ]
@@ -53,12 +50,64 @@ const searchText = (item: Item) =>
     .join(' ')
     .toLowerCase()
 
-const stats = [
-  { label: 'Source items', value: items.length },
-  { label: 'Translations', value: items.reduce((n, i) => n + i.translations.length, 0) },
-  { label: 'Fieldings', value: Object.keys(surveys).length },
-  { label: 'Languages', value: allLanguages.size },
-]
+type Group = {
+  key: string
+  source?: Survey
+  target?: Survey
+  pairs: { item: Item; translation: Translation }[]
+}
+
+// One group per source → target fielding, so links and round live in a single header.
+const groupByFielding = (list: Item[]) => {
+  const groups = new Map<string, Group>()
+  for (const item of list) {
+    for (const translation of item.translations) {
+      const key = `${item.survey_id}>${translation.survey_id}`
+      let group = groups.get(key)
+      if (!group) {
+        group = {
+          key,
+          source: surveys[item.survey_id],
+          target: surveys[translation.survey_id],
+          pairs: [],
+        }
+        groups.set(key, group)
+      }
+      group.pairs.push({ item, translation })
+    }
+  }
+  return [...groups.values()]
+}
+
+function FieldingHeader({ source, target }: { source?: Survey; target?: Survey }) {
+  const link = (survey: Survey | undefined, label: string) =>
+    survey?.source_url ? (
+      <a
+        href={survey.source_url}
+        target="_blank"
+        rel="noreferrer"
+        className="underline underline-offset-4"
+      >
+        {label}
+      </a>
+    ) : (
+      label
+    )
+  const targetLabel = [languageName(target?.language ?? ''), target?.country]
+    .filter(Boolean)
+    .join(', ')
+  return (
+    <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+      <h2 className="text-lg font-semibold">
+        {source?.program.toUpperCase()} {source?.round} · {languageName(source?.language ?? '')} →{' '}
+        {targetLabel}
+      </h2>
+      <p className="text-sm text-muted-foreground">
+        {link(source, 'source PDF')} · {link(target, 'translation PDF')}
+      </p>
+    </div>
+  )
+}
 
 export default function App() {
   const [query, setQuery] = useState('')
@@ -83,28 +132,15 @@ export default function App() {
       .filter((item) => !q || searchText(item).includes(q))
   }, [query, topic, language])
 
+  const groups = useMemo(() => groupByFielding(visible), [visible])
   const translationCount = visible.reduce((n, i) => n + i.translations.length, 0)
   const unresolved = items.filter((i) => hasPlaceholder(i.question_text)).length
 
   return (
     <>
       <header className="border-b bg-card">
-        <div className="mx-auto max-w-6xl px-4 pt-8 pb-6">
+        <div className="mx-auto max-w-6xl px-4 py-6">
           <h1 className="text-2xl font-semibold tracking-tight">Survey Translation Corpus</h1>
-          <p className="mt-1.5 max-w-prose text-muted-foreground">
-            Source questions and their fielded translations, side by side. Response options are
-            aligned by position so a shifted or missing option is visible at a glance.
-          </p>
-          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {stats.map((s) => (
-              <Card key={s.label} size="sm">
-                <CardHeader>
-                  <CardDescription>{s.label}</CardDescription>
-                  <CardTitle className="text-2xl tabular-nums">{s.value}</CardTitle>
-                </CardHeader>
-              </Card>
-            ))}
-          </div>
         </div>
       </header>
 
@@ -179,21 +215,26 @@ export default function App() {
             </EmptyHeader>
           </Empty>
         ) : (
-          <div className="flex flex-col gap-4">
-            {visible.map((item) => (
-              <ItemCard key={item.item_id} item={item} resolve={resolve} />
+          <div className="flex flex-col gap-10 pb-10">
+            {groups.map((group) => (
+              <section key={group.key}>
+                <FieldingHeader source={group.source} target={group.target} />
+                <div className="flex flex-col gap-4">
+                  {group.pairs.map(({ item, translation }) => (
+                    <ItemCard
+                      key={translation.item_id}
+                      item={item}
+                      translation={translation}
+                      targetSurvey={group.target}
+                      resolve={resolve}
+                    />
+                  ))}
+                </div>
+              </section>
             ))}
           </div>
         )}
       </main>
-
-      <footer className="mx-auto max-w-6xl px-4 py-8 text-sm text-muted-foreground">
-        <Separator className="mb-6" />
-        <p>
-          Text is sourced from real questionnaires but is not necessarily verbatim — see each
-          program's <code className="font-mono">issues.md</code> for known departures.
-        </p>
-      </footer>
     </>
   )
 }
