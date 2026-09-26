@@ -16,7 +16,12 @@
         "question_text": "Bent u over het geheel genomen zeer tevreden, tamelijk tevreden, niet zo tevreden of helemaal niet tevreden met het leven dat u leidt? Zou u zeggen dat u:",
         "response_options": ["Zeer tevreden bent", "Tamelijk tevreden bent", "Niet zo tevreden bent", "Helemaal niet tevreden bent"],
         "instructions": "",
-        "notes": ""
+        "adapted": true,
+        "notes": "Deliberate adaptation: adds “Zou u zeggen dat u:” so each response option (“Zeer tevreden bent”, …) completes the sentence. Same content and scale.",
+        "faithful": {
+          "question_text": "Bent u over het geheel genomen zeer tevreden, tamelijk tevreden, niet zo tevreden of helemaal niet tevreden met het leven dat u leidt?",
+          "response_options": ["Zeer tevreden", "Tamelijk tevreden", "Niet zo tevreden", "Helemaal niet tevreden"]
+        }
       }
     ]
   },

@@ -19,6 +19,10 @@ export type Translation = {
   response_options: string[]
   instructions: string
   notes: string
+  adapted?: boolean
+  // Corpus-authored version with the adaptation undone; see corpus/schema.md.
+  faithful?: Pick<Translation, 'question_text' | 'response_options'> &
+    Partial<Pick<Translation, 'stem' | 'instructions'>>
 }
 
 type SourceItem = {

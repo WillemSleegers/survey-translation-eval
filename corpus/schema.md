@@ -58,6 +58,23 @@ for the same language (e.g. a retranslation).
 | `response_options` | yes      | Array of strings, in order. Empty array for open-answer questions. |
 | `instructions`     | yes      | Interviewer/respondent instructions accompanying the translated question. `""` when there are none. |
 | `notes`            | yes      | Translation-specific remarks only. `""` when there is nothing to say. |
+| `adapted`          | no       | `true` when the fielded translation deliberately departs from a faithful translation of the source (added lead-in, restructured options, extra clarification). Its `notes` then start with `Deliberate adaptation:` and say what changed. The text itself stays as fielded. Absent means not flagged, not verified faithful. |
+| `faithful`         | no       | Only on an `adapted` translation: a corpus-authored version with the adaptation undone, for use as a machine-translation reference. See below. |
+
+### Faithful version (inside an adapted translation)
+
+The fielded text stays untouched; `faithful` holds a minimal edit of it that only undoes the
+deliberate adaptation, so a faithful translation of the source can be scored against it.
+It is written by the corpus, not by the survey program, and reviewed before it is added.
+A consumer building MT references takes `faithful` when present and the fielded fields
+otherwise.
+
+| Field              | Required | Description |
+|--------------------|----------|-------------|
+| `question_text`    | yes      | Faithful version of the question. |
+| `response_options` | yes      | Faithful version of the options; same count as the source. |
+| `stem`             | no       | Only when the stem needed changing; otherwise the fielded `stem` applies. |
+| `instructions`     | no       | Only when the instructions needed changing; otherwise the fielded `instructions` apply. |
 
 A translation inherits `topic`, `question_number`, `variable` and `answer_type` from its
 parent source item rather than repeating them, and has no `translator_guidance` — that field describes how to reach the translation, so it
@@ -145,5 +162,10 @@ quotes, `…`), with these exceptions:
   `notes` say so — see the scope note in the README.
 - **Don't expect a literal match.** Fielded translations are adapted for measurement
   equivalence (ESS follows TRAPD), so reordered clauses, a card reference moved to its own
-  sentence, or an added clarification are often deliberate. A translation's `notes` flag
-  the ones spotted so far; don't "fix" them into literal parallels.
+  sentence, or an added clarification are often deliberate. Spotted ones get
+  `adapted: true`; don't "fix" them into literal parallels. For a machine-translation
+  benchmark that scores against the fielded text, exclude or separately report
+  `adapted` pairs.
+- `python3 scripts/corpus.py` validates every program folder (required fields, unique IDs,
+  option counts, placeholder fills, `adapted` notes) and checks the JSON formatting;
+  `--format` rewrites it.

@@ -85,7 +85,12 @@
         "question_text": "Denkt u, in het algemeen, dat de meeste mensen te vertrouwen zijn, of dat je niet voorzichtig genoeg kunt zijn in de omgang met mensen? Wilt u een antwoord geven van 0 tot 10 aan de hand van deze kaart, waarbij 0 betekent dat je niet voorzichtig genoeg kunt zijn en 10 dat de meeste mensen te vertrouwen zijn.",
         "response_options": ["0 – Je kunt niet voorzichtig genoeg zijn", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – De meeste mensen zijn te vertrouwen"],
         "instructions": "TOON KAART 2",
-        "notes": "Deliberate adaptation: the card reference moves from the opening (Using this card, …) to the end (…aan de hand van deze kaart). Same content, reordered."
+        "adapted": true,
+        "notes": "Deliberate adaptation: the card reference moves from the opening (“Using this card, …”) into the second sentence (“Wilt u een antwoord geven van 0 tot 10 aan de hand van deze kaart, …”). Same content and scale, reordered.",
+        "faithful": {
+          "question_text": "Als u deze kaart gebruikt, denkt u, in het algemeen, dat de meeste mensen te vertrouwen zijn, of dat je niet voorzichtig genoeg kunt zijn in de omgang met mensen? Wilt u een antwoord geven van 0 tot 10, waarbij 0 betekent dat je niet voorzichtig genoeg kunt zijn en 10 dat de meeste mensen te vertrouwen zijn.",
+          "response_options": ["0 – Je kunt niet voorzichtig genoeg zijn", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – De meeste mensen zijn te vertrouwen"]
+        }
       }
     ]
   },
@@ -108,7 +113,12 @@
         "question_text": "Wilt u nu deze kaart gebruiken? Denkt u dat de meeste mensen zouden proberen misbruik van u te maken als zij daartoe de kans krijgen, of zouden zij proberen eerlijk te zijn?",
         "response_options": ["0 – De meeste mensen zouden proberen misbruik van mij te maken", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – De meeste mensen zouden proberen eerlijk te zijn"],
         "instructions": "TOON KAART 3",
-        "notes": "Deliberate adaptation: the opening clause Using this card, becomes its own sentence (Wilt u nu deze kaart gebruiken?)."
+        "adapted": true,
+        "notes": "Deliberate adaptation: the opening clause “Using this card,” becomes its own sentence (“Wilt u nu deze kaart gebruiken?”). Same content and scale.",
+        "faithful": {
+          "question_text": "Als u deze kaart gebruikt, denkt u dat de meeste mensen zouden proberen misbruik van u te maken als zij daartoe de kans krijgen, of zouden zij proberen eerlijk te zijn?",
+          "response_options": ["0 – De meeste mensen zouden proberen misbruik van mij te maken", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – De meeste mensen zouden proberen eerlijk te zijn"]
+        }
       }
     ]
   },
@@ -131,7 +141,12 @@
         "question_text": "Denkt u dat mensen meestal behulpzaam proberen te zijn of denkt u dat zij meestal aan zichzelf denken? Wilt u nu gebruik maken van deze kaart?",
         "response_options": ["0 – Mensen denken meestal aan zichzelf", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Mensen proberen meestal behulpzaam te zijn"],
         "instructions": "TOON KAART 4",
-        "notes": "Deliberate adaptation: Please use this card. is rendered as a question (Wilt u nu gebruik maken van deze kaart?)."
+        "adapted": true,
+        "notes": "Deliberate adaptation: the closing request “Please use this card.” is rendered as a question (“Wilt u nu gebruik maken van deze kaart?”). Same content and scale.",
+        "faithful": {
+          "question_text": "Denkt u dat mensen meestal behulpzaam proberen te zijn of denkt u dat zij meestal aan zichzelf denken? Gebruik alstublieft deze kaart.",
+          "response_options": ["0 – Mensen denken meestal aan zichzelf", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Mensen proberen meestal behulpzaam te zijn"]
+        }
       }
     ]
   },

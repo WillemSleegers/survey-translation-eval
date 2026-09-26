@@ -22,6 +22,8 @@ corpus/
 sources/
   programs.md      Survey programs used, what's available, and their licensing terms
 dashboard/         Vite + React app for browsing the corpus
+scripts/
+  corpus.py        Validate and format the corpus JSON (python3 scripts/corpus.py)
 ```
 
 ## Dashboard

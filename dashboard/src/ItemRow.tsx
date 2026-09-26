@@ -102,6 +102,14 @@ export default function ItemRow({
             <Highlight text={item.topic} query={query} />
           </Badge>
         )}
+        {translation.adapted && (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Badge variant="outline">adapted</Badge>
+            </TooltipTrigger>
+            <TooltipContent className="max-w-sm">{translation.notes}</TooltipContent>
+          </Tooltip>
+        )}
       </div>
 
       <div className={grid}>
@@ -160,6 +168,35 @@ export default function ItemRow({
               </div>
             )
           })
+        )}
+
+        {translation.faithful && (
+          <>
+            <Heading className="mt-5">Faithful version, corpus-authored</Heading>
+            <div className={cn(span, 'mb-2')}>
+              <span />
+              <div lang={targetLang} className="space-y-2">
+                {translation.faithful.stem && (
+                  <p className="text-sm text-muted-foreground">
+                    <Highlight text={translation.faithful.stem} query={query} />
+                  </p>
+                )}
+                <p>
+                  <Highlight text={translation.faithful.question_text} query={query} />
+                </p>
+              </div>
+            </div>
+            {translation.faithful.response_options.map((option, i) => (
+              <div key={i} className={cn(span, 'border-t py-1.5 text-sm')}>
+                <span lang={sourceLang}>
+                  {source[i] === undefined ? <Missing /> : <Highlight text={source[i]} query={query} />}
+                </span>
+                <span lang={targetLang}>
+                  <Highlight text={option} query={query} />
+                </span>
+              </div>
+            ))}
+          </>
         )}
       </div>
     </article>
