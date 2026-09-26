@@ -102,6 +102,20 @@ export default function ItemRow({
 
       <div className={grid}>
         <Heading>Question</Heading>
+        {(item.stem || translation.stem) && (
+          <div className={cn(span, 'mb-2 text-sm text-muted-foreground')}>
+            <p lang={sourceLang}>
+              {item.stem ? (
+                <SourceText text={item.stem} target={targetSurvey} query={query} />
+              ) : (
+                <Missing />
+              )}
+            </p>
+            <p lang={targetLang}>
+              {translation.stem ? <Highlight text={translation.stem} query={query} /> : <Missing />}
+            </p>
+          </div>
+        )}
         <div className={span}>
           <p lang={sourceLang}>
             <SourceText text={item.question_text} target={targetSurvey} query={query} />

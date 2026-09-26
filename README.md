@@ -17,7 +17,6 @@ corpus/
   ess/
     items.json     One record per question, translation(s) nested inside
     surveys.json   One record per fielding (program/round/language)
-    issues.md      Known problems in this program's data, awaiting a fix
 sources/
   programs.md      Survey programs used, what's available, and their licensing terms
 dashboard/         Vite + React app for browsing the corpus

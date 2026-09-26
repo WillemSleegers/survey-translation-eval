@@ -33,29 +33,34 @@ for the same language (e.g. a retranslation).
 
 | Field              | Required | Description |
 |--------------------|----------|-------------|
-| `item_id`          | yes      | Unique across the whole corpus. Convention: `<program>_<round>_<short_name>_<language>`, e.g. `ess10_trstplc_en`, where `<short_name>` is the program's own variable/item name if it has one. |
+| `item_id`          | yes      | Unique across the whole corpus. Convention: `<program>_<round>_<question_number>_<language>`, lowercased, e.g. `ess10_a4_en`. Uses the position label printed in the questionnaire, so an item can be found in the PDF. |
 | `survey_id`        | yes      | `survey_id` of the fielding this item belongs to (see `surveys.json`). |
-| `question_text`    | yes      | The question as fielded. |
-| `response_options` | yes      | Array of strings, in order. Empty array for open-answer questions. |
-| `instructions`     | no       | Interviewer/respondent instructions that were actually administered, e.g. `Showcard 2 used.` Kept parallel with the translation's `instructions` on purpose, so the two can be compared. Defaults to `""`. |
+| `question_number`  | yes      | Position label as printed in the questionnaire, e.g. `A4`. |
+| `variable`         | no       | The program's variable name for this item in its data release, e.g. `ppltrst` (ESS: from the round's codebook, not the questionnaire). Stable across rounds, so it links the same question over time. |
+| `stem`             | no       | For an item in a battery: the shared introduction read before the battery's items, e.g. `Using this card, please tell me … how much you personally trust each of the institutions I read out. …`. Repeated on every item of the battery, so each item stands alone. |
+| `question_text`    | yes      | The question as fielded; for a battery item, only the item itself (`…the police?`). |
+| `response_options` | yes      | Array of strings, in order. For `numeric` items, the unit labels of the entry fields (e.g. `["hours", "minutes"]`). Empty array for open-answer questions. |
+| `answer_type`      | yes      | `choice` (pick from `response_options`), `numeric` (a number is entered; `response_options` holds the unit labels), or `open` (free text). Applies to every translation too. |
+| `instructions`     | yes      | Interviewer/respondent instructions as printed alongside the question, e.g. `CARD 2`. Kept parallel with the translation's `instructions` on purpose, so the two can be compared. `""` when there are none. |
 | `translator_guidance` | no    | The program's own guidance on how the item should be rendered in another language, e.g. `'Can't be too careful': need to be wary or always somewhat suspicious.` Source-only, and never a comparison target — a translation has no counterpart to it. Useful as prompt context when asking a model to translate. |
 | `topic`            | no       | Free-text, human-readable topic/domain tag, e.g. `Social trust`, `Health`, `Migration`. |
-| `notes`            | no       | Anything else worth recording about this specific item (e.g. a program's own annotation on it). Defaults to `""`. |
+| `notes`            | yes      | Item-specific remarks only, e.g. a departure from the printed text. Not for provenance that `survey_id` already gives. `""` when there is nothing to say. |
 | `translations`     | no       | Array of translation objects (see below). Defaults to `[]`. |
 
 ### Translation object (inside `translations`)
 
 | Field              | Required | Description |
 |--------------------|----------|-------------|
-| `item_id`          | yes      | Unique across the whole corpus, same convention as above, e.g. `ess10_trstplc_nl`. |
+| `item_id`          | yes      | Unique across the whole corpus, same convention as above, e.g. `ess10_a4_nl`. |
 | `survey_id`        | yes      | `survey_id` of the fielding this translation belongs to. |
+| `stem`             | no       | The translated battery stem, as for the source. |
 | `question_text`    | yes      | The translated question as fielded. |
 | `response_options` | yes      | Array of strings, in order. Empty array for open-answer questions. |
-| `instructions`     | no       | Interviewer/respondent instructions accompanying the translated question, if any. Defaults to `""`. |
-| `notes`            | no       | Anything else worth recording about this specific translation. Defaults to `""`. |
+| `instructions`     | yes      | Interviewer/respondent instructions accompanying the translated question. `""` when there are none. |
+| `notes`            | yes      | Translation-specific remarks only. `""` when there is nothing to say. |
 
-A translation inherits `topic` from its parent source item rather than repeating it, and
-has no `translator_guidance` — that field describes how to reach the translation, so it
+A translation inherits `topic`, `question_number`, `variable` and `answer_type` from its
+parent source item rather than repeating them, and has no `translator_guidance` — that field describes how to reach the translation, so it
 only makes sense on the source.
 
 ## Placeholders
@@ -75,13 +80,46 @@ A consumer comparing a source against a translation should substitute first, usi
 **target** fielding's `country_name`. Skipping this step makes a correct translation look
 wrong, because the model has no way to guess the country from the source alone.
 
+## Transcription conventions
+
+Text is transcribed verbatim from the questionnaire PDF, including its typography (curly
+quotes, `…`), with these exceptions:
+
+- **Section intros are left out.** Transitional lines read at the start of a section or
+  question block (`Now we want to ask a few questions about politics and government.`)
+  belong to no single item. A battery's stem is not an intro and is kept in `stem`.
+- **Routing is left out.** Filter and skip text (`ASK ALL`, `VRAAG IEDEREEN`, `GO TO A4`)
+  is CAPI logic, not something said or shown to anyone.
+- **Footnote markers are removed.** A superscript number in the source (`careful2`) points
+  to a translator footnote; the footnote text goes to `translator_guidance`, verbatim, one
+  footnote per line.
+- **Answer codes are left out, except on 0–10 scales.** Scale items list every point, and
+  the two endpoints carry their anchor label joined with a spaced en-dash:
+  `0 – You can’t be too careful`, `1`, … `10 – Most people can be trusted`. On the showcard
+  these are laid out, not punctuated; the dash is a corpus convention.
+- **Non-substantive codes are left out.** `(Refusal)` and `(Don't know)` are not read out
+  or shown, and national instruments often don't print them.
+- **Read-out options keep their punctuation.** Where the interviewer reads options as the
+  end of the question (`are you… READ OUT…` → `very interested,` … `or, not at all
+  interested?`), the commas and question mark are part of what is said and are kept.
+- **Multiple instructions are separated by a newline**, in printed order.
+- **Battery instructions are per item.** The first item carries the stem's instructions
+  (`CARD 9`, `READ OUT…`); later items carry the reminder printed for them
+  (`STILL CARD 9 (IF NECESSARY: …) READ OUT…`), without the CAPI `[Display before …]`
+  wrapper.
+
 ## Notes
 
-- `item_id`, `survey_id`, `question_text` and `response_options` are required on every
-  source item and every translation object.
+- `item_id`, `survey_id`, `question_text`, `response_options` and `instructions` are
+  required on every source item and every translation object; `question_number` and
+  `answer_type` on every source item.
 - `instructions` is parallel across languages and may be compared.
   `translator_guidance` is not, and must not be.
 - There is no `issue`/gold-label concept here. If a downstream eval needs labels, it
   establishes them itself after importing an item.
-- Text is not necessarily verbatim from the source PDF — see the scope note in the
-  README, and `issues.md` in each program folder for known departures.
+- Where verbatim text would make a pair non-comparable, it is adjusted and the item's
+  `notes` say so — see the scope note in the README.
+- **Don't expect a literal match.** Fielded translations are adapted for measurement
+  equivalence (ESS follows TRAPD), so reordered clauses, a card reference moved to its own
+  sentence, or an added clarification are often deliberate. A translation's `notes` flag
+  the ones spotted so far; don't "fix" them into literal parallels.

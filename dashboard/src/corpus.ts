@@ -13,21 +13,26 @@ export type Survey = {
 export type Translation = {
   item_id: string
   survey_id: string
+  stem?: string
   question_text: string
   response_options: string[]
-  instructions?: string
-  notes?: string
+  instructions: string
+  notes: string
 }
 
 type SourceItem = {
   item_id: string
   survey_id: string
+  question_number: string
+  variable?: string
+  stem?: string
   question_text: string
   response_options: string[]
-  instructions?: string
+  answer_type: 'choice' | 'numeric' | 'open'
+  instructions: string
   translator_guidance?: string
   topic?: string
-  notes?: string
+  notes: string
   translations?: Translation[]
 }
 

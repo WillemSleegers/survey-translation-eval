@@ -38,10 +38,12 @@ const collectTargetLanguages = () => {
 const searchText = (item: Item) =>
   [
     item.item_id,
+    item.variable,
+    item.stem,
     item.question_text,
     item.topic,
     ...item.response_options,
-    ...item.translations.flatMap((t) => [t.item_id, t.question_text, ...t.response_options]),
+    ...item.translations.flatMap((t) => [t.item_id, t.stem, t.question_text, ...t.response_options]),
   ]
     .filter(Boolean)
     .join(' ')
