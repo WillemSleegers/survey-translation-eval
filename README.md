@@ -14,9 +14,10 @@ is to make that pair available and comparable.
 ```
 corpus/
   schema.md        Field-by-field description of items.json / surveys.json
-  ess/
+  ess/             European Social Survey
     items.json     One record per question, translation(s) nested inside
     surveys.json   One record per fielding (program/round/language)
+  eb/              Eurobarometer (same two files)
 sources/
   programs.md      Survey programs used, what's available, and their licensing terms
 dashboard/         Vite + React app for browsing the corpus

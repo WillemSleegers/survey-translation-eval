@@ -97,8 +97,13 @@ quotes, `…`), with these exceptions:
   the two endpoints carry their anchor label joined with a spaced en-dash:
   `0 – You can’t be too careful`, `1`, … `10 – Most people can be trusted`. On the showcard
   these are laid out, not punctuated; the dash is a corpus convention.
-- **Non-substantive codes are left out.** `(Refusal)` and `(Don't know)` are not read out
-  or shown, and national instruments often don't print them.
+- **Non-substantive options are kept only when the respondent sees them.** `(Refusal)` and
+  `(Don't know)` in an interviewer-administered instrument (ESS), or codes a web script
+  hides (Eurobarometer `HIDESPECIAL`), are left out. A printed `Can't choose` box in a
+  self-completion questionnaire (ISSP) is kept.
+- **Placeholders may be restored.** When the only English text available is one
+  country's version, the country name is replaced with `[country]` and the item's `notes`
+  say so.
 - **Read-out options keep their punctuation.** Where the interviewer reads options as the
   end of the question (`are you… READ OUT…` → `very interested,` … `or, not at all
   interested?`), the commas and question mark are part of what is said and are kept.

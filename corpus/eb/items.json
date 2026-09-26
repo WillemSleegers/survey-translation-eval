@@ -1,0 +1,870 @@
+[
+  {
+    "item_id": "eb1002_d70_en",
+    "survey_id": "eb1002_en",
+    "question_number": "D70",
+    "question_text": "On the whole, are you very satisfied, fairly satisfied, not very satisfied or not at all satisfied with the life you lead?",
+    "response_options": ["Very satisfied", "Fairly satisfied", "Not very satisfied", "Not at all satisfied"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Life satisfaction",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "eb1002_d70_nl",
+        "survey_id": "eb1002_nl",
+        "question_text": "Bent u over het geheel genomen zeer tevreden, tamelijk tevreden, niet zo tevreden of helemaal niet tevreden met het leven dat u leidt? Zou u zeggen dat u:",
+        "response_options": ["Zeer tevreden bent", "Tamelijk tevreden bent", "Niet zo tevreden bent", "Helemaal niet tevreden bent"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_d71_1_en",
+    "survey_id": "eb1002_en",
+    "question_number": "D71.1",
+    "stem": "When you get together with friends or relatives, would you say you discuss frequently, occasionally or never about...?",
+    "question_text": "National political matters",
+    "response_options": ["Frequently", "Occasionally", "Never"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Political discussion",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "eb1002_d71_1_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Als u met vrienden of familie samen bent, zou u dan zeggen dat u geregeld, soms of nooit praat over …",
+        "question_text": "Nationale politieke aangelegenheden",
+        "response_options": ["Geregeld", "Soms", "Nooit"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_d71_2_en",
+    "survey_id": "eb1002_en",
+    "question_number": "D71.2",
+    "stem": "When you get together with friends or relatives, would you say you discuss frequently, occasionally or never about...?",
+    "question_text": "European political matters",
+    "response_options": ["Frequently", "Occasionally", "Never"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Political discussion",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "eb1002_d71_2_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Als u met vrienden of familie samen bent, zou u dan zeggen dat u geregeld, soms of nooit praat over …",
+        "question_text": "Europese politieke aangelegenheden",
+        "response_options": ["Geregeld", "Soms", "Nooit"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_d71_3_en",
+    "survey_id": "eb1002_en",
+    "question_number": "D71.3",
+    "stem": "When you get together with friends or relatives, would you say you discuss frequently, occasionally or never about...?",
+    "question_text": "Local political matters",
+    "response_options": ["Frequently", "Occasionally", "Never"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Political discussion",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "eb1002_d71_3_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Als u met vrienden of familie samen bent, zou u dan zeggen dat u geregeld, soms of nooit praat over …",
+        "question_text": "Lokale politieke aangelegenheden",
+        "response_options": ["Geregeld", "Soms", "Nooit"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_qa1_1_en",
+    "survey_id": "eb1002_en",
+    "question_number": "QA1.1",
+    "stem": "How would you judge the current situation in each of the following?",
+    "question_text": "The situation in [country] in general",
+    "response_options": ["Very good", "Rather good", "Rather bad", "Very bad"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Economic perceptions",
+    "notes": "The printed English text is Ireland’s version and names Ireland here; replaced with [country] so the source is country-neutral.",
+    "translations": [
+      {
+        "item_id": "eb1002_qa1_1_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Hoe beoordeelt u de huidige stand van zaken op elk van de volgende gebieden?",
+        "question_text": "De situatie in Nederland in het algemeen",
+        "response_options": ["Zeer goed", "Tamelijk goed", "Tamelijk slecht", "Zeer slecht"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_qa1_2_en",
+    "survey_id": "eb1002_en",
+    "question_number": "QA1.2",
+    "stem": "How would you judge the current situation in each of the following?",
+    "question_text": "The situation of the [country] economy",
+    "response_options": ["Very good", "Rather good", "Rather bad", "Very bad"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Economic perceptions",
+    "notes": "The printed English text is Ireland’s version and reads ‘the Irish economy’; replaced with ‘the [country] economy’ so the source is country-neutral.",
+    "translations": [
+      {
+        "item_id": "eb1002_qa1_2_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Hoe beoordeelt u de huidige stand van zaken op elk van de volgende gebieden?",
+        "question_text": "De economische situatie in Nederland",
+        "response_options": ["Zeer goed", "Tamelijk goed", "Tamelijk slecht", "Zeer slecht"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_qa1_3_en",
+    "survey_id": "eb1002_en",
+    "question_number": "QA1.3",
+    "stem": "How would you judge the current situation in each of the following?",
+    "question_text": "The situation of the European economy",
+    "response_options": ["Very good", "Rather good", "Rather bad", "Very bad"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Economic perceptions",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "eb1002_qa1_3_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Hoe beoordeelt u de huidige stand van zaken op elk van de volgende gebieden?",
+        "question_text": "De situatie van de Europese economie",
+        "response_options": ["Zeer goed", "Tamelijk goed", "Tamelijk slecht", "Zeer slecht"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_qa1_4_en",
+    "survey_id": "eb1002_en",
+    "question_number": "QA1.4",
+    "stem": "How would you judge the current situation in each of the following?",
+    "question_text": "Your personal job situation",
+    "response_options": ["Very good", "Rather good", "Rather bad", "Very bad"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Economic perceptions",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "eb1002_qa1_4_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Hoe beoordeelt u de huidige stand van zaken op elk van de volgende gebieden?",
+        "question_text": "De situatie wat uw eigen werk betreft",
+        "response_options": ["Zeer goed", "Tamelijk goed", "Tamelijk slecht", "Zeer slecht"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_qa1_5_en",
+    "survey_id": "eb1002_en",
+    "question_number": "QA1.5",
+    "stem": "How would you judge the current situation in each of the following?",
+    "question_text": "The financial situation of your household",
+    "response_options": ["Very good", "Rather good", "Rather bad", "Very bad"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Economic perceptions",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "eb1002_qa1_5_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Hoe beoordeelt u de huidige stand van zaken op elk van de volgende gebieden?",
+        "question_text": "De financiële situatie van uw eigen huishouden",
+        "response_options": ["Zeer goed", "Tamelijk goed", "Tamelijk slecht", "Zeer slecht"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_qa1_6_en",
+    "survey_id": "eb1002_en",
+    "question_number": "QA1.6",
+    "stem": "How would you judge the current situation in each of the following?",
+    "question_text": "The employment situation in [country]",
+    "response_options": ["Very good", "Rather good", "Rather bad", "Very bad"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Economic perceptions",
+    "notes": "The printed English text is Ireland’s version and names Ireland here; replaced with [country] so the source is country-neutral.",
+    "translations": [
+      {
+        "item_id": "eb1002_qa1_6_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Hoe beoordeelt u de huidige stand van zaken op elk van de volgende gebieden?",
+        "question_text": "De werkgelegenheidssituatie in Nederland",
+        "response_options": ["Zeer goed", "Tamelijk goed", "Tamelijk slecht", "Zeer slecht"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_qa2_1_en",
+    "survey_id": "eb1002_en",
+    "question_number": "QA2.1",
+    "stem": "What are your expectations for the next twelve months: will the next twelve months be better, worse or the same, when it comes to...?",
+    "question_text": "Your life in general",
+    "response_options": ["BETTER", "WORSE", "The same"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Economic perceptions",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "eb1002_qa2_1_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Wat zijn uw verwachtingen voor de komende 12 maanden: zullen de komende 12 maanden beter, slechter of hetzelfde zijn als het gaat om …",
+        "question_text": "Uw leven in het algemeen?",
+        "response_options": ["Beter", "Slechter", "Hetzelfde"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_qa2_2_en",
+    "survey_id": "eb1002_en",
+    "question_number": "QA2.2",
+    "stem": "What are your expectations for the next twelve months: will the next twelve months be better, worse or the same, when it comes to...?",
+    "question_text": "The situation in [country] in general",
+    "response_options": ["BETTER", "WORSE", "The same"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Economic perceptions",
+    "notes": "The printed English text is Ireland’s version and names Ireland here; replaced with [country] so the source is country-neutral.",
+    "translations": [
+      {
+        "item_id": "eb1002_qa2_2_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Wat zijn uw verwachtingen voor de komende 12 maanden: zullen de komende 12 maanden beter, slechter of hetzelfde zijn als het gaat om …",
+        "question_text": "De situatie in Nederland in het algemeen",
+        "response_options": ["Beter", "Slechter", "Hetzelfde"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_qa2_3_en",
+    "survey_id": "eb1002_en",
+    "question_number": "QA2.3",
+    "stem": "What are your expectations for the next twelve months: will the next twelve months be better, worse or the same, when it comes to...?",
+    "question_text": "The economic situation in [country]",
+    "response_options": ["BETTER", "WORSE", "The same"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Economic perceptions",
+    "notes": "The printed English text is Ireland’s version and names Ireland here; replaced with [country] so the source is country-neutral.",
+    "translations": [
+      {
+        "item_id": "eb1002_qa2_3_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Wat zijn uw verwachtingen voor de komende 12 maanden: zullen de komende 12 maanden beter, slechter of hetzelfde zijn als het gaat om …",
+        "question_text": "De economische situatie in Nederland?",
+        "response_options": ["Beter", "Slechter", "Hetzelfde"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_qa2_4_en",
+    "survey_id": "eb1002_en",
+    "question_number": "QA2.4",
+    "stem": "What are your expectations for the next twelve months: will the next twelve months be better, worse or the same, when it comes to...?",
+    "question_text": "The financial situation of your household",
+    "response_options": ["BETTER", "WORSE", "The same"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Economic perceptions",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "eb1002_qa2_4_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Wat zijn uw verwachtingen voor de komende 12 maanden: zullen de komende 12 maanden beter, slechter of hetzelfde zijn als het gaat om …",
+        "question_text": "De financiële situatie van uw eigen huishouden?",
+        "response_options": ["Beter", "Slechter", "Hetzelfde"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_qa2_5_en",
+    "survey_id": "eb1002_en",
+    "question_number": "QA2.5",
+    "stem": "What are your expectations for the next twelve months: will the next twelve months be better, worse or the same, when it comes to...?",
+    "question_text": "The employment situation in [country]",
+    "response_options": ["BETTER", "WORSE", "The same"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Economic perceptions",
+    "notes": "The printed English text is Ireland’s version and names Ireland here; replaced with [country] so the source is country-neutral.",
+    "translations": [
+      {
+        "item_id": "eb1002_qa2_5_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Wat zijn uw verwachtingen voor de komende 12 maanden: zullen de komende 12 maanden beter, slechter of hetzelfde zijn als het gaat om …",
+        "question_text": "De werkgelegenheidssituatie in Nederland?",
+        "response_options": ["Beter", "Slechter", "Hetzelfde"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_qa2_6_en",
+    "survey_id": "eb1002_en",
+    "question_number": "QA2.6",
+    "stem": "What are your expectations for the next twelve months: will the next twelve months be better, worse or the same, when it comes to...?",
+    "question_text": "Your personal job situation",
+    "response_options": ["BETTER", "WORSE", "The same"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Economic perceptions",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "eb1002_qa2_6_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Wat zijn uw verwachtingen voor de komende 12 maanden: zullen de komende 12 maanden beter, slechter of hetzelfde zijn als het gaat om …",
+        "question_text": "De situatie wat uw eigen werk betreft?",
+        "response_options": ["Beter", "Slechter", "Hetzelfde"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_qa2_7_en",
+    "survey_id": "eb1002_en",
+    "question_number": "QA2.7",
+    "stem": "What are your expectations for the next twelve months: will the next twelve months be better, worse or the same, when it comes to...?",
+    "question_text": "The economic situation in the EU",
+    "response_options": ["BETTER", "WORSE", "The same"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Economic perceptions",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "eb1002_qa2_7_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Wat zijn uw verwachtingen voor de komende 12 maanden: zullen de komende 12 maanden beter, slechter of hetzelfde zijn als het gaat om …",
+        "question_text": "De economische situatie in de Europese Unie?",
+        "response_options": ["Beter", "Slechter", "Hetzelfde"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_qa3_en",
+    "survey_id": "eb1002_en",
+    "question_number": "QA3",
+    "question_text": "What do you think are the two most important issues facing [country] at the moment?",
+    "response_options": ["Crime", "The economic situation", "Rising prices/ inflation/ cost of living", "Taxation", "Unemployment", "Terrorism", "Housing", "Government debt", "Immigration", "Health", "The education system", "Pensions", "The environment and climate change", "Energy supply", "The international situation"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Important issues",
+    "notes": "Up to 2 answers. Response list is rotated. The printed English text is Ireland’s version and names Ireland here; replaced with [country] so the source is country-neutral. ‘Cyprus issue’ (asked only in the Turkish Cypriot community) is left out.",
+    "translations": [
+      {
+        "item_id": "eb1002_qa3_nl",
+        "survey_id": "eb1002_nl",
+        "question_text": "Wat zijn volgens u momenteel de twee belangrijkste zaken die in Nederland spelen?",
+        "response_options": ["Criminaliteit", "De economische situatie", "Stijgende prijzen/inflatie/kosten van levensonderhoud", "Belastingen", "Werkloosheid", "Terrorisme", "Huisvesting", "Staatsschuld", "Immigratie", "Gezondheid", "Het onderwijsstelsel", "Pensioenen", "Het milieu en klimaatverandering", "Energievoorziening", "De internationale situatie"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_qb2_1_en",
+    "survey_id": "eb1002_en",
+    "question_number": "QB2.1",
+    "stem": "What is your opinion on each of the following statements? Please tell for each statement, whether you are for it or against it.",
+    "question_text": "A common foreign policy of the Member States of the EU",
+    "response_options": ["FOR", "AGAINST"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "EU policies",
+    "notes": "Response list is rotated.",
+    "translations": [
+      {
+        "item_id": "eb1002_qb2_1_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Wat is uw mening over de volgende punten? Geef voor elk punt aan of u voor of tegen bent.",
+        "question_text": "Een gemeenschappelijk buitenlands beleid van de EU-lidstaten",
+        "response_options": ["Voor", "Tegen"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_qb2_2_en",
+    "survey_id": "eb1002_en",
+    "question_number": "QB2.2",
+    "stem": "What is your opinion on each of the following statements? Please tell for each statement, whether you are for it or against it.",
+    "question_text": "A common defence and security policy among EU Member States",
+    "response_options": ["FOR", "AGAINST"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "EU policies",
+    "notes": "Response list is rotated.",
+    "translations": [
+      {
+        "item_id": "eb1002_qb2_2_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Wat is uw mening over de volgende punten? Geef voor elk punt aan of u voor of tegen bent.",
+        "question_text": "Een gemeenschappelijk defensie- en veiligheidsbeleid van de Europese lidstaten",
+        "response_options": ["Voor", "Tegen"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_qb2_3_en",
+    "survey_id": "eb1002_en",
+    "question_number": "QB2.3",
+    "stem": "What is your opinion on each of the following statements? Please tell for each statement, whether you are for it or against it.",
+    "question_text": "The EU's common trade policy",
+    "response_options": ["FOR", "AGAINST"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "EU policies",
+    "notes": "Response list is rotated.",
+    "translations": [
+      {
+        "item_id": "eb1002_qb2_3_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Wat is uw mening over de volgende punten? Geef voor elk punt aan of u voor of tegen bent.",
+        "question_text": "Het gemeenschappelijk handelsbeleid van de EU",
+        "response_options": ["Voor", "Tegen"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_qb2_4_en",
+    "survey_id": "eb1002_en",
+    "question_number": "QB2.4",
+    "stem": "What is your opinion on each of the following statements? Please tell for each statement, whether you are for it or against it.",
+    "question_text": "A common European policy on migration",
+    "response_options": ["FOR", "AGAINST"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "EU policies",
+    "notes": "Response list is rotated.",
+    "translations": [
+      {
+        "item_id": "eb1002_qb2_4_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Wat is uw mening over de volgende punten? Geef voor elk punt aan of u voor of tegen bent.",
+        "question_text": "Een gemeenschappelijk Europees beleid inzake migratie",
+        "response_options": ["Voor", "Tegen"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_qb2_5_en",
+    "survey_id": "eb1002_en",
+    "question_number": "QB2.5",
+    "stem": "What is your opinion on each of the following statements? Please tell for each statement, whether you are for it or against it.",
+    "question_text": "A common energy policy among EU Member States",
+    "response_options": ["FOR", "AGAINST"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "EU policies",
+    "notes": "Response list is rotated.",
+    "translations": [
+      {
+        "item_id": "eb1002_qb2_5_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Wat is uw mening over de volgende punten? Geef voor elk punt aan of u voor of tegen bent.",
+        "question_text": "Een gemeenschappelijk energiebeleid van de EU-lidstaten",
+        "response_options": ["Voor", "Tegen"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_qb2_6_en",
+    "survey_id": "eb1002_en",
+    "question_number": "QB2.6",
+    "stem": "What is your opinion on each of the following statements? Please tell for each statement, whether you are for it or against it.",
+    "question_text": "Further enlargement of the EU to include other countries in future years",
+    "response_options": ["FOR", "AGAINST"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "EU policies",
+    "notes": "Response list is rotated.",
+    "translations": [
+      {
+        "item_id": "eb1002_qb2_6_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Wat is uw mening over de volgende punten? Geef voor elk punt aan of u voor of tegen bent.",
+        "question_text": "Een verdere uitbreiding van de EU met andere landen in de toekomst",
+        "response_options": ["Voor", "Tegen"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_qb2_7_en",
+    "survey_id": "eb1002_en",
+    "question_number": "QB2.7",
+    "stem": "What is your opinion on each of the following statements? Please tell for each statement, whether you are for it or against it.",
+    "question_text": "The free movement of EU citizens who can live, work, study and do business anywhere in the EU",
+    "response_options": ["FOR", "AGAINST"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "EU policies",
+    "notes": "Response list is rotated.",
+    "translations": [
+      {
+        "item_id": "eb1002_qb2_7_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Wat is uw mening over de volgende punten? Geef voor elk punt aan of u voor of tegen bent.",
+        "question_text": "Het vrije verkeer van EU-burgers, die waar dan ook in de EU kunnen wonen, werken, studeren en zakendoen",
+        "response_options": ["Voor", "Tegen"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_qb2_8_en",
+    "survey_id": "eb1002_en",
+    "question_number": "QB2.8",
+    "stem": "What is your opinion on each of the following statements? Please tell for each statement, whether you are for it or against it.",
+    "question_text": "A common EU health policy",
+    "response_options": ["FOR", "AGAINST"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "EU policies",
+    "notes": "Response list is rotated.",
+    "translations": [
+      {
+        "item_id": "eb1002_qb2_8_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Wat is uw mening over de volgende punten? Geef voor elk punt aan of u voor of tegen bent.",
+        "question_text": "Een gemeenschappelijk gezondheidsbeleid van de EU",
+        "response_options": ["Voor", "Tegen"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_qb7_1_en",
+    "survey_id": "eb1002_en",
+    "question_number": "QB7.1",
+    "stem": "Please tell whether each of the following statements evokes a positive or negative feeling for you?",
+    "question_text": "Immigration of people from other EU Member States",
+    "response_options": ["Very positive", "Fairly positive", "Fairly negative", "Very negative"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Migration",
+    "notes": "Response list is rotated.",
+    "translations": [
+      {
+        "item_id": "eb1002_qb7_1_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Geef aan of de volgende stellingen een positief of negatief gevoel bij u oproepen",
+        "question_text": "Immigratie van mensen van andere EU-lidstaten",
+        "response_options": ["Zeer positief", "Tamelijk positief", "Tamelijk negatief", "Zeer negatief"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_qb7_2_en",
+    "survey_id": "eb1002_en",
+    "question_number": "QB7.2",
+    "stem": "Please tell whether each of the following statements evokes a positive or negative feeling for you?",
+    "question_text": "Immigration of people from outside the EU",
+    "response_options": ["Very positive", "Fairly positive", "Fairly negative", "Very negative"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Migration",
+    "notes": "Response list is rotated.",
+    "translations": [
+      {
+        "item_id": "eb1002_qb7_2_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Geef aan of de volgende stellingen een positief of negatief gevoel bij u oproepen",
+        "question_text": "Immigratie van mensen van buiten de EU",
+        "response_options": ["Zeer positief", "Tamelijk positief", "Tamelijk negatief", "Zeer negatief"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_qb8_1_en",
+    "survey_id": "eb1002_en",
+    "question_number": "QB8.1",
+    "stem": "For each of the following statements, please tell whether you totally agree, tend to agree, tend to disagree or totally disagree",
+    "question_text": "Immigrants contribute positively to [country]",
+    "response_options": ["Totally agree", "Tend to agree", "Tend to disagree", "Totally disagree"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Migration",
+    "notes": "The printed English text is Ireland’s version and names Ireland here; replaced with [country] so the source is country-neutral.",
+    "translations": [
+      {
+        "item_id": "eb1002_qb8_1_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Geef voor de volgende stellingen aan of u het er helemaal mee eens, eerder mee eens, eerder mee oneens of helemaal mee oneens bent.",
+        "question_text": "Immigranten leveren een positieve bijdrage aan Nederland",
+        "response_options": ["Helemaal mee eens", "Eerder mee eens", "Eerder mee oneens", "Helemaal mee oneens"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_qb8_2_en",
+    "survey_id": "eb1002_en",
+    "question_number": "QB8.2",
+    "stem": "For each of the following statements, please tell whether you totally agree, tend to agree, tend to disagree or totally disagree",
+    "question_text": "[country] should help refugees",
+    "response_options": ["Totally agree", "Tend to agree", "Tend to disagree", "Totally disagree"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Migration",
+    "notes": "The printed English text is Ireland’s version and names Ireland here; replaced with [country] so the source is country-neutral.",
+    "translations": [
+      {
+        "item_id": "eb1002_qb8_2_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Geef voor de volgende stellingen aan of u het er helemaal mee eens, eerder mee eens, eerder mee oneens of helemaal mee oneens bent.",
+        "question_text": "Nederland zou vluchtelingen moeten helpen",
+        "response_options": ["Helemaal mee eens", "Eerder mee eens", "Eerder mee oneens", "Helemaal mee oneens"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_qc1_1_en",
+    "survey_id": "eb1002_en",
+    "question_number": "QC1.1",
+    "stem": "Please tell how attached you feel to…",
+    "question_text": "Your city / town / village",
+    "response_options": ["Very attached", "Fairly attached", "Not very attached", "Not at all attached"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Attachment",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "eb1002_qc1_1_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Hoezeer bent u gehecht aan ...",
+        "question_text": "Uw stad of dorp",
+        "response_options": ["Sterk gehecht", "Nogal gehecht", "Niet erg gehecht", "Helemaal niet gehecht"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_qc1_2_en",
+    "survey_id": "eb1002_en",
+    "question_number": "QC1.2",
+    "stem": "Please tell how attached you feel to…",
+    "question_text": "[country]",
+    "response_options": ["Very attached", "Fairly attached", "Not very attached", "Not at all attached"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Attachment",
+    "notes": "The printed English text is Ireland’s version and names Ireland here; replaced with [country] so the source is country-neutral.",
+    "translations": [
+      {
+        "item_id": "eb1002_qc1_2_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Hoezeer bent u gehecht aan ...",
+        "question_text": "Nederland",
+        "response_options": ["Sterk gehecht", "Nogal gehecht", "Niet erg gehecht", "Helemaal niet gehecht"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_qc1_3_en",
+    "survey_id": "eb1002_en",
+    "question_number": "QC1.3",
+    "stem": "Please tell how attached you feel to…",
+    "question_text": "The European Union",
+    "response_options": ["Very attached", "Fairly attached", "Not very attached", "Not at all attached"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Attachment",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "eb1002_qc1_3_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Hoezeer bent u gehecht aan ...",
+        "question_text": "De Europese Unie",
+        "response_options": ["Sterk gehecht", "Nogal gehecht", "Niet erg gehecht", "Helemaal niet gehecht"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_qc1_4_en",
+    "survey_id": "eb1002_en",
+    "question_number": "QC1.4",
+    "stem": "Please tell how attached you feel to…",
+    "question_text": "Europe",
+    "response_options": ["Very attached", "Fairly attached", "Not very attached", "Not at all attached"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Attachment",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "eb1002_qc1_4_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Hoezeer bent u gehecht aan ...",
+        "question_text": "Europa",
+        "response_options": ["Sterk gehecht", "Nogal gehecht", "Niet erg gehecht", "Helemaal niet gehecht"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_qc2_1_en",
+    "survey_id": "eb1002_en",
+    "question_number": "QC2.1",
+    "stem": "For each of the following statements, please tell to what extent it corresponds or not to your own opinion.",
+    "question_text": "You feel you are a citizen of the EU",
+    "response_options": ["Yes, definitely", "Yes, to some extent", "No, not really", "No, definitely not"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "EU citizenship",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "eb1002_qc2_1_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Kunt u voor elk van de volgende uitspraken zeggen in hoeverre hij al dan niet overeenkomt met uw eigen mening.",
+        "question_text": "U voelt zich burger van de Europese Unie",
+        "response_options": ["Ja, zeker", "Ja, tot op zekere hoogte", "Nee, niet echt", "Nee, zeker niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_qc2_2_en",
+    "survey_id": "eb1002_en",
+    "question_number": "QC2.2",
+    "stem": "For each of the following statements, please tell to what extent it corresponds or not to your own opinion.",
+    "question_text": "You know what your rights are as a citizen of the EU",
+    "response_options": ["Yes, definitely", "Yes, to some extent", "No, not really", "No, definitely not"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "EU citizenship",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "eb1002_qc2_2_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Kunt u voor elk van de volgende uitspraken zeggen in hoeverre hij al dan niet overeenkomt met uw eigen mening.",
+        "question_text": "U weet wat uw rechten zijn als burger van de EU",
+        "response_options": ["Ja, zeker", "Ja, tot op zekere hoogte", "Nee, niet echt", "Nee, zeker niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_qc2_3_en",
+    "survey_id": "eb1002_en",
+    "question_number": "QC2.3",
+    "stem": "For each of the following statements, please tell to what extent it corresponds or not to your own opinion.",
+    "question_text": "You would like to know more about your rights as a citizen of the EU",
+    "response_options": ["Yes, definitely", "Yes, to some extent", "No, not really", "No, definitely not"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "EU citizenship",
+    "notes": "",
+    "translations": [
+      {
+        "item_id": "eb1002_qc2_3_nl",
+        "survey_id": "eb1002_nl",
+        "stem": "Kunt u voor elk van de volgende uitspraken zeggen in hoeverre hij al dan niet overeenkomt met uw eigen mening.",
+        "question_text": "U zou meer willen weten over uw rechten als burger van de EU",
+        "response_options": ["Ja, zeker", "Ja, tot op zekere hoogte", "Nee, niet echt", "Nee, zeker niet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "item_id": "eb1002_qc6_en",
+    "survey_id": "eb1002_en",
+    "question_number": "QC6",
+    "question_text": "In the following list, which are the most important values for you personally?",
+    "response_options": ["The rule of law", "Respect for human life", "Human rights", "Individual freedom", "Democracy", "Peace", "Equality", "Solidarity, support for others", "Tolerance", "Religion", "Self-fulfilment", "Respect for other cultures", "Respect for the planet"],
+    "answer_type": "choice",
+    "instructions": "",
+    "topic": "Values",
+    "notes": "Up to 3 answers.",
+    "translations": [
+      {
+        "item_id": "eb1002_qc6_nl",
+        "survey_id": "eb1002_nl",
+        "question_text": "Welke waarden zijn voor u persoonlijk het belangrijkst uit de onderstaande lijst?",
+        "response_options": ["De rechtsstaat", "Respect voor menselijk leven", "Mensenrechten", "Individuele vrijheid", "Democratie", "Vrede", "Gelijkheid", "Solidariteit, steun aan anderen", "Tolerantie", "Godsdienst", "Zelfontplooiing", "Respect voor andere culturen", "Respect voor onze planeet"],
+        "instructions": "",
+        "notes": ""
+      }
+    ]
+  }
+]

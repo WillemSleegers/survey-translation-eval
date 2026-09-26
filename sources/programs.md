@@ -50,7 +50,41 @@ Checked 2026-09-24 via web search — verify current terms before importing at s
   questionnaire text — likely higher-quality and more directly relevant than scraping
   external programs.
 
+## Eurobarometer (EB)
+
+- Standard Eurobarometer questionnaires are archived at GESIS per wave: a basic bilingual
+  (English/French) questionnaire plus one country questionnaire per fielded language.
+  Downloadable without signup from `access.gesis.org/dbk/<id>`.
+- **CC BY 4.0**: GESIS reproduces them under licence from the European Commission, whose
+  reuse policy (Decision 2011/833/EU) authorises reuse under CC BY 4.0.
+  https://gesis.org/eurobarometer-data-service/survey-series/standard-special-eb/study-overview/copyright
+- **Pulled in (2026-09-26)**: 38 items from EB 100.2 (Oct–Nov 2023, GESIS ZA8779), English
+  source + Dutch (NL): D70, D71, QA1–QA3, QB2, QB7, QB8, QC1, QC2, QC6.
+  - English: https://access.gesis.org/dbk/77803 (basic bilingual questionnaire)
+  - Dutch (NL): https://access.gesis.org/dbk/77847
+- Things to know about these documents:
+  - The English column of the basic questionnaire is Ireland's version ("the situation in
+    Ireland"). Country mentions are replaced with `[country]`; affected items say so in
+    `notes`.
+  - They are scripting specs (CAPI and CAWI in one). Instructions are placeholders
+    (`*?PipinInstruction8`) resolved per mode, and the resolved text is defined in
+    English in both documents, so no Dutch instruction text exists. `instructions` is
+    `""` on both sides; multi-answer limits and rotation go in the source `notes`.
+  - The Netherlands fields EB online, so options follow the CAWI script: codes marked
+    `HIDESPECIAL` (don't know, refusal, none, other) are left out.
+  - Text is extracted from word coordinates (`pdftotext -bbox`, English column only),
+    because `-layout` drops some grid headers in this PDF.
+
+## ISSP — newer rounds for the Netherlands
+
+- Since about 2015 the Dutch ISSP has been fielded in the LISS panel. For 2021 GESIS only
+  has a background-variables document (https://access.gesis.org/dbk/77870); no public
+  Dutch module questionnaire was found for 2020–2023.
+- Newest public Dutch ISSP questionnaire found: 2013/2014 combined (National Identity III
+  and Citizenship II), https://access.gesis.org/dbk/58879. Citizenship II source
+  questionnaire ("version voted April 30, 2013"): https://access.gesis.org/dbk/58833.
+
 ## Not yet checked
 
-EU-SILC (Eurostat), Eurobarometer, World Values Survey — candidates for a later pass if
-more sources are needed.
+EU-SILC (Eurostat), World Values Survey — candidates for a later pass if more sources are
+needed.
