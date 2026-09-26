@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { SearchX } from 'lucide-react'
 import { items, surveys, languageName, type Item, type Survey, type Translation } from '@/corpus'
 import ItemRow from '@/ItemRow'
+import { ThemeToggle } from '@/theme'
 import { Input } from '@/components/ui/input'
 import {
   Select,
@@ -14,6 +15,13 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/
 
 const collectTopics = () =>
   [...new Set(items.map((i) => i.topic).filter((t): t is string => Boolean(t)))].sort()
+
+// Surveys that items are sourced from — these drive the filter and the grouping.
+const collectSourceSurveys = () =>
+  [...new Set(items.map((i) => i.survey_id))]
+    .map((id) => surveys[id])
+    .filter((s): s is Survey => Boolean(s))
+    .sort((a, b) => a.round.localeCompare(b.round))
 
 // Languages that appear as a translation target — these drive the filter.
 const collectTargetLanguages = () => {
@@ -84,9 +92,11 @@ function FieldingHeader({ source, target }: { source?: Survey; target?: Survey }
     )
   return (
     <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-      <h2 className="flex items-baseline gap-3 text-lg font-semibold">
-        {languageName(source?.language ?? '')} → {languageName(target?.language ?? '')}
-        <span className="text-sm font-normal text-muted-foreground">{source?.round}</span>
+      <h2 className="flex items-baseline gap-3 text-xl font-semibold tracking-tight">
+        {source?.round}
+        <span className="text-base font-normal text-muted-foreground">
+          {languageName(source?.language ?? '')} to {languageName(target?.language ?? '')}
+        </span>
       </h2>
       <p className="flex gap-4 text-sm text-muted-foreground">
         {link(source, 'source PDF')}
@@ -100,9 +110,11 @@ export default function App() {
   const [query, setQuery] = useState('')
   const [topic, setTopic] = useState('all')
   const [language, setLanguage] = useState('all')
+  const [survey, setSurvey] = useState('all')
 
   const topics = useMemo(collectTopics, [])
   const languages = useMemo(collectTargetLanguages, [])
+  const sourceSurveys = useMemo(collectSourceSurveys, [])
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -113,14 +125,15 @@ export default function App() {
           (t) => language === 'all' || surveys[t.survey_id]?.language === language,
         ),
       }))
+      .filter((item) => survey === 'all' || item.survey_id === survey)
       .filter((item) => topic === 'all' || item.topic === topic)
       .filter((item) => item.translations.length > 0)
       .filter((item) => !q || searchText(item).includes(q))
-  }, [query, topic, language])
+  }, [query, survey, topic, language])
 
   const groups = useMemo(() => groupByFielding(visible), [visible])
   const q = query.trim()
-  const filtered = Boolean(q) || topic !== 'all' || language !== 'all'
+  const filtered = Boolean(q) || survey !== 'all' || topic !== 'all' || language !== 'all'
 
   return (
     <>
@@ -135,11 +148,24 @@ export default function App() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
+          <Select value={survey} onValueChange={setSurvey}>
+            <SelectTrigger aria-label="Survey">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent position="popper" align="start">
+              <SelectItem value="all">All surveys</SelectItem>
+              {sourceSurveys.map((s) => (
+                <SelectItem key={s.survey_id} value={s.survey_id}>
+                  {s.round}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
           <Select value={topic} onValueChange={setTopic}>
             <SelectTrigger aria-label="Topic">
               <SelectValue />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent position="popper" align="start">
               <SelectItem value="all">All topics</SelectItem>
               {topics.map((t) => (
                 <SelectItem key={t} value={t}>
@@ -152,7 +178,7 @@ export default function App() {
             <SelectTrigger aria-label="Language">
               <SelectValue />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent position="popper" align="start">
               <SelectItem value="all">All languages</SelectItem>
               {languages.map((code) => (
                 <SelectItem key={code} value={code}>
@@ -161,6 +187,7 @@ export default function App() {
               ))}
             </SelectContent>
           </Select>
+          <ThemeToggle />
         </div>
       </header>
 

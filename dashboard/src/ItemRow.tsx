@@ -94,7 +94,7 @@ export default function ItemRow({
           <Highlight text={item.item_id} query={query} />
         </code>
         {item.topic && (
-          <Badge variant="outline">
+          <Badge variant="secondary">
             <Highlight text={item.topic} query={query} />
           </Badge>
         )}
