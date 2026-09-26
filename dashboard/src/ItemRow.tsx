@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 import { PLACEHOLDER, type Item, type Survey, type Translation } from '@/corpus'
 import { Badge } from '@/components/ui/badge'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -25,30 +25,34 @@ function Highlight({ text, query }: { text: string; query: string }) {
   )
 }
 
-// The source item is shared by every fielding, so [country] is filled in from the target
-// fielding and marked, so it can't be mistaken for source wording.
+// The source item is shared by every fielding, so placeholders like [country] are filled in
+// from the target fielding (in the source language) and marked, so they can't be mistaken
+// for source wording. Odd indices of the capturing split are the placeholders.
 function SourceText({ text, target, query }: { text: string; target?: Survey; query: string }) {
   const parts = text.split(PLACEHOLDER)
-  return parts.map((part, i) => (
-    <Fragment key={i}>
-      <Highlight text={part} query={query} />
-      {i < parts.length - 1 &&
-        (target?.country_name ? (
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <span className="underline decoration-dotted underline-offset-4">
-                <Highlight text={target.country_name} query={query} />
-              </span>
-            </TooltipTrigger>
-            <TooltipContent>
-              Fills in <code className="font-mono">{PLACEHOLDER}</code>
-            </TooltipContent>
-          </Tooltip>
-        ) : (
-          <Badge variant="secondary">{PLACEHOLDER}</Badge>
-        ))}
-    </Fragment>
-  ))
+  return parts.map((part, i) => {
+    if (i % 2 === 0) return <Highlight key={i} text={part} query={query} />
+    const fill = target?.placeholders?.[part]
+    if (!fill)
+      return (
+        <Badge key={i} variant="secondary">
+          {part}
+        </Badge>
+      )
+    const atStart = parts.slice(0, i).join('').trim() === ''
+    return (
+      <Tooltip key={i}>
+        <TooltipTrigger asChild>
+          <span className="underline decoration-dotted underline-offset-4">
+            <Highlight text={atStart ? fill[0].toUpperCase() + fill.slice(1) : fill} query={query} />
+          </span>
+        </TooltipTrigger>
+        <TooltipContent>
+          Fills in <code className="font-mono">{part}</code>
+        </TooltipContent>
+      </Tooltip>
+    )
+  })
 }
 
 function Heading({ className, children }: { className?: string; children: ReactNode }) {

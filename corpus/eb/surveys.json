@@ -13,7 +13,10 @@
     "round": "EB100.2",
     "language": "nl",
     "country": "NL",
-    "country_name": "Nederland",
+    "placeholders": {
+      "[country]": "the Netherlands",
+      "[nationality]": "Dutch"
+    },
     "source_url": "https://access.gesis.org/dbk/77847",
     "license": "CC BY 4.0 (European Commission reuse policy, Decision 2011/833/EU)"
   }

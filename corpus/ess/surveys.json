@@ -13,7 +13,11 @@
     "round": "ESS10",
     "language": "nl",
     "country": "NL",
-    "country_name": "Nederland",
+    "placeholders": {
+      "[country]": "the Netherlands",
+      "[nationality]": "Dutch",
+      "[month/year]": "March 2021"
+    },
     "source_url": "https://stessrelpubprodwe.blob.core.windows.net/data/round10/fieldwork/netherlands/ESS10_questionnaires_NL.pdf",
     "license": "CC BY-SA 4.0 (ESS documentation)"
   }

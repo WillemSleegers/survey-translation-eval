@@ -5,7 +5,8 @@ export type Survey = {
   round: string
   language: string
   country?: string
-  country_name?: string
+  // Source-language fills for the source's placeholders, e.g. { "[country]": "the Netherlands" }.
+  placeholders?: Record<string, string>
   source_url: string
   license: string
 }
@@ -76,4 +77,4 @@ export const languageName = (code: string) => {
   }
 }
 
-export const PLACEHOLDER = '[country]'
+export const PLACEHOLDER = /(\[[^\]]+\])/

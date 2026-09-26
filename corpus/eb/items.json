@@ -117,12 +117,12 @@
     "survey_id": "eb1002_en",
     "question_number": "QA1.2",
     "stem": "How would you judge the current situation in each of the following?",
-    "question_text": "The situation of the [country] economy",
+    "question_text": "The situation of the [nationality] economy",
     "response_options": ["Very good", "Rather good", "Rather bad", "Very bad"],
     "answer_type": "choice",
     "instructions": "",
     "topic": "Economic perceptions",
-    "notes": "The printed English text is Ireland’s version and reads ‘the Irish economy’; replaced with ‘the [country] economy’ so the source is country-neutral.",
+    "notes": "The printed English text is Ireland’s version and reads ‘the Irish economy’; replaced with ‘the [nationality] economy’ so the source is country-neutral.",
     "translations": [
       {
         "item_id": "eb1002_qa1_2_nl",

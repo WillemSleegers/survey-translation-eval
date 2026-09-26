@@ -21,7 +21,7 @@ This schema doc applies to every program folder's `surveys.json`/`items.json` al
 | `round`      | yes      | Round/wave identifier as the program names it, e.g. `ESS10`, `ISSP2023`. |
 | `language`   | yes      | ISO 639-1 code (`en`, `nl`, ...). |
 | `country`    | no       | ISO 3166-1 alpha-2, when the program distinguishes locale variants of the same language (e.g. `nl-BE` vs `nl-NL`). |
-| `country_name` | no     | The country's name as written in this fielding's language, e.g. `Nederland`. Used to resolve the `[country]` placeholder (see below). Absent on master/source questionnaires, which aren't fielded in any one country. |
+| `placeholders` | no     | Fills for the source's placeholders, **written in the source language**, for comparing the source against this fielding, e.g. `{"[country]": "the Netherlands", "[nationality]": "Dutch"}`. Absent on source fieldings. See below. |
 | `source_url` | yes      | URL to the questionnaire document this fielding was taken from. |
 | `license`    | yes      | Short license/terms string covering reuse of this fielding's text, e.g. `CC BY-SA 4.0`. See `sources/programs.md` for what each program allows. |
 
@@ -65,20 +65,35 @@ only makes sense on the source.
 
 ## Placeholders
 
-Source questions may contain a placeholder that each fielding fills in, most commonly
-`[country]`:
+Source questions contain placeholders that each fielding fills in:
 
 - source: `...the political system in [country] allows people like you...`
 - Dutch:  `...het politieke systeem in Nederland mensen zoals u...`
 
-The placeholder stays unresolved in the source on purpose. One source item is shared by
-every translation nested under it, so resolving it there would be wrong the moment a
-second country is added. The resolution lives on the fielding instead, as
-`country_name` in `surveys.json`.
+The placeholder stays in the source on purpose. One source item is shared by every
+translation nested under it, so resolving it there would be wrong the moment a second
+country is added. The fills live on the **target** fielding instead, as `placeholders` in
+`surveys.json`, and they are written in the source language: for Dutch, `[country]` →
+`the Netherlands`, not `Nederland`. Filled in, the source reads as the English a faithful
+translation into that fielding would start from.
 
 A consumer comparing a source against a translation should substitute first, using the
-**target** fielding's `country_name`. Skipping this step makes a correct translation look
-wrong, because the model has no way to guess the country from the source alone.
+target fielding's `placeholders` (capitalise a fill that starts a sentence). Skipping this
+step makes a correct translation look wrong, because a model can't guess the country from
+the source alone.
+
+Placeholders in use:
+
+| Placeholder     | Fill for the Dutch fieldings | Use |
+|-----------------|------------------------------|-----|
+| `[country]`     | `the Netherlands`            | The country as a noun. |
+| `[nationality]` | `Dutch`                      | The country as an adjective: `the [nationality] government`, `most [nationality] people`. |
+| `[month/year]`  | `March 2021`                 | ESS10 B13: date of the last national election. |
+
+The corpus may reword around a placeholder so it reads grammatically once filled. A
+program's own placeholder is normalised to these names (ISSP `(COUNTRY)` → `[country]`),
+and a possessive like `[country]’s parliament` becomes `the [nationality] parliament`. Each
+reworded item's `notes` gives the wording as printed.
 
 ## Transcription conventions
 
@@ -101,9 +116,9 @@ quotes, `…`), with these exceptions:
   `(Don't know)` in an interviewer-administered instrument (ESS), or codes a web script
   hides (Eurobarometer `HIDESPECIAL`), are left out. A printed `Can't choose` box in a
   self-completion questionnaire (ISSP) is kept.
-- **Placeholders may be restored.** When the only English text available is one
-  country's version, the country name is replaced with `[country]` and the item's `notes`
-  say so.
+- **Placeholders may be restored or reworded.** When the only English text available is one
+  country's version, the country name is replaced with a placeholder; see Placeholders.
+  The item's `notes` say so.
 - **Read-out options keep their punctuation.** Where the interviewer reads options as the
   end of the question (`are you… READ OUT…` → `very interested,` … `or, not at all
   interested?`), the commas and question mark are part of what is said and are kept.
