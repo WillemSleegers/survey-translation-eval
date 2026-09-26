@@ -1,18 +1,8 @@
 import { useMemo, useState } from 'react'
 import { SearchX } from 'lucide-react'
-import {
-  items,
-  surveys,
-  languageName,
-  hasPlaceholder,
-  PLACEHOLDER,
-  type Item,
-  type Survey,
-  type Translation,
-} from '@/corpus'
-import ItemCard from '@/ItemCard'
+import { items, surveys, languageName, type Item, type Survey, type Translation } from '@/corpus'
+import ItemRow from '@/ItemRow'
 import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
 import {
   Select,
   SelectContent,
@@ -20,7 +10,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import { Switch } from '@/components/ui/switch'
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
 
 const collectTopics = () =>
@@ -93,17 +82,15 @@ function FieldingHeader({ source, target }: { source?: Survey; target?: Survey }
     ) : (
       label
     )
-  const targetLabel = [languageName(target?.language ?? ''), target?.country]
-    .filter(Boolean)
-    .join(', ')
   return (
-    <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-      <h2 className="text-lg font-semibold">
-        {source?.program.toUpperCase()} {source?.round} · {languageName(source?.language ?? '')} →{' '}
-        {targetLabel}
+    <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+      <h2 className="flex items-baseline gap-3 text-lg font-semibold">
+        {languageName(source?.language ?? '')} → {languageName(target?.language ?? '')}
+        <span className="text-sm font-normal text-muted-foreground">{source?.round}</span>
       </h2>
-      <p className="text-sm text-muted-foreground">
-        {link(source, 'source PDF')} · {link(target, 'translation PDF')}
+      <p className="flex gap-4 text-sm text-muted-foreground">
+        {link(source, 'source PDF')}
+        {link(target, 'translation PDF')}
       </p>
     </div>
   )
@@ -113,7 +100,6 @@ export default function App() {
   const [query, setQuery] = useState('')
   const [topic, setTopic] = useState('all')
   const [language, setLanguage] = useState('all')
-  const [resolve, setResolve] = useState(true)
 
   const topics = useMemo(collectTopics, [])
   const languages = useMemo(collectTargetLanguages, [])
@@ -133,19 +119,14 @@ export default function App() {
   }, [query, topic, language])
 
   const groups = useMemo(() => groupByFielding(visible), [visible])
-  const translationCount = visible.reduce((n, i) => n + i.translations.length, 0)
-  const unresolved = items.filter((i) => hasPlaceholder(i.question_text)).length
+  const q = query.trim()
+  const filtered = Boolean(q) || topic !== 'all' || language !== 'all'
 
   return (
     <>
-      <header className="border-b bg-card">
-        <div className="mx-auto max-w-6xl px-4 py-6">
-          <h1 className="text-2xl font-semibold tracking-tight">Survey Translation Corpus</h1>
-        </div>
-      </header>
-
-      <div className="sticky top-0 z-10 border-b bg-background/90 backdrop-blur">
+      <header className="sticky top-0 z-10 border-b bg-background/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3">
+          <h1 className="mr-2 font-semibold tracking-tight">Survey Translation Corpus</h1>
           <Input
             type="search"
             className="min-w-0 flex-[1_1_260px]"
@@ -180,28 +161,12 @@ export default function App() {
               ))}
             </SelectContent>
           </Select>
-          <div
-            className="flex items-center gap-2"
-            title={`Substitute ${PLACEHOLDER} using the target fielding's country_name`}
-          >
-            <Switch id="resolve" checked={resolve} onCheckedChange={setResolve} />
-            <Label htmlFor="resolve">Resolve placeholders</Label>
-          </div>
         </div>
-      </div>
+      </header>
 
       <main className="mx-auto max-w-6xl px-4">
-        <p className="mt-5 mb-4 text-sm text-muted-foreground">
-          Showing <strong className="text-foreground">{visible.length}</strong> of {items.length}{' '}
-          source items, <strong className="text-foreground">{translationCount}</strong> translation
-          {translationCount === 1 ? '' : 's'}.
-          {unresolved > 0 && (
-            <>
-              {' '}
-              {unresolved} source item{unresolved === 1 ? '' : 's'} contain a{' '}
-              <code className="font-mono">{PLACEHOLDER}</code> placeholder.
-            </>
-          )}
+        <p className="mt-5 text-sm text-muted-foreground empty:hidden" aria-live="polite">
+          {filtered && `${visible.length} of ${items.length} items`}
         </p>
 
         {visible.length === 0 ? (
@@ -215,18 +180,19 @@ export default function App() {
             </EmptyHeader>
           </Empty>
         ) : (
-          <div className="flex flex-col gap-10 pb-10">
+          <div className="flex flex-col gap-8 pt-8 pb-10">
             {groups.map((group) => (
               <section key={group.key}>
                 <FieldingHeader source={group.source} target={group.target} />
-                <div className="flex flex-col gap-4">
+                <div className="divide-y border-y">
                   {group.pairs.map(({ item, translation }) => (
-                    <ItemCard
+                    <ItemRow
                       key={translation.item_id}
                       item={item}
                       translation={translation}
+                      sourceSurvey={group.source}
                       targetSurvey={group.target}
-                      resolve={resolve}
+                      query={q}
                     />
                   ))}
                 </div>

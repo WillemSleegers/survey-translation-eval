@@ -25,10 +25,10 @@ dashboard/         Vite + React app for browsing the corpus
 
 ## Dashboard
 
-A browse-and-compare view: source and translation side by side, response options aligned by
-position so a shifted or missing option is visible at a glance. Filter by topic and
-language, search across question text and IDs, and toggle `[country]` placeholder
-resolution on or off.
+A browse-and-compare view, grouped by source → target fielding: source and translation
+side by side, response options aligned by position so a shifted or missing option is visible
+at a glance. Filter by topic and language and search across question text and IDs; matches
+are highlighted. `[country]` placeholders are filled in from the target fielding and marked.
 
 ```sh
 cd dashboard

@@ -1,0 +1,149 @@
+import { Fragment, type ReactNode } from 'react'
+import { PLACEHOLDER, type Item, type Survey, type Translation } from '@/corpus'
+import { Badge } from '@/components/ui/badge'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { cn } from '@/lib/utils'
+
+// Source and target columns, shared by question and options so the two languages line up
+// at every width.
+const grid = 'grid grid-cols-2 gap-x-4 hyphens-auto sm:gap-x-6'
+const span = 'col-span-2 grid grid-cols-subgrid'
+
+const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+function Highlight({ text, query }: { text: string; query: string }) {
+  if (!query) return text
+  // A capturing split puts the matches at odd indices.
+  return text.split(new RegExp(`(${escapeRegExp(query)})`, 'gi')).map((part, i) =>
+    i % 2 ? (
+      <mark key={i} className="rounded-sm bg-yellow-200 text-inherit dark:bg-yellow-500/40">
+        {part}
+      </mark>
+    ) : (
+      part
+    ),
+  )
+}
+
+// The source item is shared by every fielding, so [country] is filled in from the target
+// fielding and marked, so it can't be mistaken for source wording.
+function SourceText({ text, target, query }: { text: string; target?: Survey; query: string }) {
+  const parts = text.split(PLACEHOLDER)
+  return parts.map((part, i) => (
+    <Fragment key={i}>
+      <Highlight text={part} query={query} />
+      {i < parts.length - 1 &&
+        (target?.country_name ? (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <span className="underline decoration-dotted underline-offset-4">
+                <Highlight text={target.country_name} query={query} />
+              </span>
+            </TooltipTrigger>
+            <TooltipContent>
+              Fills in <code className="font-mono">{PLACEHOLDER}</code>
+            </TooltipContent>
+          </Tooltip>
+        ) : (
+          <Badge variant="secondary">{PLACEHOLDER}</Badge>
+        ))}
+    </Fragment>
+  ))
+}
+
+function Heading({ className, children }: { className?: string; children: ReactNode }) {
+  return (
+    <h4
+      className={cn(
+        'col-span-2 mb-2 flex items-center gap-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase',
+        className,
+      )}
+    >
+      {children}
+    </h4>
+  )
+}
+
+const Missing = () => <em className="text-muted-foreground">missing</em>
+
+export default function ItemRow({
+  item,
+  translation,
+  sourceSurvey,
+  targetSurvey,
+  query,
+}: {
+  item: Item
+  translation: Translation
+  sourceSurvey?: Survey
+  targetSurvey?: Survey
+  query: string
+}) {
+  const source = item.response_options
+  const target = translation.response_options
+  const rows = Math.max(source.length, target.length)
+  const mismatch = source.length !== target.length
+  // lang lets screen readers switch pronunciation and the browser hyphenate correctly.
+  const sourceLang = sourceSurvey?.language
+  const targetLang = targetSurvey?.language
+
+  return (
+    <article className="py-6">
+      <div className="mb-4 flex flex-wrap items-center gap-2">
+        <code className="font-mono text-sm font-semibold">
+          <Highlight text={item.item_id} query={query} />
+        </code>
+        {item.topic && (
+          <Badge variant="outline">
+            <Highlight text={item.topic} query={query} />
+          </Badge>
+        )}
+      </div>
+
+      <div className={grid}>
+        <Heading>Question</Heading>
+        <div className={span}>
+          <p lang={sourceLang}>
+            <SourceText text={item.question_text} target={targetSurvey} query={query} />
+          </p>
+          <p lang={targetLang}>
+            <Highlight text={translation.question_text} query={query} />
+          </p>
+        </div>
+
+        <Heading className="mt-5">
+          Response options
+          {mismatch && <Badge variant="destructive">option counts differ</Badge>}
+        </Heading>
+        {rows === 0 ? (
+          <p className="col-span-2 text-sm text-muted-foreground">Open answer</p>
+        ) : (
+          Array.from({ length: rows }, (_, i) => {
+            const orphan = source[i] === undefined || target[i] === undefined
+            return (
+              <div
+                key={i}
+                className={cn(span, 'border-t py-1.5 text-sm', orphan && 'bg-destructive/10')}
+              >
+                <span lang={sourceLang}>
+                  {source[i] === undefined ? (
+                    <Missing />
+                  ) : (
+                    <Highlight text={source[i]} query={query} />
+                  )}
+                </span>
+                <span lang={targetLang}>
+                  {target[i] === undefined ? (
+                    <Missing />
+                  ) : (
+                    <Highlight text={target[i]} query={query} />
+                  )}
+                </span>
+              </div>
+            )
+          })
+        )}
+      </div>
+    </article>
+  )
+}

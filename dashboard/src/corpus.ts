@@ -72,10 +72,3 @@ export const languageName = (code: string) => {
 }
 
 export const PLACEHOLDER = '[country]'
-
-// A source item is shared by every translation nested under it, so [country] is left
-// unresolved there. The fielding supplies the substitution.
-export const resolvePlaceholders = (text: string, survey?: Survey) =>
-  survey?.country_name ? text.replaceAll(PLACEHOLDER, survey.country_name) : text
-
-export const hasPlaceholder = (text: string) => text.includes(PLACEHOLDER)
