@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react'
-import { type Pair } from '@/corpus'
+import { PLACEHOLDER, type Item, type Survey, type Translation } from '@/corpus'
 import { Badge } from '@/components/ui/badge'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
@@ -25,42 +25,34 @@ function Highlight({ text, query }: { text: string; query: string }) {
   )
 }
 
-// The source's placeholders come filled in from the target fielding (see pairs.json).
-// Mark the fills, so they can't be mistaken for source wording. Odd indices of the
-// capturing split are the fills.
-function SourceText({
-  text,
-  placeholders = {},
-  query,
-}: {
-  text: string
-  placeholders?: Record<string, string>
-  query: string
-}) {
-  const fills = Object.entries(placeholders)
-  if (fills.length === 0) return <Highlight text={text} query={query} />
-  // A fill that starts a sentence is capitalised, so match its first letter either way.
-  const pattern = fills
-    .map(([, fill]) => `[${fill[0].toLowerCase()}${fill[0].toUpperCase()}]${escapeRegExp(fill.slice(1))}`)
-    .join('|')
-  const placeholderFor = (fill: string) =>
-    fills.find(([, f]) => f.toLowerCase() === fill.toLowerCase())?.[0]
-  return text.split(new RegExp(`(${pattern})`)).map((part, i) =>
-    i % 2 === 0 ? (
-      <Highlight key={i} text={part} query={query} />
-    ) : (
+// The source item is shared by every fielding, so placeholders like [country] are filled in
+// from the target fielding (in the source language) and marked, so they can't be mistaken
+// for source wording. Odd indices of the capturing split are the placeholders.
+function SourceText({ text, target, query }: { text: string; target?: Survey; query: string }) {
+  const parts = text.split(PLACEHOLDER)
+  return parts.map((part, i) => {
+    if (i % 2 === 0) return <Highlight key={i} text={part} query={query} />
+    const fill = target?.placeholders?.[part]
+    if (!fill)
+      return (
+        <Badge key={i} variant="secondary">
+          {part}
+        </Badge>
+      )
+    const atStart = parts.slice(0, i).join('').trim() === ''
+    return (
       <Tooltip key={i}>
         <TooltipTrigger asChild>
           <span className="underline decoration-dotted underline-offset-4">
-            <Highlight text={part} query={query} />
+            <Highlight text={atStart ? fill[0].toUpperCase() + fill.slice(1) : fill} query={query} />
           </span>
         </TooltipTrigger>
         <TooltipContent>
-          Fills in <code className="font-mono">{placeholderFor(part)}</code>
+          Fills in <code className="font-mono">{part}</code>
         </TooltipContent>
       </Tooltip>
-    ),
-  )
+    )
+  })
 }
 
 function Heading({ className, children }: { className?: string; children: ReactNode }) {
@@ -78,15 +70,26 @@ function Heading({ className, children }: { className?: string; children: ReactN
 
 const Missing = () => <em className="text-muted-foreground">missing</em>
 
-export default function ItemRow({ pair, query }: { pair: Pair; query: string }) {
-  const { source: item, translation, faithful, placeholders } = pair
+export default function ItemRow({
+  item,
+  translation,
+  sourceSurvey,
+  targetSurvey,
+  query,
+}: {
+  item: Item
+  translation: Translation
+  sourceSurvey?: Survey
+  targetSurvey?: Survey
+  query: string
+}) {
   const source = item.response_options
   const target = translation.response_options
   const rows = Math.max(source.length, target.length)
   const mismatch = source.length !== target.length
   // lang lets screen readers switch pronunciation and the browser hyphenate correctly.
-  const sourceLang = item.language
-  const targetLang = translation.language
+  const sourceLang = sourceSurvey?.language
+  const targetLang = targetSurvey?.language
 
   return (
     <article className="py-6">
@@ -94,9 +97,9 @@ export default function ItemRow({ pair, query }: { pair: Pair; query: string }) 
         <code className="font-mono text-sm font-semibold">
           <Highlight text={item.item_id} query={query} />
         </code>
-        {pair.topic && (
+        {item.topic && (
           <Badge variant="secondary">
-            <Highlight text={pair.topic} query={query} />
+            <Highlight text={item.topic} query={query} />
           </Badge>
         )}
         {translation.adapted && (
@@ -115,7 +118,7 @@ export default function ItemRow({ pair, query }: { pair: Pair; query: string }) 
           <div className={cn(span, 'mb-2 text-sm text-muted-foreground')}>
             <p lang={sourceLang}>
               {item.stem ? (
-                <SourceText text={item.stem} placeholders={placeholders} query={query} />
+                <SourceText text={item.stem} target={targetSurvey} query={query} />
               ) : (
                 <Missing />
               )}
@@ -127,7 +130,7 @@ export default function ItemRow({ pair, query }: { pair: Pair; query: string }) 
         )}
         <div className={span}>
           <p lang={sourceLang}>
-            <SourceText text={item.question_text} placeholders={placeholders} query={query} />
+            <SourceText text={item.question_text} target={targetSurvey} query={query} />
           </p>
           <p lang={targetLang}>
             <Highlight text={translation.question_text} query={query} />
@@ -167,23 +170,23 @@ export default function ItemRow({ pair, query }: { pair: Pair; query: string }) 
           })
         )}
 
-        {faithful && (
+        {translation.faithful && (
           <>
             <Heading className="mt-5">Faithful version, corpus-authored</Heading>
             <div className={cn(span, 'mb-2')}>
               <span />
               <div lang={targetLang} className="space-y-2">
-                {faithful.stem && (
+                {translation.faithful.stem && (
                   <p className="text-sm text-muted-foreground">
-                    <Highlight text={faithful.stem} query={query} />
+                    <Highlight text={translation.faithful.stem} query={query} />
                   </p>
                 )}
                 <p>
-                  <Highlight text={faithful.question_text} query={query} />
+                  <Highlight text={translation.faithful.question_text} query={query} />
                 </p>
               </div>
             </div>
-            {faithful.response_options.map((option, i) => (
+            {translation.faithful.response_options.map((option, i) => (
               <div key={i} className={cn(span, 'border-t py-1.5 text-sm')}>
                 <span lang={sourceLang}>
                   {source[i] === undefined ? <Missing /> : <Highlight text={source[i]} query={query} />}

@@ -9,11 +9,10 @@ folder has the same three files:
 - `items.json` — one record per source-language question, with its translation(s) nested
   inside (a source item can have zero, one, or many translations — one per
   language/fielding it was translated into). Holds only what varies per question.
-- `pairs.json` — generated from the other two by `python3 scripts/corpus.py --format`; never
-  edited by hand. One record per source–translation pair, with the source's placeholders
-  filled in, ready to compare. Read this one to use the corpus; edit the other two.
+- `pairs.json` — generated from the other two for benchmarking; never edited by hand. See
+  below.
 
-This schema doc applies to every program folder's `surveys.json`/`items.json` alike.
+This schema doc applies to every program folder's files alike.
 
 ## `surveys.json`
 
@@ -85,21 +84,35 @@ only makes sense on the source.
 
 ## `pairs.json`
 
-One record per source–translation pair, in `items.json` order. Everything a comparison
-needs is in the record, so a consumer doesn't have to join `surveys.json` or fill
-placeholders itself. `python3 scripts/corpus.py` fails when the file is out of date.
+Generated from the program's `items.json` and `surveys.json` by
+`python3 scripts/corpus.py --format`; never edited by hand, and `python3 scripts/corpus.py`
+fails when it is out of date. The program's items ready for benchmarking: one group per
+fielding pair (source survey → target survey), each holding one record per
+source–translation pair, in `items.json` order.
+
+A group:
 
 | Field             | Description |
 |-------------------|-------------|
-| `program`         | The program folder, e.g. `ess`. |
-| `question_number`, `variable`, `topic`, `answer_type` | From the source item; `variable` and `topic` only when it has them. |
-| `placeholders`    | The fills used in this pair's source, e.g. `{"[country]": "the Netherlands"}`, so a viewer can mark them. Absent when the source has none. |
-| `source`          | The source item: `item_id`, `survey_id`, `language`, `stem` (when present), `question_text`, `response_options`, `instructions`, `translator_guidance` (when present) and `notes`. Placeholders are filled from the translation's fielding in every field except `notes`, which may quote the printed wording. |
-| `translation`     | The fielded translation, as in `items.json`: `item_id`, `survey_id`, `language`, `country` (when the fielding has one), `stem` (when present), `question_text`, `response_options`, `instructions`, `notes` and `adapted` (when set). |
-| `faithful`        | Only on an adapted translation: its faithful version, complete. Fields the faithful version leaves out are taken from the fielded translation. |
+| `source_survey_id`, `target_survey_id` | The two fieldings (see `surveys.json`). |
+| `source_language`, `target_language` | ISO 639-1 codes. |
+| `pairs`           | The group's pairs (below). |
 
-The same record serves either direction: English → Dutch translates `source` and compares
-with `faithful` when present, `translation` otherwise; Dutch → English does the reverse.
+A pair:
+
+| Field             | Description |
+|-------------------|-------------|
+| `source_id`       | `item_id` of the source item. |
+| `target_id`       | `item_id` of the translation. |
+| `topic`           | From the source item; `""` when it has none. |
+| `adapted`         | `true` when the fielded translation is a deliberate adaptation. |
+| `source`          | The source item as `stem` (`""` when it has none), `question` and `options` (the response options in order; `[]` for an open question). Placeholders are filled in from the target fielding. |
+| `target`          | The translation, in the same shape. Where it is adapted, this is its `faithful` version, so it can serve as the reference. |
+
+`source` and `target` have the same shape and the same number of options, so a model can be
+given `source` whole, for context, and asked to return that shape; its answer then compares
+with `target` field by field and option by option. Instructions, translator guidance and
+notes are left out.
 
 ## Placeholders
 
@@ -117,8 +130,8 @@ translation into that fielding would start from.
 
 A source compared against a translation has to be filled in first, or a correct
 translation looks wrong: a model can't guess the country from the source alone.
-`pairs.json` does this (capitalising a fill that starts a sentence), so a consumer reading
-it never sees a placeholder outside `notes`.
+`pairs.json` does this (capitalising a fill that starts a sentence); anything reading
+`items.json` directly has to do it itself.
 
 Placeholders in use:
 

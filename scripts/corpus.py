@@ -1,4 +1,4 @@
-"""Load, write and validate the corpus JSON files, and build pairs.json from them.
+"""Load, write and validate the corpus JSON files, and build each program's pairs.json from them.
 
     python3 scripts/corpus.py            validate every program folder, and check that
                                          formatting and pairs.json are up to date
@@ -92,50 +92,40 @@ def fill(text, fills):
     return PLACEHOLDER.sub(sub, text)
 
 
-def build_pairs(program, items, surveys):
-    """One record per source–translation pair, with the source's placeholders filled in
-    from the translation's fielding, so either side can be compared as is."""
-    text_fields = ('stem', 'question_text', 'response_options', 'instructions')
-    pairs = []
+def texts(record):
+    return {'stem': record.get('stem') or '', 'question': record['question_text'],
+            'options': record['response_options']}
+
+
+def build_pairs(items, surveys):
+    """The program's source–translation pairs, grouped by fielding pair (source survey →
+    target survey), each side as stem, question and options. The source's placeholders are
+    filled in from the translation's fielding; the target is the faithful version where
+    there is one."""
+    groups = {}
     for item in items:
-        source_survey = surveys[item['survey_id']]
         for t in item.get('translations', []):
-            target_survey = surveys[t['survey_id']]
-            fills = target_survey.get('placeholders', {})
-            raw = ' '.join(item.get(f) or '' for f in ('stem', 'question_text', 'instructions', 'translator_guidance'))
-            raw += ' ' + ' '.join(item['response_options'])
-            used = {ph: fills[ph] for ph in sorted(set(PLACEHOLDER.findall(raw))) if ph in fills}
-
-            source = {'item_id': item['item_id'], 'survey_id': item['survey_id'],
-                      'language': source_survey['language']}
-            for f in text_fields + ('translator_guidance',):
-                if f not in item:
-                    continue
-                v = item[f]
-                source[f] = [fill(x, fills) for x in v] if isinstance(v, list) else fill(v, fills)
-            source['notes'] = item['notes']  # as is: notes may quote the printed wording
-
-            translation = {'item_id': t['item_id'], 'survey_id': t['survey_id'],
-                           'language': target_survey['language']}
-            if 'country' in target_survey:
-                translation['country'] = target_survey['country']
-            for f in text_fields + ('notes', 'adapted'):
-                if f in t:
-                    translation[f] = t[f]
-
-            pair = {'program': program.name}
-            for f in ('question_number', 'variable', 'topic', 'answer_type'):
-                if f in item:
-                    pair[f] = item[f]
-            if used:
-                pair['placeholders'] = used
-            pair['source'] = source
-            pair['translation'] = translation
-            if 'faithful' in t:
-                pair['faithful'] = {f: t['faithful'].get(f, t.get(f)) for f in text_fields
-                                    if f in t['faithful'] or f in t}
-            pairs.append(pair)
-    return pairs
+            key = (item['survey_id'], t['survey_id'])
+            if key not in groups:
+                groups[key] = {
+                    'source_survey_id': item['survey_id'],
+                    'target_survey_id': t['survey_id'],
+                    'source_language': surveys[item['survey_id']]['language'],
+                    'target_language': surveys[t['survey_id']]['language'],
+                    'pairs': [],
+                }
+            fills = surveys[t['survey_id']].get('placeholders', {})
+            source = {k: [fill(o, fills) for o in v] if isinstance(v, list) else fill(v, fills)
+                      for k, v in texts(item).items()}
+            groups[key]['pairs'].append({
+                'source_id': item['item_id'],
+                'target_id': t['item_id'],
+                'topic': item.get('topic', ''),
+                'adapted': bool(t.get('adapted')),
+                'source': source,
+                'target': texts({**t, **t.get('faithful', {})}),
+            })
+    return list(groups.values())
 
 
 def main():
@@ -146,7 +136,7 @@ def main():
         errors += errs
         if errs:
             continue
-        pairs = build_pairs(program, items, surveys)
+        pairs = build_pairs(items, surveys)
         for name, data in (('items.json', items), ('surveys.json', list(surveys.values())),
                            ('pairs.json', pairs)):
             path = program / name

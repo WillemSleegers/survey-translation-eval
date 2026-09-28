@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { SearchX } from 'lucide-react'
-import { pairs, surveys, languageName, type Pair, type Survey } from '@/corpus'
+import { items, surveys, languageName, type Item, type Survey, type Translation } from '@/corpus'
 import ItemRow from '@/ItemRow'
 import { ThemeToggle } from '@/theme'
 import { Input } from '@/components/ui/input'
@@ -14,31 +14,36 @@ import {
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
 
 const collectTopics = () =>
-  [...new Set(pairs.map((p) => p.topic).filter((t): t is string => Boolean(t)))].sort()
+  [...new Set(items.map((i) => i.topic).filter((t): t is string => Boolean(t)))].sort()
 
 // Surveys that items are sourced from — these drive the filter and the grouping.
 const collectSourceSurveys = () =>
-  [...new Set(pairs.map((p) => p.source.survey_id))]
+  [...new Set(items.map((i) => i.survey_id))]
     .map((id) => surveys[id])
     .filter((s): s is Survey => Boolean(s))
     .sort((a, b) => a.round.localeCompare(b.round))
 
 // Languages that appear as a translation target — these drive the filter.
-const collectTargetLanguages = () =>
-  [...new Set(pairs.map((p) => p.translation.language))].sort()
+const collectTargetLanguages = () => {
+  const codes = new Set<string>()
+  for (const item of items) {
+    for (const t of item.translations) {
+      const survey = surveys[t.survey_id]
+      if (survey) codes.add(survey.language)
+    }
+  }
+  return [...codes].sort()
+}
 
-const searchText = ({ source, translation, variable, topic }: Pair) =>
+const searchText = (item: Item) =>
   [
-    source.item_id,
-    variable,
-    source.stem,
-    source.question_text,
-    topic,
-    ...source.response_options,
-    translation.item_id,
-    translation.stem,
-    translation.question_text,
-    ...translation.response_options,
+    item.item_id,
+    item.variable,
+    item.stem,
+    item.question_text,
+    item.topic,
+    ...item.response_options,
+    ...item.translations.flatMap((t) => [t.item_id, t.stem, t.question_text, ...t.response_options]),
   ]
     .filter(Boolean)
     .join(' ')
@@ -48,25 +53,27 @@ type Group = {
   key: string
   source?: Survey
   target?: Survey
-  pairs: Pair[]
+  pairs: { item: Item; translation: Translation }[]
 }
 
 // One group per source → target fielding, so links and round live in a single header.
-const groupByFielding = (list: Pair[]) => {
+const groupByFielding = (list: Item[]) => {
   const groups = new Map<string, Group>()
-  for (const pair of list) {
-    const key = `${pair.source.survey_id}>${pair.translation.survey_id}`
-    let group = groups.get(key)
-    if (!group) {
-      group = {
-        key,
-        source: surveys[pair.source.survey_id],
-        target: surveys[pair.translation.survey_id],
-        pairs: [],
+  for (const item of list) {
+    for (const translation of item.translations) {
+      const key = `${item.survey_id}>${translation.survey_id}`
+      let group = groups.get(key)
+      if (!group) {
+        group = {
+          key,
+          source: surveys[item.survey_id],
+          target: surveys[translation.survey_id],
+          pairs: [],
+        }
+        groups.set(key, group)
       }
-      groups.set(key, group)
+      group.pairs.push({ item, translation })
     }
-    group.pairs.push(pair)
   }
   return [...groups.values()]
 }
@@ -113,11 +120,17 @@ export default function App() {
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase()
-    return pairs
-      .filter((p) => language === 'all' || p.translation.language === language)
-      .filter((p) => survey === 'all' || p.source.survey_id === survey)
-      .filter((p) => topic === 'all' || p.topic === topic)
-      .filter((p) => !q || searchText(p).includes(q))
+    return items
+      .map((item) => ({
+        ...item,
+        translations: item.translations.filter(
+          (t) => language === 'all' || surveys[t.survey_id]?.language === language,
+        ),
+      }))
+      .filter((item) => survey === 'all' || item.survey_id === survey)
+      .filter((item) => topic === 'all' || item.topic === topic)
+      .filter((item) => item.translations.length > 0)
+      .filter((item) => !q || searchText(item).includes(q))
   }, [query, survey, topic, language])
 
   const groups = useMemo(() => groupByFielding(visible), [visible])
@@ -182,7 +195,7 @@ export default function App() {
 
       <main className="mx-auto max-w-6xl px-4">
         <p className="mt-5 text-sm text-muted-foreground empty:hidden" aria-live="polite">
-          {filtered && `${visible.length} of ${pairs.length} items`}
+          {filtered && `${visible.length} of ${items.length} items`}
         </p>
 
         {visible.length === 0 ? (
@@ -201,8 +214,15 @@ export default function App() {
               <section key={group.key}>
                 <FieldingHeader source={group.source} target={group.target} />
                 <div className="divide-y border-y">
-                  {group.pairs.map((pair) => (
-                    <ItemRow key={pair.translation.item_id} pair={pair} query={q} />
+                  {group.pairs.map(({ item, translation }) => (
+                    <ItemRow
+                      key={translation.item_id}
+                      item={item}
+                      translation={translation}
+                      sourceSurvey={group.source}
+                      targetSurvey={group.target}
+                      query={q}
+                    />
                   ))}
                 </div>
               </section>

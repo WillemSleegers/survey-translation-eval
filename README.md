@@ -3,10 +3,10 @@
 A corpus of real survey questions in multiple languages, sourced from public multilingual
 survey programs (and eventually contributed items), plus a dashboard for inspecting it.
 
-No scoring logic lives here. One example script runs a model over the corpus
-(`scripts/translate.R`) to show what a benchmark run looks like; scoring is left to the
-consumer. Other projects, including [survey-question-eval](https://github.com/) (LLM
-issue-detection benchmark), pull items from it as needed. The intended use is to compare a
+No eval or scoring logic lives here — nothing in this repo runs a model or produces a
+score. For benchmarking, each program's `pairs.json` has every source item and its
+translation as one record, ready to use. Other projects, including [survey-question-eval](https://github.com/)
+(LLM issue-detection benchmark), pull items from it as needed. The intended use is to compare a
 model's translation of a source item against the officially fielded one, so this repo's job
 is to make that pair available and comparable.
 
@@ -18,7 +18,7 @@ corpus/
   ess/             European Social Survey
     items.json     One record per question, translation(s) nested inside
     surveys.json   One record per fielding (program/round/language)
-    pairs.json     Generated: one ready-to-compare record per source–translation pair
+    pairs.json     Generated for benchmarking: source–translation pairs per fielding pair
   eb/              Eurobarometer (same three files)
   issp/            International Social Survey Programme (same three files)
 sources/
@@ -27,8 +27,6 @@ dashboard/         Vite + React app for browsing the corpus
 scripts/
   corpus.py        Validate and format the corpus JSON, and generate pairs.json
                    (python3 scripts/corpus.py [--format])
-  translate.R      Example benchmark run: translate every item with a local model (LM Studio)
-runs/              Output of translate.R, one folder per run (run.json + translations.json)
 ```
 
 ## Dashboard
