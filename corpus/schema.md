@@ -1,7 +1,7 @@
 # Corpus schema
 
 The corpus is split into one folder per survey program, e.g. `corpus/ess/`. Each program
-folder has the same two files:
+folder has the same three files:
 
 - `surveys.json` — one record per fielding: a program/round administered in a particular
   language (and, where relevant, locale). Holds everything that's constant across all
@@ -9,6 +9,9 @@ folder has the same two files:
 - `items.json` — one record per source-language question, with its translation(s) nested
   inside (a source item can have zero, one, or many translations — one per
   language/fielding it was translated into). Holds only what varies per question.
+- `pairs.json` — generated from the other two by `python3 scripts/corpus.py --format`; never
+  edited by hand. One record per source–translation pair, with the source's placeholders
+  filled in, ready to compare. Read this one to use the corpus; edit the other two.
 
 This schema doc applies to every program folder's `surveys.json`/`items.json` alike.
 
@@ -80,6 +83,24 @@ A translation inherits `topic`, `question_number`, `variable` and `answer_type` 
 parent source item rather than repeating them, and has no `translator_guidance` — that field describes how to reach the translation, so it
 only makes sense on the source.
 
+## `pairs.json`
+
+One record per source–translation pair, in `items.json` order. Everything a comparison
+needs is in the record, so a consumer doesn't have to join `surveys.json` or fill
+placeholders itself. `python3 scripts/corpus.py` fails when the file is out of date.
+
+| Field             | Description |
+|-------------------|-------------|
+| `program`         | The program folder, e.g. `ess`. |
+| `question_number`, `variable`, `topic`, `answer_type` | From the source item; `variable` and `topic` only when it has them. |
+| `placeholders`    | The fills used in this pair's source, e.g. `{"[country]": "the Netherlands"}`, so a viewer can mark them. Absent when the source has none. |
+| `source`          | The source item: `item_id`, `survey_id`, `language`, `stem` (when present), `question_text`, `response_options`, `instructions`, `translator_guidance` (when present) and `notes`. Placeholders are filled from the translation's fielding in every field except `notes`, which may quote the printed wording. |
+| `translation`     | The fielded translation, as in `items.json`: `item_id`, `survey_id`, `language`, `country` (when the fielding has one), `stem` (when present), `question_text`, `response_options`, `instructions`, `notes` and `adapted` (when set). |
+| `faithful`        | Only on an adapted translation: its faithful version, complete. Fields the faithful version leaves out are taken from the fielded translation. |
+
+The same record serves either direction: English → Dutch translates `source` and compares
+with `faithful` when present, `translation` otherwise; Dutch → English does the reverse.
+
 ## Placeholders
 
 Source questions contain placeholders that each fielding fills in:
@@ -94,10 +115,10 @@ country is added. The fills live on the **target** fielding instead, as `placeho
 `the Netherlands`, not `Nederland`. Filled in, the source reads as the English a faithful
 translation into that fielding would start from.
 
-A consumer comparing a source against a translation should substitute first, using the
-target fielding's `placeholders` (capitalise a fill that starts a sentence). Skipping this
-step makes a correct translation look wrong, because a model can't guess the country from
-the source alone.
+A source compared against a translation has to be filled in first, or a correct
+translation looks wrong: a model can't guess the country from the source alone.
+`pairs.json` does this (capitalising a fill that starts a sentence), so a consumer reading
+it never sees a placeholder outside `notes`.
 
 Placeholders in use:
 
@@ -167,5 +188,6 @@ quotes, `…`), with these exceptions:
   benchmark that scores against the fielded text, exclude or separately report
   `adapted` pairs.
 - `python3 scripts/corpus.py` validates every program folder (required fields, unique IDs,
-  option counts, placeholder fills, `adapted` notes) and checks the JSON formatting;
-  `--format` rewrites it.
+  option counts, placeholder fills, `adapted` notes) and checks the JSON formatting and
+  that `pairs.json` is up to date; `--format` rewrites the formatting and regenerates
+  `pairs.json`.

@@ -1,7 +1,9 @@
-"""Load, write and validate the corpus JSON files.
+"""Load, write and validate the corpus JSON files, and build pairs.json from them.
 
-    python3 scripts/corpus.py            validate every program folder
-    python3 scripts/corpus.py --format   also rewrite files in canonical formatting
+    python3 scripts/corpus.py            validate every program folder, and check that
+                                         formatting and pairs.json are up to date
+    python3 scripts/corpus.py --format   also rewrite items.json and surveys.json in
+                                         canonical formatting and regenerate pairs.json
 """
 import json
 import re
@@ -81,19 +83,79 @@ def validate(program):
     return items, surveys, errors
 
 
+def fill(text, fills):
+    """Fill placeholders, capitalising a fill that starts a sentence."""
+    def sub(m):
+        value = fills.get(m.group(), m.group())
+        at_start = not text[:m.start()].strip() or re.search(r'[.?!…]\s+$', text[:m.start()])
+        return value[:1].upper() + value[1:] if at_start else value
+    return PLACEHOLDER.sub(sub, text)
+
+
+def build_pairs(program, items, surveys):
+    """One record per source–translation pair, with the source's placeholders filled in
+    from the translation's fielding, so either side can be compared as is."""
+    text_fields = ('stem', 'question_text', 'response_options', 'instructions')
+    pairs = []
+    for item in items:
+        source_survey = surveys[item['survey_id']]
+        for t in item.get('translations', []):
+            target_survey = surveys[t['survey_id']]
+            fills = target_survey.get('placeholders', {})
+            raw = ' '.join(item.get(f) or '' for f in ('stem', 'question_text', 'instructions', 'translator_guidance'))
+            raw += ' ' + ' '.join(item['response_options'])
+            used = {ph: fills[ph] for ph in sorted(set(PLACEHOLDER.findall(raw))) if ph in fills}
+
+            source = {'item_id': item['item_id'], 'survey_id': item['survey_id'],
+                      'language': source_survey['language']}
+            for f in text_fields + ('translator_guidance',):
+                if f not in item:
+                    continue
+                v = item[f]
+                source[f] = [fill(x, fills) for x in v] if isinstance(v, list) else fill(v, fills)
+            source['notes'] = item['notes']  # as is: notes may quote the printed wording
+
+            translation = {'item_id': t['item_id'], 'survey_id': t['survey_id'],
+                           'language': target_survey['language']}
+            if 'country' in target_survey:
+                translation['country'] = target_survey['country']
+            for f in text_fields + ('notes', 'adapted'):
+                if f in t:
+                    translation[f] = t[f]
+
+            pair = {'program': program.name}
+            for f in ('question_number', 'variable', 'topic', 'answer_type'):
+                if f in item:
+                    pair[f] = item[f]
+            if used:
+                pair['placeholders'] = used
+            pair['source'] = source
+            pair['translation'] = translation
+            if 'faithful' in t:
+                pair['faithful'] = {f: t['faithful'].get(f, t.get(f)) for f in text_fields
+                                    if f in t['faithful'] or f in t}
+            pairs.append(pair)
+    return pairs
+
+
 def main():
     fix = '--format' in sys.argv
     errors = []
     for program in programs():
         items, surveys, errs = validate(program)
         errors += errs
-        for name, data in (('items.json', items), ('surveys.json', list(surveys.values()))):
+        if errs:
+            continue
+        pairs = build_pairs(program, items, surveys)
+        for name, data in (('items.json', items), ('surveys.json', list(surveys.values())),
+                           ('pairs.json', pairs)):
             path = program / name
-            if path.read_text() != dumps(data):
+            if not path.exists() or path.read_text() != dumps(data):
                 if fix:
                     dump(data, path)
                 else:
-                    errors.append(f'{program.name}/{name}: not canonically formatted (run with --format)')
+                    problem = 'out of date' if name == 'pairs.json' else 'not canonically formatted'
+                    errors.append(f'{program.name}/{name}: {problem} (run with --format)')
     print('\n'.join(errors) or 'corpus OK')
     sys.exit(1 if errors else 0)
 
