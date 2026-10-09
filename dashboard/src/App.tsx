@@ -162,7 +162,7 @@ function VersionSelect({
     <Select value={value} onValueChange={(v) => onChange(v as VersionId)}>
       <SelectTrigger
         aria-label={label}
-        className="h-auto border-0 bg-transparent px-0 py-0 font-semibold shadow-none dark:bg-transparent dark:hover:bg-transparent"
+        className="h-auto border-0 p-0 font-semibold dark:bg-transparent dark:hover:bg-transparent"
       >
         <SelectValue />
       </SelectTrigger>
@@ -204,7 +204,7 @@ function FieldingHeader({
       label
     )
   return (
-    <div className="mb-1 flex flex-col gap-3">
+    <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 className="flex items-baseline gap-3 text-lg font-semibold tracking-tight">
           {source?.round}
@@ -217,8 +217,8 @@ function FieldingHeader({
           {link(target, 'translation PDF')}
         </p>
       </div>
-      {/* Lines up with the two columns of the cards below. */}
-      <div className="grid grid-cols-2 gap-2">
+      {/* Lines up with the text in the two columns of the cards below (px-px for their border). */}
+      <div className="grid grid-cols-2 px-px *:px-5">
         <VersionSelect
           label="Left column"
           value={choice.left}
@@ -346,8 +346,8 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4">
-        <p className="mt-5 text-sm text-muted-foreground empty:hidden" aria-live="polite">
+      <main className="mx-auto flex max-w-6xl flex-col gap-6 px-4 pt-8 pb-12">
+        <p className="text-sm text-muted-foreground empty:hidden" aria-live="polite">
           {filtered && `${visible.length} of ${items.length} items`}
         </p>
 
@@ -362,7 +362,7 @@ export default function App() {
             </EmptyHeader>
           </Empty>
         ) : (
-          <div className="flex flex-col gap-12 pt-8 pb-10">
+          <div className="flex flex-col gap-16">
             {groups.map((group) => {
               const choice = choices[group.key] ?? DEFAULT_CHOICE
               const versions: VersionId[] = group.pairs.some((p) => p.translation.faithful)
@@ -374,7 +374,7 @@ export default function App() {
                 lang: versionLang(version, group.source, group.target),
               })
               return (
-                <section key={group.key}>
+                <section key={group.key} className="flex flex-col gap-8">
                   <FieldingHeader
                     source={group.source}
                     target={group.target}
@@ -382,14 +382,14 @@ export default function App() {
                     choice={choice}
                     onChoice={(c) => setChoices((prev) => ({ ...prev, [group.key]: c }))}
                   />
-                  <div className="flex flex-col gap-8 pt-6">
+                  <div className="flex flex-col gap-12">
                     {splitByBlock(group.pairs).map((run, i) => (
-                      <div key={`${run.block}-${i}`}>
-                        <h3 className="mb-2.5 text-sm font-semibold">
+                      <div key={`${run.block}-${i}`} className="flex flex-col gap-3">
+                        <h3 className="text-sm font-semibold">
                           {group.source?.blocks?.find((b) => b.block_id === run.block)?.title ??
                             run.block}
                         </h3>
-                        <div className="flex flex-col gap-3.5">
+                        <div className="flex flex-col gap-5">
                           {splitByUnit(run.pairs, [choice.left, choice.right]).map((unit) => (
                             <QuestionCard
                               key={unit[0].translation.item_id}

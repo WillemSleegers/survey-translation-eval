@@ -84,19 +84,24 @@ const unitNumber = (pairs: Pair[]) => {
 
 type Marker = 'radio' | 'check' | 'box'
 
-function Mark({ marker, className }: { marker: Marker; className?: string }) {
+// Centred on the first line of the text next to it.
+function Mark({ marker }: { marker: Marker }) {
   return (
-    <span
-      className={cn(
-        'mt-[3.5px] h-3.5 shrink-0 border-[1.5px] border-muted-foreground/70 bg-card',
-        marker === 'radio' && 'w-3.5 rounded-full',
-        marker === 'check' && 'w-3.5 rounded',
-        marker === 'box' && 'w-12 rounded',
-        className,
-      )}
-    />
+    <span className="flex h-lh shrink-0 items-center">
+      <span
+        className={cn(
+          'h-3.5 border-[1.5px] border-muted-foreground/70 bg-card',
+          marker === 'radio' && 'w-3.5 rounded-full',
+          marker === 'check' && 'w-3.5 rounded',
+          marker === 'box' && 'w-12 rounded',
+        )}
+      />
+    </span>
   )
 }
+
+// Hoverable text bleeds into the cell padding, so its highlight doesn't shift the text.
+const bleed = '-mx-2 rounded-md px-2'
 
 // A row of the card: its left and right cell.
 type Row = [ReactNode, ReactNode]
@@ -142,10 +147,7 @@ export default function QuestionCard({
     const text = options[side][i]
     if (text === undefined) return <span />
     return (
-      <div
-        data-k={`${key}:o${i}`}
-        className="flex h-full items-start gap-2.5 rounded-md px-2 py-[3px]"
-      >
+      <div data-k={`${key}:o${i}`} className={cn(bleed, 'flex h-full gap-2.5 py-1')}>
         <Mark marker={marker} />
         <span>{render(text, side)}</span>
       </div>
@@ -159,7 +161,7 @@ export default function QuestionCard({
     // Two columns: row i holds options i and i + half, in both languages.
     const half = Math.ceil(n / 2)
     return Array.from({ length: half }, (_, i) => sides((side) => (
-      <div className="grid h-full grid-cols-2 gap-x-3">
+      <div className="grid h-full grid-cols-2 gap-x-4">
         {option(side, i)}
         {i + half < n && option(side, i + half)}
       </div>
@@ -172,7 +174,7 @@ export default function QuestionCard({
   } else if (first.item.stem) {
     rows.push(
       both((t, side) => (
-        <p data-k={`${key}:stem`} className="-mx-2 -my-[3px] rounded-md px-2 py-[3px] font-medium hyphens-auto">
+        <p data-k={`${key}:stem`} className={cn(bleed, '-my-1 py-1 font-medium hyphens-auto')}>
           {render(t.stem, side)}
         </p>
       )),
@@ -183,7 +185,7 @@ export default function QuestionCard({
     )
     if (n > 0 && n <= GRID_MAX && fits) {
       // A grid: the scale as column heads, one row of marks per item.
-      const grid = 'grid h-full'
+      const grid = '-mx-2 grid h-full'
       // Per side, so the header and every row of that side share the same columns.
       const style = (side: 0 | 1): CSSProperties => ({
         gridTemplateColumns: `minmax(0, 1fr) ${widths[side].map((w) => `max(var(--oc), ${w.toFixed(2)}em)`).join(' ')}`,
@@ -212,7 +214,7 @@ export default function QuestionCard({
               className={cn(grid, 'items-center border-t')}
               style={style(side)}
             >
-              <span className="px-2 py-1.5">
+              <span className="px-2 py-2">
                 {render(texts(pair, side).question_text, side)}
               </span>
               {Array.from({ length: n }, (_, i) => (
@@ -221,7 +223,7 @@ export default function QuestionCard({
                   data-k={`${key}:o${i}`}
                   className="flex items-center justify-center self-stretch"
                 >
-                  <Mark marker={marker} className="mt-0" />
+                  <Mark marker={marker} />
                 </span>
               ))}
             </div>
@@ -234,7 +236,7 @@ export default function QuestionCard({
           sides((side) => (
             <p
               data-k={`${pair.translation.item_id}:q`}
-              className={cn('h-full border-t px-2 py-1.5', i === pairs.length - 1 && 'mb-3 border-b')}
+              className={cn('-mx-2 h-full border-t px-2 py-2', i === pairs.length - 1 && 'mb-3 border-b')}
             >
               {render(texts(pair, side).question_text, side)}
             </p>
@@ -246,7 +248,7 @@ export default function QuestionCard({
   } else {
     rows.push(
       both((t, side) => (
-        <p data-k={`${key}:q`} className="-mx-2 -my-[3px] rounded-md px-2 py-[3px] font-medium hyphens-auto">
+        <p data-k={`${key}:q`} className={cn(bleed, '-my-1 py-1 font-medium hyphens-auto')}>
           {render(t.question_text, side)}
         </p>
       )),
@@ -257,8 +259,8 @@ export default function QuestionCard({
   // One two-column grid of row pairs, so each row starts at the same height in both columns.
   // On a phone the grid is one column and `order` puts all of the first column first.
   return (
-    <article className="grid grid-cols-2 overflow-hidden rounded-xl border bg-card text-sm leading-normal [--oc:4rem] max-md:grid-cols-1 max-md:[--oc:3rem]">
-      <div className="col-span-full border-b bg-muted px-4 py-1.5 font-mono text-xs leading-normal font-semibold">
+    <article className="grid grid-cols-2 overflow-hidden rounded-xl border bg-card text-sm/normal [--oc:4rem] max-md:grid-cols-1 max-md:[--oc:3rem]">
+      <div className="col-span-full border-b bg-muted px-5 py-2 font-mono text-xs font-semibold">
         {first.item.kind === 'intro' ? 'Intro' : unitNumber(pairs)}
       </div>
       {rows.flatMap((row, r) =>
@@ -272,16 +274,16 @@ export default function QuestionCard({
               lang={column.lang}
               style={{ '--o': r + side * rows.length } as CSSProperties}
               className={cn(
-                'min-w-0 px-4.5 max-md:order-(--o)',
+                'min-w-0 px-5 max-md:order-(--o)',
                 side === 1 && 'border-l max-md:border-l-0',
-                top && 'pt-3.5',
-                top && rows.length > 1 && 'pb-2.5',
+                top && 'pt-4',
+                top && rows.length > 1 && 'pb-3',
                 top && side === 1 && 'max-md:border-t max-md:border-dashed',
-                bottom && 'pb-4',
+                bottom && 'pb-5',
               )}
             >
               {top && (
-                <span className="mb-1 hidden font-mono text-[10.5px] tracking-wide text-muted-foreground uppercase max-md:block">
+                <span className="mb-1.5 hidden font-mono text-xs text-muted-foreground max-md:block">
                   {column.label}
                 </span>
               )}
