@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type MouseEvent as ReactMouseEvent } from 'react'
-import { ChevronLeft, ChevronRight, FileText, Info, SearchX } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Info, SearchX } from 'lucide-react'
 import {
   items,
   surveys,
@@ -189,8 +189,8 @@ function VersionSelect({
   )
 }
 
-// The questionnaire PDFs of a fielding, behind an info button.
-function Questionnaires({ group: { source, target } }: { group: Group }) {
+// The source PDFs of a fielding, behind an info button.
+function Sources({ group: { source, target } }: { group: Group }) {
   const links = [
     { survey: source, label: `${languageName(source?.language ?? '')} source` },
     { survey: target, label: `${languageName(target?.language ?? '')} translation` },
@@ -199,18 +199,17 @@ function Questionnaires({ group: { source, target } }: { group: Group }) {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button variant="outline" size="icon" aria-label="Questionnaires">
+        <Button variant="outline" size="icon" aria-label="Sources">
           <Info />
         </Button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-56">
         <PopoverHeader>
-          <PopoverTitle>Questionnaires</PopoverTitle>
+          <PopoverTitle>Sources</PopoverTitle>
         </PopoverHeader>
         {links.map(({ survey, label }) => (
           <Button key={label} variant="outline" asChild>
             <a href={survey!.source_url} target="_blank" rel="noreferrer">
-              <FileText data-icon="inline-start" />
               {label}
             </a>
           </Button>
@@ -220,7 +219,7 @@ function Questionnaires({ group: { source, target } }: { group: Group }) {
   )
 }
 
-// The page title: the survey round above the block title, with the questionnaires and the
+// The page title: the survey round above the block title, with the sources and the
 // previous and next block on the right.
 function BlockHeader({
   page: { group, block },
@@ -243,7 +242,7 @@ function BlockHeader({
         </h2>
       </div>
       <div className="flex shrink-0 items-center gap-2">
-        <Questionnaires group={group} />
+        <Sources group={group} />
         <ButtonGroup>
           <Button
             variant="outline"
