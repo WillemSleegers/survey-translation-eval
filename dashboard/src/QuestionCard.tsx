@@ -15,11 +15,11 @@ export type Column = { version: VersionId; label: string; lang?: string }
 const GRID_MAX = 7
 const GRID_MAX_EM = 22
 // Option columns are at least --oc wide and fit their labels at ~0.56em per character plus
-// padding: the whole label when every label of the scale fits on one line within GRID_MAX_EM,
+// their padding: the whole label when every label of the scale fits on one line within GRID_MAX_EM,
 // otherwise the longest word, so labels wrap evenly between words but never overflow into the
 // next column. COLUMN_MIN_EM is --oc on desktop (4rem in the 14px card text).
 const COLUMN_MIN_EM = 4.5
-const textWidth = (text: string) => text.length * 0.56 + 0.6
+const textWidth = (text: string) => text.length * 0.56 + 1.2
 const scaleWidth = (widths: number[]) =>
   widths.reduce((sum, w) => sum + Math.max(w, COLUMN_MIN_EM), 0)
 const columnWidths = (labels: string[]) => {
@@ -108,8 +108,6 @@ function Mark({ marker }: { marker: Marker }) {
   )
 }
 
-// Hoverable text bleeds into the cell padding, so its highlight doesn't shift the text.
-const bleed = '-mx-2 rounded-md px-2'
 
 // A row of the card: its left and right cell.
 type Row = [ReactNode, ReactNode]
@@ -155,7 +153,7 @@ export default function QuestionCard({
     const text = options[side][i]
     if (text === undefined) return <span />
     return (
-      <div data-k={`${key}:o${i}`} className={cn(bleed, 'flex h-full gap-2.5 py-1')}>
+      <div data-k={`${key}:o${i}`} className="flex h-full gap-2.5 py-1">
         <Mark marker={marker} />
         <span>{render(text, side)}</span>
       </div>
@@ -182,7 +180,7 @@ export default function QuestionCard({
   } else if (first.item.stem) {
     rows.push(
       both((t, side) => (
-        <p data-k={`${key}:stem`} className={cn(bleed, '-my-1 py-1 font-medium text-pretty')}>
+        <p data-k={`${key}:stem`} className="-my-1 py-1 font-medium text-pretty">
           {render(t.stem, side)}
         </p>
       )),
@@ -203,12 +201,12 @@ export default function QuestionCard({
           <div className={cn(grid, 'items-end')} style={style(side)}>
             <span />
             {Array.from({ length: n }, (_, i) => (
-              <span
-                key={i}
-                data-k={`${key}:o${i}`}
-                className="px-1 pt-1 pb-2 text-center leading-snug"
-              >
-                {options[side][i] !== undefined && render(options[side][i], side)}
+              // The cell's side padding holds the label's highlight, so it doesn't reach into
+              // the next label.
+              <span key={i} className="flex justify-center px-2 pb-1">
+                <span data-k={`${key}:o${i}`} className="py-1 text-center leading-snug">
+                  {options[side][i] !== undefined && render(options[side][i], side)}
+                </span>
               </span>
             ))}
           </div>
@@ -217,23 +215,22 @@ export default function QuestionCard({
       for (const pair of pairs)
         rows.push(
           sides((side) => (
-            <div
-              data-k={`${pair.translation.item_id}:q`}
-              className={cn(grid, 'items-center border-t')}
-              style={style(side)}
-            >
-              <span className="py-2 pr-2">
-                {render(texts(pair, side).question_text, side)}
-              </span>
-              {Array.from({ length: n }, (_, i) => (
-                <span
-                  key={i}
-                  data-k={`${key}:o${i}`}
-                  className="flex items-center justify-center self-stretch"
-                >
-                  <Mark marker={marker} />
+            // The line sits on a wrapper, so the row's rounded highlight doesn't bend it.
+            <div className="h-full border-t py-1">
+              <div
+                data-k={`${pair.translation.item_id}:q`}
+                className={cn(grid, 'items-center')}
+                style={style(side)}
+              >
+                <span className="py-1 pr-2">
+                  {render(texts(pair, side).question_text, side)}
                 </span>
-              ))}
+                {Array.from({ length: n }, (_, i) => (
+                  <span key={i} className="flex items-center justify-center">
+                    <Mark marker={marker} />
+                  </span>
+                ))}
+              </div>
             </div>
           )),
         )
@@ -242,12 +239,11 @@ export default function QuestionCard({
       pairs.forEach((pair, i) =>
         rows.push(
           sides((side) => (
-            <p
-              data-k={`${pair.translation.item_id}:q`}
-              className={cn('h-full border-t py-2', i === pairs.length - 1 && 'mb-3 border-b')}
-            >
-              {render(texts(pair, side).question_text, side)}
-            </p>
+            <div className={cn('h-full border-t py-1', i === pairs.length - 1 && 'mb-3 border-b')}>
+              <p data-k={`${pair.translation.item_id}:q`} className="h-full py-1">
+                {render(texts(pair, side).question_text, side)}
+              </p>
+            </div>
           )),
         ),
       )
@@ -256,7 +252,7 @@ export default function QuestionCard({
   } else {
     rows.push(
       both((t, side) => (
-        <p data-k={`${key}:q`} className={cn(bleed, '-my-1 py-1 font-medium text-pretty')}>
+        <p data-k={`${key}:q`} className="-my-1 py-1 font-medium text-pretty">
           {render(t.question_text, side)}
         </p>
       )),

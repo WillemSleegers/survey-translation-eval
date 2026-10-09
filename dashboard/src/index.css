@@ -129,12 +129,17 @@
     }
 }
 
-/* Linked hover: a row or option and its counterpart in the other column. */
+/* Linked hover: a question, option, battery row or scale label and its counterpart in the other
+   column. The highlight reaches 0.5rem past the element on both sides through its shadow, so it
+   never moves the text or the row lines. */
 [data-k] {
-    transition: background-color 0.12s;
+    --hl: color-mix(in oklch, var(--foreground) 7%, transparent);
+    border-radius: var(--radius-md);
+    transition: background-color 0.12s, box-shadow 0.12s;
 }
 .hl {
-    background-color: color-mix(in oklch, var(--foreground) 7%, transparent);
+    background-color: var(--hl);
+    box-shadow: -0.5rem 0 0 var(--hl), 0.5rem 0 0 var(--hl);
 }
 @media (prefers-reduced-motion: reduce) {
     [data-k] {

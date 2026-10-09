@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react'
 import { SearchX } from 'lucide-react'
 import {
   items,
@@ -13,6 +13,7 @@ import {
 } from '@/corpus'
 import QuestionCard, { type Column } from '@/QuestionCard'
 import { ThemeToggle } from '@/theme'
+import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
@@ -24,6 +25,15 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
+import {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from '@/components/ui/pagination'
 
 const collectTopics = () =>
   [...new Set(items.map((i) => i.topic).filter((t): t is string => Boolean(t)))].sort()
@@ -260,6 +270,123 @@ function useLinkedHover() {
   }, [])
 }
 
+// One page per block of a fielding: the block's consecutive pairs, with the fielding they belong to.
+type Page = { group: Group; block: string; pairs: Pair[] }
+
+const paginate = (groups: Group[]): Page[] =>
+  groups.flatMap((group) =>
+    splitByBlock(group.pairs).map((run) => ({ group, block: run.block, pairs: run.pairs })),
+  )
+
+// Page numbers to show: the first, the last, and the current one with its neighbours, with
+// null for the gaps.
+const pageNumbers = (count: number, current: number) => {
+  const shown = [...new Set([0, current - 1, current, current + 1, count - 1])]
+    .filter((n) => n >= 0 && n < count)
+    .sort((a, b) => a - b)
+  return shown.flatMap((n, i) => (i > 0 && n - shown[i - 1] > 1 ? [null, n] : [n]))
+}
+
+function PageNav({
+  count,
+  current,
+  onPage,
+}: {
+  count: number
+  current: number
+  onPage: (page: number) => void
+}) {
+  if (count < 2) return null
+  const go = (page: number) => (e: ReactMouseEvent) => {
+    e.preventDefault()
+    if (page >= 0 && page < count) onPage(page)
+  }
+  return (
+    <Pagination>
+      <PaginationContent>
+        <PaginationItem>
+          <PaginationPrevious
+            href="#"
+            onClick={go(current - 1)}
+            aria-disabled={current === 0}
+            className={cn(current === 0 && 'pointer-events-none opacity-50')}
+          />
+        </PaginationItem>
+        {pageNumbers(count, current).map((n, i) =>
+          n === null ? (
+            <PaginationItem key={`gap-${i}`}>
+              <PaginationEllipsis />
+            </PaginationItem>
+          ) : (
+            <PaginationItem key={n}>
+              <PaginationLink href="#" isActive={n === current} onClick={go(n)}>
+                {n + 1}
+              </PaginationLink>
+            </PaginationItem>
+          ),
+        )}
+        <PaginationItem>
+          <PaginationNext
+            href="#"
+            onClick={go(current + 1)}
+            aria-disabled={current === count - 1}
+            className={cn(current === count - 1 && 'pointer-events-none opacity-50')}
+          />
+        </PaginationItem>
+      </PaginationContent>
+    </Pagination>
+  )
+}
+
+function BlockPage({
+  page: { group, block, pairs },
+  choice,
+  onChoice,
+  query,
+}: {
+  page: Page
+  choice: Choice
+  onChoice: (choice: Choice) => void
+  query: string
+}) {
+  const versions: VersionId[] = group.pairs.some((p) => p.translation.faithful)
+    ? ['source', 'fielded', 'faithful']
+    : ['source', 'fielded']
+  const column = (version: VersionId): Column => ({
+    version,
+    label: versionLabel(version, group.source, group.target),
+    lang: versionLang(version, group.source, group.target),
+  })
+  return (
+    <section className="flex flex-col gap-6">
+      <FieldingHeader source={group.source} target={group.target} />
+      <ColumnPickers
+        source={group.source}
+        target={group.target}
+        versions={versions}
+        choice={choice}
+        onChoice={onChoice}
+      />
+      <div className="flex flex-col gap-3">
+        <h3 className="text-sm font-semibold">
+          {group.source?.blocks?.find((b) => b.block_id === block)?.title ?? block}
+        </h3>
+        <div className="flex flex-col gap-5">
+          {splitByUnit(pairs, [choice.left, choice.right]).map((unit) => (
+            <QuestionCard
+              key={unit[0].translation.item_id}
+              pairs={unit}
+              columns={[column(choice.left), column(choice.right)]}
+              target={group.target}
+              query={query}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 // Publishes the header's height as --header-h, so the column pickers stick right below it even
 // when the header wraps.
 function useHeaderHeight() {
@@ -282,6 +409,7 @@ export default function App() {
   const [language, setLanguage] = useState('all')
   const [survey, setSurvey] = useState('all')
   const [choices, setChoices] = useState<Record<string, Choice>>({})
+  const [page, setPage] = useState(0)
   useLinkedHover()
   const headerRef = useHeaderHeight()
 
@@ -304,9 +432,22 @@ export default function App() {
       .filter((item) => !q || searchText(item).includes(q))
   }, [query, survey, topic, language])
 
-  const groups = useMemo(() => groupByFielding(visible), [visible])
+  const pages = useMemo(() => paginate(groupByFielding(visible)), [visible])
   const q = query.trim()
   const filtered = Boolean(q) || survey !== 'all' || topic !== 'all' || language !== 'all'
+  const current = Math.min(page, pages.length - 1)
+
+  // Changing a filter starts again at the first page.
+  const filter =
+    <T,>(set: (value: T) => void) =>
+    (value: T) => {
+      set(value)
+      setPage(0)
+    }
+  const goToPage = (next: number) => {
+    setPage(next)
+    window.scrollTo({ top: 0 })
+  }
 
   return (
     <>
@@ -319,9 +460,9 @@ export default function App() {
             placeholder="Search question text, options, item IDs…"
             aria-label="Search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => filter(setQuery)(e.target.value)}
           />
-          <Select value={survey} onValueChange={setSurvey}>
+          <Select value={survey} onValueChange={filter(setSurvey)}>
             <SelectTrigger aria-label="Survey">
               <SelectValue />
             </SelectTrigger>
@@ -336,7 +477,7 @@ export default function App() {
               </SelectGroup>
             </SelectContent>
           </Select>
-          <Select value={topic} onValueChange={setTopic}>
+          <Select value={topic} onValueChange={filter(setTopic)}>
             <SelectTrigger aria-label="Topic">
               <SelectValue />
             </SelectTrigger>
@@ -351,7 +492,7 @@ export default function App() {
               </SelectGroup>
             </SelectContent>
           </Select>
-          <Select value={language} onValueChange={setLanguage}>
+          <Select value={language} onValueChange={filter(setLanguage)}>
             <SelectTrigger aria-label="Language">
               <SelectValue />
             </SelectTrigger>
@@ -386,52 +527,16 @@ export default function App() {
             </EmptyHeader>
           </Empty>
         ) : (
-          <div className="flex flex-col gap-16">
-            {groups.map((group) => {
-              const choice = choices[group.key] ?? DEFAULT_CHOICE
-              const versions: VersionId[] = group.pairs.some((p) => p.translation.faithful)
-                ? ['source', 'fielded', 'faithful']
-                : ['source', 'fielded']
-              const column = (version: VersionId): Column => ({
-                version,
-                label: versionLabel(version, group.source, group.target),
-                lang: versionLang(version, group.source, group.target),
-              })
-              return (
-                <section key={group.key} className="flex flex-col gap-6">
-                  <FieldingHeader source={group.source} target={group.target} />
-                  <ColumnPickers
-                    source={group.source}
-                    target={group.target}
-                    versions={versions}
-                    choice={choice}
-                    onChoice={(c) => setChoices((prev) => ({ ...prev, [group.key]: c }))}
-                  />
-                  <div className="flex flex-col gap-12">
-                    {splitByBlock(group.pairs).map((run, i) => (
-                      <div key={`${run.block}-${i}`} className="flex flex-col gap-3">
-                        <h3 className="text-sm font-semibold">
-                          {group.source?.blocks?.find((b) => b.block_id === run.block)?.title ??
-                            run.block}
-                        </h3>
-                        <div className="flex flex-col gap-5">
-                          {splitByUnit(run.pairs, [choice.left, choice.right]).map((unit) => (
-                            <QuestionCard
-                              key={unit[0].translation.item_id}
-                              pairs={unit}
-                              columns={[column(choice.left), column(choice.right)]}
-                              target={group.target}
-                              query={q}
-                            />
-                          ))}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </section>
-              )
-            })}
-          </div>
+          <>
+            <PageNav count={pages.length} current={current} onPage={goToPage} />
+            <BlockPage
+              page={pages[current]}
+              choice={choices[pages[current].group.key] ?? DEFAULT_CHOICE}
+              onChoice={(c) => setChoices((prev) => ({ ...prev, [pages[current].group.key]: c }))}
+              query={q}
+            />
+            <PageNav count={pages.length} current={current} onPage={goToPage} />
+          </>
         )}
       </main>
     </>
