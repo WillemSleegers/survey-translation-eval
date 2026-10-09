@@ -44,7 +44,10 @@ function SourceText({ text, target, query }: { text: string; target?: Survey; qu
       <Tooltip key={i}>
         <TooltipTrigger asChild>
           <span className="underline decoration-dotted underline-offset-4">
-            <Highlight text={atStart ? fill[0].toUpperCase() + fill.slice(1) : fill} query={query} />
+            <Highlight
+              text={atStart ? fill[0].toUpperCase() + fill.slice(1) : fill}
+              query={query}
+            />
           </span>
         </TooltipTrigger>
         <TooltipContent>
@@ -83,8 +86,9 @@ export default function ItemRow({
   targetSurvey?: Survey
   query: string
 }) {
-  const source = item.response_options
-  const target = translation.response_options
+  const intro = item.kind === 'intro'
+  const source = item.response_options ?? []
+  const target = translation.response_options ?? []
   const rows = Math.max(source.length, target.length)
   const mismatch = source.length !== target.length
   // lang lets screen readers switch pronunciation and the browser hyphenate correctly.
@@ -102,6 +106,8 @@ export default function ItemRow({
             <Highlight text={item.topic} query={query} />
           </Badge>
         )}
+        {item.page && <Badge variant="outline">source page {item.page}</Badge>}
+        {translation.page && <Badge variant="outline">translation page {translation.page}</Badge>}
         {translation.adapted && (
           <Tooltip>
             <TooltipTrigger asChild>
@@ -112,93 +118,126 @@ export default function ItemRow({
         )}
       </div>
 
-      <div className={grid}>
-        <Heading>Question</Heading>
-        {(item.stem || translation.stem) && (
-          <div className={cn(span, 'mb-2 text-sm text-muted-foreground')}>
+      {intro ? (
+        <div className={grid}>
+          <Heading>Intro</Heading>
+          <div className={span}>
             <p lang={sourceLang}>
-              {item.stem ? (
-                <SourceText text={item.stem} target={targetSurvey} query={query} />
-              ) : (
-                <Missing />
-              )}
+              <SourceText text={item.text ?? ''} target={targetSurvey} query={query} />
             </p>
             <p lang={targetLang}>
-              {translation.stem ? <Highlight text={translation.stem} query={query} /> : <Missing />}
+              <Highlight text={translation.text ?? ''} query={query} />
             </p>
           </div>
-        )}
-        <div className={span}>
-          <p lang={sourceLang}>
-            <SourceText text={item.question_text} target={targetSurvey} query={query} />
-          </p>
-          <p lang={targetLang}>
-            <Highlight text={translation.question_text} query={query} />
-          </p>
-        </div>
-
-        <Heading className="mt-5">
-          Response options
-          {mismatch && <Badge variant="destructive">option counts differ</Badge>}
-        </Heading>
-        {rows === 0 ? (
-          <p className="col-span-2 text-sm text-muted-foreground">Open answer</p>
-        ) : (
-          Array.from({ length: rows }, (_, i) => {
-            const orphan = source[i] === undefined || target[i] === undefined
-            return (
-              <div
-                key={i}
-                className={cn(span, 'border-t py-1.5 text-sm', orphan && 'bg-destructive/10')}
-              >
-                <span lang={sourceLang}>
-                  {source[i] === undefined ? (
-                    <Missing />
-                  ) : (
-                    <Highlight text={source[i]} query={query} />
-                  )}
-                </span>
-                <span lang={targetLang}>
-                  {target[i] === undefined ? (
-                    <Missing />
-                  ) : (
-                    <Highlight text={target[i]} query={query} />
-                  )}
-                </span>
-              </div>
-            )
-          })
-        )}
-
-        {translation.faithful && (
-          <>
-            <Heading className="mt-5">Faithful version, corpus-authored</Heading>
-            <div className={cn(span, 'mb-2')}>
-              <span />
-              <div lang={targetLang} className="space-y-2">
-                {translation.faithful.stem && (
-                  <p className="text-sm text-muted-foreground">
-                    <Highlight text={translation.faithful.stem} query={query} />
-                  </p>
-                )}
-                <p>
-                  <Highlight text={translation.faithful.question_text} query={query} />
+          {translation.faithful && (
+            <>
+              <Heading className="mt-5">Faithful version, corpus-authored</Heading>
+              <div className={span}>
+                <span />
+                <p lang={targetLang}>
+                  <Highlight text={translation.faithful.text ?? ''} query={query} />
                 </p>
               </div>
+            </>
+          )}
+        </div>
+      ) : (
+        <div className={grid}>
+          <Heading>Question</Heading>
+          {(item.stem || translation.stem) && (
+            <div className={cn(span, 'mb-2 text-sm text-muted-foreground')}>
+              <p lang={sourceLang}>
+                {item.stem ? (
+                  <SourceText text={item.stem} target={targetSurvey} query={query} />
+                ) : (
+                  <Missing />
+                )}
+              </p>
+              <p lang={targetLang}>
+                {translation.stem ? (
+                  <Highlight text={translation.stem} query={query} />
+                ) : (
+                  <Missing />
+                )}
+              </p>
             </div>
-            {translation.faithful.response_options.map((option, i) => (
-              <div key={i} className={cn(span, 'border-t py-1.5 text-sm')}>
-                <span lang={sourceLang}>
-                  {source[i] === undefined ? <Missing /> : <Highlight text={source[i]} query={query} />}
-                </span>
-                <span lang={targetLang}>
-                  <Highlight text={option} query={query} />
-                </span>
+          )}
+          <div className={span}>
+            <p lang={sourceLang}>
+              <SourceText text={item.question_text ?? ''} target={targetSurvey} query={query} />
+            </p>
+            <p lang={targetLang}>
+              <Highlight text={translation.question_text ?? ''} query={query} />
+            </p>
+          </div>
+
+          <Heading className="mt-5">
+            Response options
+            {mismatch && <Badge variant="destructive">option counts differ</Badge>}
+          </Heading>
+          {rows === 0 ? (
+            <p className="col-span-2 text-sm text-muted-foreground">Open answer</p>
+          ) : (
+            Array.from({ length: rows }, (_, i) => {
+              const orphan = source[i] === undefined || target[i] === undefined
+              return (
+                <div
+                  key={i}
+                  className={cn(span, 'border-t py-1.5 text-sm', orphan && 'bg-destructive/10')}
+                >
+                  <span lang={sourceLang}>
+                    {source[i] === undefined ? (
+                      <Missing />
+                    ) : (
+                      <Highlight text={source[i]} query={query} />
+                    )}
+                  </span>
+                  <span lang={targetLang}>
+                    {target[i] === undefined ? (
+                      <Missing />
+                    ) : (
+                      <Highlight text={target[i]} query={query} />
+                    )}
+                  </span>
+                </div>
+              )
+            })
+          )}
+
+          {translation.faithful && (
+            <>
+              <Heading className="mt-5">Faithful version, corpus-authored</Heading>
+              <div className={cn(span, 'mb-2')}>
+                <span />
+                <div lang={targetLang} className="space-y-2">
+                  {translation.faithful.stem && (
+                    <p className="text-sm text-muted-foreground">
+                      <Highlight text={translation.faithful.stem} query={query} />
+                    </p>
+                  )}
+                  <p>
+                    <Highlight text={translation.faithful.question_text ?? ''} query={query} />
+                  </p>
+                </div>
               </div>
-            ))}
-          </>
-        )}
-      </div>
+              {(translation.faithful.response_options ?? []).map((option, i) => (
+                <div key={i} className={cn(span, 'border-t py-1.5 text-sm')}>
+                  <span lang={sourceLang}>
+                    {source[i] === undefined ? (
+                      <Missing />
+                    ) : (
+                      <Highlight text={source[i]} query={query} />
+                    )}
+                  </span>
+                  <span lang={targetLang}>
+                    <Highlight text={option} query={query} />
+                  </span>
+                </div>
+              ))}
+            </>
+          )}
+        </div>
+      )}
     </article>
   )
 }

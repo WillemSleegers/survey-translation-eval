@@ -2,6 +2,12 @@
 
 Candidate sources for the corpus (see `corpus/<program>/items.json` per program), and
 what's known about access and licensing.
+
+**Intros and pages (2026-10-09):** the format now has intros and pages, but none have been
+transcribed yet: the items below were pulled in when section intros were left out. Every
+program needs a pass over its PDFs to add them. Blocks were assigned to the existing items
+from their order, topic and shared stems; revisit them in that pass, since intros mark
+where a block really starts.
 Checked 2026-09-24 via web search — verify current terms before importing at scale.
 
 ## European Social Survey (ESS)

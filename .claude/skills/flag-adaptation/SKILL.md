@@ -24,8 +24,8 @@ If nothing or more than one pair matches, ask rather than guess.
 
 ## 2. Compare and describe
 
-Read the source item (`stem`, `question_text`, `response_options`, `instructions`) and the
-translation side by side. Fill the source's placeholders from the target fielding's
+Read the source element (`stem`, `question_text`, `response_options`, `instructions` for a
+question; `text`, `instructions` for an intro) and the translation side by side. Fill the source's placeholders from the target fielding's
 `placeholders` in `surveys.json` first; a filled placeholder is never an adaptation.
 
 Name what the translation does that a faithful translation wouldn't, concretely enough
@@ -57,10 +57,12 @@ On the translation object only:
 - `notes` starting with `Deliberate adaptation:` followed by the description, e.g.
   `Deliberate adaptation: adds “Zou u zeggen dat u:” so each response option (“Zeer tevreden bent”, …) completes the sentence. Same content and scale.`
   If `notes` already had item-specific content, keep it after the new sentence.
-- `"faithful"` after `notes`, as approved: `question_text` and `response_options` always;
-  `stem` and `instructions` only if they changed.
+- `"faithful"` after `notes`, as approved: for a question, `question_text` and
+  `response_options` always, `stem` and `instructions` only if they changed; for an intro,
+  `text` always, `instructions` only if it changed.
 
-Never change the fielded `question_text`, `response_options`, `stem` or `instructions`.
+Never change the fielded `question_text`, `response_options`, `stem`, `text` or
+`instructions`.
 
 Edit with Python via `scripts/corpus.py` so formatting stays canonical:
 

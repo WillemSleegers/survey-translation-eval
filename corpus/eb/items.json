@@ -2,6 +2,8 @@
   {
     "item_id": "eb1002_d70_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_life_satisfaction",
     "question_number": "D70",
     "question_text": "On the whole, are you very satisfied, fairly satisfied, not very satisfied or not at all satisfied with the life you lead?",
     "response_options": ["Very satisfied", "Fairly satisfied", "Not very satisfied", "Not at all satisfied"],
@@ -28,6 +30,8 @@
   {
     "item_id": "eb1002_d71_1_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_political_discussion",
     "question_number": "D71.1",
     "stem": "When you get together with friends or relatives, would you say you discuss frequently, occasionally or never about...?",
     "question_text": "National political matters",
@@ -51,6 +55,8 @@
   {
     "item_id": "eb1002_d71_2_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_political_discussion",
     "question_number": "D71.2",
     "stem": "When you get together with friends or relatives, would you say you discuss frequently, occasionally or never about...?",
     "question_text": "European political matters",
@@ -74,6 +80,8 @@
   {
     "item_id": "eb1002_d71_3_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_political_discussion",
     "question_number": "D71.3",
     "stem": "When you get together with friends or relatives, would you say you discuss frequently, occasionally or never about...?",
     "question_text": "Local political matters",
@@ -97,6 +105,8 @@
   {
     "item_id": "eb1002_qa1_1_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_economic_situation",
     "question_number": "QA1.1",
     "stem": "How would you judge the current situation in each of the following?",
     "question_text": "The situation in [country] in general",
@@ -120,6 +130,8 @@
   {
     "item_id": "eb1002_qa1_2_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_economic_situation",
     "question_number": "QA1.2",
     "stem": "How would you judge the current situation in each of the following?",
     "question_text": "The situation of the [nationality] economy",
@@ -143,6 +155,8 @@
   {
     "item_id": "eb1002_qa1_3_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_economic_situation",
     "question_number": "QA1.3",
     "stem": "How would you judge the current situation in each of the following?",
     "question_text": "The situation of the European economy",
@@ -166,6 +180,8 @@
   {
     "item_id": "eb1002_qa1_4_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_economic_situation",
     "question_number": "QA1.4",
     "stem": "How would you judge the current situation in each of the following?",
     "question_text": "Your personal job situation",
@@ -189,6 +205,8 @@
   {
     "item_id": "eb1002_qa1_5_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_economic_situation",
     "question_number": "QA1.5",
     "stem": "How would you judge the current situation in each of the following?",
     "question_text": "The financial situation of your household",
@@ -212,6 +230,8 @@
   {
     "item_id": "eb1002_qa1_6_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_economic_situation",
     "question_number": "QA1.6",
     "stem": "How would you judge the current situation in each of the following?",
     "question_text": "The employment situation in [country]",
@@ -235,6 +255,8 @@
   {
     "item_id": "eb1002_qa2_1_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_economic_situation",
     "question_number": "QA2.1",
     "stem": "What are your expectations for the next twelve months: will the next twelve months be better, worse or the same, when it comes to...?",
     "question_text": "Your life in general",
@@ -258,6 +280,8 @@
   {
     "item_id": "eb1002_qa2_2_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_economic_situation",
     "question_number": "QA2.2",
     "stem": "What are your expectations for the next twelve months: will the next twelve months be better, worse or the same, when it comes to...?",
     "question_text": "The situation in [country] in general",
@@ -281,6 +305,8 @@
   {
     "item_id": "eb1002_qa2_3_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_economic_situation",
     "question_number": "QA2.3",
     "stem": "What are your expectations for the next twelve months: will the next twelve months be better, worse or the same, when it comes to...?",
     "question_text": "The economic situation in [country]",
@@ -304,6 +330,8 @@
   {
     "item_id": "eb1002_qa2_4_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_economic_situation",
     "question_number": "QA2.4",
     "stem": "What are your expectations for the next twelve months: will the next twelve months be better, worse or the same, when it comes to...?",
     "question_text": "The financial situation of your household",
@@ -327,6 +355,8 @@
   {
     "item_id": "eb1002_qa2_5_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_economic_situation",
     "question_number": "QA2.5",
     "stem": "What are your expectations for the next twelve months: will the next twelve months be better, worse or the same, when it comes to...?",
     "question_text": "The employment situation in [country]",
@@ -350,6 +380,8 @@
   {
     "item_id": "eb1002_qa2_6_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_economic_situation",
     "question_number": "QA2.6",
     "stem": "What are your expectations for the next twelve months: will the next twelve months be better, worse or the same, when it comes to...?",
     "question_text": "Your personal job situation",
@@ -373,6 +405,8 @@
   {
     "item_id": "eb1002_qa2_7_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_economic_situation",
     "question_number": "QA2.7",
     "stem": "What are your expectations for the next twelve months: will the next twelve months be better, worse or the same, when it comes to...?",
     "question_text": "The economic situation in the EU",
@@ -396,6 +430,8 @@
   {
     "item_id": "eb1002_qa3_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_important_issues",
     "question_number": "QA3",
     "question_text": "What do you think are the two most important issues facing [country] at the moment?",
     "response_options": ["Crime", "The economic situation", "Rising prices/ inflation/ cost of living", "Taxation", "Unemployment", "Terrorism", "Housing", "Government debt", "Immigration", "Health", "The education system", "Pensions", "The environment and climate change", "Energy supply", "The international situation"],
@@ -417,6 +453,8 @@
   {
     "item_id": "eb1002_qb2_1_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_eu_policies",
     "question_number": "QB2.1",
     "stem": "What is your opinion on each of the following statements? Please tell for each statement, whether you are for it or against it.",
     "question_text": "A common foreign policy of the Member States of the EU",
@@ -440,6 +478,8 @@
   {
     "item_id": "eb1002_qb2_2_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_eu_policies",
     "question_number": "QB2.2",
     "stem": "What is your opinion on each of the following statements? Please tell for each statement, whether you are for it or against it.",
     "question_text": "A common defence and security policy among EU Member States",
@@ -463,6 +503,8 @@
   {
     "item_id": "eb1002_qb2_3_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_eu_policies",
     "question_number": "QB2.3",
     "stem": "What is your opinion on each of the following statements? Please tell for each statement, whether you are for it or against it.",
     "question_text": "The EU's common trade policy",
@@ -486,6 +528,8 @@
   {
     "item_id": "eb1002_qb2_4_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_eu_policies",
     "question_number": "QB2.4",
     "stem": "What is your opinion on each of the following statements? Please tell for each statement, whether you are for it or against it.",
     "question_text": "A common European policy on migration",
@@ -509,6 +553,8 @@
   {
     "item_id": "eb1002_qb2_5_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_eu_policies",
     "question_number": "QB2.5",
     "stem": "What is your opinion on each of the following statements? Please tell for each statement, whether you are for it or against it.",
     "question_text": "A common energy policy among EU Member States",
@@ -532,6 +578,8 @@
   {
     "item_id": "eb1002_qb2_6_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_eu_policies",
     "question_number": "QB2.6",
     "stem": "What is your opinion on each of the following statements? Please tell for each statement, whether you are for it or against it.",
     "question_text": "Further enlargement of the EU to include other countries in future years",
@@ -555,6 +603,8 @@
   {
     "item_id": "eb1002_qb2_7_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_eu_policies",
     "question_number": "QB2.7",
     "stem": "What is your opinion on each of the following statements? Please tell for each statement, whether you are for it or against it.",
     "question_text": "The free movement of EU citizens who can live, work, study and do business anywhere in the EU",
@@ -578,6 +628,8 @@
   {
     "item_id": "eb1002_qb2_8_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_eu_policies",
     "question_number": "QB2.8",
     "stem": "What is your opinion on each of the following statements? Please tell for each statement, whether you are for it or against it.",
     "question_text": "A common EU health policy",
@@ -601,6 +653,8 @@
   {
     "item_id": "eb1002_qb7_1_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_immigration",
     "question_number": "QB7.1",
     "stem": "Please tell whether each of the following statements evokes a positive or negative feeling for you?",
     "question_text": "Immigration of people from other EU Member States",
@@ -624,6 +678,8 @@
   {
     "item_id": "eb1002_qb7_2_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_immigration",
     "question_number": "QB7.2",
     "stem": "Please tell whether each of the following statements evokes a positive or negative feeling for you?",
     "question_text": "Immigration of people from outside the EU",
@@ -647,6 +703,8 @@
   {
     "item_id": "eb1002_qb8_1_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_immigration",
     "question_number": "QB8.1",
     "stem": "For each of the following statements, please tell whether you totally agree, tend to agree, tend to disagree or totally disagree",
     "question_text": "Immigrants contribute positively to [country]",
@@ -670,6 +728,8 @@
   {
     "item_id": "eb1002_qb8_2_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_immigration",
     "question_number": "QB8.2",
     "stem": "For each of the following statements, please tell whether you totally agree, tend to agree, tend to disagree or totally disagree",
     "question_text": "[country] should help refugees",
@@ -693,6 +753,8 @@
   {
     "item_id": "eb1002_qc1_1_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_attachment",
     "question_number": "QC1.1",
     "stem": "Please tell how attached you feel to…",
     "question_text": "Your city / town / village",
@@ -716,6 +778,8 @@
   {
     "item_id": "eb1002_qc1_2_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_attachment",
     "question_number": "QC1.2",
     "stem": "Please tell how attached you feel to…",
     "question_text": "[country]",
@@ -739,6 +803,8 @@
   {
     "item_id": "eb1002_qc1_3_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_attachment",
     "question_number": "QC1.3",
     "stem": "Please tell how attached you feel to…",
     "question_text": "The European Union",
@@ -762,6 +828,8 @@
   {
     "item_id": "eb1002_qc1_4_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_attachment",
     "question_number": "QC1.4",
     "stem": "Please tell how attached you feel to…",
     "question_text": "Europe",
@@ -785,6 +853,8 @@
   {
     "item_id": "eb1002_qc2_1_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_eu_citizenship",
     "question_number": "QC2.1",
     "stem": "For each of the following statements, please tell to what extent it corresponds or not to your own opinion.",
     "question_text": "You feel you are a citizen of the EU",
@@ -808,6 +878,8 @@
   {
     "item_id": "eb1002_qc2_2_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_eu_citizenship",
     "question_number": "QC2.2",
     "stem": "For each of the following statements, please tell to what extent it corresponds or not to your own opinion.",
     "question_text": "You know what your rights are as a citizen of the EU",
@@ -831,6 +903,8 @@
   {
     "item_id": "eb1002_qc2_3_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_eu_citizenship",
     "question_number": "QC2.3",
     "stem": "For each of the following statements, please tell to what extent it corresponds or not to your own opinion.",
     "question_text": "You would like to know more about your rights as a citizen of the EU",
@@ -854,6 +928,8 @@
   {
     "item_id": "eb1002_qc6_en",
     "survey_id": "eb1002_en",
+    "kind": "question",
+    "block": "eb1002_personal_values",
     "question_number": "QC6",
     "question_text": "In the following list, which are the most important values for you personally?",
     "response_options": ["The rule of law", "Respect for human life", "Human rights", "Individual freedom", "Democracy", "Peace", "Equality", "Solidarity, support for others", "Tolerance", "Religion", "Self-fulfilment", "Respect for other cultures", "Respect for the planet"],

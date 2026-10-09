@@ -4,837 +4,2036 @@
     "target_survey_id": "ess10_nl",
     "source_language": "en",
     "target_language": "nl",
+    "source_mode": "interviewer",
+    "target_mode": "interviewer",
+    "country": "NL",
     "pairs": [
       {
         "source_id": "ess10_a1_en",
         "target_id": "ess10_a1_nl",
+        "kind": "question",
+        "block": "ess10_media_use",
+        "block_title": "Media and internet use",
         "topic": "Media and internet use",
         "adapted": false,
+        "guidance": "‘About politics and current affairs’: about issues to do with governance and public policy, and with the people connected with these affairs.",
         "source": {
           "stem": "",
           "question": "On a typical day, about how much time do you spend watching, reading or listening to news about politics and current affairs? Please give your answer in hours and minutes.",
-          "options": ["hours", "minutes"]
+          "options": ["hours", "minutes"],
+          "instructions": "INTERVIEWER: If no time spent, enter 00 00.\nTYPE IN DURATION:",
+          "page": ""
         },
         "target": {
           "stem": "",
           "question": "Hoeveel tijd besteedt u op een doorsnee dag ongeveer aan het bekijken, lezen of beluisteren van nieuws over politiek en actualiteiten? Geef uw antwoord in uren en minuten.",
-          "options": ["uren", "minuten"]
+          "options": ["uren", "minuten"],
+          "instructions": "INTERVIEWER: Als er geen tijd aan besteed wordt, vul dan 00 00 in.\nNOTEER DE DUUR:",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": ["ess10_a2_en", "ess10_a3_en"]
+          },
+          "preceding": [],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_a2_en",
         "target_id": "ess10_a2_nl",
+        "kind": "question",
+        "block": "ess10_media_use",
+        "block_title": "Media and internet use",
         "topic": "Media and internet use",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "",
           "question": "People can use the internet on different devices such as computers, tablets and smartphones. How often do you use the internet on these or any other devices, whether for work or personal use?",
-          "options": ["Never", "Only occasionally", "A few times a week", "Most days", "Every day"]
+          "options": ["Never", "Only occasionally", "A few times a week", "Most days", "Every day"],
+          "instructions": "CARD 1",
+          "page": ""
         },
         "target": {
           "stem": "",
           "question": "Mensen kunnen het internet gebruiken op verschillende apparaten, zoals computers, tablets en smartphones. Hoe vaak gebruikt u het internet op deze of op andere apparaten, voor werk of persoonlijk gebruik?",
-          "options": ["Nooit", "Slechts af en toe", "Een paar keer per week", "Bijna elke dag", "Elke dag"]
+          "options": ["Nooit", "Slechts af en toe", "Een paar keer per week", "Bijna elke dag", "Elke dag"],
+          "instructions": "TOON KAART 1",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_a1_en"],
+            "after": ["ess10_a3_en"]
+          },
+          "preceding": ["ess10_a1_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_a3_en",
         "target_id": "ess10_a3_nl",
+        "kind": "question",
+        "block": "ess10_media_use",
+        "block_title": "Media and internet use",
         "topic": "Media and internet use",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "",
           "question": "On a typical day, about how much time do you spend using the internet on a computer, tablet, smartphone or other device, whether for work or personal use? Please give your answer in hours and minutes.",
-          "options": ["hours", "minutes"]
+          "options": ["hours", "minutes"],
+          "instructions": "TYPE IN DURATION:",
+          "page": ""
         },
         "target": {
           "stem": "",
           "question": "Hoeveel tijd besteedt u op een doorsnee dag aan het gebruik van het internet op een computer, tablet, smartphone of ander apparaat voor werk of persoonlijk gebruik? Geef uw antwoord in uren en minuten.",
-          "options": ["uren", "minuten"]
+          "options": ["uren", "minuten"],
+          "instructions": "NOTEER DE DUUR:",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_a1_en", "ess10_a2_en"],
+            "after": []
+          },
+          "preceding": ["ess10_a1_en", "ess10_a2_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_a4_en",
         "target_id": "ess10_a4_nl",
+        "kind": "question",
+        "block": "ess10_social_trust",
+        "block_title": "Social trust",
         "topic": "Social trust",
         "adapted": true,
+        "guidance": "‘Can’t be too careful’: need to be wary or always somewhat suspicious.",
         "source": {
           "stem": "",
           "question": "Using this card, generally speaking, would you say that most people can be trusted, or that you can’t be too careful in dealing with people? Please tell me on a score of 0 to 10, where 0 means you can’t be too careful and 10 means that most people can be trusted.",
-          "options": ["0 – You can’t be too careful", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Most people can be trusted"]
+          "options": ["0 – You can’t be too careful", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Most people can be trusted"],
+          "instructions": "CARD 2",
+          "page": ""
         },
         "target": {
           "stem": "",
           "question": "Als u deze kaart gebruikt, denkt u, in het algemeen, dat de meeste mensen te vertrouwen zijn, of dat je niet voorzichtig genoeg kunt zijn in de omgang met mensen? Wilt u een antwoord geven van 0 tot 10, waarbij 0 betekent dat je niet voorzichtig genoeg kunt zijn en 10 dat de meeste mensen te vertrouwen zijn.",
-          "options": ["0 – Je kunt niet voorzichtig genoeg zijn", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – De meeste mensen zijn te vertrouwen"]
+          "options": ["0 – Je kunt niet voorzichtig genoeg zijn", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – De meeste mensen zijn te vertrouwen"],
+          "instructions": "TOON KAART 2",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": ["ess10_a5_en", "ess10_a6_en"]
+          },
+          "preceding": ["ess10_a1_en", "ess10_a2_en", "ess10_a3_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_a5_en",
         "target_id": "ess10_a5_nl",
+        "kind": "question",
+        "block": "ess10_social_trust",
+        "block_title": "Social trust",
         "topic": "Social trust",
         "adapted": true,
+        "guidance": "‘Take advantage’: exploit or cheat.\n‘Fair’: in the sense of treat appropriately and straightforwardly.",
         "source": {
           "stem": "",
           "question": "Using this card, do you think that most people would try to take advantage of you if they got the chance, or would they try to be fair?",
-          "options": ["0 – Most people would try to take advantage of me", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Most people would try to be fair"]
+          "options": ["0 – Most people would try to take advantage of me", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Most people would try to be fair"],
+          "instructions": "CARD 3",
+          "page": ""
         },
         "target": {
           "stem": "",
           "question": "Als u deze kaart gebruikt, denkt u dat de meeste mensen zouden proberen misbruik van u te maken als zij daartoe de kans krijgen, of zouden zij proberen eerlijk te zijn?",
-          "options": ["0 – De meeste mensen zouden proberen misbruik van mij te maken", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – De meeste mensen zouden proberen eerlijk te zijn"]
+          "options": ["0 – De meeste mensen zouden proberen misbruik van mij te maken", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – De meeste mensen zouden proberen eerlijk te zijn"],
+          "instructions": "TOON KAART 3",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_a4_en"],
+            "after": ["ess10_a6_en"]
+          },
+          "preceding": ["ess10_a1_en", "ess10_a2_en", "ess10_a3_en", "ess10_a4_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_a6_en",
         "target_id": "ess10_a6_nl",
+        "kind": "question",
+        "block": "ess10_social_trust",
+        "block_title": "Social trust",
         "topic": "Social trust",
         "adapted": true,
+        "guidance": "The intended contrast is between self-interest and altruistic helpfulness.",
         "source": {
           "stem": "",
           "question": "Would you say that most of the time people try to be helpful or that they are mostly looking out for themselves? Please use this card.",
-          "options": ["0 – People mostly look out for themselves", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – People mostly try to be helpful"]
+          "options": ["0 – People mostly look out for themselves", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – People mostly try to be helpful"],
+          "instructions": "CARD 4",
+          "page": ""
         },
         "target": {
           "stem": "",
           "question": "Denkt u dat mensen meestal behulpzaam proberen te zijn of denkt u dat zij meestal aan zichzelf denken? Gebruik alstublieft deze kaart.",
-          "options": ["0 – Mensen denken meestal aan zichzelf", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Mensen proberen meestal behulpzaam te zijn"]
+          "options": ["0 – Mensen denken meestal aan zichzelf", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Mensen proberen meestal behulpzaam te zijn"],
+          "instructions": "TOON KAART 4",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_a4_en", "ess10_a5_en"],
+            "after": []
+          },
+          "preceding": ["ess10_a1_en", "ess10_a2_en", "ess10_a3_en", "ess10_a4_en", "ess10_a5_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b1_en",
         "target_id": "ess10_b1_nl",
+        "kind": "question",
+        "block": "ess10_political_interest",
+        "block_title": "Political interest",
         "topic": "Political interest",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "",
           "question": "How interested would you say you are in politics – are you…",
-          "options": ["very interested,", "quite interested,", "hardly interested,", "or, not at all interested?"]
+          "options": ["very interested,", "quite interested,", "hardly interested,", "or, not at all interested?"],
+          "instructions": "READ OUT…",
+          "page": ""
         },
         "target": {
           "stem": "",
           "question": "Hoe geïnteresseerd bent u in de politiek? Bent u...",
-          "options": ["heel erg geïnteresseerd,", "tamelijk geïnteresseerd,", "nauwelijks geïnteresseerd,", "of, helemaal niet geïnteresseerd"]
+          "options": ["heel erg geïnteresseerd,", "tamelijk geïnteresseerd,", "nauwelijks geïnteresseerd,", "of, helemaal niet geïnteresseerd"],
+          "instructions": "LEES VOOR...",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": []
+          },
+          "preceding": ["ess10_a2_en", "ess10_a3_en", "ess10_a4_en", "ess10_a5_en", "ess10_a6_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b2_en",
         "target_id": "ess10_b2_nl",
+        "kind": "question",
+        "block": "ess10_political_efficacy",
+        "block_title": "Political efficacy",
         "topic": "Political efficacy",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "",
           "question": "How much would you say the political system in the Netherlands allows people like you to have a say in what the government does?",
-          "options": ["Not at all", "Very little", "Some", "A lot", "A great deal"]
+          "options": ["Not at all", "Very little", "Some", "A lot", "A great deal"],
+          "instructions": "CARD 5",
+          "page": ""
         },
         "target": {
           "stem": "",
           "question": "In hoeverre zou u zeggen dat het politieke systeem in Nederland mensen zoals u in staat stelt om inspraak te hebben in wat de overheid doet?",
-          "options": ["Helemaal niet", "Nauwelijks", "Een beetje", "Veel", "Heel veel"]
+          "options": ["Helemaal niet", "Nauwelijks", "Een beetje", "Veel", "Heel veel"],
+          "instructions": "TOON KAART 5",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": ["ess10_b3_en", "ess10_b4_en", "ess10_b5_en"]
+          },
+          "preceding": ["ess10_a3_en", "ess10_a4_en", "ess10_a5_en", "ess10_a6_en", "ess10_b1_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b3_en",
         "target_id": "ess10_b3_nl",
+        "kind": "question",
+        "block": "ess10_political_efficacy",
+        "block_title": "Political efficacy",
         "topic": "Political efficacy",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "",
           "question": "How able do you think you are to take an active role in a group involved with political issues?",
-          "options": ["Not at all able", "A little able", "Quite able", "Very able", "Completely able"]
+          "options": ["Not at all able", "A little able", "Quite able", "Very able", "Completely able"],
+          "instructions": "CARD 6",
+          "page": ""
         },
         "target": {
           "stem": "",
           "question": "In hoeverre denkt u dat u geschikt bent om een actieve rol te spelen in een groep die zich bezighoudt met politieke kwesties?",
-          "options": ["Helemaal niet geschikt", "Een beetje geschikt", "Redelijk geschikt", "Erg geschikt", "Volledig geschikt"]
+          "options": ["Helemaal niet geschikt", "Een beetje geschikt", "Redelijk geschikt", "Erg geschikt", "Volledig geschikt"],
+          "instructions": "TOON KAART 6",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_b2_en"],
+            "after": ["ess10_b4_en", "ess10_b5_en"]
+          },
+          "preceding": ["ess10_a4_en", "ess10_a5_en", "ess10_a6_en", "ess10_b1_en", "ess10_b2_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b4_en",
         "target_id": "ess10_b4_nl",
+        "kind": "question",
+        "block": "ess10_political_efficacy",
+        "block_title": "Political efficacy",
         "topic": "Political efficacy",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "",
           "question": "And how much would you say that the political system in the Netherlands allows people like you to have an influence on politics?",
-          "options": ["Not at all", "Very little", "Some", "A lot", "A great deal"]
+          "options": ["Not at all", "Very little", "Some", "A lot", "A great deal"],
+          "instructions": "CARD 7",
+          "page": ""
         },
         "target": {
           "stem": "",
           "question": "En in hoeverre zou u zeggen dat het politieke systeem in Nederland mensen zoals u in staat stelt om invloed te hebben op de politiek?",
-          "options": ["Helemaal niet", "Nauwelijks", "Een beetje", "Veel", "Heel veel"]
+          "options": ["Helemaal niet", "Nauwelijks", "Een beetje", "Veel", "Heel veel"],
+          "instructions": "TOON KAART 7",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_b2_en", "ess10_b3_en"],
+            "after": ["ess10_b5_en"]
+          },
+          "preceding": ["ess10_a5_en", "ess10_a6_en", "ess10_b1_en", "ess10_b2_en", "ess10_b3_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b5_en",
         "target_id": "ess10_b5_nl",
+        "kind": "question",
+        "block": "ess10_political_efficacy",
+        "block_title": "Political efficacy",
         "topic": "Political efficacy",
         "adapted": false,
+        "guidance": "‘Not at all confident’ in the sense of ‘having no confidence at all in your own ability’.",
         "source": {
           "stem": "",
           "question": "And how confident are you in your own ability to participate in politics?",
-          "options": ["Not at all confident", "A little confident", "Quite confident", "Very confident", "Completely confident"]
+          "options": ["Not at all confident", "A little confident", "Quite confident", "Very confident", "Completely confident"],
+          "instructions": "CARD 8",
+          "page": ""
         },
         "target": {
           "stem": "",
           "question": "En hoe overtuigd bent u van uw eigen geschiktheid om deel te nemen aan de politiek?",
-          "options": ["Helemaal niet overtuigd", "Een beetje overtuigd", "Redelijk overtuigd", "Erg overtuigd", "Volledig overtuigd"]
+          "options": ["Helemaal niet overtuigd", "Een beetje overtuigd", "Redelijk overtuigd", "Erg overtuigd", "Volledig overtuigd"],
+          "instructions": "TOON KAART 8",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_b2_en", "ess10_b3_en", "ess10_b4_en"],
+            "after": []
+          },
+          "preceding": ["ess10_a6_en", "ess10_b1_en", "ess10_b2_en", "ess10_b3_en", "ess10_b4_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b6_en",
         "target_id": "ess10_b6_nl",
+        "kind": "question",
+        "block": "ess10_trust_institutions",
+        "block_title": "Trust in institutions",
         "topic": "Trust in institutions",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly…",
           "question": "…the Dutch parliament?",
-          "options": ["0 – No trust at all", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Complete trust"]
+          "options": ["0 – No trust at all", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Complete trust"],
+          "instructions": "CARD 9\nREAD OUT…",
+          "page": ""
         },
         "target": {
           "stem": "Gebruik deze kaart. Kunt u op een schaal van 0 tot 10 aangeven hoeveel vertrouwen u persoonlijk heeft in elk van de instellingen die ik oplees? 0 betekent dat u helemaal geen vertrouwen heeft in een instelling en 10 dat u volledig vertrouwen heeft. Ten eerste...",
           "question": "...het Nederlands parlement?",
-          "options": ["0 – Helemaal geen vertrouwen", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Volledig vertrouwen"]
+          "options": ["0 – Helemaal geen vertrouwen", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Volledig vertrouwen"],
+          "instructions": "TOON KAART 9\nLEES VOOR...",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": ["ess10_b7_en", "ess10_b8_en", "ess10_b9_en", "ess10_b10_en", "ess10_b11_en", "ess10_b12_en", "ess10_b12a_en"]
+          },
+          "preceding": ["ess10_b1_en", "ess10_b2_en", "ess10_b3_en", "ess10_b4_en", "ess10_b5_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b7_en",
         "target_id": "ess10_b7_nl",
+        "kind": "question",
+        "block": "ess10_trust_institutions",
+        "block_title": "Trust in institutions",
         "topic": "Trust in institutions",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly…",
           "question": "…the legal system?",
-          "options": ["0 – No trust at all", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Complete trust"]
+          "options": ["0 – No trust at all", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Complete trust"],
+          "instructions": "STILL CARD 9 (IF NECESSARY: How much do you trust…) READ OUT…",
+          "page": ""
         },
         "target": {
           "stem": "Gebruik deze kaart. Kunt u op een schaal van 0 tot 10 aangeven hoeveel vertrouwen u persoonlijk heeft in elk van de instellingen die ik oplees? 0 betekent dat u helemaal geen vertrouwen heeft in een instelling en 10 dat u volledig vertrouwen heeft. Ten eerste...",
           "question": "...het rechtsstelsel?",
-          "options": ["0 – Helemaal geen vertrouwen", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Volledig vertrouwen"]
+          "options": ["0 – Helemaal geen vertrouwen", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Volledig vertrouwen"],
+          "instructions": "TOON NOG STEEDS KAART 9 (INDIEN NODIG: Hoeveel vertrouwen heeft u in...)\nLEES VOOR",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_b6_en"],
+            "after": ["ess10_b8_en", "ess10_b9_en", "ess10_b10_en", "ess10_b11_en", "ess10_b12_en", "ess10_b12a_en"]
+          },
+          "preceding": ["ess10_b2_en", "ess10_b3_en", "ess10_b4_en", "ess10_b5_en", "ess10_b6_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b8_en",
         "target_id": "ess10_b8_nl",
+        "kind": "question",
+        "block": "ess10_trust_institutions",
+        "block_title": "Trust in institutions",
         "topic": "Trust in institutions",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly…",
           "question": "…the police?",
-          "options": ["0 – No trust at all", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Complete trust"]
+          "options": ["0 – No trust at all", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Complete trust"],
+          "instructions": "STILL CARD 9 (IF NECESSARY: How much do you trust…) READ OUT…",
+          "page": ""
         },
         "target": {
           "stem": "Gebruik deze kaart. Kunt u op een schaal van 0 tot 10 aangeven hoeveel vertrouwen u persoonlijk heeft in elk van de instellingen die ik oplees? 0 betekent dat u helemaal geen vertrouwen heeft in een instelling en 10 dat u volledig vertrouwen heeft. Ten eerste...",
           "question": "...de politie?",
-          "options": ["0 – Helemaal geen vertrouwen", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Volledig vertrouwen"]
+          "options": ["0 – Helemaal geen vertrouwen", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Volledig vertrouwen"],
+          "instructions": "TOON NOG STEEDS KAART 9 (INDIEN NODIG: Hoeveel vertrouwen heeft u in...)\nLEES VOOR",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_b6_en", "ess10_b7_en"],
+            "after": ["ess10_b9_en", "ess10_b10_en", "ess10_b11_en", "ess10_b12_en", "ess10_b12a_en"]
+          },
+          "preceding": ["ess10_b3_en", "ess10_b4_en", "ess10_b5_en", "ess10_b6_en", "ess10_b7_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b9_en",
         "target_id": "ess10_b9_nl",
+        "kind": "question",
+        "block": "ess10_trust_institutions",
+        "block_title": "Trust in institutions",
         "topic": "Trust in institutions",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly…",
           "question": "…politicians?",
-          "options": ["0 – No trust at all", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Complete trust"]
+          "options": ["0 – No trust at all", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Complete trust"],
+          "instructions": "STILL CARD 9 (IF NECESSARY: How much do you trust…) READ OUT…",
+          "page": ""
         },
         "target": {
           "stem": "Gebruik deze kaart. Kunt u op een schaal van 0 tot 10 aangeven hoeveel vertrouwen u persoonlijk heeft in elk van de instellingen die ik oplees? 0 betekent dat u helemaal geen vertrouwen heeft in een instelling en 10 dat u volledig vertrouwen heeft. Ten eerste...",
           "question": "...politici?",
-          "options": ["0 – Helemaal geen vertrouwen", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Volledig vertrouwen"]
+          "options": ["0 – Helemaal geen vertrouwen", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Volledig vertrouwen"],
+          "instructions": "TOON NOG STEEDS KAART 9 (INDIEN NODIG: Hoeveel vertrouwen heeft u in...)\nLEES VOOR",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_b6_en", "ess10_b7_en", "ess10_b8_en"],
+            "after": ["ess10_b10_en", "ess10_b11_en", "ess10_b12_en", "ess10_b12a_en"]
+          },
+          "preceding": ["ess10_b4_en", "ess10_b5_en", "ess10_b6_en", "ess10_b7_en", "ess10_b8_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b10_en",
         "target_id": "ess10_b10_nl",
+        "kind": "question",
+        "block": "ess10_trust_institutions",
+        "block_title": "Trust in institutions",
         "topic": "Trust in institutions",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly…",
           "question": "…political parties?",
-          "options": ["0 – No trust at all", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Complete trust"]
+          "options": ["0 – No trust at all", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Complete trust"],
+          "instructions": "STILL CARD 9 (IF NECESSARY: How much do you trust…) READ OUT…",
+          "page": ""
         },
         "target": {
           "stem": "Gebruik deze kaart. Kunt u op een schaal van 0 tot 10 aangeven hoeveel vertrouwen u persoonlijk heeft in elk van de instellingen die ik oplees? 0 betekent dat u helemaal geen vertrouwen heeft in een instelling en 10 dat u volledig vertrouwen heeft. Ten eerste...",
           "question": "...politieke partijen?",
-          "options": ["0 – Helemaal geen vertrouwen", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Volledig vertrouwen"]
+          "options": ["0 – Helemaal geen vertrouwen", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Volledig vertrouwen"],
+          "instructions": "TOON NOG STEEDS KAART 9 (INDIEN NODIG: Hoeveel vertrouwen heeft u in...)\nLEES VOOR",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_b6_en", "ess10_b7_en", "ess10_b8_en", "ess10_b9_en"],
+            "after": ["ess10_b11_en", "ess10_b12_en", "ess10_b12a_en"]
+          },
+          "preceding": ["ess10_b5_en", "ess10_b6_en", "ess10_b7_en", "ess10_b8_en", "ess10_b9_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b11_en",
         "target_id": "ess10_b11_nl",
+        "kind": "question",
+        "block": "ess10_trust_institutions",
+        "block_title": "Trust in institutions",
         "topic": "Trust in institutions",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly…",
           "question": "…the European Parliament?",
-          "options": ["0 – No trust at all", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Complete trust"]
+          "options": ["0 – No trust at all", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Complete trust"],
+          "instructions": "STILL CARD 9 (IF NECESSARY: How much do you trust…) READ OUT…",
+          "page": ""
         },
         "target": {
           "stem": "Gebruik deze kaart. Kunt u op een schaal van 0 tot 10 aangeven hoeveel vertrouwen u persoonlijk heeft in elk van de instellingen die ik oplees? 0 betekent dat u helemaal geen vertrouwen heeft in een instelling en 10 dat u volledig vertrouwen heeft. Ten eerste...",
           "question": "...het Europees Parlement?",
-          "options": ["0 – Helemaal geen vertrouwen", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Volledig vertrouwen"]
+          "options": ["0 – Helemaal geen vertrouwen", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Volledig vertrouwen"],
+          "instructions": "TOON NOG STEEDS KAART 9 (INDIEN NODIG: Hoeveel vertrouwen heeft u in...)\nLEES VOOR",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_b6_en", "ess10_b7_en", "ess10_b8_en", "ess10_b9_en", "ess10_b10_en"],
+            "after": ["ess10_b12_en", "ess10_b12a_en"]
+          },
+          "preceding": ["ess10_b6_en", "ess10_b7_en", "ess10_b8_en", "ess10_b9_en", "ess10_b10_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b12_en",
         "target_id": "ess10_b12_nl",
+        "kind": "question",
+        "block": "ess10_trust_institutions",
+        "block_title": "Trust in institutions",
         "topic": "Trust in institutions",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly…",
           "question": "…the United Nations?",
-          "options": ["0 – No trust at all", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Complete trust"]
+          "options": ["0 – No trust at all", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Complete trust"],
+          "instructions": "STILL CARD 9 (IF NECESSARY: How much do you trust…) READ OUT…",
+          "page": ""
         },
         "target": {
           "stem": "Gebruik deze kaart. Kunt u op een schaal van 0 tot 10 aangeven hoeveel vertrouwen u persoonlijk heeft in elk van de instellingen die ik oplees? 0 betekent dat u helemaal geen vertrouwen heeft in een instelling en 10 dat u volledig vertrouwen heeft. Ten eerste...",
           "question": "...de Verenigde Naties?",
-          "options": ["0 – Helemaal geen vertrouwen", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Volledig vertrouwen"]
+          "options": ["0 – Helemaal geen vertrouwen", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Volledig vertrouwen"],
+          "instructions": "TOON NOG STEEDS KAART 9 (INDIEN NODIG: Hoeveel vertrouwen heeft u in...)\nLEES VOOR",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_b6_en", "ess10_b7_en", "ess10_b8_en", "ess10_b9_en", "ess10_b10_en", "ess10_b11_en"],
+            "after": ["ess10_b12a_en"]
+          },
+          "preceding": ["ess10_b7_en", "ess10_b8_en", "ess10_b9_en", "ess10_b10_en", "ess10_b11_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b12a_en",
         "target_id": "ess10_b12a_nl",
+        "kind": "question",
+        "block": "ess10_trust_institutions",
+        "block_title": "Trust in institutions",
         "topic": "Trust in institutions",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly…",
           "question": "…scientists",
-          "options": ["0 – No trust at all", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Complete trust"]
+          "options": ["0 – No trust at all", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Complete trust"],
+          "instructions": "STILL CARD 9 (IF NECESSARY: How much do you trust…) READ OUT…",
+          "page": ""
         },
         "target": {
           "stem": "Gebruik deze kaart. Kunt u op een schaal van 0 tot 10 aangeven hoeveel vertrouwen u persoonlijk heeft in elk van de instellingen die ik oplees? 0 betekent dat u helemaal geen vertrouwen heeft in een instelling en 10 dat u volledig vertrouwen heeft. Ten eerste...",
           "question": "...wetenschappers?",
-          "options": ["0 – Helemaal geen vertrouwen", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Volledig vertrouwen"]
+          "options": ["0 – Helemaal geen vertrouwen", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Volledig vertrouwen"],
+          "instructions": "TOON NOG STEEDS KAART 9 (INDIEN NODIG: Hoeveel vertrouwen heeft u in...)\nLEES VOOR",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_b6_en", "ess10_b7_en", "ess10_b8_en", "ess10_b9_en", "ess10_b10_en", "ess10_b11_en", "ess10_b12_en"],
+            "after": []
+          },
+          "preceding": ["ess10_b8_en", "ess10_b9_en", "ess10_b10_en", "ess10_b11_en", "ess10_b12_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b13_en",
         "target_id": "ess10_b13_nl",
+        "kind": "question",
+        "block": "ess10_political_participation",
+        "block_title": "Political participation",
         "topic": "Political participation",
         "adapted": false,
+        "guidance": "This refers to the last election of a country’s primary legislative assembly.",
         "source": {
           "stem": "",
           "question": "Some people don’t vote nowadays for one reason or another. Did you vote in the last Dutch national election in March 2021?",
-          "options": ["Yes", "No", "Not eligible to vote"]
+          "options": ["Yes", "No", "Not eligible to vote"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "",
           "question": "Sommige mensen stemmen tegenwoordig om de één of andere reden niet. Heeft u tijdens de laatste Tweede Kamer verkiezingen in maart 2021 gestemd?",
-          "options": ["Ja", "Nee", "Niet stemgerechtigd"]
+          "options": ["Ja", "Nee", "Niet stemgerechtigd"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": ["ess10_b15_en", "ess10_b16_en", "ess10_b17_en", "ess10_b18_en", "ess10_b19_en", "ess10_b20_en", "ess10_b21_en", "ess10_b22_en"]
+          },
+          "preceding": ["ess10_b9_en", "ess10_b10_en", "ess10_b11_en", "ess10_b12_en", "ess10_b12a_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b15_en",
         "target_id": "ess10_b15_nl",
+        "kind": "question",
+        "block": "ess10_political_participation",
+        "block_title": "Political participation",
         "topic": "Political participation",
         "adapted": false,
+        "guidance": "‘Help prevent things from going wrong’ in the sense of help prevent serious problems arising.",
         "source": {
           "stem": "There are different ways of trying to improve things in the Netherlands or help prevent things from going wrong. During the last 12 months, have you done any of the following? Have you…",
           "question": "…contacted a politician, government or local government official?",
-          "options": ["Yes", "No"]
+          "options": ["Yes", "No"],
+          "instructions": "READ OUT…",
+          "page": ""
         },
         "target": {
           "stem": "Er zijn verschillende manieren om te proberen in Nederland dingen te verbeteren of om te helpen voorkomen dat dingen verkeerd gaan. Heeft u in de afgelopen 12 maanden één van de volgende dingen gedaan?",
           "question": "Heeft u contact opgenomen met een politicus, een landelijke of gemeentelijke ambtenaar?",
-          "options": ["Ja", "Nee"]
+          "options": ["Ja", "Nee"],
+          "instructions": "LEES VOOR...",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_b13_en"],
+            "after": ["ess10_b16_en", "ess10_b17_en", "ess10_b18_en", "ess10_b19_en", "ess10_b20_en", "ess10_b21_en", "ess10_b22_en"]
+          },
+          "preceding": ["ess10_b10_en", "ess10_b11_en", "ess10_b12_en", "ess10_b12a_en", "ess10_b13_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b16_en",
         "target_id": "ess10_b16_nl",
+        "kind": "question",
+        "block": "ess10_political_participation",
+        "block_title": "Political participation",
         "topic": "Political participation",
         "adapted": false,
+        "guidance": "‘Help prevent things from going wrong’ in the sense of help prevent serious problems arising.\n‘Pressure group’: a group of people who work together to try to influence what other people or the government think about a particular subject, in order to achieve the things they want. The same translation as for ‘action group’ in ESS1-ESS9 should be used, if this reflects the definition of pressure group given here.",
         "source": {
           "stem": "There are different ways of trying to improve things in the Netherlands or help prevent things from going wrong. During the last 12 months, have you done any of the following? Have you…",
           "question": "…donated to or participated in a political party or pressure group?",
-          "options": ["Yes", "No"]
+          "options": ["Yes", "No"],
+          "instructions": "(IF NECESSARY: During the last 12 months, have you…) READ OUT…",
+          "page": ""
         },
         "target": {
           "stem": "Er zijn verschillende manieren om te proberen in Nederland dingen te verbeteren of om te helpen voorkomen dat dingen verkeerd gaan. Heeft u in de afgelopen 12 maanden één van de volgende dingen gedaan?",
           "question": "Heeft u geld gedoneerd aan of bent u actief geweest in een politieke partij of actiegroep?",
-          "options": ["Ja", "Nee"]
+          "options": ["Ja", "Nee"],
+          "instructions": "(INDIEN NODIG: In de afgelopen 12 maanden, ...) LEES VOOR",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_b13_en", "ess10_b15_en"],
+            "after": ["ess10_b17_en", "ess10_b18_en", "ess10_b19_en", "ess10_b20_en", "ess10_b21_en", "ess10_b22_en"]
+          },
+          "preceding": ["ess10_b11_en", "ess10_b12_en", "ess10_b12a_en", "ess10_b13_en", "ess10_b15_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b17_en",
         "target_id": "ess10_b17_nl",
+        "kind": "question",
+        "block": "ess10_political_participation",
+        "block_title": "Political participation",
         "topic": "Political participation",
         "adapted": false,
+        "guidance": "‘Help prevent things from going wrong’ in the sense of help prevent serious problems arising.",
         "source": {
           "stem": "There are different ways of trying to improve things in the Netherlands or help prevent things from going wrong. During the last 12 months, have you done any of the following? Have you…",
           "question": "…worn or displayed a campaign badge/sticker?",
-          "options": ["Yes", "No"]
+          "options": ["Yes", "No"],
+          "instructions": "(IF NECESSARY: During the last 12 months, have you…) READ OUT…",
+          "page": ""
         },
         "target": {
           "stem": "Er zijn verschillende manieren om te proberen in Nederland dingen te verbeteren of om te helpen voorkomen dat dingen verkeerd gaan. Heeft u in de afgelopen 12 maanden één van de volgende dingen gedaan?",
           "question": "Heeft u een sticker of badge gedragen voor een campagne?",
-          "options": ["Ja", "Nee"]
+          "options": ["Ja", "Nee"],
+          "instructions": "(INDIEN NODIG: In de afgelopen 12 maanden, ...) LEES VOOR",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_b13_en", "ess10_b15_en", "ess10_b16_en"],
+            "after": ["ess10_b18_en", "ess10_b19_en", "ess10_b20_en", "ess10_b21_en", "ess10_b22_en"]
+          },
+          "preceding": ["ess10_b12_en", "ess10_b12a_en", "ess10_b13_en", "ess10_b15_en", "ess10_b16_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b18_en",
         "target_id": "ess10_b18_nl",
+        "kind": "question",
+        "block": "ess10_political_participation",
+        "block_title": "Political participation",
         "topic": "Political participation",
         "adapted": false,
+        "guidance": "‘Help prevent things from going wrong’ in the sense of help prevent serious problems arising.",
         "source": {
           "stem": "There are different ways of trying to improve things in the Netherlands or help prevent things from going wrong. During the last 12 months, have you done any of the following? Have you…",
           "question": "…signed a petition?",
-          "options": ["Yes", "No"]
+          "options": ["Yes", "No"],
+          "instructions": "(IF NECESSARY: During the last 12 months, have you…) READ OUT…",
+          "page": ""
         },
         "target": {
           "stem": "Er zijn verschillende manieren om te proberen in Nederland dingen te verbeteren of om te helpen voorkomen dat dingen verkeerd gaan. Heeft u in de afgelopen 12 maanden één van de volgende dingen gedaan?",
           "question": "Heeft u deelgenomen aan een handtekeningenactie?",
-          "options": ["Ja", "Nee"]
+          "options": ["Ja", "Nee"],
+          "instructions": "(INDIEN NODIG: In de afgelopen 12 maanden, ...) LEES VOOR",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_b13_en", "ess10_b15_en", "ess10_b16_en", "ess10_b17_en"],
+            "after": ["ess10_b19_en", "ess10_b20_en", "ess10_b21_en", "ess10_b22_en"]
+          },
+          "preceding": ["ess10_b12a_en", "ess10_b13_en", "ess10_b15_en", "ess10_b16_en", "ess10_b17_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b19_en",
         "target_id": "ess10_b19_nl",
+        "kind": "question",
+        "block": "ess10_political_participation",
+        "block_title": "Political participation",
         "topic": "Political participation",
         "adapted": false,
+        "guidance": "‘Help prevent things from going wrong’ in the sense of help prevent serious problems arising.\nNEW QUESTION STEM added in ESS10. Variation of the question stem before item B15. Please refer to this question stem for translation.\nNEW CORE QUESTION added in ESS10. Variation of item B20 in ESS9. Please refer to this item for translation.",
         "source": {
           "stem": "And still thinking about different ways of trying to improve things in the Netherlands or help prevent things from going wrong, during the last 12 months, have you done any of the following? Have you…",
           "question": "…taken part in a public demonstration?",
-          "options": ["Yes", "No"]
+          "options": ["Yes", "No"],
+          "instructions": "READ OUT…",
+          "page": ""
         },
         "target": {
           "stem": "En nog steeds denkend aan de verschillende manieren om te proberen dingen in Nederland te verbeteren of om te helpen voorkomen dat dingen verkeerd gaan. Heeft u in de afgelopen 12 maanden één van volgende dingen gedaan?",
           "question": "Heeft u deelgenomen aan een openbare demonstratie?",
-          "options": ["Ja", "Nee"]
+          "options": ["Ja", "Nee"],
+          "instructions": "LEES VOOR...",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_b13_en", "ess10_b15_en", "ess10_b16_en", "ess10_b17_en", "ess10_b18_en"],
+            "after": ["ess10_b20_en", "ess10_b21_en", "ess10_b22_en"]
+          },
+          "preceding": ["ess10_b13_en", "ess10_b15_en", "ess10_b16_en", "ess10_b17_en", "ess10_b18_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b20_en",
         "target_id": "ess10_b20_nl",
+        "kind": "question",
+        "block": "ess10_political_participation",
+        "block_title": "Political participation",
         "topic": "Political participation",
         "adapted": false,
+        "guidance": "‘Help prevent things from going wrong’ in the sense of help prevent serious problems arising.\nNEW QUESTION STEM added in ESS10. Variation of the question stem before item B15. Please refer to this question stem for translation.",
         "source": {
           "stem": "And still thinking about different ways of trying to improve things in the Netherlands or help prevent things from going wrong, during the last 12 months, have you done any of the following? Have you…",
           "question": "…boycotted certain products?",
-          "options": ["Yes", "No"]
+          "options": ["Yes", "No"],
+          "instructions": "(IF NECESSARY: During the last 12 months, have you…) READ OUT…",
+          "page": ""
         },
         "target": {
           "stem": "En nog steeds denkend aan de verschillende manieren om te proberen dingen in Nederland te verbeteren of om te helpen voorkomen dat dingen verkeerd gaan. Heeft u in de afgelopen 12 maanden één van volgende dingen gedaan?",
           "question": "Heeft u bepaalde producten geboycot?",
-          "options": ["Ja", "Nee"]
+          "options": ["Ja", "Nee"],
+          "instructions": "(INDIEN NODIG: In de afgelopen 12 maanden, ...) LEES VOOR",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_b13_en", "ess10_b15_en", "ess10_b16_en", "ess10_b17_en", "ess10_b18_en", "ess10_b19_en"],
+            "after": ["ess10_b21_en", "ess10_b22_en"]
+          },
+          "preceding": ["ess10_b15_en", "ess10_b16_en", "ess10_b17_en", "ess10_b18_en", "ess10_b19_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b21_en",
         "target_id": "ess10_b21_nl",
+        "kind": "question",
+        "block": "ess10_political_participation",
+        "block_title": "Political participation",
         "topic": "Political participation",
         "adapted": false,
+        "guidance": "‘Help prevent things from going wrong’ in the sense of help prevent serious problems arising.\nNEW QUESTION STEM added in ESS10. Variation of the question stem before item B15. Please refer to this question stem for translation.\nThe examples given in the source question should be used where possible. However, if in the Netherlands there are other social media platforms which would be more appropriate to include instead of or as well as Facebook and Twitter, please discuss with the Translation team ess_translate@gesis.org.",
         "source": {
           "stem": "And still thinking about different ways of trying to improve things in the Netherlands or help prevent things from going wrong, during the last 12 months, have you done any of the following? Have you…",
           "question": "…posted or shared anything about politics online, for example on blogs, via email or on social media such as Facebook or Twitter?",
-          "options": ["Yes", "No"]
+          "options": ["Yes", "No"],
+          "instructions": "(IF NECESSARY: During the last 12 months, have you…) READ OUT…",
+          "page": ""
         },
         "target": {
           "stem": "En nog steeds denkend aan de verschillende manieren om te proberen dingen in Nederland te verbeteren of om te helpen voorkomen dat dingen verkeerd gaan. Heeft u in de afgelopen 12 maanden één van volgende dingen gedaan?",
           "question": "Heeft u online iets geplaatst of gedeeld over politiek, bijvoorbeeld op blogs, via e-mail of op sociale media zoals Facebook of Twitter?",
-          "options": ["Ja", "Nee"]
+          "options": ["Ja", "Nee"],
+          "instructions": "(INDIEN NODIG: In de afgelopen 12 maanden, ...) LEES VOOR",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_b13_en", "ess10_b15_en", "ess10_b16_en", "ess10_b17_en", "ess10_b18_en", "ess10_b19_en", "ess10_b20_en"],
+            "after": ["ess10_b22_en"]
+          },
+          "preceding": ["ess10_b16_en", "ess10_b17_en", "ess10_b18_en", "ess10_b19_en", "ess10_b20_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b22_en",
         "target_id": "ess10_b22_nl",
+        "kind": "question",
+        "block": "ess10_political_participation",
+        "block_title": "Political participation",
         "topic": "Political participation",
         "adapted": false,
+        "guidance": "‘Help prevent things from going wrong’ in the sense of help prevent serious problems arising.\nNEW QUESTION STEM added in ESS10. Variation of the question stem before item B15. Please refer to this question stem for translation.",
         "source": {
           "stem": "And still thinking about different ways of trying to improve things in the Netherlands or help prevent things from going wrong, during the last 12 months, have you done any of the following? Have you…",
           "question": "…volunteered for a not-for-profit or charitable organisation?",
-          "options": ["Yes", "No"]
+          "options": ["Yes", "No"],
+          "instructions": "(IF NECESSARY: During the last 12 months, have you…) READ OUT…",
+          "page": ""
         },
         "target": {
           "stem": "En nog steeds denkend aan de verschillende manieren om te proberen dingen in Nederland te verbeteren of om te helpen voorkomen dat dingen verkeerd gaan. Heeft u in de afgelopen 12 maanden één van volgende dingen gedaan?",
           "question": "Heeft u vrijwilligerswerk gedaan voor een non-profit- of goededoelenorganisatie?",
-          "options": ["Ja", "Nee"]
+          "options": ["Ja", "Nee"],
+          "instructions": "(INDIEN NODIG: In de afgelopen 12 maanden, ...) LEES VOOR",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_b13_en", "ess10_b15_en", "ess10_b16_en", "ess10_b17_en", "ess10_b18_en", "ess10_b19_en", "ess10_b20_en", "ess10_b21_en"],
+            "after": []
+          },
+          "preceding": ["ess10_b17_en", "ess10_b18_en", "ess10_b19_en", "ess10_b20_en", "ess10_b21_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b23_en",
         "target_id": "ess10_b23_nl",
+        "kind": "question",
+        "block": "ess10_party_identification",
+        "block_title": "Party identification",
         "topic": "Party identification",
         "adapted": false,
+        "guidance": "‘Feel closer to’: in the sense of the party one most identifies or sympathises with or is most attached to, regardless of how one votes.",
         "source": {
           "stem": "",
           "question": "Is there a particular political party you feel closer to than all the other parties?",
-          "options": ["Yes", "No"]
+          "options": ["Yes", "No"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "",
           "question": "Is er een bepaalde politieke partij waarmee u zich meer verbonden voelt dan met al de andere?",
-          "options": ["Ja", "Nee"]
+          "options": ["Ja", "Nee"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": ["ess10_b25_en"]
+          },
+          "preceding": ["ess10_b18_en", "ess10_b19_en", "ess10_b20_en", "ess10_b21_en", "ess10_b22_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b25_en",
         "target_id": "ess10_b25_nl",
+        "kind": "question",
+        "block": "ess10_party_identification",
+        "block_title": "Party identification",
         "topic": "Party identification",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "",
           "question": "How close do you feel to this party? Do you feel that you are…",
-          "options": ["very close,", "quite close,", "not close,", "or, not at all close?"]
+          "options": ["very close,", "quite close,", "not close,", "or, not at all close?"],
+          "instructions": "READ OUT…",
+          "page": ""
         },
         "target": {
           "stem": "",
           "question": "Hoezeer voelt u zich verbonden met deze partij? Voelt u zich...",
-          "options": ["nauw verbonden,", "tamelijk verbonden,", "niet verbonden,", "of, helemaal niet verbonden?"]
+          "options": ["nauw verbonden,", "tamelijk verbonden,", "niet verbonden,", "of, helemaal niet verbonden?"],
+          "instructions": "LEES VOOR...",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_b23_en"],
+            "after": []
+          },
+          "preceding": ["ess10_b19_en", "ess10_b20_en", "ess10_b21_en", "ess10_b22_en", "ess10_b23_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b25a_en",
         "target_id": "ess10_b25a_nl",
+        "kind": "question",
+        "block": "ess10_importance_democracy",
+        "block_title": "Importance of democracy",
         "topic": "Democracy",
         "adapted": false,
+        "guidance": "REPEAT QUESTION from the ESS6 module on Democracy. Please refer to item B18d in ESS6 for translation.\n‘Extremely’ in the sense of ‘an end point on the scale where nothing can go beyond it. This might also be represented by ‘completely’, ‘fully’, ‘absolutely’, ‘totally’, etc.",
         "source": {
           "stem": "",
           "question": "How important is it for you to live in a country that is governed democratically? Choose your answer from this card where 0 is not at all important and 10 is extremely important.",
-          "options": ["0 – Not at all important", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Extremely important"]
+          "options": ["0 – Not at all important", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Extremely important"],
+          "instructions": "CARD 10",
+          "page": ""
         },
         "target": {
           "stem": "",
           "question": "Hoe belangrijk is het voor u om te wonen in een land dat democratisch bestuurd wordt? Kies een antwoord op deze kaart waarbij 0 helemaal niet belangrijk betekent en 10 uiterst belangrijk.",
-          "options": ["0 – Helemaal niet belangrijk", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Uiterst belangrijk"]
+          "options": ["0 – Helemaal niet belangrijk", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Uiterst belangrijk"],
+          "instructions": "TOON KAART 10",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": []
+          },
+          "preceding": ["ess10_b20_en", "ess10_b21_en", "ess10_b22_en", "ess10_b23_en", "ess10_b25_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b26_en",
         "target_id": "ess10_b26_nl",
+        "kind": "question",
+        "block": "ess10_left_right",
+        "block_title": "Left–right placement",
         "topic": "Political orientation",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "",
           "question": "In politics people sometimes talk of “left” and “right”. Using this card, where would you place yourself on this scale, where 0 means the left and 10 means the right?",
-          "options": ["0 – Left", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Right"]
+          "options": ["0 – Left", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Right"],
+          "instructions": "CARD 11",
+          "page": ""
         },
         "target": {
           "stem": "",
           "question": "In de politiek wordt soms gesproken over ”links” en “rechts”. Als u deze kaart gebruikt, waar zou u zich op deze schaal plaatsen, waarbij 0 links betekent en 10 rechts?",
-          "options": ["0 – Links", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Rechts"]
+          "options": ["0 – Links", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Rechts"],
+          "instructions": "TOON KAART 11",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": []
+          },
+          "preceding": ["ess10_b21_en", "ess10_b22_en", "ess10_b23_en", "ess10_b25_en", "ess10_b25a_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b27_en",
         "target_id": "ess10_b27_nl",
+        "kind": "question",
+        "block": "ess10_life_satisfaction",
+        "block_title": "Life satisfaction",
         "topic": "Life satisfaction",
         "adapted": false,
+        "guidance": "Please note that for CORE items using ‘extremely’ or ‘completely’, the same translation should be used as in previous rounds. This applies throughout sections B, C, F and I. If translators are unsure, contact ess_translate@gesis.org.",
         "source": {
           "stem": "",
           "question": "All things considered, how satisfied are you with your life as a whole nowadays? Please answer using this card, where 0 means extremely dissatisfied and 10 means extremely satisfied.",
-          "options": ["0 – Extremely dissatisfied", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Extremely satisfied"]
+          "options": ["0 – Extremely dissatisfied", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Extremely satisfied"],
+          "instructions": "CARD 12",
+          "page": ""
         },
         "target": {
           "stem": "",
           "question": "Alles bij elkaar genomen, hoe tevreden bent u vandaag de dag met uw leven in het algemeen? Gebruik deze kaart om te antwoorden, waarbij 0 zeer ontevreden betekent en 10 zeer tevreden.",
-          "options": ["0 – Zeer ontevreden", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Zeer tevreden"]
+          "options": ["0 – Zeer ontevreden", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Zeer tevreden"],
+          "instructions": "TOON KAART 12",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": []
+          },
+          "preceding": ["ess10_b22_en", "ess10_b23_en", "ess10_b25_en", "ess10_b25a_en", "ess10_b26_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b28_en",
         "target_id": "ess10_b28_nl",
+        "kind": "question",
+        "block": "ess10_political_satisfaction",
+        "block_title": "Satisfaction with the economy, government and democracy",
         "topic": "Political satisfaction",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "",
           "question": "On the whole how satisfied are you with the present state of the economy in the Netherlands? Still use this card.",
-          "options": ["0 – Extremely dissatisfied", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Extremely satisfied"]
+          "options": ["0 – Extremely dissatisfied", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Extremely satisfied"],
+          "instructions": "STILL CARD 12",
+          "page": ""
         },
         "target": {
           "stem": "",
           "question": "Hoe tevreden bent u in het algemeen met de huidige toestand van de economie in Nederland? Gebruik nog steeds deze kaart.",
-          "options": ["0 – Zeer ontevreden", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Zeer tevreden"]
+          "options": ["0 – Zeer ontevreden", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Zeer tevreden"],
+          "instructions": "TOON NOG STEEDS KAART 12",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": ["ess10_b29_en", "ess10_b30_en"]
+          },
+          "preceding": ["ess10_b23_en", "ess10_b25_en", "ess10_b25a_en", "ess10_b26_en", "ess10_b27_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b29_en",
         "target_id": "ess10_b29_nl",
+        "kind": "question",
+        "block": "ess10_political_satisfaction",
+        "block_title": "Satisfaction with the economy, government and democracy",
         "topic": "Political satisfaction",
         "adapted": false,
+        "guidance": "The people now governing, the present regime.",
         "source": {
           "stem": "",
           "question": "Now thinking about the Dutch government, how satisfied are you with the way it is doing its job? Still use this card.",
-          "options": ["0 – Extremely dissatisfied", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Extremely satisfied"]
+          "options": ["0 – Extremely dissatisfied", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Extremely satisfied"],
+          "instructions": "STILL CARD 12",
+          "page": ""
         },
         "target": {
           "stem": "",
           "question": "Als u nu denkt aan de Nederlandse regering, hoe tevreden bent u over de manier waarop zij haar werk doet? Gebruik nog steeds deze kaart.",
-          "options": ["0 – Zeer ontevreden", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Zeer tevreden"]
+          "options": ["0 – Zeer ontevreden", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Zeer tevreden"],
+          "instructions": "TOON NOG STEEDS KAART 12",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_b28_en"],
+            "after": ["ess10_b30_en"]
+          },
+          "preceding": ["ess10_b25_en", "ess10_b25a_en", "ess10_b26_en", "ess10_b27_en", "ess10_b28_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b30_en",
         "target_id": "ess10_b30_nl",
+        "kind": "question",
+        "block": "ess10_political_satisfaction",
+        "block_title": "Satisfaction with the economy, government and democracy",
         "topic": "Political satisfaction",
         "adapted": false,
+        "guidance": "The democratic system ‘in practice’ is meant, as opposed to how democracy ‘ought’ to work.",
         "source": {
           "stem": "",
           "question": "And on the whole, how satisfied are you with the way democracy works in the Netherlands? Still use this card.",
-          "options": ["0 – Extremely dissatisfied", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Extremely satisfied"]
+          "options": ["0 – Extremely dissatisfied", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Extremely satisfied"],
+          "instructions": "STILL CARD 12",
+          "page": ""
         },
         "target": {
           "stem": "",
           "question": "Hoe tevreden bent u in het algemeen met de manier waarop de democratie werkt in Nederland? Gebruik nog steeds deze kaart.",
-          "options": ["0 – Zeer ontevreden", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Zeer tevreden"]
+          "options": ["0 – Zeer ontevreden", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Zeer tevreden"],
+          "instructions": "TOON NOG STEEDS KAART 12",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_b28_en", "ess10_b29_en"],
+            "after": []
+          },
+          "preceding": ["ess10_b25a_en", "ess10_b26_en", "ess10_b27_en", "ess10_b28_en", "ess10_b29_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b31_en",
         "target_id": "ess10_b31_nl",
+        "kind": "question",
+        "block": "ess10_public_services",
+        "block_title": "Education and health services",
         "topic": "Public services",
         "adapted": false,
+        "guidance": "The ‘state of education’ (see ‘state of health services’ in B32, too) covers issues of quality, access and effectiveness/efficiency.",
         "source": {
           "stem": "",
           "question": "Now, using this card, please say what you think overall about the state of education in the Netherlands nowadays?",
-          "options": ["0 – Extremely bad", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Extremely good"]
+          "options": ["0 – Extremely bad", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Extremely good"],
+          "instructions": "CARD 13",
+          "page": ""
         },
         "target": {
           "stem": "",
           "question": "Wilt u nu via deze kaart zeggen wat u in het algemeen vindt van de huidige staat van het onderwijs in Nederland?",
-          "options": ["0 – Zeer slecht", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Zeer goed"]
+          "options": ["0 – Zeer slecht", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Zeer goed"],
+          "instructions": "TOON KAART 13",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": ["ess10_b32_en"]
+          },
+          "preceding": ["ess10_b26_en", "ess10_b27_en", "ess10_b28_en", "ess10_b29_en", "ess10_b30_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b32_en",
         "target_id": "ess10_b32_nl",
+        "kind": "question",
+        "block": "ess10_public_services",
+        "block_title": "Education and health services",
         "topic": "Public services",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "",
           "question": "Still using this card, please say what you think overall about the state of health services in the Netherlands nowadays?",
-          "options": ["0 – Extremely bad", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Extremely good"]
+          "options": ["0 – Extremely bad", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Extremely good"],
+          "instructions": "STILL CARD 13",
+          "page": ""
         },
         "target": {
           "stem": "",
           "question": "Nog steeds gebruikmakend van deze kaart, kunt u zeggen wat u in het algemeen vindt van de huidige staat van de gezondheidszorg in Nederland?",
-          "options": ["0 – Zeer slecht", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Zeer goed"]
+          "options": ["0 – Zeer slecht", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Zeer goed"],
+          "instructions": "TOON NOG STEEDS KAART 13",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_b31_en"],
+            "after": []
+          },
+          "preceding": ["ess10_b27_en", "ess10_b28_en", "ess10_b29_en", "ess10_b30_en", "ess10_b31_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b33_en",
         "target_id": "ess10_b33_nl",
+        "kind": "question",
+        "block": "ess10_income_gay_rights",
+        "block_title": "Income differences and gay and lesbian rights",
         "topic": "Income inequality",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "Using this card, please say to what extent you agree or disagree with each of the following statements.",
           "question": "The government should take measures to reduce differences in income levels.",
-          "options": ["Agree strongly", "Agree", "Neither agree nor disagree", "Disagree", "Disagree strongly"]
+          "options": ["Agree strongly", "Agree", "Neither agree nor disagree", "Disagree", "Disagree strongly"],
+          "instructions": "CARD 14\nREAD OUT EACH STATEMENT",
+          "page": ""
         },
         "target": {
           "stem": "Gebruik nu deze kaart. In hoeverre bent u het eens of oneens met elk van de volgende uitspraken?",
           "question": "De overheid zou maatregelen moeten nemen om inkomensverschillen te verminderen.",
-          "options": ["Helemaal eens", "Eens", "Niet eens, niet oneens", "Oneens", "Helemaal oneens"]
+          "options": ["Helemaal eens", "Eens", "Niet eens, niet oneens", "Oneens", "Helemaal oneens"],
+          "instructions": "TOON KAART 14\nLEES ELKE UITSPRAAK VOOR",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": ["ess10_b34_en", "ess10_b35_en", "ess10_b36_en"]
+          },
+          "preceding": ["ess10_b28_en", "ess10_b29_en", "ess10_b30_en", "ess10_b31_en", "ess10_b32_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b34_en",
         "target_id": "ess10_b34_nl",
+        "kind": "question",
+        "block": "ess10_income_gay_rights",
+        "block_title": "Income differences and gay and lesbian rights",
         "topic": "Attitudes to gays and lesbians",
         "adapted": false,
+        "guidance": "Freedom of lifestyle is meant, ‘free/entitled to live as gays and lesbians’.",
         "source": {
           "stem": "Using this card, please say to what extent you agree or disagree with each of the following statements.",
           "question": "Gay men and lesbians should be free to live their own life as they wish.",
-          "options": ["Agree strongly", "Agree", "Neither agree nor disagree", "Disagree", "Disagree strongly"]
+          "options": ["Agree strongly", "Agree", "Neither agree nor disagree", "Disagree", "Disagree strongly"],
+          "instructions": "STILL CARD 14 (IF NECESSARY: To what extent do you agree or disagree that…) READ OUT…",
+          "page": ""
         },
         "target": {
           "stem": "Gebruik nu deze kaart. In hoeverre bent u het eens of oneens met elk van de volgende uitspraken?",
           "question": "Homoseksuele mannen en lesbische vrouwen moeten vrij zijn om hun leven te leiden zoals zij dat willen.",
-          "options": ["Helemaal eens", "Eens", "Niet eens, niet oneens", "Oneens", "Helemaal oneens"]
+          "options": ["Helemaal eens", "Eens", "Niet eens, niet oneens", "Oneens", "Helemaal oneens"],
+          "instructions": "TOON NOG STEEDS KAART 14 (INDIEN NODIG: In hoeverre bent u het eens of oneens met de volgende uitspraak?) LEES VOOR",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_b33_en"],
+            "after": ["ess10_b35_en", "ess10_b36_en"]
+          },
+          "preceding": ["ess10_b29_en", "ess10_b30_en", "ess10_b31_en", "ess10_b32_en", "ess10_b33_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b35_en",
         "target_id": "ess10_b35_nl",
+        "kind": "question",
+        "block": "ess10_income_gay_rights",
+        "block_title": "Income differences and gay and lesbian rights",
         "topic": "Attitudes to gays and lesbians",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "Using this card, please say to what extent you agree or disagree with each of the following statements.",
           "question": "If a close family member was a gay man or a lesbian, I would feel ashamed.",
-          "options": ["Agree strongly", "Agree", "Neither agree nor disagree", "Disagree", "Disagree strongly"]
+          "options": ["Agree strongly", "Agree", "Neither agree nor disagree", "Disagree", "Disagree strongly"],
+          "instructions": "STILL CARD 14 (IF NECESSARY: To what extent do you agree or disagree that…) READ OUT…",
+          "page": ""
         },
         "target": {
           "stem": "Gebruik nu deze kaart. In hoeverre bent u het eens of oneens met elk van de volgende uitspraken?",
           "question": "Als een naast familielid homoseksueel of lesbisch zou zijn, zou ik me schamen.",
-          "options": ["Helemaal eens", "Eens", "Niet eens, niet oneens", "Oneens", "Helemaal oneens"]
+          "options": ["Helemaal eens", "Eens", "Niet eens, niet oneens", "Oneens", "Helemaal oneens"],
+          "instructions": "TOON NOG STEEDS KAART 14 (INDIEN NODIG: In hoeverre bent u het eens of oneens met de volgende uitspraak?) LEES VOOR",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_b33_en", "ess10_b34_en"],
+            "after": ["ess10_b36_en"]
+          },
+          "preceding": ["ess10_b30_en", "ess10_b31_en", "ess10_b32_en", "ess10_b33_en", "ess10_b34_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b36_en",
         "target_id": "ess10_b36_nl",
+        "kind": "question",
+        "block": "ess10_income_gay_rights",
+        "block_title": "Income differences and gay and lesbian rights",
         "topic": "Attitudes to gays and lesbians",
         "adapted": false,
+        "guidance": "‘Straight couples’: ‘straight’ is a colloquial term for ‘heterosexual’ in British English. Some suggestions that can be used are ‘heterosexual couples’ or ‘couples consisting of a man and a woman’. However, ‘normal couples’ or ‘other couples’ should not be used.",
         "source": {
           "stem": "Using this card, please say to what extent you agree or disagree with each of the following statements.",
           "question": "Gay male and lesbian couples should have the same rights to adopt children as straight couples.",
-          "options": ["Agree strongly", "Agree", "Neither agree nor disagree", "Disagree", "Disagree strongly"]
+          "options": ["Agree strongly", "Agree", "Neither agree nor disagree", "Disagree", "Disagree strongly"],
+          "instructions": "STILL CARD 14 (IF NECESSARY: To what extent do you agree or disagree that…) READ OUT…",
+          "page": ""
         },
         "target": {
           "stem": "Gebruik nu deze kaart. In hoeverre bent u het eens of oneens met elk van de volgende uitspraken?",
           "question": "Homoseksuele en lesbische stellen zouden dezelfde rechten moeten hebben om kinderen te adopteren als heteroseksuele stellen.",
-          "options": ["Helemaal eens", "Eens", "Niet eens, niet oneens", "Oneens", "Helemaal oneens"]
+          "options": ["Helemaal eens", "Eens", "Niet eens, niet oneens", "Oneens", "Helemaal oneens"],
+          "instructions": "TOON NOG STEEDS KAART 14 (INDIEN NODIG: In hoeverre bent u het eens of oneens met de volgende uitspraak?) LEES VOOR",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_b33_en", "ess10_b34_en", "ess10_b35_en"],
+            "after": []
+          },
+          "preceding": ["ess10_b31_en", "ess10_b32_en", "ess10_b33_en", "ess10_b34_en", "ess10_b35_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b37_en",
         "target_id": "ess10_b37_nl",
+        "kind": "question",
+        "block": "ess10_european_unification",
+        "block_title": "European unification",
         "topic": "European Union",
         "adapted": false,
+        "guidance": "‘Unification’ refers to further integration rather than further enlargement.",
         "source": {
           "stem": "",
           "question": "Now thinking about the European Union, some say European unification should go further. Others say it has already gone too far. Using this card, what number on the scale best describes your position?",
-          "options": ["0 – Unification has already gone too far", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Unification should go further"]
+          "options": ["0 – Unification has already gone too far", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Unification should go further"],
+          "instructions": "CARD 15",
+          "page": ""
         },
         "target": {
           "stem": "",
           "question": "De volgende vraag gaat over de Europese Unie. Sommige mensen vinden dat de Europese eenwording verder moet gaan. Anderen zijn van mening dat die al te ver is gegaan. Kunt u aangeven welk cijfer op deze kaart het beste uw standpunt hierover weergeeft? Met eenwording wordt bedoeld verdere samenwerking en niet zozeer verdere uitbreiding.",
-          "options": ["0 – Eenwording is al te ver gegaan", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Eenwording moet verder gaan"]
+          "options": ["0 – Eenwording is al te ver gegaan", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Eenwording moet verder gaan"],
+          "instructions": "TOON KAART 15",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": []
+          },
+          "preceding": ["ess10_b32_en", "ess10_b33_en", "ess10_b34_en", "ess10_b35_en", "ess10_b36_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b37a_en",
         "target_id": "ess10_b37a_nl",
+        "kind": "question",
+        "block": "ess10_strong_leader",
+        "block_title": "A strong leader above the law",
         "topic": "Democracy",
         "adapted": false,
+        "guidance": "‘Strong leader’ here refers to a strong leader in government.",
         "source": {
           "stem": "",
           "question": "How acceptable for you would it be for the Netherlands to have a strong leader who is above the law? Choose your answer from this card where 0 is not at all acceptable and 10 is completely acceptable.",
-          "options": ["0 – Not at all acceptable", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Completely acceptable"]
+          "options": ["0 – Not at all acceptable", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Completely acceptable"],
+          "instructions": "CARD 16",
+          "page": ""
         },
         "target": {
           "stem": "",
           "question": "Hoe aanvaardbaar zou u het vinden als Nederland een sterke leider zou hebben die boven de wet staat? Kies een antwoord op deze kaart, waarbij 0 helemaal niet aanvaardbaar betekent en 10 volledig aanvaardbaar.",
-          "options": ["0 – Helemaal niet aanvaardbaar", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Volledig aanvaardbaar"]
+          "options": ["0 – Helemaal niet aanvaardbaar", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Volledig aanvaardbaar"],
+          "instructions": "TOON KAART 16",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": []
+          },
+          "preceding": ["ess10_b33_en", "ess10_b34_en", "ess10_b35_en", "ess10_b36_en", "ess10_b37_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b38_en",
         "target_id": "ess10_b38_nl",
+        "kind": "question",
+        "block": "ess10_authoritarian_values",
+        "block_title": "Authoritarian values",
         "topic": "Authoritarian values",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "Using this card, please say to what extent you agree or disagree with each of the following statements.",
           "question": "Obedience and respect for authority are the most important values children should learn.",
-          "options": ["Agree strongly", "Agree", "Neither agree nor disagree", "Disagree", "Disagree strongly"]
+          "options": ["Agree strongly", "Agree", "Neither agree nor disagree", "Disagree", "Disagree strongly"],
+          "instructions": "CARD 17\nREAD OUT EACH STATEMENT",
+          "page": ""
         },
         "target": {
           "stem": "Gebruik nu deze kaart. In hoeverre bent u het eens of oneens met elk van de volgende uitspraken?",
           "question": "Gehoorzaamheid en respect voor gezag zijn de belangrijkste waarden die kinderen moeten leren.",
-          "options": ["Helemaal eens", "Eens", "Niet eens, niet oneens", "Oneens", "Helemaal oneens"]
+          "options": ["Helemaal eens", "Eens", "Niet eens, niet oneens", "Oneens", "Helemaal oneens"],
+          "instructions": "TOON KAART 17\nLEES ELKE UITSPRAAK VOOR",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": ["ess10_b39_en"]
+          },
+          "preceding": ["ess10_b34_en", "ess10_b35_en", "ess10_b36_en", "ess10_b37_en", "ess10_b37a_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b39_en",
         "target_id": "ess10_b39_nl",
+        "kind": "question",
+        "block": "ess10_authoritarian_values",
+        "block_title": "Authoritarian values",
         "topic": "Authoritarian values",
         "adapted": false,
+        "guidance": "‘Leaders’ refers to political leaders in government, but not necessarily to the current government.",
         "source": {
           "stem": "Using this card, please say to what extent you agree or disagree with each of the following statements.",
           "question": "What the Netherlands needs most is loyalty towards its leaders.",
-          "options": ["Agree strongly", "Agree", "Neither agree nor disagree", "Disagree", "Disagree strongly"]
+          "options": ["Agree strongly", "Agree", "Neither agree nor disagree", "Disagree", "Disagree strongly"],
+          "instructions": "STILL CARD 17 (IF NECESSARY: To what extent do you agree or disagree that…) READ OUT…",
+          "page": ""
         },
         "target": {
           "stem": "Gebruik nu deze kaart. In hoeverre bent u het eens of oneens met elk van de volgende uitspraken?",
           "question": "Wat Nederland het meest nodig heeft, is trouw aan zijn leiders.",
-          "options": ["Helemaal eens", "Eens", "Niet eens, niet oneens", "Oneens", "Helemaal oneens"]
+          "options": ["Helemaal eens", "Eens", "Niet eens, niet oneens", "Oneens", "Helemaal oneens"],
+          "instructions": "TOON NOG STEEDS KAART 17\n(INDIEN NODIG: In hoeverre bent u het eens of oneens met de volgende uitspraak?)\nLEES VOOR",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_b38_en"],
+            "after": []
+          },
+          "preceding": ["ess10_b35_en", "ess10_b36_en", "ess10_b37_en", "ess10_b37a_en", "ess10_b38_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b40_en",
         "target_id": "ess10_b40_nl",
+        "kind": "question",
+        "block": "ess10_immigration",
+        "block_title": "Immigration",
         "topic": "Migration",
         "adapted": false,
+        "guidance": "‘Should’ in the sense of ‘ought to’; not in the sense of ‘must’.\n‘Here’: the Netherlands throughout these questions.",
         "source": {
           "stem": "",
           "question": "Now, using this card, to what extent do you think the Netherlands should allow people of the same race or ethnic group as most Dutch people to come and live here?",
-          "options": ["Allow many to come and live here", "Allow some", "Allow a few", "Allow none"]
+          "options": ["Allow many to come and live here", "Allow some", "Allow a few", "Allow none"],
+          "instructions": "CARD 18",
+          "page": ""
         },
         "target": {
           "stem": "",
           "question": "Gebruik deze kaart. In welke mate vindt u dat Nederland mensen van dezelfde huidskleur of dezelfde etnische groep als de meeste Nederlanders zou moeten toelaten om hier te komen wonen en leven? Het Nederlands beleid moet...?",
-          "options": ["Velen toelaten om hier te komen wonen en leven", "Een aantal toelaten", "Enkelen toelaten", "Niemand toelaten"]
+          "options": ["Velen toelaten om hier te komen wonen en leven", "Een aantal toelaten", "Enkelen toelaten", "Niemand toelaten"],
+          "instructions": "TOON KAART 18",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": ["ess10_b41_en", "ess10_b42_en", "ess10_b43_en", "ess10_b44_en", "ess10_b45_en"]
+          },
+          "preceding": ["ess10_b36_en", "ess10_b37_en", "ess10_b37a_en", "ess10_b38_en", "ess10_b39_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b41_en",
         "target_id": "ess10_b41_nl",
+        "kind": "question",
+        "block": "ess10_immigration",
+        "block_title": "Immigration",
         "topic": "Migration",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "",
           "question": "How about people of a different race or ethnic group from most Dutch people? Still use this card.",
-          "options": ["Allow many to come and live here", "Allow some", "Allow a few", "Allow none"]
+          "options": ["Allow many to come and live here", "Allow some", "Allow a few", "Allow none"],
+          "instructions": "STILL CARD 18",
+          "page": ""
         },
         "target": {
           "stem": "",
           "question": "En wat is uw mening met betrekking tot mensen van een andere huidskleur of etnische groep dan de meeste Nederlanders? Het Nederlands beleid moet... Gebruik nog steeds deze kaart.",
-          "options": ["Velen toelaten om hier te komen wonen en leven", "Een aantal toelaten", "Enkelen toelaten", "Niemand toelaten"]
+          "options": ["Velen toelaten om hier te komen wonen en leven", "Een aantal toelaten", "Enkelen toelaten", "Niemand toelaten"],
+          "instructions": "TOON NOG STEEDS KAART 18",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_b40_en"],
+            "after": ["ess10_b42_en", "ess10_b43_en", "ess10_b44_en", "ess10_b45_en"]
+          },
+          "preceding": ["ess10_b37_en", "ess10_b37a_en", "ess10_b38_en", "ess10_b39_en", "ess10_b40_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b42_en",
         "target_id": "ess10_b42_nl",
+        "kind": "question",
+        "block": "ess10_immigration",
+        "block_title": "Immigration",
         "topic": "Migration",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "",
           "question": "How about people from the poorer countries outside Europe? Use the same card.",
-          "options": ["Allow many to come and live here", "Allow some", "Allow a few", "Allow none"]
+          "options": ["Allow many to come and live here", "Allow some", "Allow a few", "Allow none"],
+          "instructions": "STILL CARD 18",
+          "page": ""
         },
         "target": {
           "stem": "",
           "question": "En wat is uw mening met betrekking tot mensen uit de armere landen buiten Europa? Gebruik dezelfde kaart.",
-          "options": ["Velen toelaten om hier te komen wonen en leven", "Een aantal toelaten", "Enkelen toelaten", "Niemand toelaten"]
+          "options": ["Velen toelaten om hier te komen wonen en leven", "Een aantal toelaten", "Enkelen toelaten", "Niemand toelaten"],
+          "instructions": "TOON NOG STEEDS KAART 18",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_b40_en", "ess10_b41_en"],
+            "after": ["ess10_b43_en", "ess10_b44_en", "ess10_b45_en"]
+          },
+          "preceding": ["ess10_b37a_en", "ess10_b38_en", "ess10_b39_en", "ess10_b40_en", "ess10_b41_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b43_en",
         "target_id": "ess10_b43_nl",
+        "kind": "question",
+        "block": "ess10_immigration",
+        "block_title": "Immigration",
         "topic": "Migration",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "",
           "question": "Would you say it is generally bad or good for the Dutch economy that people come to live here from other countries? Please use this card.",
-          "options": ["0 – Bad for the economy", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Good for the economy"]
+          "options": ["0 – Bad for the economy", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Good for the economy"],
+          "instructions": "CARD 19",
+          "page": ""
         },
         "target": {
           "stem": "",
           "question": "Is het volgens u over het algemeen slecht of goed voor de Nederlandse economie dat mensen uit andere landen hier komen wonen? Gebruik deze kaart.",
-          "options": ["0 – Slecht voor de economie", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Goed voor de economie"]
+          "options": ["0 – Slecht voor de economie", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Goed voor de economie"],
+          "instructions": "TOON KAART 19",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_b40_en", "ess10_b41_en", "ess10_b42_en"],
+            "after": ["ess10_b44_en", "ess10_b45_en"]
+          },
+          "preceding": ["ess10_b38_en", "ess10_b39_en", "ess10_b40_en", "ess10_b41_en", "ess10_b42_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b44_en",
         "target_id": "ess10_b44_nl",
+        "kind": "question",
+        "block": "ess10_immigration",
+        "block_title": "Immigration",
         "topic": "Migration",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "",
           "question": "And, using this card, would you say that Dutch cultural life is generally undermined or enriched by people coming to live here from other countries?",
-          "options": ["0 – Cultural life undermined", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Cultural life enriched"]
+          "options": ["0 – Cultural life undermined", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Cultural life enriched"],
+          "instructions": "CARD 20",
+          "page": ""
         },
         "target": {
           "stem": "",
           "question": "Vindt u dat het culturele leven in Nederland over het algemeen ondermijnd of verrijkt is door mensen uit andere landen die hier zijn komen wonen? Gebruik deze kaart.",
-          "options": ["0 – Culturele leven is ondermijnd", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Culturele leven is verrijkt"]
+          "options": ["0 – Culturele leven is ondermijnd", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Culturele leven is verrijkt"],
+          "instructions": "TOON KAART 20",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_b40_en", "ess10_b41_en", "ess10_b42_en", "ess10_b43_en"],
+            "after": ["ess10_b45_en"]
+          },
+          "preceding": ["ess10_b39_en", "ess10_b40_en", "ess10_b41_en", "ess10_b42_en", "ess10_b43_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "ess10_b45_en",
         "target_id": "ess10_b45_nl",
+        "kind": "question",
+        "block": "ess10_immigration",
+        "block_title": "Immigration",
         "topic": "Migration",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "",
           "question": "Is the Netherlands made a worse or a better place to live by people coming to live here from other countries? Please use this card.",
-          "options": ["0 – Worse place to live", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Better place to live"]
+          "options": ["0 – Worse place to live", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Better place to live"],
+          "instructions": "CARD 21",
+          "page": ""
         },
         "target": {
           "stem": "",
           "question": "Is Nederland, door mensen uit andere landen die hier zijn komen wonen, een slechtere of een betere plek geworden om te wonen? Gebruik deze kaart.",
-          "options": ["0 – Slechtere plek om te wonen", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Betere plek om te wonen"]
+          "options": ["0 – Slechtere plek om te wonen", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Betere plek om te wonen"],
+          "instructions": "TOON KAART 21",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["ess10_b40_en", "ess10_b41_en", "ess10_b42_en", "ess10_b43_en", "ess10_b44_en"],
+            "after": []
+          },
+          "preceding": ["ess10_b40_en", "ess10_b41_en", "ess10_b42_en", "ess10_b43_en", "ess10_b44_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       }
     ]

@@ -2,6 +2,8 @@
   {
     "item_id": "ess10_a1_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_media_use",
     "question_number": "A1",
     "variable": "nwspol",
     "question_text": "On a typical day, about how much time do you spend watching, reading or listening to news about politics and current affairs? Please give your answer in hours and minutes.",
@@ -25,6 +27,8 @@
   {
     "item_id": "ess10_a2_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_media_use",
     "question_number": "A2",
     "variable": "netusoft",
     "question_text": "People can use the internet on different devices such as computers, tablets and smartphones. How often do you use the internet on these or any other devices, whether for work or personal use?",
@@ -47,6 +51,8 @@
   {
     "item_id": "ess10_a3_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_media_use",
     "question_number": "A3",
     "variable": "netustm",
     "question_text": "On a typical day, about how much time do you spend using the internet on a computer, tablet, smartphone or other device, whether for work or personal use? Please give your answer in hours and minutes.",
@@ -69,6 +75,8 @@
   {
     "item_id": "ess10_a4_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_social_trust",
     "question_number": "A4",
     "variable": "ppltrst",
     "question_text": "Using this card, generally speaking, would you say that most people can be trusted, or that you can’t be too careful in dealing with people? Please tell me on a score of 0 to 10, where 0 means you can’t be too careful and 10 means that most people can be trusted.",
@@ -97,6 +105,8 @@
   {
     "item_id": "ess10_a5_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_social_trust",
     "question_number": "A5",
     "variable": "pplfair",
     "question_text": "Using this card, do you think that most people would try to take advantage of you if they got the chance, or would they try to be fair?",
@@ -125,6 +135,8 @@
   {
     "item_id": "ess10_a6_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_social_trust",
     "question_number": "A6",
     "variable": "pplhlp",
     "question_text": "Would you say that most of the time people try to be helpful or that they are mostly looking out for themselves? Please use this card.",
@@ -153,6 +165,8 @@
   {
     "item_id": "ess10_b1_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_political_interest",
     "question_number": "B1",
     "variable": "polintr",
     "question_text": "How interested would you say you are in politics – are you…",
@@ -175,6 +189,8 @@
   {
     "item_id": "ess10_b2_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_political_efficacy",
     "question_number": "B2",
     "variable": "psppsgva",
     "question_text": "How much would you say the political system in [country] allows people like you to have a say in what the government does?",
@@ -197,6 +213,8 @@
   {
     "item_id": "ess10_b3_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_political_efficacy",
     "question_number": "B3",
     "variable": "actrolga",
     "question_text": "How able do you think you are to take an active role in a group involved with political issues?",
@@ -219,6 +237,8 @@
   {
     "item_id": "ess10_b4_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_political_efficacy",
     "question_number": "B4",
     "variable": "psppipla",
     "question_text": "And how much would you say that the political system in [country] allows people like you to have an influence on politics?",
@@ -241,6 +261,8 @@
   {
     "item_id": "ess10_b5_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_political_efficacy",
     "question_number": "B5",
     "variable": "cptppola",
     "question_text": "And how confident are you in your own ability to participate in politics?",
@@ -264,6 +286,8 @@
   {
     "item_id": "ess10_b6_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_trust_institutions",
     "question_number": "B6",
     "variable": "trstprl",
     "stem": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly…",
@@ -288,6 +312,8 @@
   {
     "item_id": "ess10_b7_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_trust_institutions",
     "question_number": "B7",
     "variable": "trstlgl",
     "stem": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly…",
@@ -312,6 +338,8 @@
   {
     "item_id": "ess10_b8_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_trust_institutions",
     "question_number": "B8",
     "variable": "trstplc",
     "stem": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly…",
@@ -336,6 +364,8 @@
   {
     "item_id": "ess10_b9_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_trust_institutions",
     "question_number": "B9",
     "variable": "trstplt",
     "stem": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly…",
@@ -360,6 +390,8 @@
   {
     "item_id": "ess10_b10_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_trust_institutions",
     "question_number": "B10",
     "variable": "trstprt",
     "stem": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly…",
@@ -384,6 +416,8 @@
   {
     "item_id": "ess10_b11_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_trust_institutions",
     "question_number": "B11",
     "variable": "trstep",
     "stem": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly…",
@@ -408,6 +442,8 @@
   {
     "item_id": "ess10_b12_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_trust_institutions",
     "question_number": "B12",
     "variable": "trstun",
     "stem": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly…",
@@ -432,6 +468,8 @@
   {
     "item_id": "ess10_b12a_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_trust_institutions",
     "question_number": "B12a",
     "variable": "trstsci",
     "stem": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly…",
@@ -456,6 +494,8 @@
   {
     "item_id": "ess10_b13_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_political_participation",
     "question_number": "B13",
     "variable": "vote",
     "question_text": "Some people don’t vote nowadays for one reason or another. Did you vote in the last [nationality] national election in [month/year]?",
@@ -479,6 +519,8 @@
   {
     "item_id": "ess10_b15_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_political_participation",
     "question_number": "B15",
     "variable": "contplt",
     "stem": "There are different ways of trying to improve things in [country] or help prevent things from going wrong. During the last 12 months, have you done any of the following? Have you…",
@@ -504,6 +546,8 @@
   {
     "item_id": "ess10_b16_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_political_participation",
     "question_number": "B16",
     "variable": "donprty",
     "stem": "There are different ways of trying to improve things in [country] or help prevent things from going wrong. During the last 12 months, have you done any of the following? Have you…",
@@ -529,6 +573,8 @@
   {
     "item_id": "ess10_b17_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_political_participation",
     "question_number": "B17",
     "variable": "badge",
     "stem": "There are different ways of trying to improve things in [country] or help prevent things from going wrong. During the last 12 months, have you done any of the following? Have you…",
@@ -554,6 +600,8 @@
   {
     "item_id": "ess10_b18_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_political_participation",
     "question_number": "B18",
     "variable": "sgnptit",
     "stem": "There are different ways of trying to improve things in [country] or help prevent things from going wrong. During the last 12 months, have you done any of the following? Have you…",
@@ -579,6 +627,8 @@
   {
     "item_id": "ess10_b19_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_political_participation",
     "question_number": "B19",
     "variable": "pbldmna",
     "stem": "And still thinking about different ways of trying to improve things in [country] or help prevent things from going wrong, during the last 12 months, have you done any of the following? Have you…",
@@ -604,6 +654,8 @@
   {
     "item_id": "ess10_b20_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_political_participation",
     "question_number": "B20",
     "variable": "bctprd",
     "stem": "And still thinking about different ways of trying to improve things in [country] or help prevent things from going wrong, during the last 12 months, have you done any of the following? Have you…",
@@ -629,6 +681,8 @@
   {
     "item_id": "ess10_b21_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_political_participation",
     "question_number": "B21",
     "variable": "pstplonl",
     "stem": "And still thinking about different ways of trying to improve things in [country] or help prevent things from going wrong, during the last 12 months, have you done any of the following? Have you…",
@@ -654,6 +708,8 @@
   {
     "item_id": "ess10_b22_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_political_participation",
     "question_number": "B22",
     "variable": "volunfp",
     "stem": "And still thinking about different ways of trying to improve things in [country] or help prevent things from going wrong, during the last 12 months, have you done any of the following? Have you…",
@@ -679,6 +735,8 @@
   {
     "item_id": "ess10_b23_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_party_identification",
     "question_number": "B23",
     "variable": "clsprty",
     "question_text": "Is there a particular political party you feel closer to than all the other parties?",
@@ -702,6 +760,8 @@
   {
     "item_id": "ess10_b25_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_party_identification",
     "question_number": "B25",
     "variable": "prtdgcl",
     "question_text": "How close do you feel to this party? Do you feel that you are…",
@@ -724,6 +784,8 @@
   {
     "item_id": "ess10_b25a_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_importance_democracy",
     "question_number": "B25a",
     "variable": "implvdm",
     "question_text": "How important is it for you to live in a country that is governed democratically? Choose your answer from this card where 0 is not at all important and 10 is extremely important.",
@@ -747,6 +809,8 @@
   {
     "item_id": "ess10_b26_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_left_right",
     "question_number": "B26",
     "variable": "lrscale",
     "question_text": "In politics people sometimes talk of “left” and “right”. Using this card, where would you place yourself on this scale, where 0 means the left and 10 means the right?",
@@ -769,6 +833,8 @@
   {
     "item_id": "ess10_b27_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_life_satisfaction",
     "question_number": "B27",
     "variable": "stflife",
     "question_text": "All things considered, how satisfied are you with your life as a whole nowadays? Please answer using this card, where 0 means extremely dissatisfied and 10 means extremely satisfied.",
@@ -792,6 +858,8 @@
   {
     "item_id": "ess10_b28_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_political_satisfaction",
     "question_number": "B28",
     "variable": "stfeco",
     "question_text": "On the whole how satisfied are you with the present state of the economy in [country]? Still use this card.",
@@ -814,6 +882,8 @@
   {
     "item_id": "ess10_b29_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_political_satisfaction",
     "question_number": "B29",
     "variable": "stfgov",
     "question_text": "Now thinking about the [nationality] government, how satisfied are you with the way it is doing its job? Still use this card.",
@@ -837,6 +907,8 @@
   {
     "item_id": "ess10_b30_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_political_satisfaction",
     "question_number": "B30",
     "variable": "stfdem",
     "question_text": "And on the whole, how satisfied are you with the way democracy works in [country]? Still use this card.",
@@ -860,6 +932,8 @@
   {
     "item_id": "ess10_b31_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_public_services",
     "question_number": "B31",
     "variable": "stfedu",
     "question_text": "Now, using this card, please say what you think overall about the state of education in [country] nowadays?",
@@ -883,6 +957,8 @@
   {
     "item_id": "ess10_b32_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_public_services",
     "question_number": "B32",
     "variable": "stfhlth",
     "question_text": "Still using this card, please say what you think overall about the state of health services in [country] nowadays?",
@@ -905,6 +981,8 @@
   {
     "item_id": "ess10_b33_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_income_gay_rights",
     "question_number": "B33",
     "variable": "gincdif",
     "stem": "Using this card, please say to what extent you agree or disagree with each of the following statements.",
@@ -929,6 +1007,8 @@
   {
     "item_id": "ess10_b34_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_income_gay_rights",
     "question_number": "B34",
     "variable": "freehms",
     "stem": "Using this card, please say to what extent you agree or disagree with each of the following statements.",
@@ -954,6 +1034,8 @@
   {
     "item_id": "ess10_b35_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_income_gay_rights",
     "question_number": "B35",
     "variable": "hmsfmlsh",
     "stem": "Using this card, please say to what extent you agree or disagree with each of the following statements.",
@@ -978,6 +1060,8 @@
   {
     "item_id": "ess10_b36_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_income_gay_rights",
     "question_number": "B36",
     "variable": "hmsacld",
     "stem": "Using this card, please say to what extent you agree or disagree with each of the following statements.",
@@ -1003,6 +1087,8 @@
   {
     "item_id": "ess10_b37_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_european_unification",
     "question_number": "B37",
     "variable": "euftf",
     "question_text": "Now thinking about the European Union, some say European unification should go further. Others say it has already gone too far. Using this card, what number on the scale best describes your position?",
@@ -1026,6 +1112,8 @@
   {
     "item_id": "ess10_b37a_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_strong_leader",
     "question_number": "B37a",
     "variable": "accalaw",
     "question_text": "How acceptable for you would it be for [country] to have a strong leader who is above the law? Choose your answer from this card where 0 is not at all acceptable and 10 is completely acceptable.",
@@ -1049,6 +1137,8 @@
   {
     "item_id": "ess10_b38_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_authoritarian_values",
     "question_number": "B38",
     "variable": "lrnobed",
     "stem": "Using this card, please say to what extent you agree or disagree with each of the following statements.",
@@ -1073,6 +1163,8 @@
   {
     "item_id": "ess10_b39_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_authoritarian_values",
     "question_number": "B39",
     "variable": "loylead",
     "stem": "Using this card, please say to what extent you agree or disagree with each of the following statements.",
@@ -1098,6 +1190,8 @@
   {
     "item_id": "ess10_b40_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_immigration",
     "question_number": "B40",
     "variable": "imsmetn",
     "question_text": "Now, using this card, to what extent do you think [country] should allow people of the same race or ethnic group as most [nationality] people to come and live here?",
@@ -1121,6 +1215,8 @@
   {
     "item_id": "ess10_b41_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_immigration",
     "question_number": "B41",
     "variable": "imdfetn",
     "question_text": "How about people of a different race or ethnic group from most [nationality] people? Still use this card.",
@@ -1143,6 +1239,8 @@
   {
     "item_id": "ess10_b42_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_immigration",
     "question_number": "B42",
     "variable": "impcntr",
     "question_text": "How about people from the poorer countries outside Europe? Use the same card.",
@@ -1165,6 +1263,8 @@
   {
     "item_id": "ess10_b43_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_immigration",
     "question_number": "B43",
     "variable": "imbgeco",
     "question_text": "Would you say it is generally bad or good for the [nationality] economy that people come to live here from other countries? Please use this card.",
@@ -1187,6 +1287,8 @@
   {
     "item_id": "ess10_b44_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_immigration",
     "question_number": "B44",
     "variable": "imueclt",
     "question_text": "And, using this card, would you say that [nationality] cultural life is generally undermined or enriched by people coming to live here from other countries?",
@@ -1209,6 +1311,8 @@
   {
     "item_id": "ess10_b45_en",
     "survey_id": "ess10_en",
+    "kind": "question",
+    "block": "ess10_immigration",
     "question_number": "B45",
     "variable": "imwbcnt",
     "question_text": "Is [country] made a worse or a better place to live by people coming to live here from other countries? Please use this card.",

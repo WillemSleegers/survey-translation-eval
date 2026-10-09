@@ -4,8 +4,47 @@
     "program": "eb",
     "round": "EB100.2",
     "language": "en",
+    "mode": "mixed",
     "source_url": "https://access.gesis.org/dbk/77803",
-    "license": "CC BY 4.0 (European Commission reuse policy, Decision 2011/833/EU)"
+    "license": "CC BY 4.0 (European Commission reuse policy, Decision 2011/833/EU)",
+    "blocks": [
+      {
+        "block_id": "eb1002_life_satisfaction",
+        "title": "Life satisfaction"
+      },
+      {
+        "block_id": "eb1002_political_discussion",
+        "title": "Political discussion"
+      },
+      {
+        "block_id": "eb1002_economic_situation",
+        "title": "Current situation and expectations"
+      },
+      {
+        "block_id": "eb1002_important_issues",
+        "title": "Most important issues"
+      },
+      {
+        "block_id": "eb1002_eu_policies",
+        "title": "EU policies"
+      },
+      {
+        "block_id": "eb1002_immigration",
+        "title": "Immigration"
+      },
+      {
+        "block_id": "eb1002_attachment",
+        "title": "Attachment"
+      },
+      {
+        "block_id": "eb1002_eu_citizenship",
+        "title": "EU citizenship"
+      },
+      {
+        "block_id": "eb1002_personal_values",
+        "title": "Personal values"
+      }
+    ]
   },
   {
     "survey_id": "eb1002_nl",
@@ -13,6 +52,7 @@
     "round": "EB100.2",
     "language": "nl",
     "country": "NL",
+    "mode": "web",
     "placeholders": {
       "[country]": "the Netherlands",
       "[nationality]": "Dutch"

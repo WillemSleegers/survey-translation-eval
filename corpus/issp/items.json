@@ -2,6 +2,8 @@
   {
     "item_id": "issp2014_q1_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_good_citizen",
     "question_number": "Q1",
     "stem": "There are different opinions as to what it takes to be a good citizen. As far as you are concerned personally on a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
     "question_text": "Always to vote in elections",
@@ -26,6 +28,8 @@
   {
     "item_id": "issp2014_q2_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_good_citizen",
     "question_number": "Q2",
     "stem": "There are different opinions as to what it takes to be a good citizen. As far as you are concerned personally on a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
     "question_text": "Never to try to evade taxes",
@@ -50,6 +54,8 @@
   {
     "item_id": "issp2014_q3_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_good_citizen",
     "question_number": "Q3",
     "stem": "There are different opinions as to what it takes to be a good citizen. As far as you are concerned personally on a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
     "question_text": "Always to obey laws and regulations",
@@ -74,6 +80,8 @@
   {
     "item_id": "issp2014_q4_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_good_citizen",
     "question_number": "Q4",
     "stem": "There are different opinions as to what it takes to be a good citizen. As far as you are concerned personally on a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
     "question_text": "To keep watch on the actions of government",
@@ -98,6 +106,8 @@
   {
     "item_id": "issp2014_q5_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_good_citizen",
     "question_number": "Q5",
     "stem": "There are different opinions as to what it takes to be a good citizen. As far as you are concerned personally on a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
     "question_text": "To be active in social or political associations",
@@ -121,6 +131,8 @@
   {
     "item_id": "issp2014_q6_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_good_citizen",
     "question_number": "Q6",
     "stem": "There are different opinions as to what it takes to be a good citizen. As far as you are concerned personally on a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
     "question_text": "To try to understand the reasoning of people with other opinions",
@@ -144,6 +156,8 @@
   {
     "item_id": "issp2014_q7_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_good_citizen",
     "question_number": "Q7",
     "stem": "There are different opinions as to what it takes to be a good citizen. As far as you are concerned personally on a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
     "question_text": "To choose products for political, ethical or environmental reasons, even if they cost a bit more.",
@@ -167,6 +181,8 @@
   {
     "item_id": "issp2014_q8_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_good_citizen",
     "question_number": "Q8",
     "stem": "There are different opinions as to what it takes to be a good citizen. As far as you are concerned personally on a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
     "question_text": "To help people in [country] who are worse off than yourself",
@@ -191,6 +207,8 @@
   {
     "item_id": "issp2014_q9_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_good_citizen",
     "question_number": "Q9",
     "stem": "There are different opinions as to what it takes to be a good citizen. As far as you are concerned personally on a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
     "question_text": "To help people in the rest of the world who are worse off than yourself",
@@ -215,6 +233,8 @@
   {
     "item_id": "issp2014_q10_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_tolerance",
     "question_number": "Q10",
     "stem": "There are a number of groups in society. What do you think about the following groups holding public meetings?",
     "question_text": "Should religious extremists be allowed to hold public meetings?",
@@ -239,6 +259,8 @@
   {
     "item_id": "issp2014_q11_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_tolerance",
     "question_number": "Q11",
     "stem": "There are a number of groups in society. What do you think about the following groups holding public meetings?",
     "question_text": "Should people who want to overthrow the government by force be allowed to hold public meetings?",
@@ -262,6 +284,8 @@
   {
     "item_id": "issp2014_q12_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_tolerance",
     "question_number": "Q12",
     "stem": "There are a number of groups in society. What do you think about the following groups holding public meetings?",
     "question_text": "Should people prejudiced against any racial or ethnic group be allowed to hold public meetings?",
@@ -286,6 +310,8 @@
   {
     "item_id": "issp2014_q13_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_political_actions",
     "question_number": "Q13",
     "stem": "Here are some different forms of political and social action that people can take. Please indicate, for each one, whether you have done any of these things in the past year, whether you have done it in the more distant past, whether you have not done it but might do it or have not done it and would never, under any circumstances, do it.",
     "question_text": "Signed a petition",
@@ -310,6 +336,8 @@
   {
     "item_id": "issp2014_q14_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_political_actions",
     "question_number": "Q14",
     "stem": "Here are some different forms of political and social action that people can take. Please indicate, for each one, whether you have done any of these things in the past year, whether you have done it in the more distant past, whether you have not done it but might do it or have not done it and would never, under any circumstances, do it.",
     "question_text": "Boycotted, or deliberately bought, certain products for political, ethical or environmental reasons",
@@ -334,6 +362,8 @@
   {
     "item_id": "issp2014_q15_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_political_actions",
     "question_number": "Q15",
     "stem": "Here are some different forms of political and social action that people can take. Please indicate, for each one, whether you have done any of these things in the past year, whether you have done it in the more distant past, whether you have not done it but might do it or have not done it and would never, under any circumstances, do it.",
     "question_text": "Took part in a demonstration",
@@ -358,6 +388,8 @@
   {
     "item_id": "issp2014_q16_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_political_actions",
     "question_number": "Q16",
     "stem": "Here are some different forms of political and social action that people can take. Please indicate, for each one, whether you have done any of these things in the past year, whether you have done it in the more distant past, whether you have not done it but might do it or have not done it and would never, under any circumstances, do it.",
     "question_text": "Attended a political meeting or rally",
@@ -382,6 +414,8 @@
   {
     "item_id": "issp2014_q17_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_political_actions",
     "question_number": "Q17",
     "stem": "Here are some different forms of political and social action that people can take. Please indicate, for each one, whether you have done any of these things in the past year, whether you have done it in the more distant past, whether you have not done it but might do it or have not done it and would never, under any circumstances, do it.",
     "question_text": "Contacted, or attempted to contact, a politician or a civil servant to express your views",
@@ -406,6 +440,8 @@
   {
     "item_id": "issp2014_q18_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_political_actions",
     "question_number": "Q18",
     "stem": "Here are some different forms of political and social action that people can take. Please indicate, for each one, whether you have done any of these things in the past year, whether you have done it in the more distant past, whether you have not done it but might do it or have not done it and would never, under any circumstances, do it.",
     "question_text": "Donated money or raised funds for a social or political activity",
@@ -430,6 +466,8 @@
   {
     "item_id": "issp2014_q19_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_political_actions",
     "question_number": "Q19",
     "stem": "Here are some different forms of political and social action that people can take. Please indicate, for each one, whether you have done any of these things in the past year, whether you have done it in the more distant past, whether you have not done it but might do it or have not done it and would never, under any circumstances, do it.",
     "question_text": "Contacted or appeared in the media to express your views",
@@ -454,6 +492,8 @@
   {
     "item_id": "issp2014_q20_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_political_actions",
     "question_number": "Q20",
     "stem": "Here are some different forms of political and social action that people can take. Please indicate, for each one, whether you have done any of these things in the past year, whether you have done it in the more distant past, whether you have not done it but might do it or have not done it and would never, under any circumstances, do it.",
     "question_text": "Expressed political views on the internet",
@@ -478,6 +518,8 @@
   {
     "item_id": "issp2014_q21_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_media_use",
     "question_number": "Q21",
     "question_text": "How often do you use the media, including television, newspapers, radio and the internet, to get political news or information?",
     "response_options": ["Several times a day", "Once a day", "5-6 days a week", "3-4 days a week", "1-2 days a week", "Less than 1 day a week", "Never", "Can’t choose"],
@@ -499,6 +541,8 @@
   {
     "item_id": "issp2014_q22_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_social_contacts",
     "question_number": "Q22",
     "question_text": "On average, about how many people do you have contact with in a typical week day, including people you live with. We are interested in contact on a one-to-one basis, including everyone with whom you chat, talk, or discuss matters. This can be face-to-face, by telephone, by mail, or on the internet. Please include only people you know. Please select one from the following categories that best matches your estimate.",
     "response_options": ["0-4 persons", "5-9", "10-19", "20-49", "50 or more", "Can’t choose"],
@@ -520,6 +564,8 @@
   {
     "item_id": "issp2014_q23_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_membership",
     "question_number": "Q23",
     "stem": "People sometimes belong to different kinds of groups or associations. For each type of group, please indicate whether you, belong and actively participate, belong but don’t actively participate, used to belong but do not any more, or have never belonged to it.",
     "question_text": "A political party",
@@ -543,6 +589,8 @@
   {
     "item_id": "issp2014_q24_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_membership",
     "question_number": "Q24",
     "stem": "People sometimes belong to different kinds of groups or associations. For each type of group, please indicate whether you, belong and actively participate, belong but don’t actively participate, used to belong but do not any more, or have never belonged to it.",
     "question_text": "A trade union, business, or professional association",
@@ -566,6 +614,8 @@
   {
     "item_id": "issp2014_q25_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_membership",
     "question_number": "Q25",
     "stem": "People sometimes belong to different kinds of groups or associations. For each type of group, please indicate whether you, belong and actively participate, belong but don’t actively participate, used to belong but do not any more, or have never belonged to it.",
     "question_text": "A church or other religious organization",
@@ -589,6 +639,8 @@
   {
     "item_id": "issp2014_q26_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_membership",
     "question_number": "Q26",
     "stem": "People sometimes belong to different kinds of groups or associations. For each type of group, please indicate whether you, belong and actively participate, belong but don’t actively participate, used to belong but do not any more, or have never belonged to it.",
     "question_text": "A sports, leisure or cultural group",
@@ -612,6 +664,8 @@
   {
     "item_id": "issp2014_q27_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_membership",
     "question_number": "Q27",
     "stem": "People sometimes belong to different kinds of groups or associations. For each type of group, please indicate whether you, belong and actively participate, belong but don’t actively participate, used to belong but do not any more, or have never belonged to it.",
     "question_text": "Another voluntary association",
@@ -635,6 +689,8 @@
   {
     "item_id": "issp2014_q28_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_democratic_rights",
     "question_number": "Q28",
     "stem": "There are different opinions about people's rights in a democracy. On a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
     "question_text": "That all citizens have an adequate standard of living",
@@ -658,6 +714,8 @@
   {
     "item_id": "issp2014_q29_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_democratic_rights",
     "question_number": "Q29",
     "stem": "There are different opinions about people's rights in a democracy. On a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
     "question_text": "That government authorities respect and protect the rights of minorities",
@@ -682,6 +740,8 @@
   {
     "item_id": "issp2014_q30_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_democratic_rights",
     "question_number": "Q30",
     "stem": "There are different opinions about people's rights in a democracy. On a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
     "question_text": "That people be given more opportunities to participate in public decision-making",
@@ -705,6 +765,8 @@
   {
     "item_id": "issp2014_q31_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_democratic_rights",
     "question_number": "Q31",
     "stem": "There are different opinions about people's rights in a democracy. On a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
     "question_text": "That citizens may engage in acts of civil disobedience when they oppose government actions.",
@@ -728,6 +790,8 @@
   {
     "item_id": "issp2014_q32_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_democratic_rights",
     "question_number": "Q32",
     "stem": "There are different opinions about people's rights in a democracy. On a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
     "question_text": "That governments respect democratic rights whatever the circumstances",
@@ -752,6 +816,8 @@
   {
     "item_id": "issp2014_q33_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_democratic_rights",
     "question_number": "Q33",
     "stem": "There are different opinions about people's rights in a democracy. On a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
     "question_text": "That people convicted of serious crimes lose their citizen rights",
@@ -775,6 +841,8 @@
   {
     "item_id": "issp2014_q34_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_democratic_rights",
     "question_number": "Q34",
     "stem": "There are different opinions about people's rights in a democracy. On a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
     "question_text": "That long-term residents of a country, who are not citizens, have the right to vote in that country’s national elections",
@@ -798,6 +866,8 @@
   {
     "item_id": "issp2014_q35_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_democratic_rights",
     "question_number": "Q35",
     "stem": "There are different opinions about people's rights in a democracy. On a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
     "question_text": "That citizens have the right not to vote",
@@ -821,6 +891,8 @@
   {
     "item_id": "issp2014_q36_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_democratic_rights",
     "question_number": "Q36",
     "stem": "There are different opinions about people's rights in a democracy. On a scale of 1 to 7, where 1 is not at all important and 7 is very important, how important is it:",
     "question_text": "That health care be provided for everyone",
@@ -844,6 +916,8 @@
   {
     "item_id": "issp2014_q37_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_political_efficacy",
     "question_number": "Q37",
     "stem": "To what extent do you agree or disagree with the following statements?",
     "question_text": "People like me don’t have any say about what the government does",
@@ -867,6 +941,8 @@
   {
     "item_id": "issp2014_q38_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_political_efficacy",
     "question_number": "Q38",
     "stem": "To what extent do you agree or disagree with the following statements?",
     "question_text": "I don’t think the government cares much what people like me think",
@@ -890,6 +966,8 @@
   {
     "item_id": "issp2014_q39_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_political_efficacy",
     "question_number": "Q39",
     "stem": "To what extent do you agree or disagree with the following statements?",
     "question_text": "I feel I have a pretty good understanding of the important political issues facing [country].",
@@ -913,6 +991,8 @@
   {
     "item_id": "issp2014_q40_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_political_efficacy",
     "question_number": "Q40",
     "stem": "To what extent do you agree or disagree with the following statements?",
     "question_text": "I think most people in [country] are better informed about politics and government than I am.",
@@ -936,6 +1016,8 @@
   {
     "item_id": "issp2014_q41_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_political_efficacy",
     "question_number": "Q41",
     "stem": "Suppose a law were being considered by [national parliament] that you considered to be unjust or harmful.",
     "question_text": "If such a case arose, how likely is it that you, acting alone or together with others, would be able to try to do something about it?",
@@ -959,6 +1041,8 @@
   {
     "item_id": "issp2014_q42_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_political_efficacy",
     "question_number": "Q42",
     "stem": "Suppose a law were being considered by [national parliament] that you considered to be unjust or harmful.",
     "question_text": "If you made such an effort, how likely is it that [national parliament] would give serious attention to your demands?",
@@ -982,6 +1066,8 @@
   {
     "item_id": "issp2014_q43_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_political_interest",
     "question_number": "Q43",
     "question_text": "How interested would you say you personally are in politics?",
     "response_options": ["Very interested", "Fairly interested", "Not very interested", "Not at all interested", "Can’t choose"],
@@ -1003,6 +1089,8 @@
   {
     "item_id": "issp2014_q44_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_left_right",
     "question_number": "Q44",
     "question_text": "In politics people sometimes talk of left and right. Where would you place yourself on a scale from 0 to 10 where 0 means the left and 10 means the right?",
     "response_options": ["0 – Left", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Right", "Can’t choose"],
@@ -1024,6 +1112,8 @@
   {
     "item_id": "issp2014_q45_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_political_trust",
     "question_number": "Q45",
     "stem": "To what extent do you agree or disagree with the following statements?",
     "question_text": "Most of the time we can trust people in government to do what is right",
@@ -1047,6 +1137,8 @@
   {
     "item_id": "issp2014_q46_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_political_trust",
     "question_number": "Q46",
     "stem": "To what extent do you agree or disagree with the following statements?",
     "question_text": "Most politicians are in politics only for what they can get out of it personally",
@@ -1070,6 +1162,8 @@
   {
     "item_id": "issp2014_q47_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_social_trust",
     "question_number": "Q47",
     "question_text": "How often do you think that people would try to take advantage of you if they got the chance, and how often would they try to be fair?",
     "response_options": ["Try to take advantage almost all of the time", "Try to take advantage most of the time", "Try to be fair most of the time", "Try to be fair almost all of the time", "Can’t Choose"],
@@ -1091,6 +1185,8 @@
   {
     "item_id": "issp2014_q48_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_social_trust",
     "question_number": "Q48",
     "question_text": "Generally speaking, would you say that people can be trusted or that you can’t be too careful in dealing with people?",
     "response_options": ["People can almost always be trusted", "People can usually be trusted", "You usually can’t be too careful in dealing with people", "You almost always can’t be too careful in dealing with people", "Can’t Choose"],
@@ -1112,6 +1208,8 @@
   {
     "item_id": "issp2014_q49_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_political_discussion",
     "question_number": "Q49",
     "question_text": "When you get together with your friends, relatives or fellow workers, how often do you discuss politics?",
     "response_options": ["Often", "Sometimes", "Rarely", "Never", "Can’t choose"],
@@ -1133,6 +1231,8 @@
   {
     "item_id": "issp2014_q50_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_political_discussion",
     "question_number": "Q50",
     "question_text": "When you hold a strong opinion about politics, how often do you try to persuade your friends, relatives or fellow workers to share your views?",
     "response_options": ["Often", "Sometimes", "Rarely", "Never", "Can’t choose"],
@@ -1154,6 +1254,8 @@
   {
     "item_id": "issp2014_q51_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_political_parties",
     "question_number": "Q51",
     "stem": "Thinking now about politics in [country], to what extent do you agree or disagree with the following statements?",
     "question_text": "Political parties encourage people to become active in politics",
@@ -1177,6 +1279,8 @@
   {
     "item_id": "issp2014_q52_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_political_parties",
     "question_number": "Q52",
     "stem": "Thinking now about politics in [country], to what extent do you agree or disagree with the following statements?",
     "question_text": "Political parties do not give voters real policy choices",
@@ -1200,6 +1304,8 @@
   {
     "item_id": "issp2014_q53_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_political_parties",
     "question_number": "Q53",
     "stem": "Thinking now about politics in [country], to what extent do you agree or disagree with the following statements?",
     "question_text": "Referendums are a good way to decide important political questions.",
@@ -1223,6 +1329,8 @@
   {
     "item_id": "issp2014_q54_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_elections",
     "question_number": "Q54",
     "question_text": "Thinking of the last national election in [country], how honest was it regarding the counting and reporting of the votes?",
     "response_options": ["Very honest", "Somewhat honest", "Neither honest nor dishonest", "Somewhat dishonest", "Very dishonest", "Can’t choose"],
@@ -1244,6 +1352,8 @@
   {
     "item_id": "issp2014_q55_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_elections",
     "question_number": "Q55",
     "question_text": "Thinking of the last national election in [country], how fair was it regarding the opportunities of the candidates and parties to campaign?",
     "response_options": ["Very fair", "Somewhat fair", "Neither fair nor unfair", "Somewhat unfair", "Very unfair", "Can’t choose"],
@@ -1265,6 +1375,8 @@
   {
     "item_id": "issp2014_q56_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_public_service",
     "question_number": "Q56",
     "question_text": "Thinking of the public service in [country], how committed is it to serve the people?",
     "response_options": ["Very committed", "Somewhat committed", "Not very committed", "Not at all committed", "Can’t choose"],
@@ -1287,6 +1399,8 @@
   {
     "item_id": "issp2014_q57_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_public_service",
     "question_number": "Q57",
     "question_text": "How widespread do you think corruption is in the public service in [country]?",
     "response_options": ["Hardly anyone is involved", "A small number of people are involved", "A moderate number of people are involved", "A lot of people are involved", "Almost everyone is involved", "Can’t choose"],
@@ -1309,6 +1423,8 @@
   {
     "item_id": "issp2014_q58_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_democracy",
     "question_number": "Q58",
     "stem": "On the whole, on a scale of 0 to 10 where 0 is very poorly and 10 is very well.",
     "question_text": "How well does democracy work in [country] today?",
@@ -1332,6 +1448,8 @@
   {
     "item_id": "issp2014_q59_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_democracy",
     "question_number": "Q59",
     "stem": "On the whole, on a scale of 0 to 10 where 0 is very poorly and 10 is very well.",
     "question_text": "And what about 10 years ago? How well did democracy work in [country] then?",
@@ -1355,6 +1473,8 @@
   {
     "item_id": "issp2014_q60_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_democracy",
     "question_number": "Q60",
     "stem": "On the whole, on a scale of 0 to 10 where 0 is very poorly and 10 is very well.",
     "question_text": "And how about 10 years from now? How well do you think democracy will work in [country] then?",
@@ -1378,6 +1498,8 @@
   {
     "item_id": "issp2014_q61_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_political_news",
     "question_number": "Q61",
     "stem": "On average, how often do you:",
     "question_text": "Read the political content of a newspaper",
@@ -1401,6 +1523,8 @@
   {
     "item_id": "issp2014_q62_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_political_news",
     "question_number": "Q62",
     "stem": "On average, how often do you:",
     "question_text": "Watch political news on television",
@@ -1424,6 +1548,8 @@
   {
     "item_id": "issp2014_q63_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_political_news",
     "question_number": "Q63",
     "stem": "On average, how often do you:",
     "question_text": "Listen to political news on the radio",
@@ -1447,6 +1573,8 @@
   {
     "item_id": "issp2014_q64_en",
     "survey_id": "issp2014_en",
+    "kind": "question",
+    "block": "issp2014_political_news",
     "question_number": "Q64",
     "stem": "On average, how often do you:",
     "question_text": "Use the Internet to get political news or information",

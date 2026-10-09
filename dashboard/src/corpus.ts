@@ -5,35 +5,46 @@ export type Survey = {
   round: string
   language: string
   country?: string
+  mode: 'interviewer' | 'web' | 'paper' | 'mixed'
   // Source-language fills for the source's placeholders, e.g. { "[country]": "the Netherlands" }.
   placeholders?: Record<string, string>
   source_url: string
   license: string
+  // On a source fielding: its blocks, in questionnaire order.
+  blocks?: Block[]
 }
 
-export type Translation = {
+export type Block = { block_id: string; title: string }
+
+// The text fields of an element: question_text and response_options (and optionally stem)
+// for a question, text for an intro.
+type Texts = {
+  stem?: string
+  question_text?: string
+  response_options?: string[]
+  text?: string
+}
+
+export type Translation = Texts & {
   item_id: string
   survey_id: string
-  stem?: string
-  question_text: string
-  response_options: string[]
+  page?: string
   instructions: string
   notes: string
   adapted?: boolean
   // Corpus-authored version with the adaptation undone; see corpus/schema.md.
-  faithful?: Pick<Translation, 'question_text' | 'response_options'> &
-    Partial<Pick<Translation, 'stem' | 'instructions'>>
+  faithful?: Texts & { instructions?: string }
 }
 
-type SourceItem = {
+type SourceItem = Texts & {
   item_id: string
   survey_id: string
-  question_number: string
+  kind: 'question' | 'intro'
+  block: string
+  page?: string
+  question_number?: string
   variable?: string
-  stem?: string
-  question_text: string
-  response_options: string[]
-  answer_type: 'choice' | 'numeric' | 'open'
+  answer_type?: 'choice' | 'numeric' | 'open'
   instructions: string
   translator_guidance?: string
   topic?: string

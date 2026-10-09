@@ -41,19 +41,39 @@ const searchText = (item: Item) =>
     item.variable,
     item.stem,
     item.question_text,
+    item.text,
     item.topic,
-    ...item.response_options,
-    ...item.translations.flatMap((t) => [t.item_id, t.stem, t.question_text, ...t.response_options]),
+    ...(item.response_options ?? []),
+    ...item.translations.flatMap((t) => [
+      t.item_id,
+      t.stem,
+      t.question_text,
+      t.text,
+      ...(t.response_options ?? []),
+    ]),
   ]
     .filter(Boolean)
     .join(' ')
     .toLowerCase()
 
+type Pair = { item: Item; translation: Translation }
+
 type Group = {
   key: string
   source?: Survey
   target?: Survey
-  pairs: { item: Item; translation: Translation }[]
+  pairs: Pair[]
+}
+
+// Consecutive pairs of the same block, so each block gets its title once.
+const splitByBlock = (pairs: Pair[]) => {
+  const runs: { block: string; pairs: Pair[] }[] = []
+  for (const pair of pairs) {
+    const last = runs.at(-1)
+    if (last?.block === pair.item.block) last.pairs.push(pair)
+    else runs.push({ block: pair.item.block, pairs: [pair] })
+  }
+  return runs
 }
 
 // One group per source → target fielding, so links and round live in a single header.
@@ -213,16 +233,26 @@ export default function App() {
             {groups.map((group) => (
               <section key={group.key}>
                 <FieldingHeader source={group.source} target={group.target} />
-                <div className="divide-y border-y">
-                  {group.pairs.map(({ item, translation }) => (
-                    <ItemRow
-                      key={translation.item_id}
-                      item={item}
-                      translation={translation}
-                      sourceSurvey={group.source}
-                      targetSurvey={group.target}
-                      query={q}
-                    />
+                <div className="flex flex-col gap-6">
+                  {splitByBlock(group.pairs).map((run, i) => (
+                    <div key={`${run.block}-${i}`}>
+                      <h3 className="mb-1 text-sm font-semibold">
+                        {group.source?.blocks?.find((b) => b.block_id === run.block)?.title ??
+                          run.block}
+                      </h3>
+                      <div className="divide-y border-y">
+                        {run.pairs.map(({ item, translation }) => (
+                          <ItemRow
+                            key={translation.item_id}
+                            item={item}
+                            translation={translation}
+                            sourceSurvey={group.source}
+                            targetSurvey={group.target}
+                            query={q}
+                          />
+                        ))}
+                      </div>
+                    </div>
                   ))}
                 </div>
               </section>

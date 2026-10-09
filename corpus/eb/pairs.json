@@ -4,613 +4,1490 @@
     "target_survey_id": "eb1002_nl",
     "source_language": "en",
     "target_language": "nl",
+    "source_mode": "mixed",
+    "target_mode": "web",
+    "country": "NL",
     "pairs": [
       {
         "source_id": "eb1002_d70_en",
         "target_id": "eb1002_d70_nl",
+        "kind": "question",
+        "block": "eb1002_life_satisfaction",
+        "block_title": "Life satisfaction",
         "topic": "Life satisfaction",
         "adapted": true,
+        "guidance": "",
         "source": {
           "stem": "",
           "question": "On the whole, are you very satisfied, fairly satisfied, not very satisfied or not at all satisfied with the life you lead?",
-          "options": ["Very satisfied", "Fairly satisfied", "Not very satisfied", "Not at all satisfied"]
+          "options": ["Very satisfied", "Fairly satisfied", "Not very satisfied", "Not at all satisfied"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "",
           "question": "Bent u over het geheel genomen zeer tevreden, tamelijk tevreden, niet zo tevreden of helemaal niet tevreden met het leven dat u leidt?",
-          "options": ["Zeer tevreden", "Tamelijk tevreden", "Niet zo tevreden", "Helemaal niet tevreden"]
+          "options": ["Zeer tevreden", "Tamelijk tevreden", "Niet zo tevreden", "Helemaal niet tevreden"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": []
+          },
+          "preceding": [],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_d71_1_en",
         "target_id": "eb1002_d71_1_nl",
+        "kind": "question",
+        "block": "eb1002_political_discussion",
+        "block_title": "Political discussion",
         "topic": "Political discussion",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "When you get together with friends or relatives, would you say you discuss frequently, occasionally or never about...?",
           "question": "National political matters",
-          "options": ["Frequently", "Occasionally", "Never"]
+          "options": ["Frequently", "Occasionally", "Never"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Als u met vrienden of familie samen bent, zou u dan zeggen dat u geregeld, soms of nooit praat over …",
           "question": "Nationale politieke aangelegenheden",
-          "options": ["Geregeld", "Soms", "Nooit"]
+          "options": ["Geregeld", "Soms", "Nooit"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": ["eb1002_d71_2_en", "eb1002_d71_3_en"]
+          },
+          "preceding": ["eb1002_d70_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_d71_2_en",
         "target_id": "eb1002_d71_2_nl",
+        "kind": "question",
+        "block": "eb1002_political_discussion",
+        "block_title": "Political discussion",
         "topic": "Political discussion",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "When you get together with friends or relatives, would you say you discuss frequently, occasionally or never about...?",
           "question": "European political matters",
-          "options": ["Frequently", "Occasionally", "Never"]
+          "options": ["Frequently", "Occasionally", "Never"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Als u met vrienden of familie samen bent, zou u dan zeggen dat u geregeld, soms of nooit praat over …",
           "question": "Europese politieke aangelegenheden",
-          "options": ["Geregeld", "Soms", "Nooit"]
+          "options": ["Geregeld", "Soms", "Nooit"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["eb1002_d71_1_en"],
+            "after": ["eb1002_d71_3_en"]
+          },
+          "preceding": ["eb1002_d70_en", "eb1002_d71_1_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_d71_3_en",
         "target_id": "eb1002_d71_3_nl",
+        "kind": "question",
+        "block": "eb1002_political_discussion",
+        "block_title": "Political discussion",
         "topic": "Political discussion",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "When you get together with friends or relatives, would you say you discuss frequently, occasionally or never about...?",
           "question": "Local political matters",
-          "options": ["Frequently", "Occasionally", "Never"]
+          "options": ["Frequently", "Occasionally", "Never"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Als u met vrienden of familie samen bent, zou u dan zeggen dat u geregeld, soms of nooit praat over …",
           "question": "Lokale politieke aangelegenheden",
-          "options": ["Geregeld", "Soms", "Nooit"]
+          "options": ["Geregeld", "Soms", "Nooit"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["eb1002_d71_1_en", "eb1002_d71_2_en"],
+            "after": []
+          },
+          "preceding": ["eb1002_d70_en", "eb1002_d71_1_en", "eb1002_d71_2_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_qa1_1_en",
         "target_id": "eb1002_qa1_1_nl",
+        "kind": "question",
+        "block": "eb1002_economic_situation",
+        "block_title": "Current situation and expectations",
         "topic": "Economic perceptions",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "How would you judge the current situation in each of the following?",
           "question": "The situation in the Netherlands in general",
-          "options": ["Very good", "Rather good", "Rather bad", "Very bad"]
+          "options": ["Very good", "Rather good", "Rather bad", "Very bad"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Hoe beoordeelt u de huidige stand van zaken op elk van de volgende gebieden?",
           "question": "De situatie in Nederland in het algemeen",
-          "options": ["Zeer goed", "Tamelijk goed", "Tamelijk slecht", "Zeer slecht"]
+          "options": ["Zeer goed", "Tamelijk goed", "Tamelijk slecht", "Zeer slecht"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": ["eb1002_qa1_2_en", "eb1002_qa1_3_en", "eb1002_qa1_4_en", "eb1002_qa1_5_en", "eb1002_qa1_6_en", "eb1002_qa2_1_en", "eb1002_qa2_2_en", "eb1002_qa2_3_en", "eb1002_qa2_4_en", "eb1002_qa2_5_en", "eb1002_qa2_6_en", "eb1002_qa2_7_en"]
+          },
+          "preceding": ["eb1002_d70_en", "eb1002_d71_1_en", "eb1002_d71_2_en", "eb1002_d71_3_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_qa1_2_en",
         "target_id": "eb1002_qa1_2_nl",
+        "kind": "question",
+        "block": "eb1002_economic_situation",
+        "block_title": "Current situation and expectations",
         "topic": "Economic perceptions",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "How would you judge the current situation in each of the following?",
           "question": "The situation of the Dutch economy",
-          "options": ["Very good", "Rather good", "Rather bad", "Very bad"]
+          "options": ["Very good", "Rather good", "Rather bad", "Very bad"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Hoe beoordeelt u de huidige stand van zaken op elk van de volgende gebieden?",
           "question": "De economische situatie in Nederland",
-          "options": ["Zeer goed", "Tamelijk goed", "Tamelijk slecht", "Zeer slecht"]
+          "options": ["Zeer goed", "Tamelijk goed", "Tamelijk slecht", "Zeer slecht"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["eb1002_qa1_1_en"],
+            "after": ["eb1002_qa1_3_en", "eb1002_qa1_4_en", "eb1002_qa1_5_en", "eb1002_qa1_6_en", "eb1002_qa2_1_en", "eb1002_qa2_2_en", "eb1002_qa2_3_en", "eb1002_qa2_4_en", "eb1002_qa2_5_en", "eb1002_qa2_6_en", "eb1002_qa2_7_en"]
+          },
+          "preceding": ["eb1002_d70_en", "eb1002_d71_1_en", "eb1002_d71_2_en", "eb1002_d71_3_en", "eb1002_qa1_1_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_qa1_3_en",
         "target_id": "eb1002_qa1_3_nl",
+        "kind": "question",
+        "block": "eb1002_economic_situation",
+        "block_title": "Current situation and expectations",
         "topic": "Economic perceptions",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "How would you judge the current situation in each of the following?",
           "question": "The situation of the European economy",
-          "options": ["Very good", "Rather good", "Rather bad", "Very bad"]
+          "options": ["Very good", "Rather good", "Rather bad", "Very bad"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Hoe beoordeelt u de huidige stand van zaken op elk van de volgende gebieden?",
           "question": "De situatie van de Europese economie",
-          "options": ["Zeer goed", "Tamelijk goed", "Tamelijk slecht", "Zeer slecht"]
+          "options": ["Zeer goed", "Tamelijk goed", "Tamelijk slecht", "Zeer slecht"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["eb1002_qa1_1_en", "eb1002_qa1_2_en"],
+            "after": ["eb1002_qa1_4_en", "eb1002_qa1_5_en", "eb1002_qa1_6_en", "eb1002_qa2_1_en", "eb1002_qa2_2_en", "eb1002_qa2_3_en", "eb1002_qa2_4_en", "eb1002_qa2_5_en", "eb1002_qa2_6_en", "eb1002_qa2_7_en"]
+          },
+          "preceding": ["eb1002_d71_1_en", "eb1002_d71_2_en", "eb1002_d71_3_en", "eb1002_qa1_1_en", "eb1002_qa1_2_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_qa1_4_en",
         "target_id": "eb1002_qa1_4_nl",
+        "kind": "question",
+        "block": "eb1002_economic_situation",
+        "block_title": "Current situation and expectations",
         "topic": "Economic perceptions",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "How would you judge the current situation in each of the following?",
           "question": "Your personal job situation",
-          "options": ["Very good", "Rather good", "Rather bad", "Very bad"]
+          "options": ["Very good", "Rather good", "Rather bad", "Very bad"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Hoe beoordeelt u de huidige stand van zaken op elk van de volgende gebieden?",
           "question": "De situatie wat uw eigen werk betreft",
-          "options": ["Zeer goed", "Tamelijk goed", "Tamelijk slecht", "Zeer slecht"]
+          "options": ["Zeer goed", "Tamelijk goed", "Tamelijk slecht", "Zeer slecht"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["eb1002_qa1_1_en", "eb1002_qa1_2_en", "eb1002_qa1_3_en"],
+            "after": ["eb1002_qa1_5_en", "eb1002_qa1_6_en", "eb1002_qa2_1_en", "eb1002_qa2_2_en", "eb1002_qa2_3_en", "eb1002_qa2_4_en", "eb1002_qa2_5_en", "eb1002_qa2_6_en", "eb1002_qa2_7_en"]
+          },
+          "preceding": ["eb1002_d71_2_en", "eb1002_d71_3_en", "eb1002_qa1_1_en", "eb1002_qa1_2_en", "eb1002_qa1_3_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_qa1_5_en",
         "target_id": "eb1002_qa1_5_nl",
+        "kind": "question",
+        "block": "eb1002_economic_situation",
+        "block_title": "Current situation and expectations",
         "topic": "Economic perceptions",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "How would you judge the current situation in each of the following?",
           "question": "The financial situation of your household",
-          "options": ["Very good", "Rather good", "Rather bad", "Very bad"]
+          "options": ["Very good", "Rather good", "Rather bad", "Very bad"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Hoe beoordeelt u de huidige stand van zaken op elk van de volgende gebieden?",
           "question": "De financiële situatie van uw eigen huishouden",
-          "options": ["Zeer goed", "Tamelijk goed", "Tamelijk slecht", "Zeer slecht"]
+          "options": ["Zeer goed", "Tamelijk goed", "Tamelijk slecht", "Zeer slecht"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["eb1002_qa1_1_en", "eb1002_qa1_2_en", "eb1002_qa1_3_en", "eb1002_qa1_4_en"],
+            "after": ["eb1002_qa1_6_en", "eb1002_qa2_1_en", "eb1002_qa2_2_en", "eb1002_qa2_3_en", "eb1002_qa2_4_en", "eb1002_qa2_5_en", "eb1002_qa2_6_en", "eb1002_qa2_7_en"]
+          },
+          "preceding": ["eb1002_d71_3_en", "eb1002_qa1_1_en", "eb1002_qa1_2_en", "eb1002_qa1_3_en", "eb1002_qa1_4_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_qa1_6_en",
         "target_id": "eb1002_qa1_6_nl",
+        "kind": "question",
+        "block": "eb1002_economic_situation",
+        "block_title": "Current situation and expectations",
         "topic": "Economic perceptions",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "How would you judge the current situation in each of the following?",
           "question": "The employment situation in the Netherlands",
-          "options": ["Very good", "Rather good", "Rather bad", "Very bad"]
+          "options": ["Very good", "Rather good", "Rather bad", "Very bad"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Hoe beoordeelt u de huidige stand van zaken op elk van de volgende gebieden?",
           "question": "De werkgelegenheidssituatie in Nederland",
-          "options": ["Zeer goed", "Tamelijk goed", "Tamelijk slecht", "Zeer slecht"]
+          "options": ["Zeer goed", "Tamelijk goed", "Tamelijk slecht", "Zeer slecht"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["eb1002_qa1_1_en", "eb1002_qa1_2_en", "eb1002_qa1_3_en", "eb1002_qa1_4_en", "eb1002_qa1_5_en"],
+            "after": ["eb1002_qa2_1_en", "eb1002_qa2_2_en", "eb1002_qa2_3_en", "eb1002_qa2_4_en", "eb1002_qa2_5_en", "eb1002_qa2_6_en", "eb1002_qa2_7_en"]
+          },
+          "preceding": ["eb1002_qa1_1_en", "eb1002_qa1_2_en", "eb1002_qa1_3_en", "eb1002_qa1_4_en", "eb1002_qa1_5_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_qa2_1_en",
         "target_id": "eb1002_qa2_1_nl",
+        "kind": "question",
+        "block": "eb1002_economic_situation",
+        "block_title": "Current situation and expectations",
         "topic": "Economic perceptions",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "What are your expectations for the next twelve months: will the next twelve months be better, worse or the same, when it comes to...?",
           "question": "Your life in general",
-          "options": ["BETTER", "WORSE", "The same"]
+          "options": ["BETTER", "WORSE", "The same"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Wat zijn uw verwachtingen voor de komende 12 maanden: zullen de komende 12 maanden beter, slechter of hetzelfde zijn als het gaat om …",
           "question": "Uw leven in het algemeen?",
-          "options": ["Beter", "Slechter", "Hetzelfde"]
+          "options": ["Beter", "Slechter", "Hetzelfde"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["eb1002_qa1_1_en", "eb1002_qa1_2_en", "eb1002_qa1_3_en", "eb1002_qa1_4_en", "eb1002_qa1_5_en", "eb1002_qa1_6_en"],
+            "after": ["eb1002_qa2_2_en", "eb1002_qa2_3_en", "eb1002_qa2_4_en", "eb1002_qa2_5_en", "eb1002_qa2_6_en", "eb1002_qa2_7_en"]
+          },
+          "preceding": ["eb1002_qa1_2_en", "eb1002_qa1_3_en", "eb1002_qa1_4_en", "eb1002_qa1_5_en", "eb1002_qa1_6_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_qa2_2_en",
         "target_id": "eb1002_qa2_2_nl",
+        "kind": "question",
+        "block": "eb1002_economic_situation",
+        "block_title": "Current situation and expectations",
         "topic": "Economic perceptions",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "What are your expectations for the next twelve months: will the next twelve months be better, worse or the same, when it comes to...?",
           "question": "The situation in the Netherlands in general",
-          "options": ["BETTER", "WORSE", "The same"]
+          "options": ["BETTER", "WORSE", "The same"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Wat zijn uw verwachtingen voor de komende 12 maanden: zullen de komende 12 maanden beter, slechter of hetzelfde zijn als het gaat om …",
           "question": "De situatie in Nederland in het algemeen",
-          "options": ["Beter", "Slechter", "Hetzelfde"]
+          "options": ["Beter", "Slechter", "Hetzelfde"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["eb1002_qa1_1_en", "eb1002_qa1_2_en", "eb1002_qa1_3_en", "eb1002_qa1_4_en", "eb1002_qa1_5_en", "eb1002_qa1_6_en", "eb1002_qa2_1_en"],
+            "after": ["eb1002_qa2_3_en", "eb1002_qa2_4_en", "eb1002_qa2_5_en", "eb1002_qa2_6_en", "eb1002_qa2_7_en"]
+          },
+          "preceding": ["eb1002_qa1_3_en", "eb1002_qa1_4_en", "eb1002_qa1_5_en", "eb1002_qa1_6_en", "eb1002_qa2_1_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_qa2_3_en",
         "target_id": "eb1002_qa2_3_nl",
+        "kind": "question",
+        "block": "eb1002_economic_situation",
+        "block_title": "Current situation and expectations",
         "topic": "Economic perceptions",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "What are your expectations for the next twelve months: will the next twelve months be better, worse or the same, when it comes to...?",
           "question": "The economic situation in the Netherlands",
-          "options": ["BETTER", "WORSE", "The same"]
+          "options": ["BETTER", "WORSE", "The same"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Wat zijn uw verwachtingen voor de komende 12 maanden: zullen de komende 12 maanden beter, slechter of hetzelfde zijn als het gaat om …",
           "question": "De economische situatie in Nederland?",
-          "options": ["Beter", "Slechter", "Hetzelfde"]
+          "options": ["Beter", "Slechter", "Hetzelfde"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["eb1002_qa1_1_en", "eb1002_qa1_2_en", "eb1002_qa1_3_en", "eb1002_qa1_4_en", "eb1002_qa1_5_en", "eb1002_qa1_6_en", "eb1002_qa2_1_en", "eb1002_qa2_2_en"],
+            "after": ["eb1002_qa2_4_en", "eb1002_qa2_5_en", "eb1002_qa2_6_en", "eb1002_qa2_7_en"]
+          },
+          "preceding": ["eb1002_qa1_4_en", "eb1002_qa1_5_en", "eb1002_qa1_6_en", "eb1002_qa2_1_en", "eb1002_qa2_2_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_qa2_4_en",
         "target_id": "eb1002_qa2_4_nl",
+        "kind": "question",
+        "block": "eb1002_economic_situation",
+        "block_title": "Current situation and expectations",
         "topic": "Economic perceptions",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "What are your expectations for the next twelve months: will the next twelve months be better, worse or the same, when it comes to...?",
           "question": "The financial situation of your household",
-          "options": ["BETTER", "WORSE", "The same"]
+          "options": ["BETTER", "WORSE", "The same"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Wat zijn uw verwachtingen voor de komende 12 maanden: zullen de komende 12 maanden beter, slechter of hetzelfde zijn als het gaat om …",
           "question": "De financiële situatie van uw eigen huishouden?",
-          "options": ["Beter", "Slechter", "Hetzelfde"]
+          "options": ["Beter", "Slechter", "Hetzelfde"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["eb1002_qa1_1_en", "eb1002_qa1_2_en", "eb1002_qa1_3_en", "eb1002_qa1_4_en", "eb1002_qa1_5_en", "eb1002_qa1_6_en", "eb1002_qa2_1_en", "eb1002_qa2_2_en", "eb1002_qa2_3_en"],
+            "after": ["eb1002_qa2_5_en", "eb1002_qa2_6_en", "eb1002_qa2_7_en"]
+          },
+          "preceding": ["eb1002_qa1_5_en", "eb1002_qa1_6_en", "eb1002_qa2_1_en", "eb1002_qa2_2_en", "eb1002_qa2_3_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_qa2_5_en",
         "target_id": "eb1002_qa2_5_nl",
+        "kind": "question",
+        "block": "eb1002_economic_situation",
+        "block_title": "Current situation and expectations",
         "topic": "Economic perceptions",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "What are your expectations for the next twelve months: will the next twelve months be better, worse or the same, when it comes to...?",
           "question": "The employment situation in the Netherlands",
-          "options": ["BETTER", "WORSE", "The same"]
+          "options": ["BETTER", "WORSE", "The same"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Wat zijn uw verwachtingen voor de komende 12 maanden: zullen de komende 12 maanden beter, slechter of hetzelfde zijn als het gaat om …",
           "question": "De werkgelegenheidssituatie in Nederland?",
-          "options": ["Beter", "Slechter", "Hetzelfde"]
+          "options": ["Beter", "Slechter", "Hetzelfde"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["eb1002_qa1_1_en", "eb1002_qa1_2_en", "eb1002_qa1_3_en", "eb1002_qa1_4_en", "eb1002_qa1_5_en", "eb1002_qa1_6_en", "eb1002_qa2_1_en", "eb1002_qa2_2_en", "eb1002_qa2_3_en", "eb1002_qa2_4_en"],
+            "after": ["eb1002_qa2_6_en", "eb1002_qa2_7_en"]
+          },
+          "preceding": ["eb1002_qa1_6_en", "eb1002_qa2_1_en", "eb1002_qa2_2_en", "eb1002_qa2_3_en", "eb1002_qa2_4_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_qa2_6_en",
         "target_id": "eb1002_qa2_6_nl",
+        "kind": "question",
+        "block": "eb1002_economic_situation",
+        "block_title": "Current situation and expectations",
         "topic": "Economic perceptions",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "What are your expectations for the next twelve months: will the next twelve months be better, worse or the same, when it comes to...?",
           "question": "Your personal job situation",
-          "options": ["BETTER", "WORSE", "The same"]
+          "options": ["BETTER", "WORSE", "The same"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Wat zijn uw verwachtingen voor de komende 12 maanden: zullen de komende 12 maanden beter, slechter of hetzelfde zijn als het gaat om …",
           "question": "De situatie wat uw eigen werk betreft?",
-          "options": ["Beter", "Slechter", "Hetzelfde"]
+          "options": ["Beter", "Slechter", "Hetzelfde"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["eb1002_qa1_1_en", "eb1002_qa1_2_en", "eb1002_qa1_3_en", "eb1002_qa1_4_en", "eb1002_qa1_5_en", "eb1002_qa1_6_en", "eb1002_qa2_1_en", "eb1002_qa2_2_en", "eb1002_qa2_3_en", "eb1002_qa2_4_en", "eb1002_qa2_5_en"],
+            "after": ["eb1002_qa2_7_en"]
+          },
+          "preceding": ["eb1002_qa2_1_en", "eb1002_qa2_2_en", "eb1002_qa2_3_en", "eb1002_qa2_4_en", "eb1002_qa2_5_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_qa2_7_en",
         "target_id": "eb1002_qa2_7_nl",
+        "kind": "question",
+        "block": "eb1002_economic_situation",
+        "block_title": "Current situation and expectations",
         "topic": "Economic perceptions",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "What are your expectations for the next twelve months: will the next twelve months be better, worse or the same, when it comes to...?",
           "question": "The economic situation in the EU",
-          "options": ["BETTER", "WORSE", "The same"]
+          "options": ["BETTER", "WORSE", "The same"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Wat zijn uw verwachtingen voor de komende 12 maanden: zullen de komende 12 maanden beter, slechter of hetzelfde zijn als het gaat om …",
           "question": "De economische situatie in de Europese Unie?",
-          "options": ["Beter", "Slechter", "Hetzelfde"]
+          "options": ["Beter", "Slechter", "Hetzelfde"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["eb1002_qa1_1_en", "eb1002_qa1_2_en", "eb1002_qa1_3_en", "eb1002_qa1_4_en", "eb1002_qa1_5_en", "eb1002_qa1_6_en", "eb1002_qa2_1_en", "eb1002_qa2_2_en", "eb1002_qa2_3_en", "eb1002_qa2_4_en", "eb1002_qa2_5_en", "eb1002_qa2_6_en"],
+            "after": []
+          },
+          "preceding": ["eb1002_qa2_2_en", "eb1002_qa2_3_en", "eb1002_qa2_4_en", "eb1002_qa2_5_en", "eb1002_qa2_6_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_qa3_en",
         "target_id": "eb1002_qa3_nl",
+        "kind": "question",
+        "block": "eb1002_important_issues",
+        "block_title": "Most important issues",
         "topic": "Important issues",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "",
           "question": "What do you think are the two most important issues facing the Netherlands at the moment?",
-          "options": ["Crime", "The economic situation", "Rising prices/ inflation/ cost of living", "Taxation", "Unemployment", "Terrorism", "Housing", "Government debt", "Immigration", "Health", "The education system", "Pensions", "The environment and climate change", "Energy supply", "The international situation"]
+          "options": ["Crime", "The economic situation", "Rising prices/ inflation/ cost of living", "Taxation", "Unemployment", "Terrorism", "Housing", "Government debt", "Immigration", "Health", "The education system", "Pensions", "The environment and climate change", "Energy supply", "The international situation"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "",
           "question": "Wat zijn volgens u momenteel de twee belangrijkste zaken die in Nederland spelen?",
-          "options": ["Criminaliteit", "De economische situatie", "Stijgende prijzen/inflatie/kosten van levensonderhoud", "Belastingen", "Werkloosheid", "Terrorisme", "Huisvesting", "Staatsschuld", "Immigratie", "Gezondheid", "Het onderwijsstelsel", "Pensioenen", "Het milieu en klimaatverandering", "Energievoorziening", "De internationale situatie"]
+          "options": ["Criminaliteit", "De economische situatie", "Stijgende prijzen/inflatie/kosten van levensonderhoud", "Belastingen", "Werkloosheid", "Terrorisme", "Huisvesting", "Staatsschuld", "Immigratie", "Gezondheid", "Het onderwijsstelsel", "Pensioenen", "Het milieu en klimaatverandering", "Energievoorziening", "De internationale situatie"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": []
+          },
+          "preceding": ["eb1002_qa2_3_en", "eb1002_qa2_4_en", "eb1002_qa2_5_en", "eb1002_qa2_6_en", "eb1002_qa2_7_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_qb2_1_en",
         "target_id": "eb1002_qb2_1_nl",
+        "kind": "question",
+        "block": "eb1002_eu_policies",
+        "block_title": "EU policies",
         "topic": "EU policies",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "What is your opinion on each of the following statements? Please tell for each statement, whether you are for it or against it.",
           "question": "A common foreign policy of the Member States of the EU",
-          "options": ["FOR", "AGAINST"]
+          "options": ["FOR", "AGAINST"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Wat is uw mening over de volgende punten? Geef voor elk punt aan of u voor of tegen bent.",
           "question": "Een gemeenschappelijk buitenlands beleid van de EU-lidstaten",
-          "options": ["Voor", "Tegen"]
+          "options": ["Voor", "Tegen"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": ["eb1002_qb2_2_en", "eb1002_qb2_3_en", "eb1002_qb2_4_en", "eb1002_qb2_5_en", "eb1002_qb2_6_en", "eb1002_qb2_7_en", "eb1002_qb2_8_en"]
+          },
+          "preceding": ["eb1002_qa2_4_en", "eb1002_qa2_5_en", "eb1002_qa2_6_en", "eb1002_qa2_7_en", "eb1002_qa3_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_qb2_2_en",
         "target_id": "eb1002_qb2_2_nl",
+        "kind": "question",
+        "block": "eb1002_eu_policies",
+        "block_title": "EU policies",
         "topic": "EU policies",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "What is your opinion on each of the following statements? Please tell for each statement, whether you are for it or against it.",
           "question": "A common defence and security policy among EU Member States",
-          "options": ["FOR", "AGAINST"]
+          "options": ["FOR", "AGAINST"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Wat is uw mening over de volgende punten? Geef voor elk punt aan of u voor of tegen bent.",
           "question": "Een gemeenschappelijk defensie- en veiligheidsbeleid van de Europese lidstaten",
-          "options": ["Voor", "Tegen"]
+          "options": ["Voor", "Tegen"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["eb1002_qb2_1_en"],
+            "after": ["eb1002_qb2_3_en", "eb1002_qb2_4_en", "eb1002_qb2_5_en", "eb1002_qb2_6_en", "eb1002_qb2_7_en", "eb1002_qb2_8_en"]
+          },
+          "preceding": ["eb1002_qa2_5_en", "eb1002_qa2_6_en", "eb1002_qa2_7_en", "eb1002_qa3_en", "eb1002_qb2_1_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_qb2_3_en",
         "target_id": "eb1002_qb2_3_nl",
+        "kind": "question",
+        "block": "eb1002_eu_policies",
+        "block_title": "EU policies",
         "topic": "EU policies",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "What is your opinion on each of the following statements? Please tell for each statement, whether you are for it or against it.",
           "question": "The EU's common trade policy",
-          "options": ["FOR", "AGAINST"]
+          "options": ["FOR", "AGAINST"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Wat is uw mening over de volgende punten? Geef voor elk punt aan of u voor of tegen bent.",
           "question": "Het gemeenschappelijk handelsbeleid van de EU",
-          "options": ["Voor", "Tegen"]
+          "options": ["Voor", "Tegen"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["eb1002_qb2_1_en", "eb1002_qb2_2_en"],
+            "after": ["eb1002_qb2_4_en", "eb1002_qb2_5_en", "eb1002_qb2_6_en", "eb1002_qb2_7_en", "eb1002_qb2_8_en"]
+          },
+          "preceding": ["eb1002_qa2_6_en", "eb1002_qa2_7_en", "eb1002_qa3_en", "eb1002_qb2_1_en", "eb1002_qb2_2_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_qb2_4_en",
         "target_id": "eb1002_qb2_4_nl",
+        "kind": "question",
+        "block": "eb1002_eu_policies",
+        "block_title": "EU policies",
         "topic": "EU policies",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "What is your opinion on each of the following statements? Please tell for each statement, whether you are for it or against it.",
           "question": "A common European policy on migration",
-          "options": ["FOR", "AGAINST"]
+          "options": ["FOR", "AGAINST"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Wat is uw mening over de volgende punten? Geef voor elk punt aan of u voor of tegen bent.",
           "question": "Een gemeenschappelijk Europees beleid inzake migratie",
-          "options": ["Voor", "Tegen"]
+          "options": ["Voor", "Tegen"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["eb1002_qb2_1_en", "eb1002_qb2_2_en", "eb1002_qb2_3_en"],
+            "after": ["eb1002_qb2_5_en", "eb1002_qb2_6_en", "eb1002_qb2_7_en", "eb1002_qb2_8_en"]
+          },
+          "preceding": ["eb1002_qa2_7_en", "eb1002_qa3_en", "eb1002_qb2_1_en", "eb1002_qb2_2_en", "eb1002_qb2_3_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_qb2_5_en",
         "target_id": "eb1002_qb2_5_nl",
+        "kind": "question",
+        "block": "eb1002_eu_policies",
+        "block_title": "EU policies",
         "topic": "EU policies",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "What is your opinion on each of the following statements? Please tell for each statement, whether you are for it or against it.",
           "question": "A common energy policy among EU Member States",
-          "options": ["FOR", "AGAINST"]
+          "options": ["FOR", "AGAINST"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Wat is uw mening over de volgende punten? Geef voor elk punt aan of u voor of tegen bent.",
           "question": "Een gemeenschappelijk energiebeleid van de EU-lidstaten",
-          "options": ["Voor", "Tegen"]
+          "options": ["Voor", "Tegen"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["eb1002_qb2_1_en", "eb1002_qb2_2_en", "eb1002_qb2_3_en", "eb1002_qb2_4_en"],
+            "after": ["eb1002_qb2_6_en", "eb1002_qb2_7_en", "eb1002_qb2_8_en"]
+          },
+          "preceding": ["eb1002_qa3_en", "eb1002_qb2_1_en", "eb1002_qb2_2_en", "eb1002_qb2_3_en", "eb1002_qb2_4_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_qb2_6_en",
         "target_id": "eb1002_qb2_6_nl",
+        "kind": "question",
+        "block": "eb1002_eu_policies",
+        "block_title": "EU policies",
         "topic": "EU policies",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "What is your opinion on each of the following statements? Please tell for each statement, whether you are for it or against it.",
           "question": "Further enlargement of the EU to include other countries in future years",
-          "options": ["FOR", "AGAINST"]
+          "options": ["FOR", "AGAINST"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Wat is uw mening over de volgende punten? Geef voor elk punt aan of u voor of tegen bent.",
           "question": "Een verdere uitbreiding van de EU met andere landen in de toekomst",
-          "options": ["Voor", "Tegen"]
+          "options": ["Voor", "Tegen"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["eb1002_qb2_1_en", "eb1002_qb2_2_en", "eb1002_qb2_3_en", "eb1002_qb2_4_en", "eb1002_qb2_5_en"],
+            "after": ["eb1002_qb2_7_en", "eb1002_qb2_8_en"]
+          },
+          "preceding": ["eb1002_qb2_1_en", "eb1002_qb2_2_en", "eb1002_qb2_3_en", "eb1002_qb2_4_en", "eb1002_qb2_5_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_qb2_7_en",
         "target_id": "eb1002_qb2_7_nl",
+        "kind": "question",
+        "block": "eb1002_eu_policies",
+        "block_title": "EU policies",
         "topic": "EU policies",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "What is your opinion on each of the following statements? Please tell for each statement, whether you are for it or against it.",
           "question": "The free movement of EU citizens who can live, work, study and do business anywhere in the EU",
-          "options": ["FOR", "AGAINST"]
+          "options": ["FOR", "AGAINST"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Wat is uw mening over de volgende punten? Geef voor elk punt aan of u voor of tegen bent.",
           "question": "Het vrije verkeer van EU-burgers, die waar dan ook in de EU kunnen wonen, werken, studeren en zakendoen",
-          "options": ["Voor", "Tegen"]
+          "options": ["Voor", "Tegen"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["eb1002_qb2_1_en", "eb1002_qb2_2_en", "eb1002_qb2_3_en", "eb1002_qb2_4_en", "eb1002_qb2_5_en", "eb1002_qb2_6_en"],
+            "after": ["eb1002_qb2_8_en"]
+          },
+          "preceding": ["eb1002_qb2_2_en", "eb1002_qb2_3_en", "eb1002_qb2_4_en", "eb1002_qb2_5_en", "eb1002_qb2_6_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_qb2_8_en",
         "target_id": "eb1002_qb2_8_nl",
+        "kind": "question",
+        "block": "eb1002_eu_policies",
+        "block_title": "EU policies",
         "topic": "EU policies",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "What is your opinion on each of the following statements? Please tell for each statement, whether you are for it or against it.",
           "question": "A common EU health policy",
-          "options": ["FOR", "AGAINST"]
+          "options": ["FOR", "AGAINST"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Wat is uw mening over de volgende punten? Geef voor elk punt aan of u voor of tegen bent.",
           "question": "Een gemeenschappelijk gezondheidsbeleid van de EU",
-          "options": ["Voor", "Tegen"]
+          "options": ["Voor", "Tegen"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["eb1002_qb2_1_en", "eb1002_qb2_2_en", "eb1002_qb2_3_en", "eb1002_qb2_4_en", "eb1002_qb2_5_en", "eb1002_qb2_6_en", "eb1002_qb2_7_en"],
+            "after": []
+          },
+          "preceding": ["eb1002_qb2_3_en", "eb1002_qb2_4_en", "eb1002_qb2_5_en", "eb1002_qb2_6_en", "eb1002_qb2_7_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_qb7_1_en",
         "target_id": "eb1002_qb7_1_nl",
+        "kind": "question",
+        "block": "eb1002_immigration",
+        "block_title": "Immigration",
         "topic": "Migration",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "Please tell whether each of the following statements evokes a positive or negative feeling for you?",
           "question": "Immigration of people from other EU Member States",
-          "options": ["Very positive", "Fairly positive", "Fairly negative", "Very negative"]
+          "options": ["Very positive", "Fairly positive", "Fairly negative", "Very negative"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Geef aan of de volgende stellingen een positief of negatief gevoel bij u oproepen",
           "question": "Immigratie van mensen van andere EU-lidstaten",
-          "options": ["Zeer positief", "Tamelijk positief", "Tamelijk negatief", "Zeer negatief"]
+          "options": ["Zeer positief", "Tamelijk positief", "Tamelijk negatief", "Zeer negatief"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": ["eb1002_qb7_2_en", "eb1002_qb8_1_en", "eb1002_qb8_2_en"]
+          },
+          "preceding": ["eb1002_qb2_4_en", "eb1002_qb2_5_en", "eb1002_qb2_6_en", "eb1002_qb2_7_en", "eb1002_qb2_8_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_qb7_2_en",
         "target_id": "eb1002_qb7_2_nl",
+        "kind": "question",
+        "block": "eb1002_immigration",
+        "block_title": "Immigration",
         "topic": "Migration",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "Please tell whether each of the following statements evokes a positive or negative feeling for you?",
           "question": "Immigration of people from outside the EU",
-          "options": ["Very positive", "Fairly positive", "Fairly negative", "Very negative"]
+          "options": ["Very positive", "Fairly positive", "Fairly negative", "Very negative"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Geef aan of de volgende stellingen een positief of negatief gevoel bij u oproepen",
           "question": "Immigratie van mensen van buiten de EU",
-          "options": ["Zeer positief", "Tamelijk positief", "Tamelijk negatief", "Zeer negatief"]
+          "options": ["Zeer positief", "Tamelijk positief", "Tamelijk negatief", "Zeer negatief"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["eb1002_qb7_1_en"],
+            "after": ["eb1002_qb8_1_en", "eb1002_qb8_2_en"]
+          },
+          "preceding": ["eb1002_qb2_5_en", "eb1002_qb2_6_en", "eb1002_qb2_7_en", "eb1002_qb2_8_en", "eb1002_qb7_1_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_qb8_1_en",
         "target_id": "eb1002_qb8_1_nl",
+        "kind": "question",
+        "block": "eb1002_immigration",
+        "block_title": "Immigration",
         "topic": "Migration",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "For each of the following statements, please tell whether you totally agree, tend to agree, tend to disagree or totally disagree",
           "question": "Immigrants contribute positively to the Netherlands",
-          "options": ["Totally agree", "Tend to agree", "Tend to disagree", "Totally disagree"]
+          "options": ["Totally agree", "Tend to agree", "Tend to disagree", "Totally disagree"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Geef voor de volgende stellingen aan of u het er helemaal mee eens, eerder mee eens, eerder mee oneens of helemaal mee oneens bent.",
           "question": "Immigranten leveren een positieve bijdrage aan Nederland",
-          "options": ["Helemaal mee eens", "Eerder mee eens", "Eerder mee oneens", "Helemaal mee oneens"]
+          "options": ["Helemaal mee eens", "Eerder mee eens", "Eerder mee oneens", "Helemaal mee oneens"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["eb1002_qb7_1_en", "eb1002_qb7_2_en"],
+            "after": ["eb1002_qb8_2_en"]
+          },
+          "preceding": ["eb1002_qb2_6_en", "eb1002_qb2_7_en", "eb1002_qb2_8_en", "eb1002_qb7_1_en", "eb1002_qb7_2_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_qb8_2_en",
         "target_id": "eb1002_qb8_2_nl",
+        "kind": "question",
+        "block": "eb1002_immigration",
+        "block_title": "Immigration",
         "topic": "Migration",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "For each of the following statements, please tell whether you totally agree, tend to agree, tend to disagree or totally disagree",
           "question": "The Netherlands should help refugees",
-          "options": ["Totally agree", "Tend to agree", "Tend to disagree", "Totally disagree"]
+          "options": ["Totally agree", "Tend to agree", "Tend to disagree", "Totally disagree"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Geef voor de volgende stellingen aan of u het er helemaal mee eens, eerder mee eens, eerder mee oneens of helemaal mee oneens bent.",
           "question": "Nederland zou vluchtelingen moeten helpen",
-          "options": ["Helemaal mee eens", "Eerder mee eens", "Eerder mee oneens", "Helemaal mee oneens"]
+          "options": ["Helemaal mee eens", "Eerder mee eens", "Eerder mee oneens", "Helemaal mee oneens"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["eb1002_qb7_1_en", "eb1002_qb7_2_en", "eb1002_qb8_1_en"],
+            "after": []
+          },
+          "preceding": ["eb1002_qb2_7_en", "eb1002_qb2_8_en", "eb1002_qb7_1_en", "eb1002_qb7_2_en", "eb1002_qb8_1_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_qc1_1_en",
         "target_id": "eb1002_qc1_1_nl",
+        "kind": "question",
+        "block": "eb1002_attachment",
+        "block_title": "Attachment",
         "topic": "Attachment",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "Please tell how attached you feel to…",
           "question": "Your city / town / village",
-          "options": ["Very attached", "Fairly attached", "Not very attached", "Not at all attached"]
+          "options": ["Very attached", "Fairly attached", "Not very attached", "Not at all attached"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Hoezeer bent u gehecht aan ...",
           "question": "Uw stad of dorp",
-          "options": ["Sterk gehecht", "Nogal gehecht", "Niet erg gehecht", "Helemaal niet gehecht"]
+          "options": ["Sterk gehecht", "Nogal gehecht", "Niet erg gehecht", "Helemaal niet gehecht"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": ["eb1002_qc1_2_en", "eb1002_qc1_3_en", "eb1002_qc1_4_en"]
+          },
+          "preceding": ["eb1002_qb2_8_en", "eb1002_qb7_1_en", "eb1002_qb7_2_en", "eb1002_qb8_1_en", "eb1002_qb8_2_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_qc1_2_en",
         "target_id": "eb1002_qc1_2_nl",
+        "kind": "question",
+        "block": "eb1002_attachment",
+        "block_title": "Attachment",
         "topic": "Attachment",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "Please tell how attached you feel to…",
           "question": "The Netherlands",
-          "options": ["Very attached", "Fairly attached", "Not very attached", "Not at all attached"]
+          "options": ["Very attached", "Fairly attached", "Not very attached", "Not at all attached"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Hoezeer bent u gehecht aan ...",
           "question": "Nederland",
-          "options": ["Sterk gehecht", "Nogal gehecht", "Niet erg gehecht", "Helemaal niet gehecht"]
+          "options": ["Sterk gehecht", "Nogal gehecht", "Niet erg gehecht", "Helemaal niet gehecht"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["eb1002_qc1_1_en"],
+            "after": ["eb1002_qc1_3_en", "eb1002_qc1_4_en"]
+          },
+          "preceding": ["eb1002_qb7_1_en", "eb1002_qb7_2_en", "eb1002_qb8_1_en", "eb1002_qb8_2_en", "eb1002_qc1_1_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_qc1_3_en",
         "target_id": "eb1002_qc1_3_nl",
+        "kind": "question",
+        "block": "eb1002_attachment",
+        "block_title": "Attachment",
         "topic": "Attachment",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "Please tell how attached you feel to…",
           "question": "The European Union",
-          "options": ["Very attached", "Fairly attached", "Not very attached", "Not at all attached"]
+          "options": ["Very attached", "Fairly attached", "Not very attached", "Not at all attached"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Hoezeer bent u gehecht aan ...",
           "question": "De Europese Unie",
-          "options": ["Sterk gehecht", "Nogal gehecht", "Niet erg gehecht", "Helemaal niet gehecht"]
+          "options": ["Sterk gehecht", "Nogal gehecht", "Niet erg gehecht", "Helemaal niet gehecht"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["eb1002_qc1_1_en", "eb1002_qc1_2_en"],
+            "after": ["eb1002_qc1_4_en"]
+          },
+          "preceding": ["eb1002_qb7_2_en", "eb1002_qb8_1_en", "eb1002_qb8_2_en", "eb1002_qc1_1_en", "eb1002_qc1_2_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_qc1_4_en",
         "target_id": "eb1002_qc1_4_nl",
+        "kind": "question",
+        "block": "eb1002_attachment",
+        "block_title": "Attachment",
         "topic": "Attachment",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "Please tell how attached you feel to…",
           "question": "Europe",
-          "options": ["Very attached", "Fairly attached", "Not very attached", "Not at all attached"]
+          "options": ["Very attached", "Fairly attached", "Not very attached", "Not at all attached"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Hoezeer bent u gehecht aan ...",
           "question": "Europa",
-          "options": ["Sterk gehecht", "Nogal gehecht", "Niet erg gehecht", "Helemaal niet gehecht"]
+          "options": ["Sterk gehecht", "Nogal gehecht", "Niet erg gehecht", "Helemaal niet gehecht"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["eb1002_qc1_1_en", "eb1002_qc1_2_en", "eb1002_qc1_3_en"],
+            "after": []
+          },
+          "preceding": ["eb1002_qb8_1_en", "eb1002_qb8_2_en", "eb1002_qc1_1_en", "eb1002_qc1_2_en", "eb1002_qc1_3_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_qc2_1_en",
         "target_id": "eb1002_qc2_1_nl",
+        "kind": "question",
+        "block": "eb1002_eu_citizenship",
+        "block_title": "EU citizenship",
         "topic": "EU citizenship",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "For each of the following statements, please tell to what extent it corresponds or not to your own opinion.",
           "question": "You feel you are a citizen of the EU",
-          "options": ["Yes, definitely", "Yes, to some extent", "No, not really", "No, definitely not"]
+          "options": ["Yes, definitely", "Yes, to some extent", "No, not really", "No, definitely not"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Kunt u voor elk van de volgende uitspraken zeggen in hoeverre hij al dan niet overeenkomt met uw eigen mening.",
           "question": "U voelt zich burger van de Europese Unie",
-          "options": ["Ja, zeker", "Ja, tot op zekere hoogte", "Nee, niet echt", "Nee, zeker niet"]
+          "options": ["Ja, zeker", "Ja, tot op zekere hoogte", "Nee, niet echt", "Nee, zeker niet"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": ["eb1002_qc2_2_en", "eb1002_qc2_3_en"]
+          },
+          "preceding": ["eb1002_qb8_2_en", "eb1002_qc1_1_en", "eb1002_qc1_2_en", "eb1002_qc1_3_en", "eb1002_qc1_4_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_qc2_2_en",
         "target_id": "eb1002_qc2_2_nl",
+        "kind": "question",
+        "block": "eb1002_eu_citizenship",
+        "block_title": "EU citizenship",
         "topic": "EU citizenship",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "For each of the following statements, please tell to what extent it corresponds or not to your own opinion.",
           "question": "You know what your rights are as a citizen of the EU",
-          "options": ["Yes, definitely", "Yes, to some extent", "No, not really", "No, definitely not"]
+          "options": ["Yes, definitely", "Yes, to some extent", "No, not really", "No, definitely not"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Kunt u voor elk van de volgende uitspraken zeggen in hoeverre hij al dan niet overeenkomt met uw eigen mening.",
           "question": "U weet wat uw rechten zijn als burger van de EU",
-          "options": ["Ja, zeker", "Ja, tot op zekere hoogte", "Nee, niet echt", "Nee, zeker niet"]
+          "options": ["Ja, zeker", "Ja, tot op zekere hoogte", "Nee, niet echt", "Nee, zeker niet"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["eb1002_qc2_1_en"],
+            "after": ["eb1002_qc2_3_en"]
+          },
+          "preceding": ["eb1002_qc1_1_en", "eb1002_qc1_2_en", "eb1002_qc1_3_en", "eb1002_qc1_4_en", "eb1002_qc2_1_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_qc2_3_en",
         "target_id": "eb1002_qc2_3_nl",
+        "kind": "question",
+        "block": "eb1002_eu_citizenship",
+        "block_title": "EU citizenship",
         "topic": "EU citizenship",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "For each of the following statements, please tell to what extent it corresponds or not to your own opinion.",
           "question": "You would like to know more about your rights as a citizen of the EU",
-          "options": ["Yes, definitely", "Yes, to some extent", "No, not really", "No, definitely not"]
+          "options": ["Yes, definitely", "Yes, to some extent", "No, not really", "No, definitely not"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "Kunt u voor elk van de volgende uitspraken zeggen in hoeverre hij al dan niet overeenkomt met uw eigen mening.",
           "question": "U zou meer willen weten over uw rechten als burger van de EU",
-          "options": ["Ja, zeker", "Ja, tot op zekere hoogte", "Nee, niet echt", "Nee, zeker niet"]
+          "options": ["Ja, zeker", "Ja, tot op zekere hoogte", "Nee, niet echt", "Nee, zeker niet"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["eb1002_qc2_1_en", "eb1002_qc2_2_en"],
+            "after": []
+          },
+          "preceding": ["eb1002_qc1_2_en", "eb1002_qc1_3_en", "eb1002_qc1_4_en", "eb1002_qc2_1_en", "eb1002_qc2_2_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       },
       {
         "source_id": "eb1002_qc6_en",
         "target_id": "eb1002_qc6_nl",
+        "kind": "question",
+        "block": "eb1002_personal_values",
+        "block_title": "Personal values",
         "topic": "Values",
         "adapted": false,
+        "guidance": "",
         "source": {
           "stem": "",
           "question": "In the following list, which are the most important values for you personally?",
-          "options": ["The rule of law", "Respect for human life", "Human rights", "Individual freedom", "Democracy", "Peace", "Equality", "Solidarity, support for others", "Tolerance", "Religion", "Self-fulfilment", "Respect for other cultures", "Respect for the planet"]
+          "options": ["The rule of law", "Respect for human life", "Human rights", "Individual freedom", "Democracy", "Peace", "Equality", "Solidarity, support for others", "Tolerance", "Religion", "Self-fulfilment", "Respect for other cultures", "Respect for the planet"],
+          "instructions": "",
+          "page": ""
         },
         "target": {
           "stem": "",
           "question": "Welke waarden zijn voor u persoonlijk het belangrijkst uit de onderstaande lijst?",
-          "options": ["De rechtsstaat", "Respect voor menselijk leven", "Mensenrechten", "Individuele vrijheid", "Democratie", "Vrede", "Gelijkheid", "Solidariteit, steun aan anderen", "Tolerantie", "Godsdienst", "Zelfontplooiing", "Respect voor andere culturen", "Respect voor onze planeet"]
+          "options": ["De rechtsstaat", "Respect voor menselijk leven", "Mensenrechten", "Individuele vrijheid", "Democratie", "Vrede", "Gelijkheid", "Solidariteit, steun aan anderen", "Tolerantie", "Godsdienst", "Zelfontplooiing", "Respect voor andere culturen", "Respect voor onze planeet"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": []
+          },
+          "preceding": ["eb1002_qc1_3_en", "eb1002_qc1_4_en", "eb1002_qc2_1_en", "eb1002_qc2_2_en", "eb1002_qc2_3_en"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
         }
       }
     ]

@@ -4,8 +4,79 @@
     "program": "ess",
     "round": "ESS10",
     "language": "en",
+    "mode": "interviewer",
     "source_url": "https://www.europeansocialsurvey.org/sites/default/files/2023-06/ESS-Round-10-Source-Questionnaire_FINAL_A.pdf",
-    "license": "CC BY-SA 4.0 (ESS documentation)"
+    "license": "CC BY-SA 4.0 (ESS documentation)",
+    "blocks": [
+      {
+        "block_id": "ess10_media_use",
+        "title": "Media and internet use"
+      },
+      {
+        "block_id": "ess10_social_trust",
+        "title": "Social trust"
+      },
+      {
+        "block_id": "ess10_political_interest",
+        "title": "Political interest"
+      },
+      {
+        "block_id": "ess10_political_efficacy",
+        "title": "Political efficacy"
+      },
+      {
+        "block_id": "ess10_trust_institutions",
+        "title": "Trust in institutions"
+      },
+      {
+        "block_id": "ess10_political_participation",
+        "title": "Political participation"
+      },
+      {
+        "block_id": "ess10_party_identification",
+        "title": "Party identification"
+      },
+      {
+        "block_id": "ess10_importance_democracy",
+        "title": "Importance of democracy"
+      },
+      {
+        "block_id": "ess10_left_right",
+        "title": "Left–right placement"
+      },
+      {
+        "block_id": "ess10_life_satisfaction",
+        "title": "Life satisfaction"
+      },
+      {
+        "block_id": "ess10_political_satisfaction",
+        "title": "Satisfaction with the economy, government and democracy"
+      },
+      {
+        "block_id": "ess10_public_services",
+        "title": "Education and health services"
+      },
+      {
+        "block_id": "ess10_income_gay_rights",
+        "title": "Income differences and gay and lesbian rights"
+      },
+      {
+        "block_id": "ess10_european_unification",
+        "title": "European unification"
+      },
+      {
+        "block_id": "ess10_strong_leader",
+        "title": "A strong leader above the law"
+      },
+      {
+        "block_id": "ess10_authoritarian_values",
+        "title": "Authoritarian values"
+      },
+      {
+        "block_id": "ess10_immigration",
+        "title": "Immigration"
+      }
+    ]
   },
   {
     "survey_id": "ess10_nl",
@@ -13,6 +84,7 @@
     "round": "ESS10",
     "language": "nl",
     "country": "NL",
+    "mode": "interviewer",
     "placeholders": {
       "[country]": "the Netherlands",
       "[nationality]": "Dutch",

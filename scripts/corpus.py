@@ -12,7 +12,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent / 'corpus'
 PLACEHOLDER = re.compile(r'\[[^\]]+\]')
+KINDS = {'question', 'intro'}
 ANSWER_TYPES = {'choice', 'numeric', 'open'}
+MODES = {'interviewer', 'web', 'paper', 'mixed'}
+# Fields that belong to one kind of element only
+QUESTION_ONLY = {'question_number', 'variable', 'stem', 'question_text', 'response_options',
+                 'answer_type'}
+INTRO_ONLY = {'text'}
+# How many earlier elements a pair's context.preceding lists
+PRECEDING = 5
 
 
 def dumps(obj):
@@ -36,25 +44,48 @@ def validate(program):
     err = lambda where, msg: errors.append(f'{program.name}/{where}: {msg}')
     surveys = {s['survey_id']: s for s in json.loads((program / 'surveys.json').read_text())}
     items = json.loads((program / 'items.json').read_text())
+
+    for sid, survey in surveys.items():
+        if survey.get('mode') not in MODES:
+            err(sid, f'mode must be one of {sorted(MODES)}')
+    source_ids = {item.get('survey_id') for item in items}
+    for sid, survey in surveys.items():
+        if sid in source_ids and 'blocks' not in survey:
+            err(sid, 'missing blocks (required on a source fielding)')
+        if sid not in source_ids and 'blocks' in survey:
+            err(sid, 'blocks are only allowed on a source fielding')
+
     seen = set()
     for item in items:
-        records = [item] + item.get('translations', [])
-        for r in records:
+        kind = item.get('kind')
+        if kind not in KINDS:
+            err(item.get('item_id', '?'), f'kind must be one of {sorted(KINDS)}')
+            continue
+        text_fields = ('question_text', 'response_options') if kind == 'question' else ('text',)
+        other = INTRO_ONLY if kind == 'question' else QUESTION_ONLY
+        for r in [item] + item.get('translations', []):
             iid = r.get('item_id', '?')
-            for field in ('item_id', 'survey_id', 'question_text', 'response_options', 'instructions', 'notes'):
+            for field in ('item_id', 'survey_id', *text_fields, 'instructions', 'notes'):
                 if field not in r:
                     err(iid, f'missing {field}')
+            for field in sorted(other & r.keys()):
+                err(iid, f'{field} is not allowed on an element of kind {kind}')
+            if 'page' in r and not (isinstance(r['page'], str) and r['page']):
+                err(iid, 'page must be a non-empty string')
             if iid in seen:
                 err(iid, 'duplicate item_id')
             seen.add(iid)
             if r.get('survey_id') not in surveys:
                 err(iid, f'unknown survey_id {r.get("survey_id")}')
-        for field in ('question_number', 'answer_type'):
-            if field not in item:
-                err(item['item_id'], f'missing {field}')
-        if item.get('answer_type') not in ANSWER_TYPES:
-            err(item['item_id'], f'answer_type must be one of {sorted(ANSWER_TYPES)}')
-        used = set(PLACEHOLDER.findall(' '.join(item.get(f) or '' for f in ('stem', 'question_text'))))
+        if kind == 'question':
+            for field in ('question_number', 'answer_type'):
+                if field not in item:
+                    err(item['item_id'], f'missing {field}')
+            if item.get('answer_type') not in ANSWER_TYPES:
+                err(item['item_id'], f'answer_type must be one of {sorted(ANSWER_TYPES)}')
+        used = set(PLACEHOLDER.findall(' '.join(
+            [item.get(f) or '' for f in ('stem', 'question_text', 'text', 'instructions')]
+            + item.get('response_options', []))))
         for t in item.get('translations', []):
             tid = t['item_id']
             if 'adapted' in t and not isinstance(t['adapted'], bool):
@@ -65,21 +96,48 @@ def validate(program):
             if faithful is not None:
                 if not t.get('adapted'):
                     err(tid, 'faithful is only allowed on an adapted translation')
-                for field in ('question_text', 'response_options'):
+                for field in text_fields:
                     if field not in faithful:
                         err(tid, f'faithful missing {field}')
-                extra = set(faithful) - {'question_text', 'response_options', 'stem', 'instructions'}
+                allowed = {*text_fields, 'instructions'} | ({'stem'} if kind == 'question' else set())
+                extra = set(faithful) - allowed
                 if extra:
                     err(tid, f'unexpected faithful fields {sorted(extra)}')
-                if len(faithful.get('response_options', [])) != len(item['response_options']):
+                if kind == 'question' and \
+                        len(faithful.get('response_options', [])) != len(item['response_options']):
                     err(tid, 'faithful response option count differs from source')
-            if bool(item.get('stem')) != bool(t.get('stem')):
-                err(tid, 'stem present on only one side')
-            if item.get('answer_type') == 'choice' and len(item['response_options']) != len(t['response_options']):
-                err(tid, 'response option count differs from source')
+            if kind == 'question':
+                if bool(item.get('stem')) != bool(t.get('stem')):
+                    err(tid, 'stem present on only one side')
+                if item.get('answer_type') == 'choice' and \
+                        len(item['response_options']) != len(t['response_options']):
+                    err(tid, 'response option count differs from source')
             fills = surveys.get(t['survey_id'], {}).get('placeholders', {})
             for ph in used - fills.keys():
                 err(tid, f'no fill for {ph} in {t["survey_id"]} placeholders')
+
+    # Blocks: every element is in one of its fielding's blocks, each block is one unbroken
+    # run of elements, and the blocks list follows questionnaire order with none unused
+    for sid in source_ids & surveys.keys():
+        declared = [b.get('block_id') for b in surveys[sid].get('blocks', [])]
+        for b in surveys[sid].get('blocks', []):
+            if not b.get('block_id') or not b.get('title'):
+                err(sid, 'every block needs a block_id and a title')
+        if len(set(declared)) != len(declared):
+            err(sid, 'duplicate block_id in blocks')
+        order = []
+        for item in items:
+            if item.get('survey_id') != sid:
+                continue
+            block = item.get('block')
+            if block not in declared:
+                err(item.get('item_id', '?'), f'block {block!r} is not in {sid} blocks')
+            elif not order or order[-1] != block:
+                if block in order:
+                    err(item['item_id'], f'block {block} is interrupted by another block')
+                order.append(block)
+        if not errors and order != declared:
+            err(sid, 'blocks must list every block used, in questionnaire order')
     return items, surveys, errors
 
 
@@ -92,39 +150,70 @@ def fill(text, fills):
     return PLACEHOLDER.sub(sub, text)
 
 
-def texts(record):
-    return {'stem': record.get('stem') or '', 'question': record['question_text'],
-            'options': record['response_options']}
+def texts(record, kind, fills=None):
+    """One side of a pair. Placeholders are filled in when fills are given."""
+    f = (lambda text: fill(text, fills)) if fills is not None else (lambda text: text)
+    if kind == 'intro':
+        side = {'text': f(record['text'])}
+    else:
+        side = {'stem': f(record.get('stem') or ''), 'question': f(record['question_text']),
+                'options': [f(o) for o in record['response_options']]}
+    return {**side, 'instructions': f(record['instructions']), 'page': record.get('page', '')}
+
+
+def before_after(ids, i, within):
+    """The ids around position i that share i's value of within, split at i."""
+    if not within[i]:
+        return {'before': [], 'after': []}
+    same = [j for j in range(len(ids)) if j != i and within[j] == within[i]]
+    return {'before': [ids[j] for j in same if j < i], 'after': [ids[j] for j in same if j > i]}
 
 
 def build_pairs(items, surveys):
     """The program's source–translation pairs, grouped by fielding pair (source survey →
-    target survey), each side as stem, question and options. The source's placeholders are
-    filled in from the translation's fielding; the target is the faithful version where
-    there is one."""
+    target survey). The source's placeholders are filled in from the translation's
+    fielding; the target is the faithful version where there is one. Each pair's context
+    names the other pairs of its group that share its block or page, or precede it."""
     groups = {}
     for item in items:
         for t in item.get('translations', []):
             key = (item['survey_id'], t['survey_id'])
             if key not in groups:
+                source_survey, target_survey = surveys[item['survey_id']], surveys[t['survey_id']]
                 groups[key] = {
                     'source_survey_id': item['survey_id'],
                     'target_survey_id': t['survey_id'],
-                    'source_language': surveys[item['survey_id']]['language'],
-                    'target_language': surveys[t['survey_id']]['language'],
+                    'source_language': source_survey['language'],
+                    'target_language': target_survey['language'],
+                    'source_mode': source_survey['mode'],
+                    'target_mode': target_survey['mode'],
+                    'country': target_survey.get('country', ''),
                     'pairs': [],
                 }
+            titles = {b['block_id']: b['title'] for b in surveys[item['survey_id']]['blocks']}
             fills = surveys[t['survey_id']].get('placeholders', {})
-            source = {k: [fill(o, fills) for o in v] if isinstance(v, list) else fill(v, fills)
-                      for k, v in texts(item).items()}
             groups[key]['pairs'].append({
                 'source_id': item['item_id'],
                 'target_id': t['item_id'],
+                'kind': item['kind'],
+                'block': item['block'],
+                'block_title': titles[item['block']],
                 'topic': item.get('topic', ''),
                 'adapted': bool(t.get('adapted')),
-                'source': source,
-                'target': texts({**t, **t.get('faithful', {})}),
+                'guidance': fill(item.get('translator_guidance', ''), fills),
+                'source': texts(item, item['kind'], fills),
+                'target': texts({**t, **t.get('faithful', {})}, item['kind']),
             })
+    for group in groups.values():
+        pairs = group['pairs']
+        ids = [p['source_id'] for p in pairs]
+        for i, pair in enumerate(pairs):
+            pair['context'] = {
+                'block': before_after(ids, i, [p['block'] for p in pairs]),
+                'preceding': ids[max(0, i - PRECEDING):i],
+                'source_page': before_after(ids, i, [p['source']['page'] for p in pairs]),
+                'target_page': before_after(ids, i, [p['target']['page'] for p in pairs]),
+            }
     return list(groups.values())
 
 

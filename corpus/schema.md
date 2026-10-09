@@ -6,9 +6,10 @@ folder has the same three files:
 - `surveys.json` — one record per fielding: a program/round administered in a particular
   language (and, where relevant, locale). Holds everything that's constant across all
   questions in that fielding: where it came from and under what terms.
-- `items.json` — one record per source-language question, with its translation(s) nested
-  inside (a source item can have zero, one, or many translations — one per
-  language/fielding it was translated into). Holds only what varies per question.
+- `items.json` — one record per source-language element (a question or an intro), in
+  questionnaire order, with its translation(s) nested inside (a source element can have
+  zero, one, or many translations — one per language/fielding it was translated into).
+  Holds only what varies per element.
 - `pairs.json` — generated from the other two for benchmarking; never edited by hand. See
   below.
 
@@ -23,27 +24,44 @@ This schema doc applies to every program folder's files alike.
 | `round`      | yes      | Round/wave identifier as the program names it, e.g. `ESS10`, `ISSP2023`. |
 | `language`   | yes      | ISO 639-1 code (`en`, `nl`, ...). |
 | `country`    | no       | ISO 3166-1 alpha-2, when the program distinguishes locale variants of the same language (e.g. `nl-BE` vs `nl-NL`). |
+| `mode`       | yes      | How the fielding is administered: `interviewer` (CAPI/PAPI, read out), `web` (CAWI), `paper` (self-completion), or `mixed` (a source written for several modes). |
 | `placeholders` | no     | Fills for the source's placeholders, **written in the source language**, for comparing the source against this fielding, e.g. `{"[country]": "the Netherlands", "[nationality]": "Dutch"}`. Absent on source fieldings. See below. |
 | `source_url` | yes      | URL to the questionnaire document this fielding was taken from. |
 | `license`    | yes      | Short license/terms string covering reuse of this fielding's text, e.g. `CC BY-SA 4.0`. See `sources/programs.md` for what each program allows. |
+| `blocks`     | source only | The questionnaire's blocks, in order, as `{"block_id", "title"}`. Required on a source fielding, absent on a translation's. See Blocks below. |
 
 ## `items.json`
 
-Each top-level record is a source-language item. Its `translations` array holds zero or
-more translations of it — typically one per language, but nothing stops multiple entries
-for the same language (e.g. a retranslation).
+Each top-level record is a source-language element, in questionnaire order. An element is
+of one `kind`:
+
+- `question` — something the respondent answers.
+- `intro` — text read out or shown that is not a question and belongs to no single
+  question's wording: a section or block introduction (`Now we want to ask a few questions
+  about politics and government.`), or a transition between questions. A battery's shared
+  introduction is not an intro; it is the battery items' `stem`.
+
+Its `translations` array holds zero or more translations of it — typically one per
+language, but nothing stops multiple entries for the same language (e.g. a retranslation).
+
+Fields marked *question* apply to questions only and are not allowed on an intro; `text`
+applies to intros only.
 
 | Field              | Required | Description |
 |--------------------|----------|-------------|
-| `item_id`          | yes      | Unique across the whole corpus. Convention: `<program>_<round>_<question_number>_<language>`, lowercased, e.g. `ess10_a4_en`. Uses the position label printed in the questionnaire, so an item can be found in the PDF. |
+| `item_id`          | yes      | Unique across the whole corpus. Convention: `<program>_<round>_<question_number>_<language>`, lowercased, e.g. `ess10_a4_en`. Uses the position label printed in the questionnaire, so an item can be found in the PDF. An intro, which has no number, takes `intro_` plus the number of the question it precedes: `ess10_intro_b1_en`; a second intro before the same question adds `_2`. |
 | `survey_id`        | yes      | `survey_id` of the fielding this item belongs to (see `surveys.json`). |
-| `question_number`  | yes      | Position label as printed in the questionnaire, e.g. `A4`. |
-| `variable`         | no       | The program's variable name for this item in its data release, e.g. `ppltrst` (ESS: from the round's codebook, not the questionnaire). Stable across rounds, so it links the same question over time. |
-| `stem`             | no       | For an item in a battery: the shared introduction read before the battery's items, e.g. `Using this card, please tell me … how much you personally trust each of the institutions I read out. …`. Repeated on every item of the battery, so each item stands alone. |
-| `question_text`    | yes      | The question as fielded; for a battery item, only the item itself (`…the police?`). |
-| `response_options` | yes      | Array of strings, in order. For `numeric` items, the unit labels of the entry fields (e.g. `["hours", "minutes"]`). Empty array for open-answer questions. |
-| `answer_type`      | yes      | `choice` (pick from `response_options`), `numeric` (a number is entered; `response_options` holds the unit labels), or `open` (free text). Applies to every translation too. |
-| `instructions`     | yes      | Interviewer/respondent instructions as printed alongside the question, e.g. `CARD 2`. Kept parallel with the translation's `instructions` on purpose, so the two can be compared. `""` when there are none. |
+| `kind`             | yes      | `question` or `intro`. Applies to every translation too. |
+| `block`            | yes      | `block_id` of the block the element is in (see Blocks). Applies to every translation too. |
+| `page`             | no       | The page the element is on in this fielding, as printed (`"3"`), when the document shows layout. See Pages. |
+| `question_number`  | question | Position label as printed in the questionnaire, e.g. `A4`. |
+| `variable`         | no (question) | The program's variable name for this item in its data release, e.g. `ppltrst` (ESS: from the round's codebook, not the questionnaire). Stable across rounds, so it links the same question over time. |
+| `stem`             | no (question) | For an item in a battery: the shared introduction read before the battery's items, e.g. `Using this card, please tell me … how much you personally trust each of the institutions I read out. …`. Repeated on every item of the battery, so each item stands alone. |
+| `question_text`    | question | The question as fielded; for a battery item, only the item itself (`…the police?`). |
+| `text`             | intro    | The intro as fielded. |
+| `response_options` | question | Array of strings, in order. For `numeric` items, the unit labels of the entry fields (e.g. `["hours", "minutes"]`). Empty array for open-answer questions. |
+| `answer_type`      | question | `choice` (pick from `response_options`), `numeric` (a number is entered; `response_options` holds the unit labels), or `open` (free text). Applies to every translation too. |
+| `instructions`     | yes      | Interviewer/respondent instructions as printed alongside the element, e.g. `CARD 2`. Kept parallel with the translation's `instructions` on purpose, so the two can be compared. `""` when there are none. |
 | `translator_guidance` | no    | The program's own guidance on how the item should be rendered in another language, e.g. `'Can't be too careful': need to be wary or always somewhat suspicious.` Source-only, and never a comparison target — a translation has no counterpart to it. Useful as prompt context when asking a model to translate. |
 | `topic`            | no       | Free-text, human-readable topic/domain tag, e.g. `Social trust`, `Health`, `Migration`. |
 | `notes`            | yes      | Item-specific remarks only, e.g. a departure from the printed text. Not for provenance that `survey_id` already gives. `""` when there is nothing to say. |
@@ -55,10 +73,12 @@ for the same language (e.g. a retranslation).
 |--------------------|----------|-------------|
 | `item_id`          | yes      | Unique across the whole corpus, same convention as above, e.g. `ess10_a4_nl`. |
 | `survey_id`        | yes      | `survey_id` of the fielding this translation belongs to. |
-| `stem`             | no       | The translated battery stem, as for the source. |
-| `question_text`    | yes      | The translated question as fielded. |
-| `response_options` | yes      | Array of strings, in order. Empty array for open-answer questions. |
-| `instructions`     | yes      | Interviewer/respondent instructions accompanying the translated question. `""` when there are none. |
+| `page`             | no       | The page the translation is on in its own fielding, as for the source. |
+| `stem`             | no (question) | The translated battery stem, as for the source. |
+| `question_text`    | question | The translated question as fielded. |
+| `text`             | intro    | The translated intro as fielded. |
+| `response_options` | question | Array of strings, in order. Empty array for open-answer questions. |
+| `instructions`     | yes      | Interviewer/respondent instructions accompanying the translated element. `""` when there are none. |
 | `notes`            | yes      | Translation-specific remarks only. `""` when there is nothing to say. |
 | `adapted`          | no       | `true` when the fielded translation deliberately departs from a faithful translation of the source (added lead-in, restructured options, extra clarification). Its `notes` then start with `Deliberate adaptation:` and say what changed. The text itself stays as fielded. Absent means not flagged, not verified faithful. |
 | `faithful`         | no       | Only on an `adapted` translation: a corpus-authored version with the adaptation undone, for use as a machine-translation reference. See below. |
@@ -73,22 +93,23 @@ otherwise.
 
 | Field              | Required | Description |
 |--------------------|----------|-------------|
-| `question_text`    | yes      | Faithful version of the question. |
-| `response_options` | yes      | Faithful version of the options; same count as the source. |
+| `question_text`    | question | Faithful version of the question. |
+| `response_options` | question | Faithful version of the options; same count as the source. |
+| `text`             | intro    | Faithful version of the intro. |
 | `stem`             | no       | Only when the stem needed changing; otherwise the fielded `stem` applies. |
 | `instructions`     | no       | Only when the instructions needed changing; otherwise the fielded `instructions` apply. |
 
-A translation inherits `topic`, `question_number`, `variable` and `answer_type` from its
-parent source item rather than repeating them, and has no `translator_guidance` — that field describes how to reach the translation, so it
+A translation inherits `kind`, `block`, `topic`, `question_number`, `variable` and
+`answer_type` from its parent source item rather than repeating them, and has no `translator_guidance` — that field describes how to reach the translation, so it
 only makes sense on the source.
 
 ## `pairs.json`
 
 Generated from the program's `items.json` and `surveys.json` by
 `python3 scripts/corpus.py --format`; never edited by hand, and `python3 scripts/corpus.py`
-fails when it is out of date. The program's items ready for benchmarking: one group per
+fails when it is out of date. The program's elements ready for benchmarking: one group per
 fielding pair (source survey → target survey), each holding one record per
-source–translation pair, in `items.json` order.
+source–translation pair, in questionnaire order.
 
 A group:
 
@@ -96,23 +117,64 @@ A group:
 |-------------------|-------------|
 | `source_survey_id`, `target_survey_id` | The two fieldings (see `surveys.json`). |
 | `source_language`, `target_language` | ISO 639-1 codes. |
+| `source_mode`, `target_mode` | Each fielding's `mode`. |
+| `country`         | The target fielding's `country`; `""` when it has none. |
 | `pairs`           | The group's pairs (below). |
 
 A pair:
 
 | Field             | Description |
 |-------------------|-------------|
-| `source_id`       | `item_id` of the source item. |
+| `source_id`       | `item_id` of the source element. Identifies the pair within its group. |
 | `target_id`       | `item_id` of the translation. |
-| `topic`           | From the source item; `""` when it has none. |
+| `kind`            | `question` or `intro`. |
+| `block`, `block_title` | The element's block and that block's title. |
+| `topic`           | From the source element; `""` when it has none. |
 | `adapted`         | `true` when the fielded translation is a deliberate adaptation. |
-| `source`          | The source item as `stem` (`""` when it has none), `question` and `options` (the response options in order; `[]` for an open question). Placeholders are filled in from the target fielding. |
+| `guidance`        | The source's `translator_guidance`, placeholders filled; `""` when it has none. Context for translating the source, never a comparison target. |
+| `source`          | The source element. A question as `stem` (`""` when it has none), `question` and `options` (the response options in order; `[]` for an open question); an intro as `text`. Both kinds also have `instructions` and `page` (`""` when there is none). Placeholders are filled in from the target fielding. |
 | `target`          | The translation, in the same shape. Where it is adapted, this is its `faithful` version, so it can serve as the reference. |
+| `context`         | The other pairs of the group that a translator could use as context, by `source_id`, in questionnaire order (below). |
 
-`source` and `target` have the same shape and the same number of options, so a model can be
-given `source` whole, for context, and asked to return that shape; its answer then compares
-with `target` field by field and option by option. Instructions, translator guidance and
-notes are left out.
+`source` and `target` have the same shape and, for a question, the same number of options,
+so a model can be given `source` whole, for context, and asked to return that shape; its
+answer then compares with `target` field by field and option by option. Notes are left out.
+
+`context` lists, by `source_id`:
+
+| Field         | Description |
+|---------------|-------------|
+| `block`       | `before` and `after`: the other elements of the pair's block. The targets of `block.before` are the fielded translations a translator working through the block would already have, for a translation-memory condition. |
+| `preceding`   | Up to 5 elements directly before the pair, regardless of block. |
+| `source_page`, `target_page` | `before` and `after`: the other elements on the same page in the source and target fielding. Empty when the element has no `page` there. |
+
+Context is the material, not a choice: which of it a model sees is up to the benchmark
+run. Look up each id among the group's pairs and take its `source` or `target`, depending on
+the direction translated. Only elements before the pair in `block` and `preceding` can be
+given as fielded translations; everything after would include text the model is meant to
+produce.
+
+## Blocks
+
+A block is an unbroken run of elements about one subject that belong together: an intro,
+the battery it introduces, and the questions around it on the same theme (ESS10 B6–B12a,
+trust in institutions). Every element is in exactly one block, and blocks don't nest.
+
+Blocks are defined on the source fielding (`blocks` in `surveys.json`), so a translation
+inherits its element's block. `block_id` follows `<program>_<round>_<slug>`, e.g.
+`ess10_trust_institutions`, and is unique across the corpus. `title` is written by the
+corpus, in English, for the dashboard and for prompts; it is not survey text and is never
+translated or compared.
+
+`topic` stays as a free-text tag: it can recur across the questionnaire, while a block is
+one stretch of it.
+
+## Pages
+
+A page is what one respondent sees at once: a printed page in a paper questionnaire, or a
+screen where a web or CAPI script defines one. It is recorded per fielding, on the source
+and on each translation, because a translation can paginate differently. Fill it in only
+where the document shows it; don't infer screens the document doesn't define.
 
 ## Placeholders
 
@@ -152,9 +214,10 @@ reworded item's `notes` gives the wording as printed.
 Text is transcribed verbatim from the questionnaire PDF, including its typography (curly
 quotes, `…`), with these exceptions:
 
-- **Section intros are left out.** Transitional lines read at the start of a section or
-  question block (`Now we want to ask a few questions about politics and government.`)
-  belong to no single item. A battery's stem is not an intro and is kept in `stem`.
+- **Intros are kept as elements of their own.** Transitional lines read or shown at the
+  start of a section or question block (`Now we want to ask a few questions about
+  politics and government.`) are `kind: "intro"` elements, in the block they introduce.
+  A battery's stem is not an intro and is kept in `stem`.
 - **Routing is left out.** Filter and skip text (`ASK ALL`, `VRAAG IEDEREEN`, `GO TO A4`)
   is CAPI logic, not something said or shown to anyone.
 - **Footnote markers are removed.** A superscript number in the source (`careful2`) points
@@ -185,9 +248,11 @@ quotes, `…`), with these exceptions:
 
 ## Notes
 
-- `item_id`, `survey_id`, `question_text`, `response_options` and `instructions` are
-  required on every source item and every translation object; `question_number` and
-  `answer_type` on every source item.
+- `item_id`, `survey_id`, `instructions` and `notes` are required on every source
+  element and every translation object; `question_text` and `response_options` on every
+  question and its translations, `text` on every intro and its translations; `kind` and
+  `block` on every source element, and `question_number` and `answer_type` on every source
+  question.
 - `instructions` is parallel across languages and may be compared.
   `translator_guidance` is not, and must not be.
 - There is no `issue`/gold-label concept here. If a downstream eval needs labels, it
@@ -200,7 +265,8 @@ quotes, `…`), with these exceptions:
   `adapted: true`; don't "fix" them into literal parallels. For a machine-translation
   benchmark that scores against the fielded text, exclude or separately report
   `adapted` pairs.
-- `python3 scripts/corpus.py` validates every program folder (required fields, unique IDs,
-  option counts, placeholder fills, `adapted` notes) and checks the JSON formatting and
+- `python3 scripts/corpus.py` validates every program folder (required fields per kind,
+  unique IDs, option counts, placeholder fills, `adapted` notes, modes, and that blocks
+  are declared, unbroken and in order) and checks the JSON formatting and
   that `pairs.json` is up to date; `--format` rewrites the formatting and regenerates
   `pairs.json`.
