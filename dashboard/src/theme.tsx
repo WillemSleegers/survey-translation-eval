@@ -44,7 +44,7 @@ export function ThemeToggle() {
   }
 
   return (
-    <Button variant="ghost" size="icon-lg" onClick={toggle} aria-label={`Switch to ${next} theme`}>
+    <Button variant="ghost" size="icon" onClick={toggle} aria-label={`Switch to ${next} theme`}>
       {theme === 'dark' ? <Sun /> : <Moon />}
     </Button>
   )

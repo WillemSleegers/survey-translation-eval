@@ -1,6 +1,7 @@
 import { type CSSProperties, type ReactNode } from 'react'
 import { PLACEHOLDER, versionTexts, type Pair, type Survey, type Texts, type VersionId } from '@/corpus'
 import { Badge } from '@/components/ui/badge'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
 
@@ -13,12 +14,19 @@ export type Column = { version: VersionId; label: string; lang?: string }
 // item text; otherwise as a list.
 const GRID_MAX = 7
 const GRID_MAX_EM = 22
-// Option columns are at least --oc wide and otherwise fit the longest word of their label, at
-// ~0.56em per character plus padding, so labels wrap between words but never overflow into the
+// Option columns are at least --oc wide and fit their labels at ~0.56em per character plus
+// padding: the whole label when every label of the scale fits on one line within GRID_MAX_EM,
+// otherwise the longest word, so labels wrap evenly between words but never overflow into the
 // next column. COLUMN_MIN_EM is --oc on desktop (4rem in the 14px card text).
 const COLUMN_MIN_EM = 4.5
-const columnWidth = (label = '') =>
-  Math.max(0, ...label.split(/\s+/).map((w) => w.length)) * 0.56 + 0.6
+const textWidth = (text: string) => text.length * 0.56 + 0.6
+const scaleWidth = (widths: number[]) =>
+  widths.reduce((sum, w) => sum + Math.max(w, COLUMN_MIN_EM), 0)
+const columnWidths = (labels: string[]) => {
+  const whole = labels.map(textWidth)
+  if (scaleWidth(whole) <= GRID_MAX_EM) return whole
+  return labels.map((label) => Math.max(0, ...label.split(/\s+/).map(textWidth)))
+}
 // Lists longer than this split into two columns.
 const LIST_MAX = 12
 
@@ -174,18 +182,18 @@ export default function QuestionCard({
   } else if (first.item.stem) {
     rows.push(
       both((t, side) => (
-        <p data-k={`${key}:stem`} className={cn(bleed, '-my-1 py-1 font-medium hyphens-auto')}>
+        <p data-k={`${key}:stem`} className={cn(bleed, '-my-1 py-1 font-medium text-pretty')}>
           {render(t.stem, side)}
         </p>
       )),
     )
-    const widths = options.map((opts) => Array.from({ length: n }, (_, i) => columnWidth(opts[i])))
-    const fits = widths.every(
-      (ws) => ws.reduce((sum, w) => sum + Math.max(w, COLUMN_MIN_EM), 0) <= GRID_MAX_EM,
+    const widths = options.map((opts) =>
+      columnWidths(Array.from({ length: n }, (_, i) => opts[i] ?? '')),
     )
+    const fits = widths.every((ws) => scaleWidth(ws) <= GRID_MAX_EM)
     if (n > 0 && n <= GRID_MAX && fits) {
       // A grid: the scale as column heads, one row of marks per item.
-      const grid = '-mx-2 grid h-full'
+      const grid = 'grid h-full'
       // Per side, so the header and every row of that side share the same columns.
       const style = (side: 0 | 1): CSSProperties => ({
         gridTemplateColumns: `minmax(0, 1fr) ${widths[side].map((w) => `max(var(--oc), ${w.toFixed(2)}em)`).join(' ')}`,
@@ -214,7 +222,7 @@ export default function QuestionCard({
               className={cn(grid, 'items-center border-t')}
               style={style(side)}
             >
-              <span className="px-2 py-2">
+              <span className="py-2 pr-2">
                 {render(texts(pair, side).question_text, side)}
               </span>
               {Array.from({ length: n }, (_, i) => (
@@ -236,7 +244,7 @@ export default function QuestionCard({
           sides((side) => (
             <p
               data-k={`${pair.translation.item_id}:q`}
-              className={cn('-mx-2 h-full border-t px-2 py-2', i === pairs.length - 1 && 'mb-3 border-b')}
+              className={cn('h-full border-t py-2', i === pairs.length - 1 && 'mb-3 border-b')}
             >
               {render(texts(pair, side).question_text, side)}
             </p>
@@ -248,7 +256,7 @@ export default function QuestionCard({
   } else {
     rows.push(
       both((t, side) => (
-        <p data-k={`${key}:q`} className={cn(bleed, '-my-1 py-1 font-medium hyphens-auto')}>
+        <p data-k={`${key}:q`} className={cn(bleed, '-my-1 py-1 font-medium text-pretty')}>
           {render(t.question_text, side)}
         </p>
       )),
@@ -259,39 +267,38 @@ export default function QuestionCard({
   // One two-column grid of row pairs, so each row starts at the same height in both columns.
   // On a phone the grid is one column and `order` puts all of the first column first.
   return (
-    <article className="grid grid-cols-2 overflow-hidden rounded-xl border bg-card text-sm/normal [--oc:4rem] max-md:grid-cols-1 max-md:[--oc:3rem]">
-      <div className="col-span-full border-b bg-muted px-5 py-2 font-mono text-xs font-semibold">
-        {first.item.kind === 'intro' ? 'Intro' : unitNumber(pairs)}
-      </div>
-      {rows.flatMap((row, r) =>
-        row.map((cell, side) => {
-          const top = r === 0
-          const bottom = r === rows.length - 1
-          const column = columns[side]
-          return (
-            <div
-              key={`${r}-${side}`}
-              lang={column.lang}
-              style={{ '--o': r + side * rows.length } as CSSProperties}
-              className={cn(
-                'min-w-0 px-5 max-md:order-(--o)',
-                side === 1 && 'border-l max-md:border-l-0',
-                top && 'pt-4',
-                top && rows.length > 1 && 'pb-3',
-                top && side === 1 && 'max-md:border-t max-md:border-dashed',
-                bottom && 'pb-5',
-              )}
-            >
-              {top && (
-                <span className="mb-1.5 hidden font-mono text-xs text-muted-foreground max-md:block">
-                  {column.label}
-                </span>
-              )}
-              {cell}
-            </div>
-          )
-        }),
-      )}
-    </article>
+    <Card>
+      {/* Shaded up to the card's top edge: the card pads its top by --card-spacing. */}
+      <CardHeader className="-mt-(--card-spacing) border-b bg-muted/50 pt-(--card-spacing)">
+        <CardTitle>{first.item.kind === 'intro' ? 'Intro' : unitNumber(pairs)}</CardTitle>
+      </CardHeader>
+      <CardContent className="grid grid-cols-2 [--oc:4rem] max-md:grid-cols-1 max-md:[--oc:3rem]">
+        {rows.flatMap((row, r) =>
+          row.map((cell, side) => {
+            const column = columns[side]
+            return (
+              <div
+                key={`${r}-${side}`}
+                lang={column.lang}
+                style={{ '--o': r + side * rows.length } as CSSProperties}
+                className={cn(
+                  'min-w-0 max-md:order-(--o)',
+                  side === 0 ? 'pr-4 max-md:pr-0' : 'border-l pl-4 max-md:border-l-0 max-md:pl-0',
+                  r === 0 && rows.length > 1 && 'pb-3',
+                  r === 0 && side === 1 && 'max-md:mt-4 max-md:border-t max-md:border-dashed max-md:pt-4',
+                )}
+              >
+                {r === 0 && (
+                  <span className="mb-1.5 hidden text-xs text-muted-foreground max-md:block">
+                    {column.label}
+                  </span>
+                )}
+                {cell}
+              </div>
+            )
+          }),
+        )}
+      </CardContent>
+    </Card>
   )
 }

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { SearchX } from 'lucide-react'
 import {
   items,
@@ -13,10 +13,12 @@ import {
 } from '@/corpus'
 import QuestionCard, { type Column } from '@/QuestionCard'
 import { ThemeToggle } from '@/theme'
+import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
   SelectTrigger,
   SelectValue,
@@ -160,24 +162,51 @@ function VersionSelect({
 }) {
   return (
     <Select value={value} onValueChange={(v) => onChange(v as VersionId)}>
-      <SelectTrigger
-        aria-label={label}
-        className="h-auto border-0 p-0 font-semibold dark:bg-transparent dark:hover:bg-transparent"
-      >
+      <SelectTrigger aria-label={label}>
         <SelectValue />
       </SelectTrigger>
-      <SelectContent position="popper" align="start">
-        {versions.map((v) => (
-          <SelectItem key={v} value={v}>
-            {versionLabel(v, source, target)}
-          </SelectItem>
-        ))}
+      <SelectContent>
+        <SelectGroup>
+          {versions.map((v) => (
+            <SelectItem key={v} value={v}>
+              {versionLabel(v, source, target)}
+            </SelectItem>
+          ))}
+        </SelectGroup>
       </SelectContent>
     </Select>
   )
 }
 
-function FieldingHeader({
+function FieldingHeader({ source, target }: { source?: Survey; target?: Survey }) {
+  const link = (survey: Survey | undefined, label: string) =>
+    survey?.source_url && (
+      <Button variant="link" size="sm" asChild>
+        <a href={survey.source_url} target="_blank" rel="noreferrer">
+          {label}
+        </a>
+      </Button>
+    )
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+      <h2 className="flex items-baseline gap-3 text-lg font-semibold tracking-tight">
+        {source?.round}
+        <span className="text-sm font-normal text-muted-foreground">
+          {languageName(source?.language ?? '')} to {languageName(target?.language ?? '')}
+        </span>
+      </h2>
+      {/* Pulls the link buttons' padding out, so their text ends at the cards' edge. */}
+      <div className="-mr-2.5">
+        {link(source, 'Source PDF')}
+        {link(target, 'Translation PDF')}
+      </div>
+    </div>
+  )
+}
+
+// Column headers for the cards of a fielding. They line up with the two columns of the cards
+// and stick below the page header while the fielding scrolls by.
+function ColumnPickers({
   source,
   target,
   versions,
@@ -190,52 +219,24 @@ function FieldingHeader({
   choice: Choice
   onChoice: (choice: Choice) => void
 }) {
-  const link = (survey: Survey | undefined, label: string) =>
-    survey?.source_url ? (
-      <a
-        href={survey.source_url}
-        target="_blank"
-        rel="noreferrer"
-        className="underline underline-offset-4"
-      >
-        {label}
-      </a>
-    ) : (
-      label
-    )
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h2 className="flex items-baseline gap-3 text-lg font-semibold tracking-tight">
-          {source?.round}
-          <span className="text-sm font-normal text-muted-foreground">
-            {languageName(source?.language ?? '')} to {languageName(target?.language ?? '')}
-          </span>
-        </h2>
-        <p className="flex gap-4 text-xs text-muted-foreground">
-          {link(source, 'source PDF')}
-          {link(target, 'translation PDF')}
-        </p>
-      </div>
-      {/* Lines up with the text in the two columns of the cards below (px-px for their border). */}
-      <div className="grid grid-cols-2 px-px *:px-5">
-        <VersionSelect
-          label="Left column"
-          value={choice.left}
-          versions={versions}
-          onChange={(left) => onChoice({ ...choice, left })}
-          source={source}
-          target={target}
-        />
-        <VersionSelect
-          label="Right column"
-          value={choice.right}
-          versions={versions}
-          onChange={(right) => onChoice({ ...choice, right })}
-          source={source}
-          target={target}
-        />
-      </div>
+    <div className="sticky top-(--header-h) z-5 -my-2 grid grid-cols-2 bg-background/90 py-2 backdrop-blur max-md:flex max-md:gap-2">
+      <VersionSelect
+        label="Left column"
+        value={choice.left}
+        versions={versions}
+        onChange={(left) => onChoice({ ...choice, left })}
+        source={source}
+        target={target}
+      />
+      <VersionSelect
+        label="Right column"
+        value={choice.right}
+        versions={versions}
+        onChange={(right) => onChoice({ ...choice, right })}
+        source={source}
+        target={target}
+      />
     </div>
   )
 }
@@ -259,6 +260,22 @@ function useLinkedHover() {
   }, [])
 }
 
+// Publishes the header's height as --header-h, so the column pickers stick right below it even
+// when the header wraps.
+function useHeaderHeight() {
+  const ref = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const header = ref.current
+    if (!header) return
+    const observer = new ResizeObserver(() =>
+      document.documentElement.style.setProperty('--header-h', `${header.offsetHeight}px`),
+    )
+    observer.observe(header)
+    return () => observer.disconnect()
+  }, [])
+  return ref
+}
+
 export default function App() {
   const [query, setQuery] = useState('')
   const [topic, setTopic] = useState('all')
@@ -266,6 +283,7 @@ export default function App() {
   const [survey, setSurvey] = useState('all')
   const [choices, setChoices] = useState<Record<string, Choice>>({})
   useLinkedHover()
+  const headerRef = useHeaderHeight()
 
   const topics = useMemo(collectTopics, [])
   const languages = useMemo(collectTargetLanguages, [])
@@ -292,7 +310,7 @@ export default function App() {
 
   return (
     <>
-      <header className="sticky top-0 z-10 border-b bg-background/90 backdrop-blur">
+      <header ref={headerRef} className="sticky top-0 z-10 border-b bg-background/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3">
           <h1 className="mr-2 font-semibold tracking-tight">Survey Translation Corpus</h1>
           <Input
@@ -307,39 +325,45 @@ export default function App() {
             <SelectTrigger aria-label="Survey">
               <SelectValue />
             </SelectTrigger>
-            <SelectContent position="popper" align="start">
-              <SelectItem value="all">All surveys</SelectItem>
-              {sourceSurveys.map((s) => (
-                <SelectItem key={s.survey_id} value={s.survey_id}>
-                  {s.round}
-                </SelectItem>
-              ))}
+            <SelectContent>
+              <SelectGroup>
+                <SelectItem value="all">All surveys</SelectItem>
+                {sourceSurveys.map((s) => (
+                  <SelectItem key={s.survey_id} value={s.survey_id}>
+                    {s.round}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
             </SelectContent>
           </Select>
           <Select value={topic} onValueChange={setTopic}>
             <SelectTrigger aria-label="Topic">
               <SelectValue />
             </SelectTrigger>
-            <SelectContent position="popper" align="start">
-              <SelectItem value="all">All topics</SelectItem>
-              {topics.map((t) => (
-                <SelectItem key={t} value={t}>
-                  {t}
-                </SelectItem>
-              ))}
+            <SelectContent>
+              <SelectGroup>
+                <SelectItem value="all">All topics</SelectItem>
+                {topics.map((t) => (
+                  <SelectItem key={t} value={t}>
+                    {t}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
             </SelectContent>
           </Select>
           <Select value={language} onValueChange={setLanguage}>
             <SelectTrigger aria-label="Language">
               <SelectValue />
             </SelectTrigger>
-            <SelectContent position="popper" align="start">
-              <SelectItem value="all">All languages</SelectItem>
-              {languages.map((code) => (
-                <SelectItem key={code} value={code}>
-                  {languageName(code)}
-                </SelectItem>
-              ))}
+            <SelectContent>
+              <SelectGroup>
+                <SelectItem value="all">All languages</SelectItem>
+                {languages.map((code) => (
+                  <SelectItem key={code} value={code}>
+                    {languageName(code)}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
             </SelectContent>
           </Select>
           <ThemeToggle />
@@ -374,8 +398,9 @@ export default function App() {
                 lang: versionLang(version, group.source, group.target),
               })
               return (
-                <section key={group.key} className="flex flex-col gap-8">
-                  <FieldingHeader
+                <section key={group.key} className="flex flex-col gap-6">
+                  <FieldingHeader source={group.source} target={group.target} />
+                  <ColumnPickers
                     source={group.source}
                     target={group.target}
                     versions={versions}
