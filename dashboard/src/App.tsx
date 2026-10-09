@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react'
-import { SearchX } from 'lucide-react'
+import { useEffect, useMemo, useState, type MouseEvent as ReactMouseEvent } from 'react'
+import { ChevronLeft, ChevronRight, FileText, Info, SearchX } from 'lucide-react'
 import {
   items,
   surveys,
@@ -15,6 +15,9 @@ import QuestionCard, { type Column } from '@/QuestionCard'
 import { ThemeToggle } from '@/theme'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
+import { ButtonGroup } from '@/components/ui/button-group'
+import { Card, CardContent } from '@/components/ui/card'
+import { Popover, PopoverContent, PopoverHeader, PopoverTitle, PopoverTrigger } from '@/components/ui/popover'
 import { Input } from '@/components/ui/input'
 import {
   Select,
@@ -125,15 +128,15 @@ const splitByUnit = (pairs: Pair[], versions: VersionId[]) => {
 type Choice = { left: VersionId; right: VersionId }
 const DEFAULT_CHOICE: Choice = { left: 'source', right: 'fielded' }
 
-const versionLabel = (version: VersionId, source?: Survey, target?: Survey) =>
+const versionLabel = (version: VersionId, { source, target }: Group) =>
   version === 'source'
     ? `${languageName(source?.language ?? '')} source`
     : `${languageName(target?.language ?? '')} ${version}`
 
-const versionLang = (version: VersionId, source?: Survey, target?: Survey) =>
+const versionLang = (version: VersionId, { source, target }: Group) =>
   version === 'source' ? source?.language : target?.language
 
-// One group per source → target fielding, so links and round live in a single header.
+// One group per source → target fielding.
 const groupByFielding = (list: Item[]) => {
   const groups = new Map<string, Group>()
   for (const item of list) {
@@ -160,15 +163,13 @@ function VersionSelect({
   versions,
   label,
   onChange,
-  source,
-  target,
+  group,
 }: {
   value: VersionId
   versions: VersionId[]
   label: string
   onChange: (version: VersionId) => void
-  source?: Survey
-  target?: Survey
+  group: Group
 }) {
   return (
     <Select value={value} onValueChange={(v) => onChange(v as VersionId)}>
@@ -179,7 +180,7 @@ function VersionSelect({
         <SelectGroup>
           {versions.map((v) => (
             <SelectItem key={v} value={v}>
-              {versionLabel(v, source, target)}
+              {versionLabel(v, group)}
             </SelectItem>
           ))}
         </SelectGroup>
@@ -188,66 +189,122 @@ function VersionSelect({
   )
 }
 
-function FieldingHeader({ source, target }: { source?: Survey; target?: Survey }) {
-  const link = (survey: Survey | undefined, label: string) =>
-    survey?.source_url && (
-      <Button variant="link" size="sm" asChild>
-        <a href={survey.source_url} target="_blank" rel="noreferrer">
-          {label}
-        </a>
-      </Button>
-    )
+// The questionnaire PDFs of a fielding, behind an info button.
+function Questionnaires({ group: { source, target } }: { group: Group }) {
+  const links = [
+    { survey: source, label: `${languageName(source?.language ?? '')} source` },
+    { survey: target, label: `${languageName(target?.language ?? '')} translation` },
+  ].filter(({ survey }) => survey?.source_url)
+  if (links.length === 0) return null
   return (
-    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-      <h2 className="flex items-baseline gap-3 text-lg font-semibold tracking-tight">
-        {source?.round}
-        <span className="text-sm font-normal text-muted-foreground">
-          {languageName(source?.language ?? '')} to {languageName(target?.language ?? '')}
-        </span>
-      </h2>
-      {/* Pulls the link buttons' padding out, so their text ends at the cards' edge. */}
-      <div className="-mr-2.5">
-        {link(source, 'Source PDF')}
-        {link(target, 'Translation PDF')}
+    <Popover>
+      <PopoverTrigger asChild>
+        <Button variant="outline" size="icon" aria-label="Questionnaires">
+          <Info />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent align="end" className="w-56">
+        <PopoverHeader>
+          <PopoverTitle>Questionnaires</PopoverTitle>
+        </PopoverHeader>
+        {links.map(({ survey, label }) => (
+          <Button key={label} variant="outline" asChild>
+            <a href={survey!.source_url} target="_blank" rel="noreferrer">
+              <FileText data-icon="inline-start" />
+              {label}
+            </a>
+          </Button>
+        ))}
+      </PopoverContent>
+    </Popover>
+  )
+}
+
+// The page title: the survey round above the block title, with the questionnaires and the
+// previous and next block on the right.
+function BlockHeader({
+  page: { group, block },
+  current,
+  count,
+  onPage,
+}: {
+  page: Page
+  current: number
+  count: number
+  onPage: (page: number) => void
+}) {
+  const source = group.source
+  return (
+    <div className="flex items-end justify-between gap-4">
+      <div className="flex min-w-0 flex-col gap-1">
+        <p className="text-sm font-medium text-primary">{source?.round}</p>
+        <h2 className="text-2xl font-semibold tracking-tight text-balance">
+          {source?.blocks?.find((b) => b.block_id === block)?.title ?? block}
+        </h2>
+      </div>
+      <div className="flex shrink-0 items-center gap-2">
+        <Questionnaires group={group} />
+        <ButtonGroup>
+          <Button
+            variant="outline"
+            size="icon"
+            aria-label="Previous block"
+            disabled={current === 0}
+            onClick={() => onPage(current - 1)}
+          >
+            <ChevronLeft />
+          </Button>
+          <Button
+            variant="outline"
+            size="icon"
+            aria-label="Next block"
+            disabled={current === count - 1}
+            onClick={() => onPage(current + 1)}
+          >
+            <ChevronRight />
+          </Button>
+        </ButtonGroup>
       </div>
     </div>
   )
 }
 
-// Column headers for the cards of a fielding. They line up with the two columns of the cards
-// and stick below the page header while the fielding scrolls by.
+// Column headers for the cards of a fielding. They line up with the two columns of the cards.
 function ColumnPickers({
-  source,
-  target,
+  group,
   versions,
   choice,
   onChoice,
 }: {
-  source?: Survey
-  target?: Survey
+  group: Group
   versions: VersionId[]
   choice: Choice
   onChoice: (choice: Choice) => void
 }) {
   return (
-    <div className="sticky top-(--header-h) z-5 -my-2 grid grid-cols-2 bg-background/90 py-2 backdrop-blur max-md:flex max-md:gap-2">
-      <VersionSelect
-        label="Left column"
-        value={choice.left}
-        versions={versions}
-        onChange={(left) => onChoice({ ...choice, left })}
-        source={source}
-        target={target}
-      />
-      <VersionSelect
-        label="Right column"
-        value={choice.right}
-        versions={versions}
-        onChange={(right) => onChoice({ ...choice, right })}
-        source={source}
-        target={target}
-      />
-    </div>
+    <Card>
+      {/* Split like the cards' content; the selects meet at the divider. */}
+      <CardContent className="grid grid-cols-2 max-md:flex max-md:gap-2">
+        <div className="flex justify-end pr-4 max-md:pr-0">
+          <VersionSelect
+            label="Left column"
+            value={choice.left}
+            versions={versions}
+            onChange={(left) => onChoice({ ...choice, left })}
+            group={group}
+          />
+        </div>
+        <div className="border-l pl-4 max-md:border-l-0 max-md:pl-0">
+          <VersionSelect
+            label="Right column"
+            value={choice.right}
+            versions={versions}
+            onChange={(right) => onChoice({ ...choice, right })}
+            group={group}
+          />
+        </div>
+      </CardContent>
+    </Card>
   )
 }
 
@@ -339,7 +396,7 @@ function PageNav({
 }
 
 function BlockPage({
-  page: { group, block, pairs },
+  page: { group, pairs },
   choice,
   onChoice,
   query,
@@ -354,53 +411,30 @@ function BlockPage({
     : ['source', 'fielded']
   const column = (version: VersionId): Column => ({
     version,
-    label: versionLabel(version, group.source, group.target),
-    lang: versionLang(version, group.source, group.target),
+    label: versionLabel(version, group),
+    lang: versionLang(version, group),
   })
   return (
     <section className="flex flex-col gap-6">
-      <FieldingHeader source={group.source} target={group.target} />
       <ColumnPickers
-        source={group.source}
-        target={group.target}
+        group={group}
         versions={versions}
         choice={choice}
         onChoice={onChoice}
       />
-      <div className="flex flex-col gap-3">
-        <h3 className="text-sm font-semibold">
-          {group.source?.blocks?.find((b) => b.block_id === block)?.title ?? block}
-        </h3>
-        <div className="flex flex-col gap-5">
-          {splitByUnit(pairs, [choice.left, choice.right]).map((unit) => (
-            <QuestionCard
-              key={unit[0].translation.item_id}
-              pairs={unit}
-              columns={[column(choice.left), column(choice.right)]}
-              target={group.target}
-              query={query}
-            />
-          ))}
-        </div>
+      <div className="flex flex-col gap-4">
+        {splitByUnit(pairs, [choice.left, choice.right]).map((unit) => (
+          <QuestionCard
+            key={unit[0].translation.item_id}
+            pairs={unit}
+            columns={[column(choice.left), column(choice.right)]}
+            target={group.target}
+            query={query}
+          />
+        ))}
       </div>
     </section>
   )
-}
-
-// Publishes the header's height as --header-h, so the column pickers stick right below it even
-// when the header wraps.
-function useHeaderHeight() {
-  const ref = useRef<HTMLElement>(null)
-  useEffect(() => {
-    const header = ref.current
-    if (!header) return
-    const observer = new ResizeObserver(() =>
-      document.documentElement.style.setProperty('--header-h', `${header.offsetHeight}px`),
-    )
-    observer.observe(header)
-    return () => observer.disconnect()
-  }, [])
-  return ref
 }
 
 export default function App() {
@@ -411,7 +445,6 @@ export default function App() {
   const [choices, setChoices] = useState<Record<string, Choice>>({})
   const [page, setPage] = useState(0)
   useLinkedHover()
-  const headerRef = useHeaderHeight()
 
   const topics = useMemo(collectTopics, [])
   const languages = useMemo(collectTargetLanguages, [])
@@ -434,7 +467,6 @@ export default function App() {
 
   const pages = useMemo(() => paginate(groupByFielding(visible)), [visible])
   const q = query.trim()
-  const filtered = Boolean(q) || survey !== 'all' || topic !== 'all' || language !== 'all'
   const current = Math.min(page, pages.length - 1)
 
   // Changing a filter starts again at the first page.
@@ -451,19 +483,19 @@ export default function App() {
 
   return (
     <>
-      <header ref={headerRef} className="sticky top-0 z-10 border-b bg-background/90 backdrop-blur">
+      <header>
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3">
           <h1 className="mr-2 font-semibold tracking-tight">Survey Translation Corpus</h1>
           <Input
             type="search"
-            className="min-w-0 flex-[1_1_260px]"
+            className="min-w-0 flex-[1_1_260px] bg-background"
             placeholder="Search question text, options, item IDs…"
             aria-label="Search"
             value={query}
             onChange={(e) => filter(setQuery)(e.target.value)}
           />
           <Select value={survey} onValueChange={filter(setSurvey)}>
-            <SelectTrigger aria-label="Survey">
+            <SelectTrigger aria-label="Survey" className="bg-background">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -478,7 +510,7 @@ export default function App() {
             </SelectContent>
           </Select>
           <Select value={topic} onValueChange={filter(setTopic)}>
-            <SelectTrigger aria-label="Topic">
+            <SelectTrigger aria-label="Topic" className="bg-background">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -493,7 +525,7 @@ export default function App() {
             </SelectContent>
           </Select>
           <Select value={language} onValueChange={filter(setLanguage)}>
-            <SelectTrigger aria-label="Language">
+            <SelectTrigger aria-label="Language" className="bg-background">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -512,10 +544,6 @@ export default function App() {
       </header>
 
       <main className="mx-auto flex max-w-6xl flex-col gap-6 px-4 pt-8 pb-12">
-        <p className="text-sm text-muted-foreground empty:hidden" aria-live="polite">
-          {filtered && `${visible.length} of ${items.length} items`}
-        </p>
-
         {visible.length === 0 ? (
           <Empty>
             <EmptyHeader>
@@ -528,7 +556,12 @@ export default function App() {
           </Empty>
         ) : (
           <>
-            <PageNav count={pages.length} current={current} onPage={goToPage} />
+            <BlockHeader
+              page={pages[current]}
+              current={current}
+              count={pages.length}
+              onPage={goToPage}
+            />
             <BlockPage
               page={pages[current]}
               choice={choices[pages[current].group.key] ?? DEFAULT_CHOICE}

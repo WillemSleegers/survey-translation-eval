@@ -79,7 +79,7 @@ function SourceText({ text, target, query }: { text: string; target?: Survey; qu
   })
 }
 
-// The band label: the item's number, a battery's shared prefix (D71 for D71.1–D71.3), or the
+// The card title: the item's number, a battery's shared prefix (D71 for D71.1–D71.3), or the
 // range when the items are numbered separately (B6–B12).
 const unitNumber = (pairs: Pair[]) => {
   const numbers = pairs.map((p) => p.item.question_number ?? '')
@@ -264,9 +264,10 @@ export default function QuestionCard({
   // On a phone the grid is one column and `order` puts all of the first column first.
   return (
     <Card>
-      {/* Shaded up to the card's top edge: the card pads its top by --card-spacing. */}
-      <CardHeader className="-mt-(--card-spacing) border-b bg-muted/50 pt-(--card-spacing)">
-        <CardTitle>{first.item.kind === 'intro' ? 'Intro' : unitNumber(pairs)}</CardTitle>
+      <CardHeader>
+        <CardTitle className="text-primary">
+          {first.item.kind === 'intro' ? 'Intro' : unitNumber(pairs)}
+        </CardTitle>
       </CardHeader>
       <CardContent className="grid grid-cols-2 [--oc:4rem] max-md:grid-cols-1 max-md:[--oc:3rem]">
         {rows.flatMap((row, r) =>
