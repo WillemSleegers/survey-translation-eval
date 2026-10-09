@@ -49,7 +49,7 @@
 }
 
 :root {
-    --background: oklch(1 0 0);
+    --background: oklch(0.985 0 0);
     --foreground: oklch(0.145 0 0);
     --card: oklch(1 0 0);
     --card-foreground: oklch(0.145 0 0);
@@ -126,5 +126,17 @@
     }
   html {
     @apply font-sans;
+    }
+}
+/* Linked hover: a row or option and its counterpart in the other column. */
+[data-k] {
+    transition: background-color 0.12s;
+}
+.hl {
+    background-color: color-mix(in oklch, var(--foreground) 7%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+    [data-k] {
+        transition: none;
     }
 }

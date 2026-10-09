@@ -1,7 +1,17 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { SearchX } from 'lucide-react'
-import { items, surveys, languageName, type Item, type Survey, type Translation } from '@/corpus'
-import ItemRow from '@/ItemRow'
+import {
+  items,
+  surveys,
+  languageName,
+  versionTexts,
+  type Item,
+  type Pair,
+  type Survey,
+  type Texts,
+  type VersionId,
+} from '@/corpus'
+import QuestionCard, { type Column } from '@/QuestionCard'
 import { ThemeToggle } from '@/theme'
 import { Input } from '@/components/ui/input'
 import {
@@ -50,13 +60,15 @@ const searchText = (item: Item) =>
       t.question_text,
       t.text,
       ...(t.response_options ?? []),
+      t.faithful?.stem,
+      t.faithful?.question_text,
+      t.faithful?.text,
+      ...(t.faithful?.response_options ?? []),
     ]),
   ]
     .filter(Boolean)
     .join(' ')
     .toLowerCase()
-
-type Pair = { item: Item; translation: Translation }
 
 type Group = {
   key: string
@@ -75,6 +87,39 @@ const splitByBlock = (pairs: Pair[]) => {
   }
   return runs
 }
+
+const sameScale = (a: Texts, b: Texts) =>
+  a.stem === b.stem &&
+  JSON.stringify(a.response_options ?? []) === JSON.stringify(b.response_options ?? [])
+
+// Consecutive questions that share a stem and response options in both shown versions form a
+// battery, rendered as one card.
+const splitByUnit = (pairs: Pair[], versions: VersionId[]) => {
+  const units: Pair[][] = []
+  for (const pair of pairs) {
+    const head = units.at(-1)?.[0]
+    const joins =
+      head &&
+      pair.item.kind === 'question' &&
+      head.item.kind === 'question' &&
+      Boolean(pair.item.stem) &&
+      versions.every((v) => sameScale(versionTexts(head, v), versionTexts(pair, v)))
+    if (joins) units.at(-1)!.push(pair)
+    else units.push([pair])
+  }
+  return units
+}
+
+type Choice = { left: VersionId; right: VersionId }
+const DEFAULT_CHOICE: Choice = { left: 'source', right: 'fielded' }
+
+const versionLabel = (version: VersionId, source?: Survey, target?: Survey) =>
+  version === 'source'
+    ? `${languageName(source?.language ?? '')} source`
+    : `${languageName(target?.language ?? '')} ${version}`
+
+const versionLang = (version: VersionId, source?: Survey, target?: Survey) =>
+  version === 'source' ? source?.language : target?.language
 
 // One group per source → target fielding, so links and round live in a single header.
 const groupByFielding = (list: Item[]) => {
@@ -98,7 +143,53 @@ const groupByFielding = (list: Item[]) => {
   return [...groups.values()]
 }
 
-function FieldingHeader({ source, target }: { source?: Survey; target?: Survey }) {
+function VersionSelect({
+  value,
+  versions,
+  label,
+  onChange,
+  source,
+  target,
+}: {
+  value: VersionId
+  versions: VersionId[]
+  label: string
+  onChange: (version: VersionId) => void
+  source?: Survey
+  target?: Survey
+}) {
+  return (
+    <Select value={value} onValueChange={(v) => onChange(v as VersionId)}>
+      <SelectTrigger
+        aria-label={label}
+        className="h-auto border-0 bg-transparent px-0 py-0 font-semibold shadow-none dark:bg-transparent dark:hover:bg-transparent"
+      >
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent position="popper" align="start">
+        {versions.map((v) => (
+          <SelectItem key={v} value={v}>
+            {versionLabel(v, source, target)}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  )
+}
+
+function FieldingHeader({
+  source,
+  target,
+  versions,
+  choice,
+  onChoice,
+}: {
+  source?: Survey
+  target?: Survey
+  versions: VersionId[]
+  choice: Choice
+  onChoice: (choice: Choice) => void
+}) {
   const link = (survey: Survey | undefined, label: string) =>
     survey?.source_url ? (
       <a
@@ -113,19 +204,59 @@ function FieldingHeader({ source, target }: { source?: Survey; target?: Survey }
       label
     )
   return (
-    <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-      <h2 className="flex items-baseline gap-3 text-xl font-semibold tracking-tight">
-        {source?.round}
-        <span className="text-base font-normal text-muted-foreground">
-          {languageName(source?.language ?? '')} to {languageName(target?.language ?? '')}
-        </span>
-      </h2>
-      <p className="flex gap-4 text-sm text-muted-foreground">
-        {link(source, 'source PDF')}
-        {link(target, 'translation PDF')}
-      </p>
+    <div className="mb-1 flex flex-col gap-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h2 className="flex items-baseline gap-3 text-lg font-semibold tracking-tight">
+          {source?.round}
+          <span className="text-sm font-normal text-muted-foreground">
+            {languageName(source?.language ?? '')} to {languageName(target?.language ?? '')}
+          </span>
+        </h2>
+        <p className="flex gap-4 text-xs text-muted-foreground">
+          {link(source, 'source PDF')}
+          {link(target, 'translation PDF')}
+        </p>
+      </div>
+      {/* Lines up with the two columns of the cards below. */}
+      <div className="grid grid-cols-2 gap-2">
+        <VersionSelect
+          label="Left column"
+          value={choice.left}
+          versions={versions}
+          onChange={(left) => onChoice({ ...choice, left })}
+          source={source}
+          target={target}
+        />
+        <VersionSelect
+          label="Right column"
+          value={choice.right}
+          versions={versions}
+          onChange={(right) => onChoice({ ...choice, right })}
+          source={source}
+          target={target}
+        />
+      </div>
     </div>
   )
+}
+
+// Hovering a row or option lights up its counterpart in the other column.
+function useLinkedHover() {
+  useEffect(() => {
+    let lit: string | null = null
+    const onOver = (e: MouseEvent) => {
+      const key = (e.target as Element).closest<HTMLElement>('[data-k]')?.dataset.k ?? null
+      if (key === lit) return
+      document.querySelectorAll('.hl').forEach((el) => el.classList.remove('hl'))
+      lit = key
+      if (key)
+        document
+          .querySelectorAll(`[data-k="${CSS.escape(key)}"]`)
+          .forEach((el) => el.classList.add('hl'))
+    }
+    document.addEventListener('mouseover', onOver)
+    return () => document.removeEventListener('mouseover', onOver)
+  }, [])
 }
 
 export default function App() {
@@ -133,6 +264,8 @@ export default function App() {
   const [topic, setTopic] = useState('all')
   const [language, setLanguage] = useState('all')
   const [survey, setSurvey] = useState('all')
+  const [choices, setChoices] = useState<Record<string, Choice>>({})
+  useLinkedHover()
 
   const topics = useMemo(collectTopics, [])
   const languages = useMemo(collectTargetLanguages, [])
@@ -229,34 +362,50 @@ export default function App() {
             </EmptyHeader>
           </Empty>
         ) : (
-          <div className="flex flex-col gap-8 pt-8 pb-10">
-            {groups.map((group) => (
-              <section key={group.key}>
-                <FieldingHeader source={group.source} target={group.target} />
-                <div className="flex flex-col gap-6">
-                  {splitByBlock(group.pairs).map((run, i) => (
-                    <div key={`${run.block}-${i}`}>
-                      <h3 className="mb-1 text-sm font-semibold">
-                        {group.source?.blocks?.find((b) => b.block_id === run.block)?.title ??
-                          run.block}
-                      </h3>
-                      <div className="divide-y border-y">
-                        {run.pairs.map(({ item, translation }) => (
-                          <ItemRow
-                            key={translation.item_id}
-                            item={item}
-                            translation={translation}
-                            sourceSurvey={group.source}
-                            targetSurvey={group.target}
-                            query={q}
-                          />
-                        ))}
+          <div className="flex flex-col gap-12 pt-8 pb-10">
+            {groups.map((group) => {
+              const choice = choices[group.key] ?? DEFAULT_CHOICE
+              const versions: VersionId[] = group.pairs.some((p) => p.translation.faithful)
+                ? ['source', 'fielded', 'faithful']
+                : ['source', 'fielded']
+              const column = (version: VersionId): Column => ({
+                version,
+                label: versionLabel(version, group.source, group.target),
+                lang: versionLang(version, group.source, group.target),
+              })
+              return (
+                <section key={group.key}>
+                  <FieldingHeader
+                    source={group.source}
+                    target={group.target}
+                    versions={versions}
+                    choice={choice}
+                    onChoice={(c) => setChoices((prev) => ({ ...prev, [group.key]: c }))}
+                  />
+                  <div className="flex flex-col gap-8 pt-6">
+                    {splitByBlock(group.pairs).map((run, i) => (
+                      <div key={`${run.block}-${i}`}>
+                        <h3 className="mb-2.5 text-sm font-semibold">
+                          {group.source?.blocks?.find((b) => b.block_id === run.block)?.title ??
+                            run.block}
+                        </h3>
+                        <div className="flex flex-col gap-3.5">
+                          {splitByUnit(run.pairs, [choice.left, choice.right]).map((unit) => (
+                            <QuestionCard
+                              key={unit[0].translation.item_id}
+                              pairs={unit}
+                              columns={[column(choice.left), column(choice.right)]}
+                              target={group.target}
+                              query={q}
+                            />
+                          ))}
+                        </div>
                       </div>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            ))}
+                    ))}
+                  </div>
+                </section>
+              )
+            })}
           </div>
         )}
       </main>

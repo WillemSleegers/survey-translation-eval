@@ -1,0 +1,295 @@
+import { type CSSProperties, type ReactNode } from 'react'
+import { PLACEHOLDER, versionTexts, type Pair, type Survey, type Texts, type VersionId } from '@/corpus'
+import { Badge } from '@/components/ui/badge'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { cn } from '@/lib/utils'
+
+// One column of a card: the version it shows and that version's language. Source text gets
+// its placeholders filled.
+export type Column = { version: VersionId; label: string; lang?: string }
+
+// A battery renders as a grid when its scale has at most GRID_MAX options and the option
+// columns take at most GRID_MAX_EM (of ~37em per side on a wide screen), leaving room for the
+// item text; otherwise as a list.
+const GRID_MAX = 7
+const GRID_MAX_EM = 22
+// Option columns are at least --oc wide and otherwise fit the longest word of their label, at
+// ~0.56em per character plus padding, so labels wrap between words but never overflow into the
+// next column. COLUMN_MIN_EM is --oc on desktop (4rem in the 14px card text).
+const COLUMN_MIN_EM = 4.5
+const columnWidth = (label = '') =>
+  Math.max(0, ...label.split(/\s+/).map((w) => w.length)) * 0.56 + 0.6
+// Lists longer than this split into two columns.
+const LIST_MAX = 12
+
+const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+function Highlight({ text, query }: { text: string; query: string }) {
+  if (!query) return text
+  // A capturing split puts the matches at odd indices.
+  return text.split(new RegExp(`(${escapeRegExp(query)})`, 'gi')).map((part, i) =>
+    i % 2 ? (
+      <mark key={i} className="rounded-sm bg-yellow-200 text-inherit dark:bg-yellow-500/40">
+        {part}
+      </mark>
+    ) : (
+      part
+    ),
+  )
+}
+
+// The source item is shared by every fielding, so placeholders like [country] are filled in
+// from the target fielding (in the source language) and marked, so they can't be mistaken
+// for source wording. Odd indices of the capturing split are the placeholders.
+function SourceText({ text, target, query }: { text: string; target?: Survey; query: string }) {
+  const parts = text.split(PLACEHOLDER)
+  return parts.map((part, i) => {
+    if (i % 2 === 0) return <Highlight key={i} text={part} query={query} />
+    const fill = target?.placeholders?.[part]
+    if (!fill)
+      return (
+        <Badge key={i} variant="secondary">
+          {part}
+        </Badge>
+      )
+    const atStart = parts.slice(0, i).join('').trim() === ''
+    return (
+      <Tooltip key={i}>
+        <TooltipTrigger asChild>
+          <span className="underline decoration-dotted underline-offset-4">
+            <Highlight
+              text={atStart ? fill[0].toUpperCase() + fill.slice(1) : fill}
+              query={query}
+            />
+          </span>
+        </TooltipTrigger>
+        <TooltipContent>
+          Fills in <code className="font-mono">{part}</code>
+        </TooltipContent>
+      </Tooltip>
+    )
+  })
+}
+
+// The band label: the item's number, a battery's shared prefix (D71 for D71.1–D71.3), or the
+// range when the items are numbered separately (B6–B12).
+const unitNumber = (pairs: Pair[]) => {
+  const numbers = pairs.map((p) => p.item.question_number ?? '')
+  if (numbers.length === 1) return numbers[0]
+  const prefixes = new Set(numbers.map((n) => n.split('.')[0]))
+  return numbers.every((n) => n.includes('.')) && prefixes.size === 1
+    ? [...prefixes][0]
+    : `${numbers[0]}–${numbers.at(-1)}`
+}
+
+type Marker = 'radio' | 'check' | 'box'
+
+function Mark({ marker, className }: { marker: Marker; className?: string }) {
+  return (
+    <span
+      className={cn(
+        'mt-[3.5px] h-3.5 shrink-0 border-[1.5px] border-muted-foreground/70 bg-card',
+        marker === 'radio' && 'w-3.5 rounded-full',
+        marker === 'check' && 'w-3.5 rounded',
+        marker === 'box' && 'w-12 rounded',
+        className,
+      )}
+    />
+  )
+}
+
+// A row of the card: its left and right cell.
+type Row = [ReactNode, ReactNode]
+
+export default function QuestionCard({
+  pairs,
+  columns,
+  target,
+  query,
+}: {
+  pairs: Pair[]
+  columns: [Column, Column]
+  target?: Survey
+  query: string
+}) {
+  const [first] = pairs
+  // Hover keys pair a row or option with its counterpart in the other column.
+  const key = first.translation.item_id
+  const texts = (pair: Pair, side: 0 | 1) => versionTexts(pair, columns[side].version)
+  const render = (text: string | undefined, side: 0 | 1) =>
+    columns[side].version === 'source' ? (
+      <SourceText text={text ?? ''} target={target} query={query} />
+    ) : (
+      <Highlight text={text ?? ''} query={query} />
+    )
+  const sides = (make: (side: 0 | 1) => ReactNode): Row => [make(0), make(1)]
+  const both = (make: (t: Texts, side: 0 | 1) => ReactNode) =>
+    sides((side) => make(texts(first, side), side))
+
+  const options: [string[], string[]] = [
+    texts(first, 0).response_options ?? [],
+    texts(first, 1).response_options ?? [],
+  ]
+  const n = Math.max(options[0].length, options[1].length)
+  const marker: Marker =
+    first.item.answer_type === 'numeric'
+      ? 'box'
+      : /Up to \d+ answers/i.test(first.item.notes)
+        ? 'check'
+        : 'radio'
+
+  const option = (side: 0 | 1, i: number) => {
+    const text = options[side][i]
+    if (text === undefined) return <span />
+    return (
+      <div
+        data-k={`${key}:o${i}`}
+        className="flex h-full items-start gap-2.5 rounded-md px-2 py-[3px]"
+      >
+        <Mark marker={marker} />
+        <span>{render(text, side)}</span>
+      </div>
+    )
+  }
+
+  const optionRows = (): Row[] => {
+    if (n === 0) return [[<Mark marker="box" />, <Mark marker="box" />]]
+    if (n <= LIST_MAX)
+      return Array.from({ length: n }, (_, i): Row => [option(0, i), option(1, i)])
+    // Two columns: row i holds options i and i + half, in both languages.
+    const half = Math.ceil(n / 2)
+    return Array.from({ length: half }, (_, i) => sides((side) => (
+      <div className="grid h-full grid-cols-2 gap-x-3">
+        {option(side, i)}
+        {i + half < n && option(side, i + half)}
+      </div>
+    )))
+  }
+
+  const rows: Row[] = []
+  if (first.item.kind === 'intro') {
+    rows.push(both((t, side) => <p>{render(t.text, side)}</p>))
+  } else if (first.item.stem) {
+    rows.push(
+      both((t, side) => (
+        <p data-k={`${key}:stem`} className="-mx-2 -my-[3px] rounded-md px-2 py-[3px] font-medium hyphens-auto">
+          {render(t.stem, side)}
+        </p>
+      )),
+    )
+    const widths = options.map((opts) => Array.from({ length: n }, (_, i) => columnWidth(opts[i])))
+    const fits = widths.every(
+      (ws) => ws.reduce((sum, w) => sum + Math.max(w, COLUMN_MIN_EM), 0) <= GRID_MAX_EM,
+    )
+    if (n > 0 && n <= GRID_MAX && fits) {
+      // A grid: the scale as column heads, one row of marks per item.
+      const grid = 'grid h-full'
+      // Per side, so the header and every row of that side share the same columns.
+      const style = (side: 0 | 1): CSSProperties => ({
+        gridTemplateColumns: `minmax(0, 1fr) ${widths[side].map((w) => `max(var(--oc), ${w.toFixed(2)}em)`).join(' ')}`,
+      })
+      rows.push(
+        both((_, side) => (
+          <div className={cn(grid, 'items-end')} style={style(side)}>
+            <span />
+            {Array.from({ length: n }, (_, i) => (
+              <span
+                key={i}
+                data-k={`${key}:o${i}`}
+                className="px-1 pt-1 pb-2 text-center leading-snug"
+              >
+                {options[side][i] !== undefined && render(options[side][i], side)}
+              </span>
+            ))}
+          </div>
+        )),
+      )
+      for (const pair of pairs)
+        rows.push(
+          sides((side) => (
+            <div
+              data-k={`${pair.translation.item_id}:q`}
+              className={cn(grid, 'items-center border-t')}
+              style={style(side)}
+            >
+              <span className="px-2 py-1.5">
+                {render(texts(pair, side).question_text, side)}
+              </span>
+              {Array.from({ length: n }, (_, i) => (
+                <span
+                  key={i}
+                  data-k={`${key}:o${i}`}
+                  className="flex items-center justify-center self-stretch"
+                >
+                  <Mark marker={marker} className="mt-0" />
+                </span>
+              ))}
+            </div>
+          )),
+        )
+    } else {
+      // A long scale doesn't fit as columns: the items, then the scale as a list.
+      pairs.forEach((pair, i) =>
+        rows.push(
+          sides((side) => (
+            <p
+              data-k={`${pair.translation.item_id}:q`}
+              className={cn('h-full border-t px-2 py-1.5', i === pairs.length - 1 && 'mb-3 border-b')}
+            >
+              {render(texts(pair, side).question_text, side)}
+            </p>
+          )),
+        ),
+      )
+      rows.push(...optionRows())
+    }
+  } else {
+    rows.push(
+      both((t, side) => (
+        <p data-k={`${key}:q`} className="-mx-2 -my-[3px] rounded-md px-2 py-[3px] font-medium hyphens-auto">
+          {render(t.question_text, side)}
+        </p>
+      )),
+    )
+    rows.push(...optionRows())
+  }
+
+  // One two-column grid of row pairs, so each row starts at the same height in both columns.
+  // On a phone the grid is one column and `order` puts all of the first column first.
+  return (
+    <article className="grid grid-cols-2 overflow-hidden rounded-xl border bg-card text-sm leading-normal [--oc:4rem] max-md:grid-cols-1 max-md:[--oc:3rem]">
+      <div className="col-span-full border-b bg-muted px-4 py-1.5 font-mono text-xs leading-normal font-semibold">
+        {first.item.kind === 'intro' ? 'Intro' : unitNumber(pairs)}
+      </div>
+      {rows.flatMap((row, r) =>
+        row.map((cell, side) => {
+          const top = r === 0
+          const bottom = r === rows.length - 1
+          const column = columns[side]
+          return (
+            <div
+              key={`${r}-${side}`}
+              lang={column.lang}
+              style={{ '--o': r + side * rows.length } as CSSProperties}
+              className={cn(
+                'min-w-0 px-4.5 max-md:order-(--o)',
+                side === 1 && 'border-l max-md:border-l-0',
+                top && 'pt-3.5',
+                top && rows.length > 1 && 'pb-2.5',
+                top && side === 1 && 'max-md:border-t max-md:border-dashed',
+                bottom && 'pb-4',
+              )}
+            >
+              {top && (
+                <span className="mb-1 hidden font-mono text-[10.5px] tracking-wide text-muted-foreground uppercase max-md:block">
+                  {column.label}
+                </span>
+              )}
+              {cell}
+            </div>
+          )
+        }),
+      )}
+    </article>
+  )
+}

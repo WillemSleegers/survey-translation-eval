@@ -18,7 +18,7 @@ export type Block = { block_id: string; title: string }
 
 // The text fields of an element: question_text and response_options (and optionally stem)
 // for a question, text for an intro.
-type Texts = {
+export type Texts = {
   stem?: string
   question_text?: string
   response_options?: string[]
@@ -93,3 +93,15 @@ export const languageName = (code: string) => {
 }
 
 export const PLACEHOLDER = /(\[[^\]]+\])/
+
+export type Pair = { item: Item; translation: Translation }
+
+// What a column can show for a source → target pair. A translation without a faithful
+// version wasn't adapted, so its fielded text is the faithful one.
+export type VersionId = 'source' | 'fielded' | 'faithful'
+
+export const versionTexts = ({ item, translation }: Pair, version: VersionId): Texts => {
+  if (version === 'source') return item
+  if (version === 'faithful' && translation.faithful) return { ...translation, ...translation.faithful }
+  return translation
+}
