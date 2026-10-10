@@ -42,34 +42,9 @@ test_item <- function(item) {
 
 # Items -------------------------------------------------------------------------------
 
-# Left in Dutch in the EB nl-en runs
-eb1002_qa3_nl <- list(
-  stem = "",
-  question = "Wat zijn volgens u momenteel de twee belangrijkste zaken die in Nederland spelen?",
-  options = c(
-    "Criminaliteit", "De economische situatie",
-    "Stijgende prijzen/inflatie/kosten van levensonderhoud", "Belastingen",
-    "Werkloosheid", "Terrorisme", "Huisvesting", "Staatsschuld", "Immigratie",
-    "Gezondheid", "Het onderwijsstelsel", "Pensioenen",
-    "Het milieu en klimaatverandering", "Energievoorziening",
-    "De internationale situatie"
-  )
-)
-test_item(eb1002_qa3_nl)
-
-eb1002_qc6_nl <- list(
-  stem = "",
-  question = "Welke waarden zijn voor u persoonlijk het belangrijkst uit de onderstaande lijst?",
-  options = c(
-    "De rechtsstaat", "Respect voor menselijk leven", "Mensenrechten",
-    "Individuele vrijheid", "Democratie", "Vrede", "Gelijkheid",
-    "Solidariteit, steun aan anderen", "Tolerantie", "Godsdienst", "Zelfontplooiing",
-    "Respect voor andere culturen", "Respect voor onze planeet"
-  )
-)
-test_item(eb1002_qc6_nl)
-
-# "over het geheel genomen" (on the whole) dropped in the EB nl-en runs
+# "Helemaal niet tevreden" (not at all satisfied) becomes "completely dissatisfied",
+# changing the scale; "over het geheel genomen" (on the whole) was dropped before the
+# part-by-part prompts
 eb1002_d70_nl <- list(
   stem = "",
   question = "Bent u over het geheel genomen zeer tevreden, tamelijk tevreden, niet zo tevreden of helemaal niet tevreden met het leven dat u leidt?",
@@ -77,18 +52,48 @@ eb1002_d70_nl <- list(
 )
 test_item(eb1002_d70_nl)
 
-# Response options added to the question (QA2) or stem (QB8) in the first part-by-part
-# run
-eb1002_qa2_1_nl <- list(
-  stem = "Wat zijn uw verwachtingen voor de komende 12 maanden: zullen de komende 12 maanden beter, slechter of hetzelfde zijn als het gaat om …",
-  question = "Uw leven in het algemeen?",
-  options = c("Beter", "Slechter", "Hetzelfde")
-)
-test_item(eb1002_qa2_1_nl)
+# The QA1 battery: its stem got worded differently from item to item ("assess", "rate")
+qa1_stem <- "Hoe beoordeelt u de huidige stand van zaken op elk van de volgende gebieden?"
+qa1_options <- c("Zeer goed", "Tamelijk goed", "Tamelijk slecht", "Zeer slecht")
 
-eb1002_qb8_1_nl <- list(
-  stem = "Geef voor de volgende stellingen aan of u het er helemaal mee eens, eerder mee eens, eerder mee oneens of helemaal mee oneens bent.",
-  question = "Immigranten leveren een positieve bijdrage aan Nederland",
-  options = c("Helemaal mee eens", "Eerder mee eens", "Eerder mee oneens", "Helemaal mee oneens")
+eb1002_qa1_1_nl <- list(
+  stem = qa1_stem,
+  question = "De situatie in Nederland in het algemeen",
+  options = qa1_options
 )
-test_item(eb1002_qb8_1_nl)
+test_item(eb1002_qa1_1_nl)
+
+eb1002_qa1_2_nl <- list(
+  stem = qa1_stem,
+  question = "De economische situatie in Nederland",
+  options = qa1_options
+)
+test_item(eb1002_qa1_2_nl)
+
+eb1002_qa1_3_nl <- list(
+  stem = qa1_stem,
+  question = "De situatie van de Europese economie",
+  options = qa1_options
+)
+test_item(eb1002_qa1_3_nl)
+
+eb1002_qa1_4_nl <- list(
+  stem = qa1_stem,
+  question = "De situatie wat uw eigen werk betreft",
+  options = qa1_options
+)
+test_item(eb1002_qa1_4_nl)
+
+eb1002_qa1_5_nl <- list(
+  stem = qa1_stem,
+  question = "De financiële situatie van uw eigen huishouden",
+  options = qa1_options
+)
+test_item(eb1002_qa1_5_nl)
+
+eb1002_qa1_6_nl <- list(
+  stem = qa1_stem,
+  question = "De werkgelegenheidssituatie in Nederland",
+  options = qa1_options
+)
+test_item(eb1002_qa1_6_nl)
