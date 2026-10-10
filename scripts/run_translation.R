@@ -7,7 +7,10 @@ source("scripts/translate.R")
 
 direction <- "en-nl" # or "nl-en"
 programs <- c("ess", "eb", "issp")
-context <- "none" # or "block": the rest of the item's block, untranslated
+# The kinds of context to give: any of preceding, block, page, memory, instructions,
+# guidance, item and translated (see context_kinds in scripts/translate.R)
+context <- default_context # e.g. c(default_context, "block")
+reuse <- FALSE # TRUE: a stem, question or options translated before get that translation
 n <- 5 # the first n pairs only, for a quick try; NULL for all
 
 # The defaults are in scripts/translate.R; replace any with your own text. The part and
@@ -30,6 +33,7 @@ chat <- chat_lmstudio(
 results <- run_translation(
   chat, direction, programs,
   context = context,
+  reuse = reuse,
   system_prompt = system_prompt,
   part_prompt = part_prompt,
   options_prompt = options_prompt,

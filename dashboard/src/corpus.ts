@@ -106,8 +106,12 @@ export type Run = {
   api_args?: Record<string, unknown>
   direction: string
   programs: string[]
-  // 'none' or 'block'; absent in runs from before it was added, which had none.
-  context?: string
+  // The kinds of context given, e.g. ['item', 'translated']; in earlier runs 'none' or
+  // 'block', and absent in runs from before it was added, which had none.
+  context?: string | string[]
+  // Whether a part translated before in the run got that translation again; absent in
+  // runs from before it was added, which didn't.
+  reuse?: boolean
   system_prompt: string
   // The template, and (in runs since it was added) as each fielding pair got it: filled in
   // but for the item itself.

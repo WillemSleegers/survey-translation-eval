@@ -35,16 +35,17 @@ with the part-by-part run `2026-10-10-1053` in the dashboard.
 
 - [ ] **Consistency within a battery.** Each item is translated on its own, so a battery's
       shared stem and scale get worded differently from item to item (EB QA1, QC2).
-      Options: the model's own translations of the block's earlier items as context, or
-      translating a battery's stem once and reusing it.
+      `reuse = TRUE` now translates a battery's stem and scale once and reuses them; run
+      EB nl-en with it and compare with `2026-10-10-1053`. Still open: the model's own
+      translations of the block's earlier items as context.
 - [ ] **Battery items start lowercase** ("your life in general?") since the tagged
       prompts, probably read as a continuation of the stem ending in "…".
 - [ ] **Retry or flag bad replies**: a part returned untranslated is noted but not
       retried; a stem or question that comes back with extra lines (response options
       added) isn't flagged.
-- [ ] More context options: `preceding`, `page`, `guidance`, `instructions`, and
-      translation memory (fielded targets of `context.block.before`, reported as its
-      own condition; for nl-en it shows the reference, so it inflates scores).
+- [ ] Runs with the other context kinds (`preceding`, `block`, `instructions`,
+      `guidance`, `memory`); `page` waits for pages in the corpus. Report `memory` as its
+      own condition: for nl-en it shows the reference, so it inflates scores.
 - [ ] Dedicated translation models (translategemma, Hy-MT2) expect their own prompt
       format and may ignore the instructions and context tags; untested.
 - [ ] Intros: the code handles them (`text`), untested since the corpus has none yet.

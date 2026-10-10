@@ -331,7 +331,13 @@ function RunPrompt({ run, group }: { run: Run; group: Group }) {
         <PopoverHeader>
           <PopoverTitle>{run.model}</PopoverTitle>
           <PopoverDescription>
-            {[run.provider, run.date, ...params, `context ${run.context ?? 'none'}`].join(', ')}
+            {[
+              run.provider,
+              run.date,
+              ...params,
+              `context ${[run.context ?? 'none'].flat().join(' + ') || 'none'}`,
+              ...(run.reuse ? ['reuse'] : []),
+            ].join(', ')}
           </PopoverDescription>
         </PopoverHeader>
         {[

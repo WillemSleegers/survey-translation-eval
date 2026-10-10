@@ -61,18 +61,29 @@ model, settings and prompts.
 
 Set the model, direction (`en-nl`, or `nl-en` to translate the Dutch back into English),
 programs and context in `scripts/run_translation.R` and run it from the repo root. The
-run is saved to `runs/<time>_<direction>[_<context>]_<model>/`, so a run never overwrites
-another.
+run is saved to `runs/<time>_<direction>[_<context>][_reuse]_<model>/`, so a run never
+overwrites another; `<context>` names how the context differs from the default (e.g.
+`block`, `no-item`).
 
 How an item is translated:
 
 - **Part by part, in plain text.** A question's stem, question and response options are
   each their own request; the model returns plain text, not structured output, so any
   chat model can be used. Each request has the instructions first, the context between
-  `<context>` tags (the rest of the block with `context = "block"`, the item's other
-  parts untranslated, and the parts translated so far), and the text to translate last,
-  between `<translate>` tags. Response options are numbered, and the reply is read back by
-  number.
+  `<context>` tags, and the text to translate last, between `<translate>` tags. Response
+  options are numbered, and the reply is read back by number.
+- **Context is a setting.** `context` is the set of kinds to give: `preceding` (up to
+  five elements before the item), `block` (the rest of its block), `page`, `memory` (the
+  block's earlier items with their fielded translations; for nl-en that is the
+  reference, so report it separately), `instructions`, `guidance` (the program's
+  translator guidance, only when translating the source), `item` (the item's other
+  parts, untranslated) and `translated` (its parts translated so far). The default is
+  `item` and `translated`, what every part-by-part run had. `test_string.R` takes item
+  IDs from the corpus, so a context can be tried on a few items first.
+- **Reuse, optionally.** With `reuse = TRUE`, a stem, question or list of response options
+  whose text was translated before in the run gets that translation again. A battery's
+  stem and scale are then translated once, with its first item, and its later items are
+  translated with them as context, so they're worded the same throughout.
 - **The survey isn't named in the prompt.** The questionnaires and their translations are
   public, so a model told which survey an item is from may recall a published version
   instead of translating. The prompt gives only the country the translation is for.
@@ -92,10 +103,10 @@ Before a run:
 - **Change one thing per run**, so two runs can be compared in the dashboard.
 
 `run.json` records what's needed to reproduce a run: the model, `params` and `api_args`,
-direction, programs, context, the system prompt and the prompt templates, both as written
-and as each fielding got them. `translations.json` has a `notes` field per item for
+direction, programs, context, reuse, the system prompt and the prompt templates, both as
+written and as each fielding got them. `translations.json` has a `notes` field per item for
 problems found while reading the reply: a different number of response options than the
-input, or a part returned untranslated.
+input, a part returned untranslated, or parts reused from an earlier item.
 
 ## Scope
 

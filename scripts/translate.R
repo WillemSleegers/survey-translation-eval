@@ -9,10 +9,16 @@
 #
 # An item is translated part by part, each part in its own plain-text request: a
 # question's stem (if it has one), then its question, then its response options (if it
-# has any, all in one request, numbered); an intro's text. Each request gives the rest of
-# the item, untranslated, as context, then the parts translated so far, then the part to
-# translate on its own, so the model needs no structured output and any chat model can
-# be used.
+# has any, all in one request, numbered); an intro's text. Each request gives the context
+# first, then the part to translate on its own, so the model needs no structured output
+# and any chat model can be used. Which context a run gives is a setting: by default the
+# rest of the item, untranslated, and the parts translated so far; see context_kinds.
+#
+# With reuse, a part whose text was translated before in the run (the same battery stem,
+# question or list of response options) gets that translation again instead of a new
+# request. A battery's stem and scale are then translated once, with its first item, and
+# its later items are translated with them as context, so they are worded the same
+# throughout.
 #
 # The model is any ellmer chat object. Source this file and call run_translation(); see
 # scripts/run_translation.R for the settings of a run. Paths are relative to the repo
@@ -20,9 +26,9 @@
 #
 # run_translation() writes to runs/<run_id>/:
 #   run.json           the provider, model, settings (params and api_args), direction,
-#                      context and prompts, so the run can be reproduced; part_prompts
-#                      holds the part and options prompts as each fielding pair got
-#                      them, filled in but for the item itself
+#                      context (the kinds given), reuse and prompts, so the run can be
+#                      reproduced; part_prompts holds the part and options prompts as
+#                      each fielding pair got them, filled in but for the item itself
 #   translations.json  one record per pair: input_id (the item translated), reference_id
 #                      (the item to compare with), adapted, and the translation as stem,
 #                      question and options (an intro: text), the same shape as a pair's
@@ -59,8 +65,8 @@ default_system_prompt <- str_squish(
 # <translate> tags. Placeholders: {from} and {to} (language names), {fielding} (a
 # sentence naming the country the translation will be fielded in, and a newline, or
 # nothing when it has none; the survey isn't named, so a model translates rather than
-# recalls a published version), {context} (see item_context(): the rest of the block,
-# the rest of the item and the parts translated so far, or "(none)"), {part} (battery
+# recalls a published version), {context} (see item_context(): the context kinds the run
+# gives, each under its own heading, or "(none)"), {part} (battery
 # stem, survey question or survey intro) and {text} (the part to translate; response
 # options numbered, one per line: "1. …"). A literal brace is written doubled: {{ }}.
 default_part_prompt <- "Translate the {part} between the <translate> tags from {from} into {to}. Use what is between the <context> tags only to understand it; don't translate that. Reply with the translation only.
@@ -90,6 +96,26 @@ part_names <- c(
   options = "response options",
   text = "survey intro"
 )
+
+# The kinds of context a run can give with each part, in the order the prompt shows them:
+#   preceding     up to 5 elements directly before the item, whatever their block
+#   block         the other elements of the item's block, before and after it
+#   page          the other elements on the item's page (no fielding has pages yet)
+#   memory        the block's elements before the item with their fielded translations;
+#                 for nl-en these are the reference, so it inflates scores
+#   instructions  the interviewer or respondent instructions printed with the item
+#   guidance      the program's translator guidance; only when translating the source,
+#                 which it is about and often quotes
+#   item          the item's other parts, untranslated
+#   translated    the item's parts translated so far
+# Everything but item and translated comes from the corpus (see pair_context()), so a
+# hand-typed item gets only those two.
+context_kinds <- c(
+  "preceding", "block", "page", "memory", "instructions", "guidance", "item", "translated"
+)
+
+# What every part-by-part run had before the context became a setting
+default_context <- c("item", "translated")
 
 element_parts <- function(element) {
   if (!is.null(element$text)) {
@@ -140,31 +166,68 @@ pair_key <- function(pair, source_id = pair$source_id) {
   str_c(pair$source_survey_id, ">", pair$target_survey_id, ":", source_id)
 }
 
-# The block context for a pair: with context "block", the other elements of its block,
-# before and after it, on the side translated from (side is "source" or "target").
-# Nothing without context or for a block of one element. lookup holds every pair by
-# pair_key().
+# A heading with elements (or other texts) below it, apart; nothing when there are none
+format_section <- function(heading, texts) {
+  if (length(texts) == 0) {
+    return(character())
+  }
+  str_c(heading, "\n\n", str_c(texts, collapse = "\n\n"))
+}
+
+# The context sections for a pair from the corpus, of the kinds in context (see
+# context_kinds), on the side translated from (side is "source" or "target"): a
+# character vector, empty when there are none. lookup holds every pair by pair_key().
 pair_context <- function(pair, context, side, lookup) {
-  if (context == "none") {
-    return("")
+  other <- setdiff(c("source", "target"), side)
+  pairs <- function(ids) {
+    map(ids, \(id) lookup[[pair_key(pair, id)]]) |>
+      discard(is.null)
   }
-  elements <- function(ids) {
-    map(ids, \(id) lookup[[pair_key(pair, id)]][[side]]) |>
-      discard(is.null) |>
-      map_chr(format_element) |>
-      str_c(collapse = "\n\n")
+  elements <- function(heading, ids) {
+    pairs(ids) |>
+      map_chr(\(context_pair) format_element(context_pair[[side]])) |>
+      format_section(heading = heading)
   }
-  before <- elements(pair$context$block$before)
-  after <- elements(pair$context$block$after)
-  if (before == "" && after == "") {
-    return("")
+  page <- pair$context[[str_c(side, "_page")]]
+  language <- function(side) {
+    code <- pair[[str_c(side, "_language")]]
+    if (code %in% names(language_names)) language_names[[code]] else code
   }
+  instructions <- pair[[side]]$instructions %||% ""
 
   c(
-    if (before != "") str_c("Before this item in its block of questions:\n\n", before),
-    if (after != "") str_c("After this item in its block of questions:\n\n", after)
-  ) |>
-    str_c(collapse = "\n\n")
+    if ("preceding" %in% context) {
+      elements("Directly before this item in the questionnaire:", pair$context$preceding)
+    },
+    if ("block" %in% context) {
+      c(
+        elements("Before this item in its block of questions:", pair$context$block$before),
+        elements("After this item in its block of questions:", pair$context$block$after)
+      )
+    },
+    if ("page" %in% context) {
+      c(
+        elements("Before this item on its page:", page$before),
+        elements("After this item on its page:", page$after)
+      )
+    },
+    if ("memory" %in% context) {
+      pairs(pair$context$block$before) |>
+        map_chr(\(context_pair) {
+          str_c(
+            language(side), ":\n", format_element(context_pair[[side]]), "\n\n",
+            language(other), ":\n", format_element(context_pair[[other]])
+          )
+        }) |>
+        format_section(heading = "Earlier items in this block and their translations:")
+    },
+    if ("instructions" %in% context && instructions != "") {
+      str_c("Instructions printed with this item:\n\n", instructions)
+    },
+    if ("guidance" %in% context && side == "source" && (pair$guidance %||% "") != "") {
+      str_c("Translator guidance for this item:\n\n", pair$guidance)
+    }
+  )
 }
 
 # A part or options prompt as a pair's fielding gets it: filled in but for the item
@@ -237,11 +300,12 @@ format_parts <- function(heading, parts) {
   str_c(heading, "\n", str_c(map2_chr(parts, names(parts), format_part), collapse = "\n"))
 }
 
-# The {context} text: the rest of the block (block), the item's other parts,
-# untranslated, and the parts translated so far, each under its own heading, or "(none)"
-item_context <- function(block, rest, translated) {
+# The {context} text: the sections from the corpus (see pair_context()), the item's other
+# parts, untranslated, and the parts translated so far, each under its own heading, or
+# "(none)". rest and translated are empty lists when the run doesn't give them.
+item_context <- function(sections, rest, translated) {
   sections <- c(
-    block,
+    sections,
     format_parts("The rest of this item:", rest),
     format_parts("Already translated:", translated)
   ) |>
@@ -250,7 +314,11 @@ item_context <- function(block, rest, translated) {
 }
 
 # Translate one element ({stem, question, options} or {text}) from one language into
-# another, part by part. Returns the translated parts.
+# another, part by part. context is the kinds of context to give (see context_kinds), of
+# which this uses item and translated; sections are the others, from pair_context().
+# cache is an environment of the translations so far, by part and text, to reuse (see
+# new_cache()), or NULL to translate every part anew. Returns the translated parts, with
+# the names of the reused ones in attribute "reused".
 translate_item <- function(
   chat,
   item,
@@ -258,21 +326,35 @@ translate_item <- function(
   to,
   fielding,
   context,
+  sections,
   system_prompt,
   part_prompt,
-  options_prompt
+  options_prompt,
+  cache = NULL
 ) {
   parts <- element_parts(item)
   translated <- list()
+  reused <- character()
 
   for (part in parts) {
     # Worked out before str_glue(), which evaluates its arguments in order, so a later
     # one would see `part` and `context` already replaced
-    part_context <- item_context(context, item[setdiff(parts, part)], translated)
+    part_context <- item_context(
+      sections,
+      if ("item" %in% context) item[setdiff(parts, part)] else list(),
+      if ("translated" %in% context) translated else list()
+    )
     text <- if (part == "options") {
       str_c(seq_along(item$options), ". ", unlist(item$options), collapse = "\n")
     } else {
       item[[part]]
+    }
+
+    key <- str_c(part, ":", text)
+    if (!is.null(cache) && !is.null(cache[[key]])) {
+      translated[[part]] <- cache[[key]]
+      reused <- c(reused, part)
+      next
     }
 
     prompt <- str_glue(
@@ -289,13 +371,22 @@ translate_item <- function(
     chat$set_system_prompt(system_prompt)
     chat$set_turns(list()) # every part starts a fresh conversation
     translated[[part]] <- read_reply(chat$chat(prompt, echo = "none"), part)
+    if (!is.null(cache)) {
+      cache[[key]] <- translated[[part]]
+    }
   }
 
+  attr(translated, "reused") <- reused
   translated
 }
 
+# An empty cache for translate_item(), for a run or a series of test items
+new_cache <- function() {
+  new.env(parent = emptyenv())
+}
+
 # Translate every pair in the given direction, e.g. "en-nl". context and lookup: see
-# pair_context().
+# pair_context(); cache: see translate_item().
 translate_pairs <- function(
   chat,
   pairs,
@@ -304,7 +395,8 @@ translate_pairs <- function(
   lookup,
   system_prompt,
   part_prompt,
-  options_prompt
+  options_prompt,
+  cache = NULL
 ) {
   from <- str_split_1(direction, "-")[1]
   to <- str_split_1(direction, "-")[2]
@@ -333,10 +425,12 @@ translate_pairs <- function(
       from,
       to,
       pair_fielding(pair, to),
+      context,
       pair_context(pair, context, side, lookup),
       system_prompt,
       part_prompt,
-      options_prompt
+      options_prompt,
+      cache
     )
 
     n_input <- length(input$options)
@@ -362,7 +456,14 @@ translate_pairs <- function(
           }
         }
       ) |>
-        discard(is.na)
+        discard(is.na),
+      if (length(attr(translation, "reused")) > 0) {
+        str_c(
+          "Reused from an earlier item: ",
+          str_c(part_names[attr(translation, "reused")], collapse = ", "),
+          "."
+        )
+      }
     ) |>
       str_c(collapse = " ")
 
@@ -392,6 +493,7 @@ save_run <- function(
   direction,
   programs,
   context,
+  reuse,
   system_prompt,
   part_prompt,
   options_prompt,
@@ -413,7 +515,8 @@ save_run <- function(
       api_args = chat$get_model_object()@extra_args,
       direction = direction,
       programs = I(programs),
-      context = context,
+      context = I(context),
+      reuse = reuse,
       system_prompt = system_prompt,
       part_prompt = part_prompt,
       options_prompt = options_prompt,
@@ -435,30 +538,43 @@ save_run <- function(
 }
 
 # A run: translate the pairs of the given programs and save them to runs/<run_id>/. The
-# run_id defaults to the start time, direction, context (unless "none") and model, e.g.
-# 2026-10-09-1432_nl-en_block_google-gemma-4-e4b.
-# context is "none" or "block" (the rest of the item's block, untranslated). part_prompt
-# and options_prompt are templates; see default_part_prompt for their placeholders. n
-# takes only the first n pairs, for a quick try. Returns the translations.
+# run_id defaults to the start time, direction, context (how it differs from
+# default_context: the kinds added, then "no-" and those left out), "reuse" (with reuse)
+# and model, e.g. 2026-10-09-1432_nl-en_block_google-gemma-4-e4b.
+# context: the kinds of context to give, any of context_kinds. reuse: give a part
+# translated before in the run that translation again (see translate_item()).
+# part_prompt and options_prompt are templates; see default_part_prompt for their
+# placeholders. n takes only the first n pairs, for a quick try. Returns the
+# translations.
 run_translation <- function(
   chat,
   direction,
   programs = c("ess", "eb", "issp"),
-  context = c("none", "block"),
+  context = default_context,
+  reuse = FALSE,
   system_prompt = default_system_prompt,
   part_prompt = default_part_prompt,
   options_prompt = default_options_prompt,
   run_id = NULL,
   n = NULL
 ) {
-  context <- match.arg(context)
+  unknown <- setdiff(context, context_kinds)
+  if (length(unknown) > 0) {
+    stop("Unknown context: ", str_c(unknown, collapse = ", "))
+  }
+  context <- intersect(context_kinds, context)
+  context_label <- c(
+    setdiff(context, default_context),
+    str_c("no-", setdiff(default_context, context))
+  )
   started <- Sys.time()
   run_id <- run_id %||%
     str_c(
       format(started, "%Y-%m-%d-%H%M"),
       "_",
       direction,
-      if (context != "none") str_c("_", context) else "",
+      if (length(context_label) > 0) str_c("_", str_flatten(context_label, "-")) else "",
+      if (reuse) "_reuse" else "",
       "_",
       str_replace_all(chat$get_model(), "[^A-Za-z0-9.]+", "-")
     )
@@ -492,7 +608,8 @@ run_translation <- function(
     lookup,
     system_prompt,
     part_prompt,
-    options_prompt
+    options_prompt,
+    if (reuse) new_cache()
   )
   run_dir <- save_run(
     results,
@@ -500,6 +617,7 @@ run_translation <- function(
     direction,
     programs,
     context,
+    reuse,
     system_prompt,
     part_prompt,
     options_prompt,
