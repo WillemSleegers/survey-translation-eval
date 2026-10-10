@@ -25,8 +25,10 @@ with the part-by-part run `2026-10-10-1053` in the dashboard.
   - Many blocks have one item (e.g. ESS B26, EB QA3).
 - [ ] **Pages in CAPI/CAWI**: ESS10 and the EB spec don't define screens. Decide whether
       to leave `page` empty there or to adopt a convention.
-- [ ] More sources: EU-SILC and the World Values Survey are not yet checked. LISS and CBS
-      need someone to request access by hand.
+- [ ] More sources: EU-SILC and the World Values Survey are not yet checked.
+- [ ] **LISS**: see if we can include the Core Study questionnaires. The Dutch and English
+      codebooks are public and would give nl → en pairs, but they're "all rights
+      reserved", so ask Centerdata for permission (see `sources/programs.md`).
 - [ ] ISSP 2014: look for a corrected edition of the source questionnaire (the one used is
       the "version voted April 30, 2013").
 - [ ] More languages and rounds. The Gezondheidsmonitor (`gm`) and our own survey (`own`)
