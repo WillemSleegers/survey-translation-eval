@@ -60,9 +60,9 @@ model, settings and prompts.
 ## Translation runs
 
 Set the model, direction (`en-nl`, or `nl-en` to translate the Dutch back into English),
-programs and context in `scripts/run_translation.R` and run it from the repo root. The
-run is saved to `runs/<time>_<direction>[_<context>][_reuse]_<model>/`, so a run never
-overwrites another; `<context>` names how the context differs from the default (e.g.
+programs, unit and context in `scripts/run_translation.R` and run it from the repo root.
+The run is saved to `runs/<time>_<direction>[_<context>][_reuse][_item]_<model>/`, so a
+run never overwrites another; `<context>` names how the context differs from the default (e.g.
 `block`, `no-item`).
 
 How an item is translated:
@@ -72,6 +72,12 @@ How an item is translated:
   chat model can be used. Each request has the instructions first, the context between
   `<context>` tags, and the text to translate last, between `<translate>` tags. Response
   options are numbered, and the reply is read back by number.
+- **Or the whole item at once.** With `unit = "item"`, the stem, question and response
+  options go in one request, each between its own tags (`<stem>`, `<question>`,
+  `<options>`), and the reply is read back by those tags. It has its own system prompt
+  and template (`default_item_system_prompt`, `default_item_prompt`); the context kinds
+  `item` and `translated` don't apply, and neither does `reuse`. A part missing from the
+  reply is noted.
 - **Context is a setting.** `context` is the set of kinds to give: `preceding` (up to
   five elements before the item), `block` (the rest of its block), `page`, `memory` (the
   block's earlier items with their fielded translations; for nl-en that is the
@@ -103,8 +109,9 @@ Before a run:
 - **Change one thing per run**, so two runs can be compared in the dashboard.
 
 `run.json` records what's needed to reproduce a run: the model, `params` and `api_args`,
-direction, programs, context, reuse, the system prompt and the prompt templates, both as
-written and as each fielding got them. `translations.json` has a `notes` field per item for
+direction, programs, context, reuse, the system prompt and the prompt templates (both as
+written and as each fielding got them), and the heading each kind of context gets in the
+prompt (`context_headings`). `translations.json` has a `notes` field per item for
 problems found while reading the reply: a different number of response options than the
 input, a part returned untranslated, or parts reused from an earlier item.
 

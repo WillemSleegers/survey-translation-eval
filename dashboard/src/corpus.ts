@@ -106,6 +106,9 @@ export type Run = {
   api_args?: Record<string, unknown>
   direction: string
   programs: string[]
+  // 'part' (part by part) or 'item' (the whole item in one request); absent in runs from
+  // before it was added, whose prompts show which they were.
+  unit?: 'part' | 'item'
   // The kinds of context given, e.g. ['item', 'translated']; in earlier runs 'none' or
   // 'block', and absent in runs from before it was added, which had none.
   context?: string | string[]
@@ -114,7 +117,7 @@ export type Run = {
   reuse?: boolean
   system_prompt: string
   // The template, and (in runs since it was added) as each fielding pair got it: filled in
-  // but for the item itself.
+  // but for the item itself. Runs from before the part-by-part runs, and unit 'item'.
   item_prompt?: string
   item_prompts?: { source_survey_id: string; target_survey_id: string; item_prompt: string }[]
   // Runs since the item is translated part by part: the prompt for each part, and (since
@@ -127,6 +130,9 @@ export type Run = {
     part_prompt: string
     options_prompt?: string
   }[]
+  // The heading each kind of context got in the prompt, by kind; block and page as
+  // block_before, block_after etc. Absent in runs from before the headings were a setting.
+  context_headings?: Record<string, string>
 }
 
 type RunTranslation = {

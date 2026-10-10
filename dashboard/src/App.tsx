@@ -320,6 +320,11 @@ function RunPrompt({ run, group }: { run: Run; group: Group }) {
         ...(options ? [{ label: 'Response options prompt', text: options }] : []),
       ]
     : [{ label: 'Item prompt', text: run.item_prompts?.find(forGroup)?.item_prompt ?? run.item_prompt ?? '' }]
+  // The headings of the kinds of context the run gave, as they appear in {context}
+  const kinds = [run.context ?? []].flat()
+  const headings = Object.entries(run.context_headings ?? {})
+    .filter(([kind]) => kinds.includes(kind.replace(/_(before|after)$/, '')))
+    .map(([, heading]) => heading)
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -336,6 +341,7 @@ function RunPrompt({ run, group }: { run: Run; group: Group }) {
               run.date,
               ...params,
               `context ${[run.context ?? 'none'].flat().join(' + ') || 'none'}`,
+              ...(run.unit === 'item' ? ['whole item'] : []),
               ...(run.reuse ? ['reuse'] : []),
             ].join(', ')}
           </PopoverDescription>
@@ -343,6 +349,7 @@ function RunPrompt({ run, group }: { run: Run; group: Group }) {
         {[
           { label: 'System prompt', text: run.system_prompt },
           ...prompts,
+          ...(headings.length ? [{ label: 'Context headings', text: headings.join('\n') }] : []),
         ].map(({ label, text }) => (
           <div key={label} className="flex flex-col gap-1">
             <p className="text-muted-foreground">{label}</p>

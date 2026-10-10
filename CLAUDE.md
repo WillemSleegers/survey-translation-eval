@@ -13,9 +13,10 @@ Before changing the translation scripts (`scripts/translate.R`, `run_translation
   the text to translate last between `<translate>` tags. Keep it that way: putting the
   part to translate inside the context (and then asking for only that part) made the
   model translate the response options into the question.
-- Instructions to the model belong in the system prompt and the prompt templates, which
-  `run.json` saves and the dashboard's Prompt popover shows; code only fills the
-  placeholders with the item and its context. Don't add instructions in code.
+- Instructions to the model belong in the system prompt, the prompt templates and the
+  context headings, which `run.json` saves and the dashboard's Prompt popover shows; code
+  only fills the placeholders with the item and its context. Don't add instructions or
+  headings in code.
 - `str_glue()` evaluates its arguments in order: compute values from `item`, `part`,
   `to` etc. before the call, or a later argument sees the already-replaced name.
 - Ask before running anything that sends requests to a local model; try prompt changes
