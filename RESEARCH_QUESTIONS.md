@@ -5,11 +5,12 @@ that was actually fielded. Before a score means anything, the way a model is ask
 translate has to be settled. These questions are about that setup; each can be answered
 with runs that change one thing.
 
-So far there are eleven runs, all Eurobarometer 100.2 (38 items), Dutch into English, at
-temperature 0 with thinking off. "Context" is what the run gave from the corpus; part by
-part, every request also has the item's other parts and its parts translated so far.
-Since 13:41 the system prompt asks to keep the first letter's capitalization and a
-question with a stem is called a "battery item".
+The runs in `runs/` are all Eurobarometer 100.2 (38 items), Dutch into English, at
+temperature 0 with thinking off, with the current prompts. "Context" is what the run gave
+from the corpus; part by part, every request also has the item's other parts and its
+parts translated so far. Earlier runs, with a JSON schema or the first plain-text
+prompts, were removed; the findings below that mention them are in git history
+(`0feb7d5`).
 
 | Run | Model | Unit | Output format | Context | What stood out |
 | --- | --- | --- | --- | --- | --- |
@@ -18,12 +19,7 @@ question with a stem is called a "battery item".
 | 2026-10-10 15:47 | gemma-4-12b | Whole item | Plain text, tags per part | None | All in English, no lowercase, every scale consistent; 78 of 146 options match |
 | 2026-10-10 15:42 | gemma-4-12b | Part by part | Plain text, tagged prompt | None | All in English, no lowercase, every scale consistent; 77 of 146 options match |
 | 2026-10-10 14:03 | gemma-4-e4b | Whole item | Plain text, tags per part | None | No lowercase; QB7 stem and questions left in Dutch; QC1 scale varies |
-| 2026-10-10 13:41 | gemma-4-e4b | Part by part | Plain text, tagged prompt | None | Lowercase battery items down from 12 to 5 |
-| 2026-10-10 10:53 | gemma-4-e4b | Part by part | Plain text, tagged prompt | None | All items in English; battery items often lowercase; stems vary within a battery |
-| 2026-10-10 10:38 | gemma-4-e4b | Part by part | Plain text | None | Response options added to six questions and stems |
-| 2026-10-09 23:11 | gemma-4-e4b | Whole item | JSON schema | Block | QC1 scale consistent; stems vary more; QA3 and QC6 still in Dutch |
-| 2026-10-09 23:02 | gemma-4-e4b | Whole item | JSON schema | None | QA3 and QC6 questions left in Dutch |
-| 2026-10-09 | gemma-4-e4b | Whole item | JSON schema | None | QA3 and QC6 left in Dutch; "on the whole" dropped in D70 |
+| 2026-10-10 13:41 | gemma-4-e4b | Part by part | Plain text, tagged prompt | None | 5 battery items start lowercase (12 before the current prompts) |
 
 The counts below compare with the English source by exact string, which is crude: a
 synonym counts as a miss.
