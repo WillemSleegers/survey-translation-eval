@@ -19,6 +19,7 @@ import {
   type VersionId,
 } from '@/corpus'
 import QuestionCard, { type Column } from '@/QuestionCard'
+import Docs from '@/Docs'
 import { ThemeToggle } from '@/theme'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
@@ -142,10 +143,32 @@ const splitByUnit = (pairs: Pair[], versions: VersionId[]) => {
 type Choice = { left: VersionId; right: VersionId }
 const DEFAULT_CHOICE: Choice = { left: 'source', right: 'fielded' }
 
-// A run is named by its model, plus its date when another run used the same model.
+// A run is named by its model, whether it translated whole items, and its date when
+// another run used the same model.
 const runLabel = (run: Run) => {
   const shared = Object.values(runs).filter((r) => r.model === run.model).length > 1
-  return `${languageName(runLanguage(run))} ${run.model}${shared ? ` ${run.date}` : ''}`
+  return [
+    languageName(runLanguage(run)),
+    run.model,
+    ...(run.unit === 'item' ? ['whole item'] : []),
+    ...(shared ? [run.date] : []),
+  ].join(' ')
+}
+
+// The docs view is at #docs, so it can be linked and survives a reload.
+const viewFromHash = () => (window.location.hash === '#docs' ? 'docs' : 'corpus')
+
+function useView() {
+  const [view, setView] = useState(viewFromHash)
+  useEffect(() => {
+    const onHashChange = () => {
+      setView(viewFromHash())
+      window.scrollTo({ top: 0 })
+    }
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
+  return view
 }
 
 const versionLabel = (version: VersionId, { source, target }: Group) =>
@@ -536,6 +559,7 @@ export default function App() {
   const [survey, setSurvey] = useState('all')
   const [choices, setChoices] = useState<Record<string, Choice>>({})
   const [page, setPage] = useState(0)
+  const view = useView()
   useLinkedHover()
 
   const topics = useMemo(collectTopics, [])
@@ -578,65 +602,78 @@ export default function App() {
       <header>
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3">
           <h1 className="mr-2 font-semibold tracking-tight">Survey Translation Corpus</h1>
-          <Input
-            type="search"
-            className="min-w-0 flex-[1_1_260px] bg-background"
-            placeholder="Search question text, options, item IDs…"
-            aria-label="Search"
-            value={query}
-            onChange={(e) => filter(setQuery)(e.target.value)}
-          />
-          <Select value={survey} onValueChange={filter(setSurvey)}>
-            <SelectTrigger aria-label="Survey" className="bg-background">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                <SelectItem value="all">All surveys</SelectItem>
-                {sourceSurveys.map((s) => (
-                  <SelectItem key={s.survey_id} value={s.survey_id}>
-                    {s.round}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
-          <Select value={topic} onValueChange={filter(setTopic)}>
-            <SelectTrigger aria-label="Topic" className="bg-background">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                <SelectItem value="all">All topics</SelectItem>
-                {topics.map((t) => (
-                  <SelectItem key={t} value={t}>
-                    {t}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
-          <Select value={language} onValueChange={filter(setLanguage)}>
-            <SelectTrigger aria-label="Language" className="bg-background">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                <SelectItem value="all">All languages</SelectItem>
-                {languages.map((code) => (
-                  <SelectItem key={code} value={code}>
-                    {languageName(code)}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
+          {view === 'docs' ? (
+            <Button variant="outline" className="ml-auto" asChild>
+              <a href="#">Corpus</a>
+            </Button>
+          ) : (
+            <>
+              <Input
+                type="search"
+                className="min-w-0 flex-[1_1_260px] bg-background"
+                placeholder="Search question text, options, item IDs…"
+                aria-label="Search"
+                value={query}
+                onChange={(e) => filter(setQuery)(e.target.value)}
+              />
+              <Select value={survey} onValueChange={filter(setSurvey)}>
+                <SelectTrigger aria-label="Survey" className="bg-background">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    <SelectItem value="all">All surveys</SelectItem>
+                    {sourceSurveys.map((s) => (
+                      <SelectItem key={s.survey_id} value={s.survey_id}>
+                        {s.round}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+              <Select value={topic} onValueChange={filter(setTopic)}>
+                <SelectTrigger aria-label="Topic" className="bg-background">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    <SelectItem value="all">All topics</SelectItem>
+                    {topics.map((t) => (
+                      <SelectItem key={t} value={t}>
+                        {t}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+              <Select value={language} onValueChange={filter(setLanguage)}>
+                <SelectTrigger aria-label="Language" className="bg-background">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    <SelectItem value="all">All languages</SelectItem>
+                    {languages.map((code) => (
+                      <SelectItem key={code} value={code}>
+                        {languageName(code)}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+              <Button variant="outline" asChild>
+                <a href="#docs">Docs</a>
+              </Button>
+            </>
+          )}
           <ThemeToggle />
         </div>
       </header>
 
       <main className="mx-auto flex max-w-6xl flex-col gap-6 px-4 pt-8 pb-12">
-        {visible.length === 0 ? (
+        {view === 'docs' ? (
+          <Docs />
+        ) : visible.length === 0 ? (
           <Empty>
             <EmptyHeader>
               <EmptyMedia variant="icon">

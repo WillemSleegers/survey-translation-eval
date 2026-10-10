@@ -19,5 +19,7 @@ Before changing the translation scripts (`scripts/translate.R`, `run_translation
   headings in code.
 - `str_glue()` evaluates its arguments in order: compute values from `item`, `part`,
   `to` etc. before the call, or a later argument sees the already-replaced name.
+- The dashboard's Docs page (`dashboard/src/Docs.tsx`) explains the run settings, context
+  kinds and placeholders; update it when you add or change one.
 - Ask before running anything that sends requests to a local model; try prompt changes
   on the problem items with `test_string.R` before a full run.
