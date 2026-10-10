@@ -1,0 +1,39 @@
+{
+  "run_id": "2026-10-10-1403_nl-en_item_google-gemma-4-e4b",
+  "date": "2026-10-10 14:03",
+  "corpus_commit": "035969d0e278ee39e671b32953cc1df623479649",
+  "provider": "LM Studio",
+  "model": "google/gemma-4-e4b",
+  "params": {
+    "temperature": 0
+  },
+  "api_args": {
+    "reasoning_effort": "none"
+  },
+  "direction": "nl-en",
+  "programs": ["eb"],
+  "unit": "item",
+  "context": [],
+  "reuse": false,
+  "system_prompt": "You are a professional survey translator. You translate a survey item: its stem, its question and its response options together. Translate faithfully, so that the item measures the same thing in the target language as in the source. Keep the meaning, the tone and the response scale; do not add, drop or explain anything, and translate all of it, including qualifiers and hedges. Keep the source's capitalization, including the first letter and words in capitals for emphasis, and its punctuation.",
+  "item_prompt": "Translate the survey item between the <translate> tags from {from} into {to}. Use what is between the <context> tags only to understand it; don't translate that. Reply with the translation only, each part between the same tags as in the item, and the response options each on its own line after the same number.\n{fielding}\n<context>\n{context}\n<\/context>\n\n<translate>\n{text}\n<\/translate>",
+  "item_prompts": [
+    {
+      "source_survey_id": "eb1002_en",
+      "target_survey_id": "eb1002_nl",
+      "item_prompt": "Translate the survey item between the <translate> tags from Dutch into English. Use what is between the <context> tags only to understand it; don't translate that. Reply with the translation only, each part between the same tags as in the item, and the response options each on its own line after the same number.\n\n<context>\n{context}\n<\/context>\n\n<translate>\n{text}\n<\/translate>"
+    }
+  ],
+  "context_headings": {
+    "preceding": "Directly before this item in the questionnaire:",
+    "block_before": "Before this item in its block of questions:",
+    "block_after": "After this item in its block of questions:",
+    "page_before": "Before this item on its page:",
+    "page_after": "After this item on its page:",
+    "memory": "Earlier items in this block and their translations:",
+    "instructions": "Instructions printed with this item:",
+    "guidance": "Translator guidance for this item:",
+    "item": "The other parts of this survey item, untranslated:",
+    "translated": "The parts of this survey item translated so far:"
+  }
+}
