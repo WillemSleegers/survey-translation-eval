@@ -120,6 +120,14 @@ prompt (`context_headings`). `translations.json` has a `notes` field per item fo
 problems found while reading the reply: a different number of response options than the
 input, a part returned untranslated, or parts reused from an earlier item.
 
+**Claude Code instead of an API.** `scripts/claude_code_run.R` writes a run's prompts to
+`claude_code/prompts.jsonl` (gitignored) without sending them. Claude Code gives each one
+to a fresh subagent and writes the replies to `claude_code/replies.jsonl`, and the script
+reads those back into a normal run, with provider `Claude Code`. The prompts and the reading
+of the replies are `translate.R`'s; there's no temperature or other sampling setting, and
+it works for `unit = "item"` only. Own's English reference was drafted by Claude, so a Claude
+run is graded against its own kind of English there.
+
 ## Scope
 
 - Real questions and intros from real survey programs, not synthetic items. Elements

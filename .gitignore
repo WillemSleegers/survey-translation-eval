@@ -3,3 +3,4 @@ node_modules/
 dist/
 *.tsbuildinfo
 __pycache__/
+claude_code/
