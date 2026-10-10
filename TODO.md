@@ -29,7 +29,12 @@ with the part-by-part run `2026-10-10-1053` in the dashboard.
       need someone to request access by hand.
 - [ ] ISSP 2014: look for a corrected edition of the source questionnaire (the one used is
       the "version voted April 30, 2013").
-- [ ] More languages and rounds; everything is EN → NL now.
+- [ ] More languages and rounds. The Gezondheidsmonitor (`gm`) and our own survey (`own`)
+      are NL → EN; the rest is EN → NL.
+- [ ] **Review the English of `own`** (Claude's draft) before using it as a reference, and
+      choose a license for it.
+- [ ] `gm` and `own` aren't in the default `programs` of `scripts/translate.R`,
+      `run_translation.R` and `test_string.R` yet.
 
 ## Translation runs (`scripts/translate.R`)
 

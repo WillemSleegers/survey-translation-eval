@@ -1,0 +1,1830 @@
+[
+  {
+    "source_survey_id": "own2026_nl",
+    "target_survey_id": "own2026_en",
+    "source_language": "nl",
+    "target_language": "en",
+    "source_mode": "web",
+    "target_mode": "web",
+    "country": "",
+    "pairs": [
+      {
+        "source_id": "own2026_intro_q1_nl",
+        "target_id": "own2026_intro_q1_en",
+        "kind": "intro",
+        "block": "own2026_introduction",
+        "block_title": "Introduction",
+        "topic": "Introduction",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "text": "Welkom bij dit onderzoek. In deze vragenlijst stellen we u vragen over uw woonsituatie, uw werk, uw gezondheid en hoe u over een aantal zaken in de samenleving denkt. Het invullen duurt ongeveer 15 minuten. Er zijn geen goede of foute antwoorden: het gaat om uw eigen mening en ervaringen. Uw antwoorden worden vertrouwelijk behandeld.",
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "text": "Welcome to this survey. In this questionnaire we ask you about your living situation, your work, your health and what you think about a number of issues in society. It takes about 15 minutes to complete. There are no right or wrong answers: we are interested in your own opinions and experiences. Your answers will be treated confidentially.",
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": []
+          },
+          "preceding": [],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q1_nl",
+        "target_id": "own2026_q1_en",
+        "kind": "question",
+        "block": "own2026_household",
+        "block_title": "Household and family",
+        "topic": "Household and family",
+        "adapted": false,
+        "guidance": "‘Op kamers wonen’: living away from home in a rented room, typically as a student.",
+        "source": {
+          "stem": "",
+          "question": "Uit hoeveel personen bestaat uw huishouden, uzelf meegerekend?",
+          "options": ["personen"],
+          "instructions": "Tel ook kinderen mee die een deel van de week bij u wonen. Kinderen die op kamers wonen, telt u niet mee.",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "How many people are there in your household, including yourself?",
+          "options": ["people"],
+          "instructions": "Include children who live with you for part of the week. Do not include children who live in rented rooms elsewhere, for example as students.",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": ["own2026_q2_nl", "own2026_q3_nl"]
+          },
+          "preceding": ["own2026_intro_q1_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q2_nl",
+        "target_id": "own2026_q2_en",
+        "kind": "question",
+        "block": "own2026_household",
+        "block_title": "Household and family",
+        "topic": "Household and family",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Welke situatie past het best bij uw huishouden?",
+          "options": ["Ik woon alleen", "Ik woon samen met een partner, zonder kinderen", "Ik woon samen met een partner en kind(eren)", "Ik woon alleen met mijn kind(eren)", "Ik woon bij mijn ouder(s)", "Anders"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "Which situation best describes your household?",
+          "options": ["I live alone", "I live with a partner, without children", "I live with a partner and child(ren)", "I live alone with my child(ren)", "I live with my parent(s)", "Other"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_q1_nl"],
+            "after": ["own2026_q3_nl"]
+          },
+          "preceding": ["own2026_intro_q1_nl", "own2026_q1_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q3_nl",
+        "target_id": "own2026_q3_en",
+        "kind": "question",
+        "block": "own2026_household",
+        "block_title": "Household and family",
+        "topic": "Household and family",
+        "adapted": false,
+        "guidance": "‘Familie’ means relatives in general, not the respondent’s own household or nuclear family (‘gezin’).",
+        "source": {
+          "stem": "",
+          "question": "Hoe vaak heeft u contact met familie die niet bij u in huis woont?",
+          "options": ["Dagelijks", "Minstens één keer per week", "Minstens één keer per maand", "Minder dan één keer per maand", "Nooit"],
+          "instructions": "Contact kan ook telefonisch, via videobellen of via berichten zijn.",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "How often are you in contact with relatives who do not live with you?",
+          "options": ["Every day", "At least once a week", "At least once a month", "Less than once a month", "Never"],
+          "instructions": "Contact by phone, video call or messages also counts.",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_q1_nl", "own2026_q2_nl"],
+            "after": []
+          },
+          "preceding": ["own2026_intro_q1_nl", "own2026_q1_nl", "own2026_q2_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_intro_q4_nl",
+        "target_id": "own2026_intro_q4_en",
+        "kind": "intro",
+        "block": "own2026_housing",
+        "block_title": "Housing and neighbourhood",
+        "topic": "Housing and neighbourhood",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "text": "De volgende vragen gaan over uw woning en de buurt waarin u woont.",
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "text": "The next questions are about your home and the neighbourhood you live in.",
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": ["own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl", "own2026_q7a_nl", "own2026_q7b_nl", "own2026_q7c_nl", "own2026_q7d_nl", "own2026_q7e_nl", "own2026_q8_nl"]
+          },
+          "preceding": ["own2026_intro_q1_nl", "own2026_q1_nl", "own2026_q2_nl", "own2026_q3_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q4_nl",
+        "target_id": "own2026_q4_en",
+        "kind": "question",
+        "block": "own2026_housing",
+        "block_title": "Housing and neighbourhood",
+        "topic": "Housing and neighbourhood",
+        "adapted": false,
+        "guidance": "A woningcorporatie is a non-profit housing association that rents out social housing.",
+        "source": {
+          "stem": "",
+          "question": "Woont u in een koopwoning of een huurwoning?",
+          "options": ["Koopwoning", "Huurwoning van een woningcorporatie", "Huurwoning van een particuliere verhuurder", "Anders"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "Do you live in an owner-occupied home or a rented home?",
+          "options": ["Owner-occupied home", "Rented from a housing association", "Rented from a private landlord", "Other"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_q4_nl"],
+            "after": ["own2026_q5_nl", "own2026_q6_nl", "own2026_q7a_nl", "own2026_q7b_nl", "own2026_q7c_nl", "own2026_q7d_nl", "own2026_q7e_nl", "own2026_q8_nl"]
+          },
+          "preceding": ["own2026_intro_q1_nl", "own2026_q1_nl", "own2026_q2_nl", "own2026_q3_nl", "own2026_intro_q4_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q5_nl",
+        "target_id": "own2026_q5_en",
+        "kind": "question",
+        "block": "own2026_housing",
+        "block_title": "Housing and neighbourhood",
+        "topic": "Housing and neighbourhood",
+        "adapted": false,
+        "guidance": "Huurtoeslag: an income-dependent allowance towards the rent, paid by the Dienst Toeslagen.",
+        "source": {
+          "stem": "",
+          "question": "Ontvangt u huurtoeslag?",
+          "options": ["Ja", "Nee", "Weet ik niet"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "Do you receive housing allowance (huurtoeslag)?",
+          "options": ["Yes", "No", "I don’t know"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_q4_nl", "own2026_q4_nl"],
+            "after": ["own2026_q6_nl", "own2026_q7a_nl", "own2026_q7b_nl", "own2026_q7c_nl", "own2026_q7d_nl", "own2026_q7e_nl", "own2026_q8_nl"]
+          },
+          "preceding": ["own2026_q1_nl", "own2026_q2_nl", "own2026_q3_nl", "own2026_intro_q4_nl", "own2026_q4_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q6_nl",
+        "target_id": "own2026_q6_en",
+        "kind": "question",
+        "block": "own2026_housing",
+        "block_title": "Housing and neighbourhood",
+        "topic": "Housing and neighbourhood",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Hoe tevreden bent u met uw woning?",
+          "options": ["0 – Zeer ontevreden", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Zeer tevreden"],
+          "instructions": "Geef een cijfer van 0 tot en met 10.",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "How satisfied are you with your home?",
+          "options": ["0 – Very dissatisfied", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Very satisfied"],
+          "instructions": "Give a score from 0 to 10.",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_q4_nl", "own2026_q4_nl", "own2026_q5_nl"],
+            "after": ["own2026_q7a_nl", "own2026_q7b_nl", "own2026_q7c_nl", "own2026_q7d_nl", "own2026_q7e_nl", "own2026_q8_nl"]
+          },
+          "preceding": ["own2026_q2_nl", "own2026_q3_nl", "own2026_intro_q4_nl", "own2026_q4_nl", "own2026_q5_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q7a_nl",
+        "target_id": "own2026_q7a_en",
+        "kind": "question",
+        "block": "own2026_housing",
+        "block_title": "Housing and neighbourhood",
+        "topic": "Housing and neighbourhood",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "Kunt u voor elk van de volgende uitspraken aangeven in hoeverre u het ermee eens of oneens bent? In mijn buurt …",
+          "question": "… gaan de mensen prettig met elkaar om.",
+          "options": ["Helemaal mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Helemaal mee oneens"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "For each of the following statements, please indicate to what extent you agree or disagree. In my neighbourhood …",
+          "question": "… people get along well with each other.",
+          "options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_q4_nl", "own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl"],
+            "after": ["own2026_q7b_nl", "own2026_q7c_nl", "own2026_q7d_nl", "own2026_q7e_nl", "own2026_q8_nl"]
+          },
+          "preceding": ["own2026_q3_nl", "own2026_intro_q4_nl", "own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q7b_nl",
+        "target_id": "own2026_q7b_en",
+        "kind": "question",
+        "block": "own2026_housing",
+        "block_title": "Housing and neighbourhood",
+        "topic": "Housing and neighbourhood",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "Kunt u voor elk van de volgende uitspraken aangeven in hoeverre u het ermee eens of oneens bent? In mijn buurt …",
+          "question": "… voel ik mij thuis.",
+          "options": ["Helemaal mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Helemaal mee oneens"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "For each of the following statements, please indicate to what extent you agree or disagree. In my neighbourhood …",
+          "question": "… I feel at home.",
+          "options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_q4_nl", "own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl", "own2026_q7a_nl"],
+            "after": ["own2026_q7c_nl", "own2026_q7d_nl", "own2026_q7e_nl", "own2026_q8_nl"]
+          },
+          "preceding": ["own2026_intro_q4_nl", "own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl", "own2026_q7a_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q7c_nl",
+        "target_id": "own2026_q7c_en",
+        "kind": "question",
+        "block": "own2026_housing",
+        "block_title": "Housing and neighbourhood",
+        "topic": "Housing and neighbourhood",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "Kunt u voor elk van de volgende uitspraken aangeven in hoeverre u het ermee eens of oneens bent? In mijn buurt …",
+          "question": "… kennen de mensen elkaar nauwelijks.",
+          "options": ["Helemaal mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Helemaal mee oneens"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "For each of the following statements, please indicate to what extent you agree or disagree. In my neighbourhood …",
+          "question": "… people hardly know each other.",
+          "options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_q4_nl", "own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl", "own2026_q7a_nl", "own2026_q7b_nl"],
+            "after": ["own2026_q7d_nl", "own2026_q7e_nl", "own2026_q8_nl"]
+          },
+          "preceding": ["own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl", "own2026_q7a_nl", "own2026_q7b_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q7d_nl",
+        "target_id": "own2026_q7d_en",
+        "kind": "question",
+        "block": "own2026_housing",
+        "block_title": "Housing and neighbourhood",
+        "topic": "Housing and neighbourhood",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "Kunt u voor elk van de volgende uitspraken aangeven in hoeverre u het ermee eens of oneens bent? In mijn buurt …",
+          "question": "… is het ’s avonds op straat niet veilig.",
+          "options": ["Helemaal mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Helemaal mee oneens"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "For each of the following statements, please indicate to what extent you agree or disagree. In my neighbourhood …",
+          "question": "… it is not safe on the streets in the evening.",
+          "options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_q4_nl", "own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl", "own2026_q7a_nl", "own2026_q7b_nl", "own2026_q7c_nl"],
+            "after": ["own2026_q7e_nl", "own2026_q8_nl"]
+          },
+          "preceding": ["own2026_q5_nl", "own2026_q6_nl", "own2026_q7a_nl", "own2026_q7b_nl", "own2026_q7c_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q7e_nl",
+        "target_id": "own2026_q7e_en",
+        "kind": "question",
+        "block": "own2026_housing",
+        "block_title": "Housing and neighbourhood",
+        "topic": "Housing and neighbourhood",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "Kunt u voor elk van de volgende uitspraken aangeven in hoeverre u het ermee eens of oneens bent? In mijn buurt …",
+          "question": "… is er veel overlast van verkeer, lawaai of afval op straat.",
+          "options": ["Helemaal mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Helemaal mee oneens"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "For each of the following statements, please indicate to what extent you agree or disagree. In my neighbourhood …",
+          "question": "… there is a lot of nuisance from traffic, noise or litter.",
+          "options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_q4_nl", "own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl", "own2026_q7a_nl", "own2026_q7b_nl", "own2026_q7c_nl", "own2026_q7d_nl"],
+            "after": ["own2026_q8_nl"]
+          },
+          "preceding": ["own2026_q6_nl", "own2026_q7a_nl", "own2026_q7b_nl", "own2026_q7c_nl", "own2026_q7d_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q8_nl",
+        "target_id": "own2026_q8_en",
+        "kind": "question",
+        "block": "own2026_housing",
+        "block_title": "Housing and neighbourhood",
+        "topic": "Housing and neighbourhood",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Over het algemeen voel ik me in mijn eigen buurt …",
+          "options": ["zeer veilig", "veilig", "niet veilig, niet onveilig", "onveilig", "zeer onveilig"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "In general, in my own neighbourhood I feel …",
+          "options": ["very safe", "safe", "neither safe nor unsafe", "unsafe", "very unsafe"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_q4_nl", "own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl", "own2026_q7a_nl", "own2026_q7b_nl", "own2026_q7c_nl", "own2026_q7d_nl", "own2026_q7e_nl"],
+            "after": []
+          },
+          "preceding": ["own2026_q7a_nl", "own2026_q7b_nl", "own2026_q7c_nl", "own2026_q7d_nl", "own2026_q7e_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q9_nl",
+        "target_id": "own2026_q9_en",
+        "kind": "question",
+        "block": "own2026_work_income",
+        "block_title": "Work and income",
+        "topic": "Work and income",
+        "adapted": false,
+        "guidance": "Zzp’er (zelfstandige zonder personeel): self-employed without employees, often a freelancer.\nArbeidsongeschikt: fully or partly unable to work because of illness or disability, usually with a benefit.",
+        "source": {
+          "stem": "",
+          "question": "Wat is op dit moment uw belangrijkste dagelijkse bezigheid?",
+          "options": ["Betaald werk in loondienst", "Zelfstandig ondernemer of zzp’er", "Scholier of student", "Werkloos of werkzoekend", "Arbeidsongeschikt", "Gepensioneerd", "Huisvrouw of huisman", "Anders"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "What is currently your main daily activity?",
+          "options": ["Paid employment", "Self-employed or freelancer (zzp’er)", "In school or studying", "Unemployed or looking for work", "Unable to work due to illness or disability", "Retired", "Homemaker", "Other"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": ["own2026_q10_nl", "own2026_q11_nl", "own2026_q12_nl", "own2026_q13_nl", "own2026_q14_nl"]
+          },
+          "preceding": ["own2026_q7b_nl", "own2026_q7c_nl", "own2026_q7d_nl", "own2026_q7e_nl", "own2026_q8_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q10_nl",
+        "target_id": "own2026_q10_en",
+        "kind": "question",
+        "block": "own2026_work_income",
+        "block_title": "Work and income",
+        "topic": "Work and income",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Hoeveel uur per week werkt u volgens uw contract?",
+          "options": ["uur per week"],
+          "instructions": "Heeft u een nulurencontract of geen vaste uren? Vul dan in hoeveel uur u gemiddeld werkt. Heeft u meer dan één baan? Tel de uren dan bij elkaar op.",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "How many hours a week do you work according to your contract?",
+          "options": ["hours a week"],
+          "instructions": "If you have a zero-hours contract or no fixed hours, enter how many hours you work on average. If you have more than one job, add up the hours.",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_q9_nl"],
+            "after": ["own2026_q11_nl", "own2026_q12_nl", "own2026_q13_nl", "own2026_q14_nl"]
+          },
+          "preceding": ["own2026_q7c_nl", "own2026_q7d_nl", "own2026_q7e_nl", "own2026_q8_nl", "own2026_q9_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q11_nl",
+        "target_id": "own2026_q11_en",
+        "kind": "question",
+        "block": "own2026_work_income",
+        "block_title": "Work and income",
+        "topic": "Work and income",
+        "adapted": false,
+        "guidance": "WW: unemployment benefit. Bijstand: social assistance, the minimum income from the municipality. WIA and WAO: benefits for those unable to work through illness or disability (WAO is the older scheme). AOW: the state pension. Zorgtoeslag and kinderopvangtoeslag: income-dependent allowances towards health insurance and childcare.",
+        "source": {
+          "stem": "",
+          "question": "Ontvangt u op dit moment een of meer van de volgende uitkeringen of toeslagen?",
+          "options": ["WW-uitkering", "Bijstandsuitkering", "WIA- of WAO-uitkering", "AOW-pensioen", "Zorgtoeslag", "Kinderopvangtoeslag", "Geen van deze"],
+          "instructions": "U kunt meer dan één antwoord geven.",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "Do you currently receive any of the following benefits or allowances?",
+          "options": ["Unemployment benefit (WW)", "Social assistance benefit (bijstand)", "Incapacity benefit (WIA or WAO)", "State pension (AOW)", "Healthcare allowance (zorgtoeslag)", "Childcare allowance (kinderopvangtoeslag)", "None of these"],
+          "instructions": "You may give more than one answer.",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_q9_nl", "own2026_q10_nl"],
+            "after": ["own2026_q12_nl", "own2026_q13_nl", "own2026_q14_nl"]
+          },
+          "preceding": ["own2026_q7d_nl", "own2026_q7e_nl", "own2026_q8_nl", "own2026_q9_nl", "own2026_q10_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q12_nl",
+        "target_id": "own2026_q12_en",
+        "kind": "question",
+        "block": "own2026_work_income",
+        "block_title": "Work and income",
+        "topic": "Work and income",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Hoe makkelijk of moeilijk kunt u rondkomen van het inkomen van uw huishouden?",
+          "options": ["Zeer moeilijk", "Moeilijk", "Niet moeilijk, niet makkelijk", "Makkelijk", "Zeer makkelijk"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "How easy or difficult is it to make ends meet on your household’s income?",
+          "options": ["Very difficult", "Difficult", "Neither difficult nor easy", "Easy", "Very easy"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_q9_nl", "own2026_q10_nl", "own2026_q11_nl"],
+            "after": ["own2026_q13_nl", "own2026_q14_nl"]
+          },
+          "preceding": ["own2026_q7e_nl", "own2026_q8_nl", "own2026_q9_nl", "own2026_q10_nl", "own2026_q11_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q13_nl",
+        "target_id": "own2026_q13_en",
+        "kind": "question",
+        "block": "own2026_work_income",
+        "block_title": "Work and income",
+        "topic": "Work and income",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Heeft u in de afgelopen 12 maanden wel eens moeten bezuinigen op boodschappen om de eindjes aan elkaar te knopen?",
+          "options": ["Ja, vaak", "Ja, af en toe", "Nee"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "In the past 12 months, have you ever had to cut back on groceries to make ends meet?",
+          "options": ["Yes, often", "Yes, occasionally", "No"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_q9_nl", "own2026_q10_nl", "own2026_q11_nl", "own2026_q12_nl"],
+            "after": ["own2026_q14_nl"]
+          },
+          "preceding": ["own2026_q8_nl", "own2026_q9_nl", "own2026_q10_nl", "own2026_q11_nl", "own2026_q12_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q14_nl",
+        "target_id": "own2026_q14_en",
+        "kind": "question",
+        "block": "own2026_work_income",
+        "block_title": "Work and income",
+        "topic": "Work and income",
+        "adapted": false,
+        "guidance": "Vakantiegeld: the holiday allowance, usually 8% of the annual salary, paid once a year.",
+        "source": {
+          "stem": "",
+          "question": "Wat is ongeveer het netto maandinkomen van uw huishouden?",
+          "options": ["Minder dan € 1.500", "€ 1.500 tot € 2.500", "€ 2.500 tot € 3.500", "€ 3.500 tot € 5.000", "€ 5.000 of meer", "Dat zeg ik liever niet"],
+          "instructions": "Netto is wat er na aftrek van belasting en premies op uw rekening komt. Tel het vakantiegeld niet mee.",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "Roughly what is your household’s net monthly income?",
+          "options": ["Less than €1,500", "€1,500 to €2,500", "€2,500 to €3,500", "€3,500 to €5,000", "€5,000 or more", "I’d rather not say"],
+          "instructions": "Net income is what is paid into your account after tax and contributions. Do not include holiday allowance.",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_q9_nl", "own2026_q10_nl", "own2026_q11_nl", "own2026_q12_nl", "own2026_q13_nl"],
+            "after": []
+          },
+          "preceding": ["own2026_q9_nl", "own2026_q10_nl", "own2026_q11_nl", "own2026_q12_nl", "own2026_q13_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q15_nl",
+        "target_id": "own2026_q15_en",
+        "kind": "question",
+        "block": "own2026_health",
+        "block_title": "Health and healthcare",
+        "topic": "Health and healthcare",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Hoe zou u over het algemeen uw gezondheid noemen?",
+          "options": ["Zeer goed", "Goed", "Gaat wel", "Slecht", "Zeer slecht"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "In general, how would you describe your health?",
+          "options": ["Very good", "Good", "Fair", "Poor", "Very poor"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": ["own2026_q16_nl", "own2026_q17_nl", "own2026_q18_nl", "own2026_q19a_nl", "own2026_q19b_nl", "own2026_q19c_nl"]
+          },
+          "preceding": ["own2026_q10_nl", "own2026_q11_nl", "own2026_q12_nl", "own2026_q13_nl", "own2026_q14_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q16_nl",
+        "target_id": "own2026_q16_en",
+        "kind": "question",
+        "block": "own2026_health",
+        "block_title": "Health and healthcare",
+        "topic": "Health and healthcare",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Bent u in de afgelopen 12 maanden voor uzelf bij de huisarts geweest?",
+          "options": ["Ja", "Nee"],
+          "instructions": "Een telefonisch consult of beeldbellen telt ook mee.",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "In the past 12 months, have you seen a GP about your own health?",
+          "options": ["Yes", "No"],
+          "instructions": "A consultation by phone or video call also counts.",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_q15_nl"],
+            "after": ["own2026_q17_nl", "own2026_q18_nl", "own2026_q19a_nl", "own2026_q19b_nl", "own2026_q19c_nl"]
+          },
+          "preceding": ["own2026_q11_nl", "own2026_q12_nl", "own2026_q13_nl", "own2026_q14_nl", "own2026_q15_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q17_nl",
+        "target_id": "own2026_q17_en",
+        "kind": "question",
+        "block": "own2026_health",
+        "block_title": "Health and healthcare",
+        "topic": "Health and healthcare",
+        "adapted": false,
+        "guidance": "Eigen risico: the compulsory annual excess (deductible) in Dutch basic health insurance.",
+        "source": {
+          "stem": "",
+          "question": "Heeft u in de afgelopen 12 maanden zorg uitgesteld of afgezegd vanwege het eigen risico?",
+          "options": ["Ja", "Nee", "Niet van toepassing"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "In the past 12 months, have you postponed or cancelled care because of your health insurance excess (eigen risico)?",
+          "options": ["Yes", "No", "Not applicable"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_q15_nl", "own2026_q16_nl"],
+            "after": ["own2026_q18_nl", "own2026_q19a_nl", "own2026_q19b_nl", "own2026_q19c_nl"]
+          },
+          "preceding": ["own2026_q12_nl", "own2026_q13_nl", "own2026_q14_nl", "own2026_q15_nl", "own2026_q16_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q18_nl",
+        "target_id": "own2026_q18_en",
+        "kind": "question",
+        "block": "own2026_health",
+        "block_title": "Health and healthcare",
+        "topic": "Health and healthcare",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Heeft u naast de basisverzekering een aanvullende zorgverzekering?",
+          "options": ["Ja", "Nee", "Weet ik niet"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "Do you have supplementary health insurance in addition to your basic insurance?",
+          "options": ["Yes", "No", "I don’t know"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_q15_nl", "own2026_q16_nl", "own2026_q17_nl"],
+            "after": ["own2026_q19a_nl", "own2026_q19b_nl", "own2026_q19c_nl"]
+          },
+          "preceding": ["own2026_q13_nl", "own2026_q14_nl", "own2026_q15_nl", "own2026_q16_nl", "own2026_q17_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q19a_nl",
+        "target_id": "own2026_q19a_en",
+        "kind": "question",
+        "block": "own2026_health",
+        "block_title": "Health and healthcare",
+        "topic": "Health and healthcare",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "Hoe vaak komt het de laatste tijd voor dat u …",
+          "question": "… ’s ochtends moeilijk op gang komt?",
+          "options": ["Nooit", "Soms", "Vaak", "Altijd"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "Recently, how often do you …",
+          "question": "… find it hard to get going in the morning?",
+          "options": ["Never", "Sometimes", "Often", "Always"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_q15_nl", "own2026_q16_nl", "own2026_q17_nl", "own2026_q18_nl"],
+            "after": ["own2026_q19b_nl", "own2026_q19c_nl"]
+          },
+          "preceding": ["own2026_q14_nl", "own2026_q15_nl", "own2026_q16_nl", "own2026_q17_nl", "own2026_q18_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q19b_nl",
+        "target_id": "own2026_q19b_en",
+        "kind": "question",
+        "block": "own2026_health",
+        "block_title": "Health and healthcare",
+        "topic": "Health and healthcare",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "Hoe vaak komt het de laatste tijd voor dat u …",
+          "question": "… zich over kleine dingen druk maakt?",
+          "options": ["Nooit", "Soms", "Vaak", "Altijd"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "Recently, how often do you …",
+          "question": "… get worked up about little things?",
+          "options": ["Never", "Sometimes", "Often", "Always"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_q15_nl", "own2026_q16_nl", "own2026_q17_nl", "own2026_q18_nl", "own2026_q19a_nl"],
+            "after": ["own2026_q19c_nl"]
+          },
+          "preceding": ["own2026_q15_nl", "own2026_q16_nl", "own2026_q17_nl", "own2026_q18_nl", "own2026_q19a_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q19c_nl",
+        "target_id": "own2026_q19c_en",
+        "kind": "question",
+        "block": "own2026_health",
+        "block_title": "Health and healthcare",
+        "topic": "Health and healthcare",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "Hoe vaak komt het de laatste tijd voor dat u …",
+          "question": "… even nergens meer zin in heeft?",
+          "options": ["Nooit", "Soms", "Vaak", "Altijd"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "Recently, how often do you …",
+          "question": "… not feel like doing anything at all?",
+          "options": ["Never", "Sometimes", "Often", "Always"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_q15_nl", "own2026_q16_nl", "own2026_q17_nl", "own2026_q18_nl", "own2026_q19a_nl", "own2026_q19b_nl"],
+            "after": []
+          },
+          "preceding": ["own2026_q16_nl", "own2026_q17_nl", "own2026_q18_nl", "own2026_q19a_nl", "own2026_q19b_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_intro_q20_nl",
+        "target_id": "own2026_intro_q20_en",
+        "kind": "intro",
+        "block": "own2026_society",
+        "block_title": "Society and politics",
+        "topic": "Society and politics",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "text": "Nu volgen enkele vragen over de samenleving en de politiek.",
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "text": "The next questions are about society and politics.",
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": ["own2026_q20_nl", "own2026_q21a_nl", "own2026_q21b_nl", "own2026_q21c_nl", "own2026_q21d_nl", "own2026_q21e_nl", "own2026_q22a_nl", "own2026_q22b_nl", "own2026_q22c_nl", "own2026_q22d_nl", "own2026_q22e_nl"]
+          },
+          "preceding": ["own2026_q17_nl", "own2026_q18_nl", "own2026_q19a_nl", "own2026_q19b_nl", "own2026_q19c_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q20_nl",
+        "target_id": "own2026_q20_en",
+        "kind": "question",
+        "block": "own2026_society",
+        "block_title": "Society and politics",
+        "topic": "Society and politics",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Hoe geïnteresseerd bent u in politiek?",
+          "options": ["Zeer geïnteresseerd", "Tamelijk geïnteresseerd", "Weinig geïnteresseerd", "Helemaal niet geïnteresseerd"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "How interested are you in politics?",
+          "options": ["Very interested", "Quite interested", "Not very interested", "Not at all interested"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_q20_nl"],
+            "after": ["own2026_q21a_nl", "own2026_q21b_nl", "own2026_q21c_nl", "own2026_q21d_nl", "own2026_q21e_nl", "own2026_q22a_nl", "own2026_q22b_nl", "own2026_q22c_nl", "own2026_q22d_nl", "own2026_q22e_nl"]
+          },
+          "preceding": ["own2026_q18_nl", "own2026_q19a_nl", "own2026_q19b_nl", "own2026_q19c_nl", "own2026_intro_q20_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q21a_nl",
+        "target_id": "own2026_q21a_en",
+        "kind": "question",
+        "block": "own2026_society",
+        "block_title": "Society and politics",
+        "topic": "Society and politics",
+        "adapted": false,
+        "guidance": "The Tweede Kamer is the lower house of the Dutch parliament.",
+        "source": {
+          "stem": "Hoeveel vertrouwen heeft u in …",
+          "question": "… de Tweede Kamer?",
+          "options": ["Heel veel vertrouwen", "Veel vertrouwen", "Niet veel, niet weinig vertrouwen", "Weinig vertrouwen", "Heel weinig vertrouwen"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "How much trust do you have in …",
+          "question": "… the House of Representatives?",
+          "options": ["A great deal of trust", "Quite a lot of trust", "Neither a lot nor a little trust", "Little trust", "Very little trust"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_q20_nl", "own2026_q20_nl"],
+            "after": ["own2026_q21b_nl", "own2026_q21c_nl", "own2026_q21d_nl", "own2026_q21e_nl", "own2026_q22a_nl", "own2026_q22b_nl", "own2026_q22c_nl", "own2026_q22d_nl", "own2026_q22e_nl"]
+          },
+          "preceding": ["own2026_q19a_nl", "own2026_q19b_nl", "own2026_q19c_nl", "own2026_intro_q20_nl", "own2026_q20_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q21b_nl",
+        "target_id": "own2026_q21b_en",
+        "kind": "question",
+        "block": "own2026_society",
+        "block_title": "Society and politics",
+        "topic": "Society and politics",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "Hoeveel vertrouwen heeft u in …",
+          "question": "… de rechtspraak?",
+          "options": ["Heel veel vertrouwen", "Veel vertrouwen", "Niet veel, niet weinig vertrouwen", "Weinig vertrouwen", "Heel weinig vertrouwen"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "How much trust do you have in …",
+          "question": "… the courts?",
+          "options": ["A great deal of trust", "Quite a lot of trust", "Neither a lot nor a little trust", "Little trust", "Very little trust"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_q20_nl", "own2026_q20_nl", "own2026_q21a_nl"],
+            "after": ["own2026_q21c_nl", "own2026_q21d_nl", "own2026_q21e_nl", "own2026_q22a_nl", "own2026_q22b_nl", "own2026_q22c_nl", "own2026_q22d_nl", "own2026_q22e_nl"]
+          },
+          "preceding": ["own2026_q19b_nl", "own2026_q19c_nl", "own2026_intro_q20_nl", "own2026_q20_nl", "own2026_q21a_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q21c_nl",
+        "target_id": "own2026_q21c_en",
+        "kind": "question",
+        "block": "own2026_society",
+        "block_title": "Society and politics",
+        "topic": "Society and politics",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "Hoeveel vertrouwen heeft u in …",
+          "question": "… de politie?",
+          "options": ["Heel veel vertrouwen", "Veel vertrouwen", "Niet veel, niet weinig vertrouwen", "Weinig vertrouwen", "Heel weinig vertrouwen"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "How much trust do you have in …",
+          "question": "… the police?",
+          "options": ["A great deal of trust", "Quite a lot of trust", "Neither a lot nor a little trust", "Little trust", "Very little trust"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_q20_nl", "own2026_q20_nl", "own2026_q21a_nl", "own2026_q21b_nl"],
+            "after": ["own2026_q21d_nl", "own2026_q21e_nl", "own2026_q22a_nl", "own2026_q22b_nl", "own2026_q22c_nl", "own2026_q22d_nl", "own2026_q22e_nl"]
+          },
+          "preceding": ["own2026_q19c_nl", "own2026_intro_q20_nl", "own2026_q20_nl", "own2026_q21a_nl", "own2026_q21b_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q21d_nl",
+        "target_id": "own2026_q21d_en",
+        "kind": "question",
+        "block": "own2026_society",
+        "block_title": "Society and politics",
+        "topic": "Society and politics",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "Hoeveel vertrouwen heeft u in …",
+          "question": "… de gemeente waar u woont?",
+          "options": ["Heel veel vertrouwen", "Veel vertrouwen", "Niet veel, niet weinig vertrouwen", "Weinig vertrouwen", "Heel weinig vertrouwen"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "How much trust do you have in …",
+          "question": "… the municipality where you live?",
+          "options": ["A great deal of trust", "Quite a lot of trust", "Neither a lot nor a little trust", "Little trust", "Very little trust"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_q20_nl", "own2026_q20_nl", "own2026_q21a_nl", "own2026_q21b_nl", "own2026_q21c_nl"],
+            "after": ["own2026_q21e_nl", "own2026_q22a_nl", "own2026_q22b_nl", "own2026_q22c_nl", "own2026_q22d_nl", "own2026_q22e_nl"]
+          },
+          "preceding": ["own2026_intro_q20_nl", "own2026_q20_nl", "own2026_q21a_nl", "own2026_q21b_nl", "own2026_q21c_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q21e_nl",
+        "target_id": "own2026_q21e_en",
+        "kind": "question",
+        "block": "own2026_society",
+        "block_title": "Society and politics",
+        "topic": "Society and politics",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "Hoeveel vertrouwen heeft u in …",
+          "question": "… de Belastingdienst?",
+          "options": ["Heel veel vertrouwen", "Veel vertrouwen", "Niet veel, niet weinig vertrouwen", "Weinig vertrouwen", "Heel weinig vertrouwen"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "How much trust do you have in …",
+          "question": "… the Tax and Customs Administration (Belastingdienst)?",
+          "options": ["A great deal of trust", "Quite a lot of trust", "Neither a lot nor a little trust", "Little trust", "Very little trust"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_q20_nl", "own2026_q20_nl", "own2026_q21a_nl", "own2026_q21b_nl", "own2026_q21c_nl", "own2026_q21d_nl"],
+            "after": ["own2026_q22a_nl", "own2026_q22b_nl", "own2026_q22c_nl", "own2026_q22d_nl", "own2026_q22e_nl"]
+          },
+          "preceding": ["own2026_q20_nl", "own2026_q21a_nl", "own2026_q21b_nl", "own2026_q21c_nl", "own2026_q21d_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q22a_nl",
+        "target_id": "own2026_q22a_en",
+        "kind": "question",
+        "block": "own2026_society",
+        "block_title": "Society and politics",
+        "topic": "Society and politics",
+        "adapted": false,
+        "guidance": "Keep the double negative: it is part of what the statement measures.",
+        "source": {
+          "stem": "In hoeverre bent u het eens of oneens met de volgende uitspraken?",
+          "question": "Het is niet onbelangrijk dat iedereen gaat stemmen.",
+          "options": ["Helemaal mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Helemaal mee oneens"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "To what extent do you agree or disagree with the following statements?",
+          "question": "It is not unimportant that everyone votes.",
+          "options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_q20_nl", "own2026_q20_nl", "own2026_q21a_nl", "own2026_q21b_nl", "own2026_q21c_nl", "own2026_q21d_nl", "own2026_q21e_nl"],
+            "after": ["own2026_q22b_nl", "own2026_q22c_nl", "own2026_q22d_nl", "own2026_q22e_nl"]
+          },
+          "preceding": ["own2026_q21a_nl", "own2026_q21b_nl", "own2026_q21c_nl", "own2026_q21d_nl", "own2026_q21e_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q22b_nl",
+        "target_id": "own2026_q22b_en",
+        "kind": "question",
+        "block": "own2026_society",
+        "block_title": "Society and politics",
+        "topic": "Society and politics",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "In hoeverre bent u het eens of oneens met de volgende uitspraken?",
+          "question": "Politici beloven veel, maar daar komt meestal weinig van terecht.",
+          "options": ["Helemaal mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Helemaal mee oneens"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "To what extent do you agree or disagree with the following statements?",
+          "question": "Politicians promise a lot, but usually little comes of it.",
+          "options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_q20_nl", "own2026_q20_nl", "own2026_q21a_nl", "own2026_q21b_nl", "own2026_q21c_nl", "own2026_q21d_nl", "own2026_q21e_nl", "own2026_q22a_nl"],
+            "after": ["own2026_q22c_nl", "own2026_q22d_nl", "own2026_q22e_nl"]
+          },
+          "preceding": ["own2026_q21b_nl", "own2026_q21c_nl", "own2026_q21d_nl", "own2026_q21e_nl", "own2026_q22a_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q22c_nl",
+        "target_id": "own2026_q22c_en",
+        "kind": "question",
+        "block": "own2026_society",
+        "block_title": "Society and politics",
+        "topic": "Society and politics",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "In hoeverre bent u het eens of oneens met de volgende uitspraken?",
+          "question": "De overheid moet zich er niet mee bemoeien hoe mensen hun leven inrichten.",
+          "options": ["Helemaal mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Helemaal mee oneens"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "To what extent do you agree or disagree with the following statements?",
+          "question": "The government should not interfere in how people arrange their lives.",
+          "options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_q20_nl", "own2026_q20_nl", "own2026_q21a_nl", "own2026_q21b_nl", "own2026_q21c_nl", "own2026_q21d_nl", "own2026_q21e_nl", "own2026_q22a_nl", "own2026_q22b_nl"],
+            "after": ["own2026_q22d_nl", "own2026_q22e_nl"]
+          },
+          "preceding": ["own2026_q21c_nl", "own2026_q21d_nl", "own2026_q21e_nl", "own2026_q22a_nl", "own2026_q22b_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q22d_nl",
+        "target_id": "own2026_q22d_en",
+        "kind": "question",
+        "block": "own2026_society",
+        "block_title": "Society and politics",
+        "topic": "Society and politics",
+        "adapted": false,
+        "guidance": "‘De overheid’ (22c) is government in general, at every level; ‘de regering’ is the national cabinet.",
+        "source": {
+          "stem": "In hoeverre bent u het eens of oneens met de volgende uitspraken?",
+          "question": "Mensen zoals ik hebben geen invloed op wat de regering doet.",
+          "options": ["Helemaal mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Helemaal mee oneens"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "To what extent do you agree or disagree with the following statements?",
+          "question": "People like me have no say in what the government does.",
+          "options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_q20_nl", "own2026_q20_nl", "own2026_q21a_nl", "own2026_q21b_nl", "own2026_q21c_nl", "own2026_q21d_nl", "own2026_q21e_nl", "own2026_q22a_nl", "own2026_q22b_nl", "own2026_q22c_nl"],
+            "after": ["own2026_q22e_nl"]
+          },
+          "preceding": ["own2026_q21d_nl", "own2026_q21e_nl", "own2026_q22a_nl", "own2026_q22b_nl", "own2026_q22c_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q22e_nl",
+        "target_id": "own2026_q22e_en",
+        "kind": "question",
+        "block": "own2026_society",
+        "block_title": "Society and politics",
+        "topic": "Society and politics",
+        "adapted": false,
+        "guidance": "‘Je’ is the generic you, people in general, not the respondent.",
+        "source": {
+          "stem": "In hoeverre bent u het eens of oneens met de volgende uitspraken?",
+          "question": "Je kunt tegenwoordig niet meer zeggen wat je denkt.",
+          "options": ["Helemaal mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Helemaal mee oneens"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "To what extent do you agree or disagree with the following statements?",
+          "question": "Nowadays you can no longer say what you think.",
+          "options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_q20_nl", "own2026_q20_nl", "own2026_q21a_nl", "own2026_q21b_nl", "own2026_q21c_nl", "own2026_q21d_nl", "own2026_q21e_nl", "own2026_q22a_nl", "own2026_q22b_nl", "own2026_q22c_nl", "own2026_q22d_nl"],
+            "after": []
+          },
+          "preceding": ["own2026_q21e_nl", "own2026_q22a_nl", "own2026_q22b_nl", "own2026_q22c_nl", "own2026_q22d_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q23_nl",
+        "target_id": "own2026_q23_en",
+        "kind": "question",
+        "block": "own2026_daily_life",
+        "block_title": "Daily life and leisure",
+        "topic": "Daily life and leisure",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Hoe gaat u meestal naar uw werk of opleiding?",
+          "options": ["Lopend", "Met de fiets of e-bike", "Met de scooter of brommer", "Met de auto", "Met het openbaar vervoer", "Ik werk of studeer thuis", "Niet van toepassing"],
+          "instructions": "Kies de manier waarop u het grootste deel van de afstand aflegt.",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "How do you usually travel to work or to your place of study?",
+          "options": ["On foot", "By bicycle or e-bike", "By scooter or moped", "By car", "By public transport", "I work or study from home", "Not applicable"],
+          "instructions": "Choose how you travel the greater part of the distance.",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": ["own2026_q24_nl", "own2026_q25_nl", "own2026_q26_nl", "own2026_q27_nl"]
+          },
+          "preceding": ["own2026_q22a_nl", "own2026_q22b_nl", "own2026_q22c_nl", "own2026_q22d_nl", "own2026_q22e_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q24_nl",
+        "target_id": "own2026_q24_en",
+        "kind": "question",
+        "block": "own2026_daily_life",
+        "block_title": "Daily life and leisure",
+        "topic": "Daily life and leisure",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Hoeveel tijd bent u op een gewone doordeweekse dag in totaal kwijt aan het reizen van en naar uw werk of opleiding?",
+          "options": ["uur", "minuten"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "On a normal weekday, how much time in total do you spend travelling to and from work or your place of study?",
+          "options": ["hours", "minutes"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_q23_nl"],
+            "after": ["own2026_q25_nl", "own2026_q26_nl", "own2026_q27_nl"]
+          },
+          "preceding": ["own2026_q22b_nl", "own2026_q22c_nl", "own2026_q22d_nl", "own2026_q22e_nl", "own2026_q23_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q25_nl",
+        "target_id": "own2026_q25_en",
+        "kind": "question",
+        "block": "own2026_daily_life",
+        "block_title": "Daily life and leisure",
+        "topic": "Daily life and leisure",
+        "adapted": false,
+        "guidance": "Mantelzorg: unpaid care for a sick or disabled relative, friend or neighbour.",
+        "source": {
+          "stem": "",
+          "question": "Heeft u in de afgelopen 12 maanden vrijwilligerswerk gedaan?",
+          "options": ["Ja, regelmatig", "Ja, af en toe", "Nee"],
+          "instructions": "Met vrijwilligerswerk bedoelen we onbetaald werk voor een vereniging, organisatie of buurtinitiatief, bijvoorbeeld bij de sportclub, op school of bij de voedselbank. Mantelzorg voor familie of vrienden telt hier niet mee.",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "In the past 12 months, have you done any voluntary work?",
+          "options": ["Yes, regularly", "Yes, occasionally", "No"],
+          "instructions": "By voluntary work we mean unpaid work for a club, organisation or neighbourhood initiative, for example at a sports club, at a school or at the food bank. Informal care for relatives or friends does not count here.",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_q23_nl", "own2026_q24_nl"],
+            "after": ["own2026_q26_nl", "own2026_q27_nl"]
+          },
+          "preceding": ["own2026_q22c_nl", "own2026_q22d_nl", "own2026_q22e_nl", "own2026_q23_nl", "own2026_q24_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q26_nl",
+        "target_id": "own2026_q26_en",
+        "kind": "question",
+        "block": "own2026_daily_life",
+        "block_title": "Daily life and leisure",
+        "topic": "Daily life and leisure",
+        "adapted": false,
+        "guidance": "‘Gezellig’ has no exact English equivalent: sociable, cosy, pleasant in company.",
+        "source": {
+          "stem": "",
+          "question": "Hoe vaak spreekt u af met vrienden of kennissen om samen iets gezelligs te doen?",
+          "options": ["Meerdere keren per week", "Ongeveer één keer per week", "Een paar keer per maand", "Ongeveer één keer per maand", "Minder dan één keer per maand", "Nooit"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "How often do you meet up with friends or acquaintances to do something enjoyable together?",
+          "options": ["Several times a week", "About once a week", "A few times a month", "About once a month", "Less than once a month", "Never"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_q23_nl", "own2026_q24_nl", "own2026_q25_nl"],
+            "after": ["own2026_q27_nl"]
+          },
+          "preceding": ["own2026_q22d_nl", "own2026_q22e_nl", "own2026_q23_nl", "own2026_q24_nl", "own2026_q25_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q27_nl",
+        "target_id": "own2026_q27_en",
+        "kind": "question",
+        "block": "own2026_daily_life",
+        "block_title": "Daily life and leisure",
+        "topic": "Daily life and leisure",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Wat doet u in uw vrije tijd het liefst?",
+          "options": [],
+          "instructions": "Typ uw antwoord in het tekstvak.",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "What do you most like to do in your free time?",
+          "options": [],
+          "instructions": "Type your answer in the text box.",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_q23_nl", "own2026_q24_nl", "own2026_q25_nl", "own2026_q26_nl"],
+            "after": []
+          },
+          "preceding": ["own2026_q22e_nl", "own2026_q23_nl", "own2026_q24_nl", "own2026_q25_nl", "own2026_q26_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q28_nl",
+        "target_id": "own2026_q28_en",
+        "kind": "question",
+        "block": "own2026_closing",
+        "block_title": "Closing questions",
+        "topic": "Closing questions",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Hoe vond u het om deze vragenlijst in te vullen?",
+          "options": ["Heel prettig", "Prettig", "Niet prettig, niet onprettig", "Onprettig", "Heel onprettig"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "How did you find filling in this questionnaire?",
+          "options": ["Very pleasant", "Pleasant", "Neither pleasant nor unpleasant", "Unpleasant", "Very unpleasant"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": ["own2026_q29_nl", "own2026_intro_end_nl"]
+          },
+          "preceding": ["own2026_q23_nl", "own2026_q24_nl", "own2026_q25_nl", "own2026_q26_nl", "own2026_q27_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q29_nl",
+        "target_id": "own2026_q29_en",
+        "kind": "question",
+        "block": "own2026_closing",
+        "block_title": "Closing questions",
+        "topic": "Closing questions",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Heeft u nog opmerkingen over deze vragenlijst of over de onderwerpen die aan bod kwamen?",
+          "options": [],
+          "instructions": "Dit is niet verplicht.",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "Do you have any comments on this questionnaire or on the topics it covered?",
+          "options": [],
+          "instructions": "This is optional.",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_q28_nl"],
+            "after": ["own2026_intro_end_nl"]
+          },
+          "preceding": ["own2026_q24_nl", "own2026_q25_nl", "own2026_q26_nl", "own2026_q27_nl", "own2026_q28_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_intro_end_nl",
+        "target_id": "own2026_intro_end_en",
+        "kind": "intro",
+        "block": "own2026_closing",
+        "block_title": "Closing questions",
+        "topic": "Closing questions",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "text": "Dit was de laatste vraag. Hartelijk dank voor uw deelname! Klik op ‘Versturen’ om uw antwoorden te verzenden.",
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "text": "That was the last question. Thank you very much for taking part! Click ‘Submit’ to send your answers.",
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_q28_nl", "own2026_q29_nl"],
+            "after": []
+          },
+          "preceding": ["own2026_q25_nl", "own2026_q26_nl", "own2026_q27_nl", "own2026_q28_nl", "own2026_q29_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      }
+    ]
+  }
+]

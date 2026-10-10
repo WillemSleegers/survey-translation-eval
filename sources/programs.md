@@ -55,6 +55,14 @@ Checked 2026-09-24 via web search — verify current terms before importing at s
 - Requires signing a user statement to access the data archive
   (https://liss.statements.centerdata.nl/) — not scriptable, needs a person to register.
 - Good real-Dutch source if someone already has (or gets) access; not automatable.
+- **Codebooks are public (checked 2026-10-10)**: every Core Study wave has a Dutch and an
+  English codebook holding the full questionnaire (question text, options, routing),
+  downloadable without login and pairable by variable name. The questionnaires were
+  "originally conducted in Dutch", so they would give real nl → en pairs, e.g. Work and
+  Schooling wave 18 (2025): https://dataarchive.lissdata.nl/study-units/view/1636
+- **Not imported**: the codebooks say "© Centerdata. All rights reserved. No part of this
+  publication may be reproduced … without the prior written permission of the publisher."
+  Needs Centerdata's permission first.
 
 ## CBS (Statistics Netherlands) social surveys
 
@@ -98,6 +106,69 @@ Checked 2026-09-24 via web search — verify current terms before importing at s
 - Newest public Dutch ISSP questionnaire found: 2013/2014 combined (National Identity III
   and Citizenship II), https://access.gesis.org/dbk/58879. Citizenship II source
   questionnaire ("version voted April 30, 2013"): https://access.gesis.org/dbk/58833.
+
+## Gezondheidsmonitor (GM, RIVM and the GGDs)
+
+- The public health monitors run by the GGDs, GGD GHOR Nederland and RIVM. Questionnaires
+  are written in **Dutch**, and the web versions can also be filled in in English, so these
+  are real nl → en pairs.
+- No open license. RIVM's terms (https://www.rivm.nl/disclaimer-copyright) keep all rights
+  with RIVM, its clients or licensors, but allow information from RIVM publications to be
+  reused if RIVM, the title and the year are cited. The PDFs carry no notice of their own.
+- **Pulled in (2026-10-10)**: all of the Gezondheidsmonitor Jongvolwassenen 2024 (ages
+  16–25, web): questions 1–123, the section intros, the supplementary and prize questions
+  and the closing text, 150 elements in `corpus/gm/items.json`, Dutch source + English.
+  - Dutch: https://www.rivm.nl/sites/default/files/2025-02/Vragenlijst%20Gezondheidsmonitor%20Jongvolwassenen%202024.pdf
+  - English: https://www.rivm.nl/sites/default/files/2025-02/Questionnaire%20Public%20Health%20Monitor%20Young%20Adults%202024.pdf
+- Things to know:
+  - Questions are numbered `Vraag 1` … `Vraag 123`, so `question_number` is the bare
+    number and `item_id` adds a `q` (`gmjv2024_q23_nl`). The unnumbered supplementary and
+    prize questions get the corpus's own labels `S1`, `S2`, `P1`, `P2`. Intros after the
+    last question are `intro_end`, `intro_end_2`, ….
+  - Both PDFs keep the Dutch scripting notes (`[Deze vraag alleen stellen als …]`), left
+    out as routing. Repeated lead-ins (`Wat vind je van de volgende uitspraak?`, the MHI-5
+    and worry lead-ins) are `stem`. Help lines (Veilig Thuis, 113) and respondent-facing
+    footnotes are `instructions`. No pages: the PDFs are specs, not screens.
+  - Not every item has Dutch as its original language: Q26–30 are the MHI-5, whose English
+    is the SF-36 original. Their `notes` say so, so they can be left out of an nl → en
+    benchmark. Q37–38 seem adapted from the Brief Resilience Scale but don't use its
+    English wording.
+  - The English options for school types (Q8a, Q8b) add glosses (`Havo (senior general
+    secondary education)`), kept as fielded.
+  - The Dutch version has a GGD-panel sign-up after S2 that the English one lacks; left out.
+- The Volwassenen en Ouderen monitor 2024 (18+) is the larger sibling: Dutch base
+  questionnaire at https://www.rivm.nl/documenten/basisvragenlijst-gezondheidsmonitor-volwassenen-en-ouderen-2024,
+  an English PDF apparently at GGD Regio Utrecht (https://ggdru.nl/thema/gezondheidsmonitor/),
+  not checked.
+
+## Own survey (`own`)
+
+- A Dutch questionnaire written for this corpus (2026-10-10): 47 elements in
+  `corpus/own/items.json`, a general-population web survey with “u”. No model can have seen
+  it, and there are no licence questions, though no license has been chosen yet.
+  `source_url` is empty, since there is no document beyond the corpus file.
+- Written to test known problems as well as to cover the usual question types:
+  - battery stems ending in “…” with items that continue them (7a–e with verb-second word
+    order, 19a–c as subordinate clauses, 21a–e);
+  - response options that complete the question’s sentence (8);
+  - Dutch institutions, benefits and insurance terms (huurtoeslag, eigen risico, zzp’er,
+    WW, AOW, Belastingdienst), with `translator_guidance`;
+  - false friends and idioms (familie/gezin, rondkomen, de eindjes aan elkaar knopen,
+    gezellig), a double negative (22a), the generic “je” (22e), and Dutch number
+    formatting (14).
+  The source items' `notes` name the case each one tests.
+- **The English is a draft reference written by Claude, not yet reviewed.** It assumes the
+  same audience as the Gezondheidsmonitor's English version: English speakers living in the
+  Netherlands. Dutch names they would see on official letters are kept in brackets
+  (`State pension (AOW)`). Numbers follow English formatting (`€1,500`).
+
+## Other Dutch-source candidates (checked 2026-10-10)
+
+- NELLS 2022 (DANS, CC0): Dutch questionnaire only, no English.
+- NKPS: English questionnaires are public on ggp-i.org, the Dutch ones only come with the
+  data after registering.
+- CBS household and social surveys: no English questionnaires found.
+- Dutch Parliamentary Election Study: English codebooks, but no English questionnaire found.
 
 ## Not yet checked
 

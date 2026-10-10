@@ -1,0 +1,54 @@
+[
+  {
+    "survey_id": "own2026_nl",
+    "program": "own",
+    "round": "OWN2026",
+    "language": "nl",
+    "mode": "web",
+    "source_url": "",
+    "license": "Written for this corpus (2026); no license chosen yet",
+    "blocks": [
+      {
+        "block_id": "own2026_introduction",
+        "title": "Introduction"
+      },
+      {
+        "block_id": "own2026_household",
+        "title": "Household and family"
+      },
+      {
+        "block_id": "own2026_housing",
+        "title": "Housing and neighbourhood"
+      },
+      {
+        "block_id": "own2026_work_income",
+        "title": "Work and income"
+      },
+      {
+        "block_id": "own2026_health",
+        "title": "Health and healthcare"
+      },
+      {
+        "block_id": "own2026_society",
+        "title": "Society and politics"
+      },
+      {
+        "block_id": "own2026_daily_life",
+        "title": "Daily life and leisure"
+      },
+      {
+        "block_id": "own2026_closing",
+        "title": "Closing questions"
+      }
+    ]
+  },
+  {
+    "survey_id": "own2026_en",
+    "program": "own",
+    "round": "OWN2026",
+    "language": "en",
+    "mode": "web",
+    "source_url": "",
+    "license": "Written for this corpus (2026); no license chosen yet"
+  }
+]
