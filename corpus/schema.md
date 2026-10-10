@@ -23,7 +23,7 @@ This schema doc applies to every program folder's files alike.
 | `program`    | yes      | Short code for the survey program, e.g. `ess`, `issp`, `liss`, `cbs`. |
 | `round`      | yes      | Round/wave identifier as the program names it, e.g. `ESS10`, `ISSP2023`. |
 | `language`   | yes      | ISO 639-1 code (`en`, `nl`, ...). |
-| `country`    | no       | ISO 3166-1 alpha-2, when the program distinguishes locale variants of the same language (e.g. `nl-BE` vs `nl-NL`). |
+| `country`    | no       | ISO 3166-1 alpha-2: the country the fielding is for, when the language alone doesn't say (e.g. `nl-BE` vs `nl-NL`, or English for residents of the Netherlands). A translation prompt names it. |
 | `mode`       | yes      | How the fielding is administered: `interviewer` (CAPI/PAPI, read out), `web` (CAWI), `paper` (self-completion), or `mixed` (a source written for several modes). |
 | `placeholders` | no     | Fills for the source's placeholders, **written in the source language**, for comparing the source against this fielding, e.g. `{"[country]": "the Netherlands", "[nationality]": "Dutch"}`. Absent on source fieldings. See below. |
 | `source_url` | yes      | URL to the questionnaire document this fielding was taken from. |

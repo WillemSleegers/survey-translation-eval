@@ -143,19 +143,19 @@ Checked 2026-09-24 via web search — verify current terms before importing at s
 
 ## Own survey (`own`)
 
-- A Dutch questionnaire written for this corpus (2026-10-10): 47 elements in
+- A Dutch questionnaire written for this corpus (2026-10-10): 59 elements in
   `corpus/own/items.json`, a general-population web survey with “u”. No model can have seen
   it, and there are no licence questions, though no license has been chosen yet.
   `source_url` is empty, since there is no document beyond the corpus file.
 - Written to test known problems as well as to cover the usual question types:
-  - battery stems ending in “…” with items that continue them (7a–e with verb-second word
-    order, 19a–c as subordinate clauses, 21a–e);
-  - response options that complete the question’s sentence (8);
+  - battery stems ending in “…” with items that continue them (14a–e with verb-second word
+    order, 29a–c as subordinate clauses, 31a–e);
+  - response options that complete the question’s sentence (15);
   - Dutch institutions, benefits and insurance terms (huurtoeslag, eigen risico, zzp’er,
-    WW, AOW, Belastingdienst), with `translator_guidance`;
+    WW, AOW, Belastingdienst, geregistreerd partner, the school levels), with
+    `translator_guidance`;
   - false friends and idioms (familie/gezin, rondkomen, de eindjes aan elkaar knopen,
-    gezellig), a double negative (22a), the generic “je” (22e), and Dutch number
-    formatting (14).
+    gezellig), the generic “je” (32e), and Dutch number formatting (24).
   The source items' `notes` name the case each one tests.
 - **The English is a draft reference written by Claude, not yet reviewed.** It assumes the
   same audience as the Gezondheidsmonitor's English version: English speakers living in the

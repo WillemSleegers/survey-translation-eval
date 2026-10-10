@@ -6,7 +6,7 @@
     "target_language": "en",
     "source_mode": "web",
     "target_mode": "web",
-    "country": "",
+    "country": "NL",
     "pairs": [
       {
         "source_id": "own2026_intro_q1_nl",
@@ -44,8 +44,316 @@
         }
       },
       {
+        "source_id": "own2026_intro_q1_2_nl",
+        "target_id": "own2026_intro_q1_2_en",
+        "kind": "intro",
+        "block": "own2026_demographics",
+        "block_title": "Demographics",
+        "topic": "Demographics",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "text": "We beginnen met een paar vragen over uzelf.",
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "text": "We will start with a few questions about yourself.",
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": ["own2026_q1_nl", "own2026_q2_nl", "own2026_q3_nl", "own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl", "own2026_q7_nl"]
+          },
+          "preceding": ["own2026_intro_q1_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
         "source_id": "own2026_q1_nl",
         "target_id": "own2026_q1_en",
+        "kind": "question",
+        "block": "own2026_demographics",
+        "block_title": "Demographics",
+        "topic": "Demographics",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Wat is uw geslacht?",
+          "options": ["Man", "Vrouw", "Anders", "Dat zeg ik liever niet"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "What is your gender?",
+          "options": ["Man", "Woman", "Other", "I’d rather not say"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_q1_2_nl"],
+            "after": ["own2026_q2_nl", "own2026_q3_nl", "own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl", "own2026_q7_nl"]
+          },
+          "preceding": ["own2026_intro_q1_nl", "own2026_intro_q1_2_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q2_nl",
+        "target_id": "own2026_q2_en",
+        "kind": "question",
+        "block": "own2026_demographics",
+        "block_title": "Demographics",
+        "topic": "Demographics",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Wat is uw leeftijd?",
+          "options": ["jaar"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "How old are you?",
+          "options": ["years"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_q1_2_nl", "own2026_q1_nl"],
+            "after": ["own2026_q3_nl", "own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl", "own2026_q7_nl"]
+          },
+          "preceding": ["own2026_intro_q1_nl", "own2026_intro_q1_2_nl", "own2026_q1_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q3_nl",
+        "target_id": "own2026_q3_en",
+        "kind": "question",
+        "block": "own2026_demographics",
+        "block_title": "Demographics",
+        "topic": "Demographics",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "In welk land bent u geboren?",
+          "options": ["Nederland", "Een ander land"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "In which country were you born?",
+          "options": ["The Netherlands", "Another country"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_q1_2_nl", "own2026_q1_nl", "own2026_q2_nl"],
+            "after": ["own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl", "own2026_q7_nl"]
+          },
+          "preceding": ["own2026_intro_q1_nl", "own2026_intro_q1_2_nl", "own2026_q1_nl", "own2026_q2_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q4_nl",
+        "target_id": "own2026_q4_en",
+        "kind": "question",
+        "block": "own2026_demographics",
+        "block_title": "Demographics",
+        "topic": "Demographics",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "In welk land is uw vader geboren?",
+          "options": ["Nederland", "Een ander land", "Weet ik niet"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "In which country was your father born?",
+          "options": ["The Netherlands", "Another country", "Don’t know"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_q1_2_nl", "own2026_q1_nl", "own2026_q2_nl", "own2026_q3_nl"],
+            "after": ["own2026_q5_nl", "own2026_q6_nl", "own2026_q7_nl"]
+          },
+          "preceding": ["own2026_intro_q1_nl", "own2026_intro_q1_2_nl", "own2026_q1_nl", "own2026_q2_nl", "own2026_q3_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q5_nl",
+        "target_id": "own2026_q5_en",
+        "kind": "question",
+        "block": "own2026_demographics",
+        "block_title": "Demographics",
+        "topic": "Demographics",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "In welk land is uw moeder geboren?",
+          "options": ["Nederland", "Een ander land", "Weet ik niet"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "In which country was your mother born?",
+          "options": ["The Netherlands", "Another country", "Don’t know"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_q1_2_nl", "own2026_q1_nl", "own2026_q2_nl", "own2026_q3_nl", "own2026_q4_nl"],
+            "after": ["own2026_q6_nl", "own2026_q7_nl"]
+          },
+          "preceding": ["own2026_intro_q1_2_nl", "own2026_q1_nl", "own2026_q2_nl", "own2026_q3_nl", "own2026_q4_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q6_nl",
+        "target_id": "own2026_q6_en",
+        "kind": "question",
+        "block": "own2026_demographics",
+        "block_title": "Demographics",
+        "topic": "Demographics",
+        "adapted": false,
+        "guidance": "Geregistreerd partner: in a registered partnership, a legal union similar to marriage, entered into at the municipality.",
+        "source": {
+          "stem": "",
+          "question": "Wat is uw burgerlijke staat?",
+          "options": ["Gehuwd", "Geregistreerd partner", "Ongehuwd en nooit gehuwd geweest", "Gescheiden", "Verweduwd"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "What is your marital status?",
+          "options": ["Married", "Registered partner", "Never married", "Divorced", "Widowed"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_q1_2_nl", "own2026_q1_nl", "own2026_q2_nl", "own2026_q3_nl", "own2026_q4_nl", "own2026_q5_nl"],
+            "after": ["own2026_q7_nl"]
+          },
+          "preceding": ["own2026_q1_nl", "own2026_q2_nl", "own2026_q3_nl", "own2026_q4_nl", "own2026_q5_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q7_nl",
+        "target_id": "own2026_q7_en",
+        "kind": "question",
+        "block": "own2026_demographics",
+        "block_title": "Demographics",
+        "topic": "Demographics",
+        "adapted": false,
+        "guidance": "A Dutch postcode is four digits followed by two letters; only the digits are asked.",
+        "source": {
+          "stem": "",
+          "question": "Wat zijn de vier cijfers van uw postcode?",
+          "options": [],
+          "instructions": "Bijvoorbeeld 1234 als uw postcode 1234 AB is.",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "What are the four digits of your postcode?",
+          "options": [],
+          "instructions": "For example, 1234 if your postcode is 1234 AB.",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_q1_2_nl", "own2026_q1_nl", "own2026_q2_nl", "own2026_q3_nl", "own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl"],
+            "after": []
+          },
+          "preceding": ["own2026_q2_nl", "own2026_q3_nl", "own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q8_nl",
+        "target_id": "own2026_q8_en",
         "kind": "question",
         "block": "own2026_household",
         "block_title": "Household and family",
@@ -69,9 +377,9 @@
         "context": {
           "block": {
             "before": [],
-            "after": ["own2026_q2_nl", "own2026_q3_nl"]
+            "after": ["own2026_q9_nl", "own2026_q10_nl"]
           },
-          "preceding": ["own2026_intro_q1_nl"],
+          "preceding": ["own2026_q3_nl", "own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl", "own2026_q7_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -83,8 +391,8 @@
         }
       },
       {
-        "source_id": "own2026_q2_nl",
-        "target_id": "own2026_q2_en",
+        "source_id": "own2026_q9_nl",
+        "target_id": "own2026_q9_en",
         "kind": "question",
         "block": "own2026_household",
         "block_title": "Household and family",
@@ -107,10 +415,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_q1_nl"],
-            "after": ["own2026_q3_nl"]
+            "before": ["own2026_q8_nl"],
+            "after": ["own2026_q10_nl"]
           },
-          "preceding": ["own2026_intro_q1_nl", "own2026_q1_nl"],
+          "preceding": ["own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl", "own2026_q7_nl", "own2026_q8_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -122,8 +430,8 @@
         }
       },
       {
-        "source_id": "own2026_q3_nl",
-        "target_id": "own2026_q3_en",
+        "source_id": "own2026_q10_nl",
+        "target_id": "own2026_q10_en",
         "kind": "question",
         "block": "own2026_household",
         "block_title": "Household and family",
@@ -139,17 +447,17 @@
         },
         "target": {
           "stem": "",
-          "question": "How often are you in contact with relatives who do not live with you?",
+          "question": "How often do you have contact with relatives who do not live with you?",
           "options": ["Every day", "At least once a week", "At least once a month", "Less than once a month", "Never"],
           "instructions": "Contact by phone, video call or messages also counts.",
           "page": ""
         },
         "context": {
           "block": {
-            "before": ["own2026_q1_nl", "own2026_q2_nl"],
+            "before": ["own2026_q8_nl", "own2026_q9_nl"],
             "after": []
           },
-          "preceding": ["own2026_intro_q1_nl", "own2026_q1_nl", "own2026_q2_nl"],
+          "preceding": ["own2026_q5_nl", "own2026_q6_nl", "own2026_q7_nl", "own2026_q8_nl", "own2026_q9_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -161,8 +469,8 @@
         }
       },
       {
-        "source_id": "own2026_intro_q4_nl",
-        "target_id": "own2026_intro_q4_en",
+        "source_id": "own2026_intro_q11_nl",
+        "target_id": "own2026_intro_q11_en",
         "kind": "intro",
         "block": "own2026_housing",
         "block_title": "Housing and neighbourhood",
@@ -182,9 +490,9 @@
         "context": {
           "block": {
             "before": [],
-            "after": ["own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl", "own2026_q7a_nl", "own2026_q7b_nl", "own2026_q7c_nl", "own2026_q7d_nl", "own2026_q7e_nl", "own2026_q8_nl"]
+            "after": ["own2026_q11_nl", "own2026_q12_nl", "own2026_q13_nl", "own2026_q14a_nl", "own2026_q14b_nl", "own2026_q14c_nl", "own2026_q14d_nl", "own2026_q14e_nl", "own2026_q15_nl"]
           },
-          "preceding": ["own2026_intro_q1_nl", "own2026_q1_nl", "own2026_q2_nl", "own2026_q3_nl"],
+          "preceding": ["own2026_q6_nl", "own2026_q7_nl", "own2026_q8_nl", "own2026_q9_nl", "own2026_q10_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -196,8 +504,8 @@
         }
       },
       {
-        "source_id": "own2026_q4_nl",
-        "target_id": "own2026_q4_en",
+        "source_id": "own2026_q11_nl",
+        "target_id": "own2026_q11_en",
         "kind": "question",
         "block": "own2026_housing",
         "block_title": "Housing and neighbourhood",
@@ -206,24 +514,24 @@
         "guidance": "A woningcorporatie is a non-profit housing association that rents out social housing.",
         "source": {
           "stem": "",
-          "question": "Woont u in een koopwoning of een huurwoning?",
-          "options": ["Koopwoning", "Huurwoning van een woningcorporatie", "Huurwoning van een particuliere verhuurder", "Anders"],
+          "question": "Bent u eigenaar van uw woning of huurt u die?",
+          "options": ["Eigen woning (koopwoning)", "Ik huur van een woningcorporatie", "Ik huur van een particuliere verhuurder", "Anders"],
           "instructions": "",
           "page": ""
         },
         "target": {
           "stem": "",
-          "question": "Do you live in an owner-occupied home or a rented home?",
-          "options": ["Owner-occupied home", "Rented from a housing association", "Rented from a private landlord", "Other"],
+          "question": "Do you own or rent your home?",
+          "options": ["Owned", "Rented from a housing association", "Rented from a private landlord", "Other"],
           "instructions": "",
           "page": ""
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q4_nl"],
-            "after": ["own2026_q5_nl", "own2026_q6_nl", "own2026_q7a_nl", "own2026_q7b_nl", "own2026_q7c_nl", "own2026_q7d_nl", "own2026_q7e_nl", "own2026_q8_nl"]
+            "before": ["own2026_intro_q11_nl"],
+            "after": ["own2026_q12_nl", "own2026_q13_nl", "own2026_q14a_nl", "own2026_q14b_nl", "own2026_q14c_nl", "own2026_q14d_nl", "own2026_q14e_nl", "own2026_q15_nl"]
           },
-          "preceding": ["own2026_intro_q1_nl", "own2026_q1_nl", "own2026_q2_nl", "own2026_q3_nl", "own2026_intro_q4_nl"],
+          "preceding": ["own2026_q7_nl", "own2026_q8_nl", "own2026_q9_nl", "own2026_q10_nl", "own2026_intro_q11_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -235,8 +543,8 @@
         }
       },
       {
-        "source_id": "own2026_q5_nl",
-        "target_id": "own2026_q5_en",
+        "source_id": "own2026_q12_nl",
+        "target_id": "own2026_q12_en",
         "kind": "question",
         "block": "own2026_housing",
         "block_title": "Housing and neighbourhood",
@@ -252,17 +560,17 @@
         },
         "target": {
           "stem": "",
-          "question": "Do you receive housing allowance (huurtoeslag)?",
+          "question": "Do you receive housing benefit (huurtoeslag)?",
           "options": ["Yes", "No", "I don’t know"],
           "instructions": "",
           "page": ""
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q4_nl", "own2026_q4_nl"],
-            "after": ["own2026_q6_nl", "own2026_q7a_nl", "own2026_q7b_nl", "own2026_q7c_nl", "own2026_q7d_nl", "own2026_q7e_nl", "own2026_q8_nl"]
+            "before": ["own2026_intro_q11_nl", "own2026_q11_nl"],
+            "after": ["own2026_q13_nl", "own2026_q14a_nl", "own2026_q14b_nl", "own2026_q14c_nl", "own2026_q14d_nl", "own2026_q14e_nl", "own2026_q15_nl"]
           },
-          "preceding": ["own2026_q1_nl", "own2026_q2_nl", "own2026_q3_nl", "own2026_intro_q4_nl", "own2026_q4_nl"],
+          "preceding": ["own2026_q8_nl", "own2026_q9_nl", "own2026_q10_nl", "own2026_intro_q11_nl", "own2026_q11_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -274,8 +582,8 @@
         }
       },
       {
-        "source_id": "own2026_q6_nl",
-        "target_id": "own2026_q6_en",
+        "source_id": "own2026_q13_nl",
+        "target_id": "own2026_q13_en",
         "kind": "question",
         "block": "own2026_housing",
         "block_title": "Housing and neighbourhood",
@@ -298,10 +606,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q4_nl", "own2026_q4_nl", "own2026_q5_nl"],
-            "after": ["own2026_q7a_nl", "own2026_q7b_nl", "own2026_q7c_nl", "own2026_q7d_nl", "own2026_q7e_nl", "own2026_q8_nl"]
+            "before": ["own2026_intro_q11_nl", "own2026_q11_nl", "own2026_q12_nl"],
+            "after": ["own2026_q14a_nl", "own2026_q14b_nl", "own2026_q14c_nl", "own2026_q14d_nl", "own2026_q14e_nl", "own2026_q15_nl"]
           },
-          "preceding": ["own2026_q2_nl", "own2026_q3_nl", "own2026_intro_q4_nl", "own2026_q4_nl", "own2026_q5_nl"],
+          "preceding": ["own2026_q9_nl", "own2026_q10_nl", "own2026_intro_q11_nl", "own2026_q11_nl", "own2026_q12_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -313,8 +621,8 @@
         }
       },
       {
-        "source_id": "own2026_q7a_nl",
-        "target_id": "own2026_q7a_en",
+        "source_id": "own2026_q14a_nl",
+        "target_id": "own2026_q14a_en",
         "kind": "question",
         "block": "own2026_housing",
         "block_title": "Housing and neighbourhood",
@@ -337,10 +645,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q4_nl", "own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl"],
-            "after": ["own2026_q7b_nl", "own2026_q7c_nl", "own2026_q7d_nl", "own2026_q7e_nl", "own2026_q8_nl"]
+            "before": ["own2026_intro_q11_nl", "own2026_q11_nl", "own2026_q12_nl", "own2026_q13_nl"],
+            "after": ["own2026_q14b_nl", "own2026_q14c_nl", "own2026_q14d_nl", "own2026_q14e_nl", "own2026_q15_nl"]
           },
-          "preceding": ["own2026_q3_nl", "own2026_intro_q4_nl", "own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl"],
+          "preceding": ["own2026_q10_nl", "own2026_intro_q11_nl", "own2026_q11_nl", "own2026_q12_nl", "own2026_q13_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -352,8 +660,8 @@
         }
       },
       {
-        "source_id": "own2026_q7b_nl",
-        "target_id": "own2026_q7b_en",
+        "source_id": "own2026_q14b_nl",
+        "target_id": "own2026_q14b_en",
         "kind": "question",
         "block": "own2026_housing",
         "block_title": "Housing and neighbourhood",
@@ -376,10 +684,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q4_nl", "own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl", "own2026_q7a_nl"],
-            "after": ["own2026_q7c_nl", "own2026_q7d_nl", "own2026_q7e_nl", "own2026_q8_nl"]
+            "before": ["own2026_intro_q11_nl", "own2026_q11_nl", "own2026_q12_nl", "own2026_q13_nl", "own2026_q14a_nl"],
+            "after": ["own2026_q14c_nl", "own2026_q14d_nl", "own2026_q14e_nl", "own2026_q15_nl"]
           },
-          "preceding": ["own2026_intro_q4_nl", "own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl", "own2026_q7a_nl"],
+          "preceding": ["own2026_intro_q11_nl", "own2026_q11_nl", "own2026_q12_nl", "own2026_q13_nl", "own2026_q14a_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -391,8 +699,8 @@
         }
       },
       {
-        "source_id": "own2026_q7c_nl",
-        "target_id": "own2026_q7c_en",
+        "source_id": "own2026_q14c_nl",
+        "target_id": "own2026_q14c_en",
         "kind": "question",
         "block": "own2026_housing",
         "block_title": "Housing and neighbourhood",
@@ -415,10 +723,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q4_nl", "own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl", "own2026_q7a_nl", "own2026_q7b_nl"],
-            "after": ["own2026_q7d_nl", "own2026_q7e_nl", "own2026_q8_nl"]
+            "before": ["own2026_intro_q11_nl", "own2026_q11_nl", "own2026_q12_nl", "own2026_q13_nl", "own2026_q14a_nl", "own2026_q14b_nl"],
+            "after": ["own2026_q14d_nl", "own2026_q14e_nl", "own2026_q15_nl"]
           },
-          "preceding": ["own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl", "own2026_q7a_nl", "own2026_q7b_nl"],
+          "preceding": ["own2026_q11_nl", "own2026_q12_nl", "own2026_q13_nl", "own2026_q14a_nl", "own2026_q14b_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -430,8 +738,8 @@
         }
       },
       {
-        "source_id": "own2026_q7d_nl",
-        "target_id": "own2026_q7d_en",
+        "source_id": "own2026_q14d_nl",
+        "target_id": "own2026_q14d_en",
         "kind": "question",
         "block": "own2026_housing",
         "block_title": "Housing and neighbourhood",
@@ -454,10 +762,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q4_nl", "own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl", "own2026_q7a_nl", "own2026_q7b_nl", "own2026_q7c_nl"],
-            "after": ["own2026_q7e_nl", "own2026_q8_nl"]
+            "before": ["own2026_intro_q11_nl", "own2026_q11_nl", "own2026_q12_nl", "own2026_q13_nl", "own2026_q14a_nl", "own2026_q14b_nl", "own2026_q14c_nl"],
+            "after": ["own2026_q14e_nl", "own2026_q15_nl"]
           },
-          "preceding": ["own2026_q5_nl", "own2026_q6_nl", "own2026_q7a_nl", "own2026_q7b_nl", "own2026_q7c_nl"],
+          "preceding": ["own2026_q12_nl", "own2026_q13_nl", "own2026_q14a_nl", "own2026_q14b_nl", "own2026_q14c_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -469,8 +777,8 @@
         }
       },
       {
-        "source_id": "own2026_q7e_nl",
-        "target_id": "own2026_q7e_en",
+        "source_id": "own2026_q14e_nl",
+        "target_id": "own2026_q14e_en",
         "kind": "question",
         "block": "own2026_housing",
         "block_title": "Housing and neighbourhood",
@@ -493,10 +801,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q4_nl", "own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl", "own2026_q7a_nl", "own2026_q7b_nl", "own2026_q7c_nl", "own2026_q7d_nl"],
-            "after": ["own2026_q8_nl"]
+            "before": ["own2026_intro_q11_nl", "own2026_q11_nl", "own2026_q12_nl", "own2026_q13_nl", "own2026_q14a_nl", "own2026_q14b_nl", "own2026_q14c_nl", "own2026_q14d_nl"],
+            "after": ["own2026_q15_nl"]
           },
-          "preceding": ["own2026_q6_nl", "own2026_q7a_nl", "own2026_q7b_nl", "own2026_q7c_nl", "own2026_q7d_nl"],
+          "preceding": ["own2026_q13_nl", "own2026_q14a_nl", "own2026_q14b_nl", "own2026_q14c_nl", "own2026_q14d_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -508,8 +816,8 @@
         }
       },
       {
-        "source_id": "own2026_q8_nl",
-        "target_id": "own2026_q8_en",
+        "source_id": "own2026_q15_nl",
+        "target_id": "own2026_q15_en",
         "kind": "question",
         "block": "own2026_housing",
         "block_title": "Housing and neighbourhood",
@@ -532,10 +840,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q4_nl", "own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl", "own2026_q7a_nl", "own2026_q7b_nl", "own2026_q7c_nl", "own2026_q7d_nl", "own2026_q7e_nl"],
+            "before": ["own2026_intro_q11_nl", "own2026_q11_nl", "own2026_q12_nl", "own2026_q13_nl", "own2026_q14a_nl", "own2026_q14b_nl", "own2026_q14c_nl", "own2026_q14d_nl", "own2026_q14e_nl"],
             "after": []
           },
-          "preceding": ["own2026_q7a_nl", "own2026_q7b_nl", "own2026_q7c_nl", "own2026_q7d_nl", "own2026_q7e_nl"],
+          "preceding": ["own2026_q14a_nl", "own2026_q14b_nl", "own2026_q14c_nl", "own2026_q14d_nl", "own2026_q14e_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -547,8 +855,160 @@
         }
       },
       {
-        "source_id": "own2026_q9_nl",
-        "target_id": "own2026_q9_en",
+        "source_id": "own2026_intro_q16_nl",
+        "target_id": "own2026_intro_q16_en",
+        "kind": "intro",
+        "block": "own2026_education",
+        "block_title": "Education",
+        "topic": "Education",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "text": "De volgende vragen gaan over uw opleiding.",
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "text": "The next questions are about your education.",
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": [],
+            "after": ["own2026_q16_nl", "own2026_q17_nl", "own2026_q18_nl"]
+          },
+          "preceding": ["own2026_q14b_nl", "own2026_q14c_nl", "own2026_q14d_nl", "own2026_q14e_nl", "own2026_q15_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q16_nl",
+        "target_id": "own2026_q16_en",
+        "kind": "question",
+        "block": "own2026_education",
+        "block_title": "Education",
+        "topic": "Education",
+        "adapted": false,
+        "guidance": "Vmbo, mavo, lbo: pre-vocational secondary education (mavo and lbo are its predecessors).\nHavo: senior general secondary education; vwo: pre-university secondary education.\nMbo: secondary vocational education.\nHbo: higher professional education at a university of applied sciences (hogeschool).\nWo: academic education at a research university.",
+        "source": {
+          "stem": "",
+          "question": "Wat is de hoogste opleiding die u heeft gevolgd?",
+          "options": ["Basisonderwijs (lagere school)", "Vmbo, mavo of lbo", "Havo of vwo", "Mbo", "Hbo", "Wo (universiteit)", "Anders"],
+          "instructions": "Ook als u deze opleiding niet heeft afgemaakt.",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "What is the highest level of education you have attended?",
+          "options": ["Primary school (basisonderwijs)", "Pre-vocational secondary education (vmbo, mavo, lbo)", "Senior general secondary or pre-university education (havo, vwo)", "Secondary vocational education (mbo)", "University of applied sciences (hbo)", "Research university (wo)", "Other"],
+          "instructions": "Include it even if you did not complete it.",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_q16_nl"],
+            "after": ["own2026_q17_nl", "own2026_q18_nl"]
+          },
+          "preceding": ["own2026_q14c_nl", "own2026_q14d_nl", "own2026_q14e_nl", "own2026_q15_nl", "own2026_intro_q16_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q17_nl",
+        "target_id": "own2026_q17_en",
+        "kind": "question",
+        "block": "own2026_education",
+        "block_title": "Education",
+        "topic": "Education",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Heeft u deze opleiding afgerond met een diploma?",
+          "options": ["Ja", "Nee", "Ik volg deze opleiding nog"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "Did you obtain a diploma at this level?",
+          "options": ["Yes", "No", "I am still studying at this level"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_q16_nl", "own2026_q16_nl"],
+            "after": ["own2026_q18_nl"]
+          },
+          "preceding": ["own2026_q14d_nl", "own2026_q14e_nl", "own2026_q15_nl", "own2026_intro_q16_nl", "own2026_q16_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q18_nl",
+        "target_id": "own2026_q18_en",
+        "kind": "question",
+        "block": "own2026_education",
+        "block_title": "Education",
+        "topic": "Education",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Volgt u op dit moment een opleiding?",
+          "options": ["Ja, voltijd", "Ja, deeltijd", "Nee"],
+          "instructions": "Cursussen of trainingen voor uw werk telt u niet mee.",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "Are you currently studying?",
+          "options": ["Yes, full-time", "Yes, part-time", "No"],
+          "instructions": "Do not count courses or training for your work.",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_q16_nl", "own2026_q16_nl", "own2026_q17_nl"],
+            "after": []
+          },
+          "preceding": ["own2026_q14e_nl", "own2026_q15_nl", "own2026_intro_q16_nl", "own2026_q16_nl", "own2026_q17_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_q19_nl",
+        "target_id": "own2026_q19_en",
         "kind": "question",
         "block": "own2026_work_income",
         "block_title": "Work and income",
@@ -557,24 +1017,24 @@
         "guidance": "Zzp’er (zelfstandige zonder personeel): self-employed without employees, often a freelancer.\nArbeidsongeschikt: fully or partly unable to work because of illness or disability, usually with a benefit.",
         "source": {
           "stem": "",
-          "question": "Wat is op dit moment uw belangrijkste dagelijkse bezigheid?",
-          "options": ["Betaald werk in loondienst", "Zelfstandig ondernemer of zzp’er", "Scholier of student", "Werkloos of werkzoekend", "Arbeidsongeschikt", "Gepensioneerd", "Huisvrouw of huisman", "Anders"],
+          "question": "Welke omschrijving past op dit moment het best bij u?",
+          "options": ["In loondienst", "Zelfstandig ondernemer of zzp’er", "Scholier of student", "Werkloos of werkzoekend", "Arbeidsongeschikt", "Gepensioneerd", "Huisvrouw of huisman", "Anders"],
           "instructions": "",
           "page": ""
         },
         "target": {
           "stem": "",
-          "question": "What is currently your main daily activity?",
-          "options": ["Paid employment", "Self-employed or freelancer (zzp’er)", "In school or studying", "Unemployed or looking for work", "Unable to work due to illness or disability", "Retired", "Homemaker", "Other"],
+          "question": "Which of these best describes your current situation?",
+          "options": ["In paid employment", "Self-employed or freelancer (zzp’er)", "Pupil or student", "Unemployed or looking for work", "Unable to work due to illness or disability", "Retired", "Homemaker", "Other"],
           "instructions": "",
           "page": ""
         },
         "context": {
           "block": {
             "before": [],
-            "after": ["own2026_q10_nl", "own2026_q11_nl", "own2026_q12_nl", "own2026_q13_nl", "own2026_q14_nl"]
+            "after": ["own2026_q20_nl", "own2026_q21_nl", "own2026_q22_nl", "own2026_q23_nl", "own2026_q24_nl"]
           },
-          "preceding": ["own2026_q7b_nl", "own2026_q7c_nl", "own2026_q7d_nl", "own2026_q7e_nl", "own2026_q8_nl"],
+          "preceding": ["own2026_q15_nl", "own2026_intro_q16_nl", "own2026_q16_nl", "own2026_q17_nl", "own2026_q18_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -586,8 +1046,8 @@
         }
       },
       {
-        "source_id": "own2026_q10_nl",
-        "target_id": "own2026_q10_en",
+        "source_id": "own2026_q20_nl",
+        "target_id": "own2026_q20_en",
         "kind": "question",
         "block": "own2026_work_income",
         "block_title": "Work and income",
@@ -610,10 +1070,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_q9_nl"],
-            "after": ["own2026_q11_nl", "own2026_q12_nl", "own2026_q13_nl", "own2026_q14_nl"]
+            "before": ["own2026_q19_nl"],
+            "after": ["own2026_q21_nl", "own2026_q22_nl", "own2026_q23_nl", "own2026_q24_nl"]
           },
-          "preceding": ["own2026_q7c_nl", "own2026_q7d_nl", "own2026_q7e_nl", "own2026_q8_nl", "own2026_q9_nl"],
+          "preceding": ["own2026_intro_q16_nl", "own2026_q16_nl", "own2026_q17_nl", "own2026_q18_nl", "own2026_q19_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -625,8 +1085,8 @@
         }
       },
       {
-        "source_id": "own2026_q11_nl",
-        "target_id": "own2026_q11_en",
+        "source_id": "own2026_q21_nl",
+        "target_id": "own2026_q21_en",
         "kind": "question",
         "block": "own2026_work_income",
         "block_title": "Work and income",
@@ -642,17 +1102,17 @@
         },
         "target": {
           "stem": "",
-          "question": "Do you currently receive any of the following benefits or allowances?",
-          "options": ["Unemployment benefit (WW)", "Social assistance benefit (bijstand)", "Incapacity benefit (WIA or WAO)", "State pension (AOW)", "Healthcare allowance (zorgtoeslag)", "Childcare allowance (kinderopvangtoeslag)", "None of these"],
+          "question": "Do you currently receive any of the following benefits?",
+          "options": ["Unemployment benefit (WW)", "Social assistance benefit (bijstand)", "Disability benefit (WIA or WAO)", "State pension (AOW)", "Healthcare benefit (zorgtoeslag)", "Childcare benefit (kinderopvangtoeslag)", "None of these"],
           "instructions": "You may give more than one answer.",
           "page": ""
         },
         "context": {
           "block": {
-            "before": ["own2026_q9_nl", "own2026_q10_nl"],
-            "after": ["own2026_q12_nl", "own2026_q13_nl", "own2026_q14_nl"]
+            "before": ["own2026_q19_nl", "own2026_q20_nl"],
+            "after": ["own2026_q22_nl", "own2026_q23_nl", "own2026_q24_nl"]
           },
-          "preceding": ["own2026_q7d_nl", "own2026_q7e_nl", "own2026_q8_nl", "own2026_q9_nl", "own2026_q10_nl"],
+          "preceding": ["own2026_q16_nl", "own2026_q17_nl", "own2026_q18_nl", "own2026_q19_nl", "own2026_q20_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -664,8 +1124,8 @@
         }
       },
       {
-        "source_id": "own2026_q12_nl",
-        "target_id": "own2026_q12_en",
+        "source_id": "own2026_q22_nl",
+        "target_id": "own2026_q22_en",
         "kind": "question",
         "block": "own2026_work_income",
         "block_title": "Work and income",
@@ -688,10 +1148,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_q9_nl", "own2026_q10_nl", "own2026_q11_nl"],
-            "after": ["own2026_q13_nl", "own2026_q14_nl"]
+            "before": ["own2026_q19_nl", "own2026_q20_nl", "own2026_q21_nl"],
+            "after": ["own2026_q23_nl", "own2026_q24_nl"]
           },
-          "preceding": ["own2026_q7e_nl", "own2026_q8_nl", "own2026_q9_nl", "own2026_q10_nl", "own2026_q11_nl"],
+          "preceding": ["own2026_q17_nl", "own2026_q18_nl", "own2026_q19_nl", "own2026_q20_nl", "own2026_q21_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -703,8 +1163,8 @@
         }
       },
       {
-        "source_id": "own2026_q13_nl",
-        "target_id": "own2026_q13_en",
+        "source_id": "own2026_q23_nl",
+        "target_id": "own2026_q23_en",
         "kind": "question",
         "block": "own2026_work_income",
         "block_title": "Work and income",
@@ -727,10 +1187,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_q9_nl", "own2026_q10_nl", "own2026_q11_nl", "own2026_q12_nl"],
-            "after": ["own2026_q14_nl"]
+            "before": ["own2026_q19_nl", "own2026_q20_nl", "own2026_q21_nl", "own2026_q22_nl"],
+            "after": ["own2026_q24_nl"]
           },
-          "preceding": ["own2026_q8_nl", "own2026_q9_nl", "own2026_q10_nl", "own2026_q11_nl", "own2026_q12_nl"],
+          "preceding": ["own2026_q18_nl", "own2026_q19_nl", "own2026_q20_nl", "own2026_q21_nl", "own2026_q22_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -742,8 +1202,8 @@
         }
       },
       {
-        "source_id": "own2026_q14_nl",
-        "target_id": "own2026_q14_en",
+        "source_id": "own2026_q24_nl",
+        "target_id": "own2026_q24_en",
         "kind": "question",
         "block": "own2026_work_income",
         "block_title": "Work and income",
@@ -766,10 +1226,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_q9_nl", "own2026_q10_nl", "own2026_q11_nl", "own2026_q12_nl", "own2026_q13_nl"],
+            "before": ["own2026_q19_nl", "own2026_q20_nl", "own2026_q21_nl", "own2026_q22_nl", "own2026_q23_nl"],
             "after": []
           },
-          "preceding": ["own2026_q9_nl", "own2026_q10_nl", "own2026_q11_nl", "own2026_q12_nl", "own2026_q13_nl"],
+          "preceding": ["own2026_q19_nl", "own2026_q20_nl", "own2026_q21_nl", "own2026_q22_nl", "own2026_q23_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -781,8 +1241,8 @@
         }
       },
       {
-        "source_id": "own2026_q15_nl",
-        "target_id": "own2026_q15_en",
+        "source_id": "own2026_q25_nl",
+        "target_id": "own2026_q25_en",
         "kind": "question",
         "block": "own2026_health",
         "block_title": "Health and healthcare",
@@ -806,9 +1266,9 @@
         "context": {
           "block": {
             "before": [],
-            "after": ["own2026_q16_nl", "own2026_q17_nl", "own2026_q18_nl", "own2026_q19a_nl", "own2026_q19b_nl", "own2026_q19c_nl"]
+            "after": ["own2026_q26_nl", "own2026_q27_nl", "own2026_q28_nl", "own2026_q29a_nl", "own2026_q29b_nl", "own2026_q29c_nl"]
           },
-          "preceding": ["own2026_q10_nl", "own2026_q11_nl", "own2026_q12_nl", "own2026_q13_nl", "own2026_q14_nl"],
+          "preceding": ["own2026_q20_nl", "own2026_q21_nl", "own2026_q22_nl", "own2026_q23_nl", "own2026_q24_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -820,8 +1280,8 @@
         }
       },
       {
-        "source_id": "own2026_q16_nl",
-        "target_id": "own2026_q16_en",
+        "source_id": "own2026_q26_nl",
+        "target_id": "own2026_q26_en",
         "kind": "question",
         "block": "own2026_health",
         "block_title": "Health and healthcare",
@@ -844,10 +1304,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_q15_nl"],
-            "after": ["own2026_q17_nl", "own2026_q18_nl", "own2026_q19a_nl", "own2026_q19b_nl", "own2026_q19c_nl"]
+            "before": ["own2026_q25_nl"],
+            "after": ["own2026_q27_nl", "own2026_q28_nl", "own2026_q29a_nl", "own2026_q29b_nl", "own2026_q29c_nl"]
           },
-          "preceding": ["own2026_q11_nl", "own2026_q12_nl", "own2026_q13_nl", "own2026_q14_nl", "own2026_q15_nl"],
+          "preceding": ["own2026_q21_nl", "own2026_q22_nl", "own2026_q23_nl", "own2026_q24_nl", "own2026_q25_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -859,8 +1319,8 @@
         }
       },
       {
-        "source_id": "own2026_q17_nl",
-        "target_id": "own2026_q17_en",
+        "source_id": "own2026_q27_nl",
+        "target_id": "own2026_q27_en",
         "kind": "question",
         "block": "own2026_health",
         "block_title": "Health and healthcare",
@@ -883,10 +1343,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_q15_nl", "own2026_q16_nl"],
-            "after": ["own2026_q18_nl", "own2026_q19a_nl", "own2026_q19b_nl", "own2026_q19c_nl"]
+            "before": ["own2026_q25_nl", "own2026_q26_nl"],
+            "after": ["own2026_q28_nl", "own2026_q29a_nl", "own2026_q29b_nl", "own2026_q29c_nl"]
           },
-          "preceding": ["own2026_q12_nl", "own2026_q13_nl", "own2026_q14_nl", "own2026_q15_nl", "own2026_q16_nl"],
+          "preceding": ["own2026_q22_nl", "own2026_q23_nl", "own2026_q24_nl", "own2026_q25_nl", "own2026_q26_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -898,8 +1358,8 @@
         }
       },
       {
-        "source_id": "own2026_q18_nl",
-        "target_id": "own2026_q18_en",
+        "source_id": "own2026_q28_nl",
+        "target_id": "own2026_q28_en",
         "kind": "question",
         "block": "own2026_health",
         "block_title": "Health and healthcare",
@@ -922,10 +1382,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_q15_nl", "own2026_q16_nl", "own2026_q17_nl"],
-            "after": ["own2026_q19a_nl", "own2026_q19b_nl", "own2026_q19c_nl"]
+            "before": ["own2026_q25_nl", "own2026_q26_nl", "own2026_q27_nl"],
+            "after": ["own2026_q29a_nl", "own2026_q29b_nl", "own2026_q29c_nl"]
           },
-          "preceding": ["own2026_q13_nl", "own2026_q14_nl", "own2026_q15_nl", "own2026_q16_nl", "own2026_q17_nl"],
+          "preceding": ["own2026_q23_nl", "own2026_q24_nl", "own2026_q25_nl", "own2026_q26_nl", "own2026_q27_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -937,8 +1397,8 @@
         }
       },
       {
-        "source_id": "own2026_q19a_nl",
-        "target_id": "own2026_q19a_en",
+        "source_id": "own2026_q29a_nl",
+        "target_id": "own2026_q29a_en",
         "kind": "question",
         "block": "own2026_health",
         "block_title": "Health and healthcare",
@@ -961,10 +1421,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_q15_nl", "own2026_q16_nl", "own2026_q17_nl", "own2026_q18_nl"],
-            "after": ["own2026_q19b_nl", "own2026_q19c_nl"]
+            "before": ["own2026_q25_nl", "own2026_q26_nl", "own2026_q27_nl", "own2026_q28_nl"],
+            "after": ["own2026_q29b_nl", "own2026_q29c_nl"]
           },
-          "preceding": ["own2026_q14_nl", "own2026_q15_nl", "own2026_q16_nl", "own2026_q17_nl", "own2026_q18_nl"],
+          "preceding": ["own2026_q24_nl", "own2026_q25_nl", "own2026_q26_nl", "own2026_q27_nl", "own2026_q28_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -976,8 +1436,8 @@
         }
       },
       {
-        "source_id": "own2026_q19b_nl",
-        "target_id": "own2026_q19b_en",
+        "source_id": "own2026_q29b_nl",
+        "target_id": "own2026_q29b_en",
         "kind": "question",
         "block": "own2026_health",
         "block_title": "Health and healthcare",
@@ -1000,10 +1460,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_q15_nl", "own2026_q16_nl", "own2026_q17_nl", "own2026_q18_nl", "own2026_q19a_nl"],
-            "after": ["own2026_q19c_nl"]
+            "before": ["own2026_q25_nl", "own2026_q26_nl", "own2026_q27_nl", "own2026_q28_nl", "own2026_q29a_nl"],
+            "after": ["own2026_q29c_nl"]
           },
-          "preceding": ["own2026_q15_nl", "own2026_q16_nl", "own2026_q17_nl", "own2026_q18_nl", "own2026_q19a_nl"],
+          "preceding": ["own2026_q25_nl", "own2026_q26_nl", "own2026_q27_nl", "own2026_q28_nl", "own2026_q29a_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1015,8 +1475,8 @@
         }
       },
       {
-        "source_id": "own2026_q19c_nl",
-        "target_id": "own2026_q19c_en",
+        "source_id": "own2026_q29c_nl",
+        "target_id": "own2026_q29c_en",
         "kind": "question",
         "block": "own2026_health",
         "block_title": "Health and healthcare",
@@ -1039,10 +1499,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_q15_nl", "own2026_q16_nl", "own2026_q17_nl", "own2026_q18_nl", "own2026_q19a_nl", "own2026_q19b_nl"],
+            "before": ["own2026_q25_nl", "own2026_q26_nl", "own2026_q27_nl", "own2026_q28_nl", "own2026_q29a_nl", "own2026_q29b_nl"],
             "after": []
           },
-          "preceding": ["own2026_q16_nl", "own2026_q17_nl", "own2026_q18_nl", "own2026_q19a_nl", "own2026_q19b_nl"],
+          "preceding": ["own2026_q26_nl", "own2026_q27_nl", "own2026_q28_nl", "own2026_q29a_nl", "own2026_q29b_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1054,8 +1514,8 @@
         }
       },
       {
-        "source_id": "own2026_intro_q20_nl",
-        "target_id": "own2026_intro_q20_en",
+        "source_id": "own2026_intro_q30_nl",
+        "target_id": "own2026_intro_q30_en",
         "kind": "intro",
         "block": "own2026_society",
         "block_title": "Society and politics",
@@ -1075,9 +1535,9 @@
         "context": {
           "block": {
             "before": [],
-            "after": ["own2026_q20_nl", "own2026_q21a_nl", "own2026_q21b_nl", "own2026_q21c_nl", "own2026_q21d_nl", "own2026_q21e_nl", "own2026_q22a_nl", "own2026_q22b_nl", "own2026_q22c_nl", "own2026_q22d_nl", "own2026_q22e_nl"]
+            "after": ["own2026_q30_nl", "own2026_q31a_nl", "own2026_q31b_nl", "own2026_q31c_nl", "own2026_q31d_nl", "own2026_q31e_nl", "own2026_q32a_nl", "own2026_q32b_nl", "own2026_q32c_nl", "own2026_q32d_nl", "own2026_q32e_nl"]
           },
-          "preceding": ["own2026_q17_nl", "own2026_q18_nl", "own2026_q19a_nl", "own2026_q19b_nl", "own2026_q19c_nl"],
+          "preceding": ["own2026_q27_nl", "own2026_q28_nl", "own2026_q29a_nl", "own2026_q29b_nl", "own2026_q29c_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1089,8 +1549,8 @@
         }
       },
       {
-        "source_id": "own2026_q20_nl",
-        "target_id": "own2026_q20_en",
+        "source_id": "own2026_q30_nl",
+        "target_id": "own2026_q30_en",
         "kind": "question",
         "block": "own2026_society",
         "block_title": "Society and politics",
@@ -1113,10 +1573,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q20_nl"],
-            "after": ["own2026_q21a_nl", "own2026_q21b_nl", "own2026_q21c_nl", "own2026_q21d_nl", "own2026_q21e_nl", "own2026_q22a_nl", "own2026_q22b_nl", "own2026_q22c_nl", "own2026_q22d_nl", "own2026_q22e_nl"]
+            "before": ["own2026_intro_q30_nl"],
+            "after": ["own2026_q31a_nl", "own2026_q31b_nl", "own2026_q31c_nl", "own2026_q31d_nl", "own2026_q31e_nl", "own2026_q32a_nl", "own2026_q32b_nl", "own2026_q32c_nl", "own2026_q32d_nl", "own2026_q32e_nl"]
           },
-          "preceding": ["own2026_q18_nl", "own2026_q19a_nl", "own2026_q19b_nl", "own2026_q19c_nl", "own2026_intro_q20_nl"],
+          "preceding": ["own2026_q28_nl", "own2026_q29a_nl", "own2026_q29b_nl", "own2026_q29c_nl", "own2026_intro_q30_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1128,8 +1588,8 @@
         }
       },
       {
-        "source_id": "own2026_q21a_nl",
-        "target_id": "own2026_q21a_en",
+        "source_id": "own2026_q31a_nl",
+        "target_id": "own2026_q31a_en",
         "kind": "question",
         "block": "own2026_society",
         "block_title": "Society and politics",
@@ -1152,10 +1612,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q20_nl", "own2026_q20_nl"],
-            "after": ["own2026_q21b_nl", "own2026_q21c_nl", "own2026_q21d_nl", "own2026_q21e_nl", "own2026_q22a_nl", "own2026_q22b_nl", "own2026_q22c_nl", "own2026_q22d_nl", "own2026_q22e_nl"]
+            "before": ["own2026_intro_q30_nl", "own2026_q30_nl"],
+            "after": ["own2026_q31b_nl", "own2026_q31c_nl", "own2026_q31d_nl", "own2026_q31e_nl", "own2026_q32a_nl", "own2026_q32b_nl", "own2026_q32c_nl", "own2026_q32d_nl", "own2026_q32e_nl"]
           },
-          "preceding": ["own2026_q19a_nl", "own2026_q19b_nl", "own2026_q19c_nl", "own2026_intro_q20_nl", "own2026_q20_nl"],
+          "preceding": ["own2026_q29a_nl", "own2026_q29b_nl", "own2026_q29c_nl", "own2026_intro_q30_nl", "own2026_q30_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1167,8 +1627,8 @@
         }
       },
       {
-        "source_id": "own2026_q21b_nl",
-        "target_id": "own2026_q21b_en",
+        "source_id": "own2026_q31b_nl",
+        "target_id": "own2026_q31b_en",
         "kind": "question",
         "block": "own2026_society",
         "block_title": "Society and politics",
@@ -1191,10 +1651,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q20_nl", "own2026_q20_nl", "own2026_q21a_nl"],
-            "after": ["own2026_q21c_nl", "own2026_q21d_nl", "own2026_q21e_nl", "own2026_q22a_nl", "own2026_q22b_nl", "own2026_q22c_nl", "own2026_q22d_nl", "own2026_q22e_nl"]
+            "before": ["own2026_intro_q30_nl", "own2026_q30_nl", "own2026_q31a_nl"],
+            "after": ["own2026_q31c_nl", "own2026_q31d_nl", "own2026_q31e_nl", "own2026_q32a_nl", "own2026_q32b_nl", "own2026_q32c_nl", "own2026_q32d_nl", "own2026_q32e_nl"]
           },
-          "preceding": ["own2026_q19b_nl", "own2026_q19c_nl", "own2026_intro_q20_nl", "own2026_q20_nl", "own2026_q21a_nl"],
+          "preceding": ["own2026_q29b_nl", "own2026_q29c_nl", "own2026_intro_q30_nl", "own2026_q30_nl", "own2026_q31a_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1206,8 +1666,8 @@
         }
       },
       {
-        "source_id": "own2026_q21c_nl",
-        "target_id": "own2026_q21c_en",
+        "source_id": "own2026_q31c_nl",
+        "target_id": "own2026_q31c_en",
         "kind": "question",
         "block": "own2026_society",
         "block_title": "Society and politics",
@@ -1230,10 +1690,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q20_nl", "own2026_q20_nl", "own2026_q21a_nl", "own2026_q21b_nl"],
-            "after": ["own2026_q21d_nl", "own2026_q21e_nl", "own2026_q22a_nl", "own2026_q22b_nl", "own2026_q22c_nl", "own2026_q22d_nl", "own2026_q22e_nl"]
+            "before": ["own2026_intro_q30_nl", "own2026_q30_nl", "own2026_q31a_nl", "own2026_q31b_nl"],
+            "after": ["own2026_q31d_nl", "own2026_q31e_nl", "own2026_q32a_nl", "own2026_q32b_nl", "own2026_q32c_nl", "own2026_q32d_nl", "own2026_q32e_nl"]
           },
-          "preceding": ["own2026_q19c_nl", "own2026_intro_q20_nl", "own2026_q20_nl", "own2026_q21a_nl", "own2026_q21b_nl"],
+          "preceding": ["own2026_q29c_nl", "own2026_intro_q30_nl", "own2026_q30_nl", "own2026_q31a_nl", "own2026_q31b_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1245,8 +1705,8 @@
         }
       },
       {
-        "source_id": "own2026_q21d_nl",
-        "target_id": "own2026_q21d_en",
+        "source_id": "own2026_q31d_nl",
+        "target_id": "own2026_q31d_en",
         "kind": "question",
         "block": "own2026_society",
         "block_title": "Society and politics",
@@ -1269,10 +1729,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q20_nl", "own2026_q20_nl", "own2026_q21a_nl", "own2026_q21b_nl", "own2026_q21c_nl"],
-            "after": ["own2026_q21e_nl", "own2026_q22a_nl", "own2026_q22b_nl", "own2026_q22c_nl", "own2026_q22d_nl", "own2026_q22e_nl"]
+            "before": ["own2026_intro_q30_nl", "own2026_q30_nl", "own2026_q31a_nl", "own2026_q31b_nl", "own2026_q31c_nl"],
+            "after": ["own2026_q31e_nl", "own2026_q32a_nl", "own2026_q32b_nl", "own2026_q32c_nl", "own2026_q32d_nl", "own2026_q32e_nl"]
           },
-          "preceding": ["own2026_intro_q20_nl", "own2026_q20_nl", "own2026_q21a_nl", "own2026_q21b_nl", "own2026_q21c_nl"],
+          "preceding": ["own2026_intro_q30_nl", "own2026_q30_nl", "own2026_q31a_nl", "own2026_q31b_nl", "own2026_q31c_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1284,8 +1744,8 @@
         }
       },
       {
-        "source_id": "own2026_q21e_nl",
-        "target_id": "own2026_q21e_en",
+        "source_id": "own2026_q31e_nl",
+        "target_id": "own2026_q31e_en",
         "kind": "question",
         "block": "own2026_society",
         "block_title": "Society and politics",
@@ -1308,10 +1768,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q20_nl", "own2026_q20_nl", "own2026_q21a_nl", "own2026_q21b_nl", "own2026_q21c_nl", "own2026_q21d_nl"],
-            "after": ["own2026_q22a_nl", "own2026_q22b_nl", "own2026_q22c_nl", "own2026_q22d_nl", "own2026_q22e_nl"]
+            "before": ["own2026_intro_q30_nl", "own2026_q30_nl", "own2026_q31a_nl", "own2026_q31b_nl", "own2026_q31c_nl", "own2026_q31d_nl"],
+            "after": ["own2026_q32a_nl", "own2026_q32b_nl", "own2026_q32c_nl", "own2026_q32d_nl", "own2026_q32e_nl"]
           },
-          "preceding": ["own2026_q20_nl", "own2026_q21a_nl", "own2026_q21b_nl", "own2026_q21c_nl", "own2026_q21d_nl"],
+          "preceding": ["own2026_q30_nl", "own2026_q31a_nl", "own2026_q31b_nl", "own2026_q31c_nl", "own2026_q31d_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1323,34 +1783,34 @@
         }
       },
       {
-        "source_id": "own2026_q22a_nl",
-        "target_id": "own2026_q22a_en",
+        "source_id": "own2026_q32a_nl",
+        "target_id": "own2026_q32a_en",
         "kind": "question",
         "block": "own2026_society",
         "block_title": "Society and politics",
         "topic": "Society and politics",
         "adapted": false,
-        "guidance": "Keep the double negative: it is part of what the statement measures.",
+        "guidance": "",
         "source": {
           "stem": "In hoeverre bent u het eens of oneens met de volgende uitspraken?",
-          "question": "Het is niet onbelangrijk dat iedereen gaat stemmen.",
+          "question": "Het is belangrijk dat iedereen stemt.",
           "options": ["Helemaal mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Helemaal mee oneens"],
           "instructions": "",
           "page": ""
         },
         "target": {
           "stem": "To what extent do you agree or disagree with the following statements?",
-          "question": "It is not unimportant that everyone votes.",
+          "question": "It is important that everyone votes.",
           "options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
           "instructions": "",
           "page": ""
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q20_nl", "own2026_q20_nl", "own2026_q21a_nl", "own2026_q21b_nl", "own2026_q21c_nl", "own2026_q21d_nl", "own2026_q21e_nl"],
-            "after": ["own2026_q22b_nl", "own2026_q22c_nl", "own2026_q22d_nl", "own2026_q22e_nl"]
+            "before": ["own2026_intro_q30_nl", "own2026_q30_nl", "own2026_q31a_nl", "own2026_q31b_nl", "own2026_q31c_nl", "own2026_q31d_nl", "own2026_q31e_nl"],
+            "after": ["own2026_q32b_nl", "own2026_q32c_nl", "own2026_q32d_nl", "own2026_q32e_nl"]
           },
-          "preceding": ["own2026_q21a_nl", "own2026_q21b_nl", "own2026_q21c_nl", "own2026_q21d_nl", "own2026_q21e_nl"],
+          "preceding": ["own2026_q31a_nl", "own2026_q31b_nl", "own2026_q31c_nl", "own2026_q31d_nl", "own2026_q31e_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1362,8 +1822,8 @@
         }
       },
       {
-        "source_id": "own2026_q22b_nl",
-        "target_id": "own2026_q22b_en",
+        "source_id": "own2026_q32b_nl",
+        "target_id": "own2026_q32b_en",
         "kind": "question",
         "block": "own2026_society",
         "block_title": "Society and politics",
@@ -1386,10 +1846,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q20_nl", "own2026_q20_nl", "own2026_q21a_nl", "own2026_q21b_nl", "own2026_q21c_nl", "own2026_q21d_nl", "own2026_q21e_nl", "own2026_q22a_nl"],
-            "after": ["own2026_q22c_nl", "own2026_q22d_nl", "own2026_q22e_nl"]
+            "before": ["own2026_intro_q30_nl", "own2026_q30_nl", "own2026_q31a_nl", "own2026_q31b_nl", "own2026_q31c_nl", "own2026_q31d_nl", "own2026_q31e_nl", "own2026_q32a_nl"],
+            "after": ["own2026_q32c_nl", "own2026_q32d_nl", "own2026_q32e_nl"]
           },
-          "preceding": ["own2026_q21b_nl", "own2026_q21c_nl", "own2026_q21d_nl", "own2026_q21e_nl", "own2026_q22a_nl"],
+          "preceding": ["own2026_q31b_nl", "own2026_q31c_nl", "own2026_q31d_nl", "own2026_q31e_nl", "own2026_q32a_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1401,8 +1861,8 @@
         }
       },
       {
-        "source_id": "own2026_q22c_nl",
-        "target_id": "own2026_q22c_en",
+        "source_id": "own2026_q32c_nl",
+        "target_id": "own2026_q32c_en",
         "kind": "question",
         "block": "own2026_society",
         "block_title": "Society and politics",
@@ -1425,10 +1885,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q20_nl", "own2026_q20_nl", "own2026_q21a_nl", "own2026_q21b_nl", "own2026_q21c_nl", "own2026_q21d_nl", "own2026_q21e_nl", "own2026_q22a_nl", "own2026_q22b_nl"],
-            "after": ["own2026_q22d_nl", "own2026_q22e_nl"]
+            "before": ["own2026_intro_q30_nl", "own2026_q30_nl", "own2026_q31a_nl", "own2026_q31b_nl", "own2026_q31c_nl", "own2026_q31d_nl", "own2026_q31e_nl", "own2026_q32a_nl", "own2026_q32b_nl"],
+            "after": ["own2026_q32d_nl", "own2026_q32e_nl"]
           },
-          "preceding": ["own2026_q21c_nl", "own2026_q21d_nl", "own2026_q21e_nl", "own2026_q22a_nl", "own2026_q22b_nl"],
+          "preceding": ["own2026_q31c_nl", "own2026_q31d_nl", "own2026_q31e_nl", "own2026_q32a_nl", "own2026_q32b_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1440,8 +1900,8 @@
         }
       },
       {
-        "source_id": "own2026_q22d_nl",
-        "target_id": "own2026_q22d_en",
+        "source_id": "own2026_q32d_nl",
+        "target_id": "own2026_q32d_en",
         "kind": "question",
         "block": "own2026_society",
         "block_title": "Society and politics",
@@ -1464,10 +1924,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q20_nl", "own2026_q20_nl", "own2026_q21a_nl", "own2026_q21b_nl", "own2026_q21c_nl", "own2026_q21d_nl", "own2026_q21e_nl", "own2026_q22a_nl", "own2026_q22b_nl", "own2026_q22c_nl"],
-            "after": ["own2026_q22e_nl"]
+            "before": ["own2026_intro_q30_nl", "own2026_q30_nl", "own2026_q31a_nl", "own2026_q31b_nl", "own2026_q31c_nl", "own2026_q31d_nl", "own2026_q31e_nl", "own2026_q32a_nl", "own2026_q32b_nl", "own2026_q32c_nl"],
+            "after": ["own2026_q32e_nl"]
           },
-          "preceding": ["own2026_q21d_nl", "own2026_q21e_nl", "own2026_q22a_nl", "own2026_q22b_nl", "own2026_q22c_nl"],
+          "preceding": ["own2026_q31d_nl", "own2026_q31e_nl", "own2026_q32a_nl", "own2026_q32b_nl", "own2026_q32c_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1479,8 +1939,8 @@
         }
       },
       {
-        "source_id": "own2026_q22e_nl",
-        "target_id": "own2026_q22e_en",
+        "source_id": "own2026_q32e_nl",
+        "target_id": "own2026_q32e_en",
         "kind": "question",
         "block": "own2026_society",
         "block_title": "Society and politics",
@@ -1503,10 +1963,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q20_nl", "own2026_q20_nl", "own2026_q21a_nl", "own2026_q21b_nl", "own2026_q21c_nl", "own2026_q21d_nl", "own2026_q21e_nl", "own2026_q22a_nl", "own2026_q22b_nl", "own2026_q22c_nl", "own2026_q22d_nl"],
+            "before": ["own2026_intro_q30_nl", "own2026_q30_nl", "own2026_q31a_nl", "own2026_q31b_nl", "own2026_q31c_nl", "own2026_q31d_nl", "own2026_q31e_nl", "own2026_q32a_nl", "own2026_q32b_nl", "own2026_q32c_nl", "own2026_q32d_nl"],
             "after": []
           },
-          "preceding": ["own2026_q21e_nl", "own2026_q22a_nl", "own2026_q22b_nl", "own2026_q22c_nl", "own2026_q22d_nl"],
+          "preceding": ["own2026_q31e_nl", "own2026_q32a_nl", "own2026_q32b_nl", "own2026_q32c_nl", "own2026_q32d_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1518,8 +1978,8 @@
         }
       },
       {
-        "source_id": "own2026_q23_nl",
-        "target_id": "own2026_q23_en",
+        "source_id": "own2026_q33_nl",
+        "target_id": "own2026_q33_en",
         "kind": "question",
         "block": "own2026_daily_life",
         "block_title": "Daily life and leisure",
@@ -1543,9 +2003,9 @@
         "context": {
           "block": {
             "before": [],
-            "after": ["own2026_q24_nl", "own2026_q25_nl", "own2026_q26_nl", "own2026_q27_nl"]
+            "after": ["own2026_q34_nl", "own2026_q35_nl", "own2026_q36_nl", "own2026_q37_nl"]
           },
-          "preceding": ["own2026_q22a_nl", "own2026_q22b_nl", "own2026_q22c_nl", "own2026_q22d_nl", "own2026_q22e_nl"],
+          "preceding": ["own2026_q32a_nl", "own2026_q32b_nl", "own2026_q32c_nl", "own2026_q32d_nl", "own2026_q32e_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1557,8 +2017,8 @@
         }
       },
       {
-        "source_id": "own2026_q24_nl",
-        "target_id": "own2026_q24_en",
+        "source_id": "own2026_q34_nl",
+        "target_id": "own2026_q34_en",
         "kind": "question",
         "block": "own2026_daily_life",
         "block_title": "Daily life and leisure",
@@ -1581,10 +2041,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_q23_nl"],
-            "after": ["own2026_q25_nl", "own2026_q26_nl", "own2026_q27_nl"]
+            "before": ["own2026_q33_nl"],
+            "after": ["own2026_q35_nl", "own2026_q36_nl", "own2026_q37_nl"]
           },
-          "preceding": ["own2026_q22b_nl", "own2026_q22c_nl", "own2026_q22d_nl", "own2026_q22e_nl", "own2026_q23_nl"],
+          "preceding": ["own2026_q32b_nl", "own2026_q32c_nl", "own2026_q32d_nl", "own2026_q32e_nl", "own2026_q33_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1596,8 +2056,8 @@
         }
       },
       {
-        "source_id": "own2026_q25_nl",
-        "target_id": "own2026_q25_en",
+        "source_id": "own2026_q35_nl",
+        "target_id": "own2026_q35_en",
         "kind": "question",
         "block": "own2026_daily_life",
         "block_title": "Daily life and leisure",
@@ -1620,10 +2080,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_q23_nl", "own2026_q24_nl"],
-            "after": ["own2026_q26_nl", "own2026_q27_nl"]
+            "before": ["own2026_q33_nl", "own2026_q34_nl"],
+            "after": ["own2026_q36_nl", "own2026_q37_nl"]
           },
-          "preceding": ["own2026_q22c_nl", "own2026_q22d_nl", "own2026_q22e_nl", "own2026_q23_nl", "own2026_q24_nl"],
+          "preceding": ["own2026_q32c_nl", "own2026_q32d_nl", "own2026_q32e_nl", "own2026_q33_nl", "own2026_q34_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1635,8 +2095,8 @@
         }
       },
       {
-        "source_id": "own2026_q26_nl",
-        "target_id": "own2026_q26_en",
+        "source_id": "own2026_q36_nl",
+        "target_id": "own2026_q36_en",
         "kind": "question",
         "block": "own2026_daily_life",
         "block_title": "Daily life and leisure",
@@ -1659,10 +2119,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_q23_nl", "own2026_q24_nl", "own2026_q25_nl"],
-            "after": ["own2026_q27_nl"]
+            "before": ["own2026_q33_nl", "own2026_q34_nl", "own2026_q35_nl"],
+            "after": ["own2026_q37_nl"]
           },
-          "preceding": ["own2026_q22d_nl", "own2026_q22e_nl", "own2026_q23_nl", "own2026_q24_nl", "own2026_q25_nl"],
+          "preceding": ["own2026_q32d_nl", "own2026_q32e_nl", "own2026_q33_nl", "own2026_q34_nl", "own2026_q35_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1674,8 +2134,8 @@
         }
       },
       {
-        "source_id": "own2026_q27_nl",
-        "target_id": "own2026_q27_en",
+        "source_id": "own2026_q37_nl",
+        "target_id": "own2026_q37_en",
         "kind": "question",
         "block": "own2026_daily_life",
         "block_title": "Daily life and leisure",
@@ -1698,10 +2158,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_q23_nl", "own2026_q24_nl", "own2026_q25_nl", "own2026_q26_nl"],
+            "before": ["own2026_q33_nl", "own2026_q34_nl", "own2026_q35_nl", "own2026_q36_nl"],
             "after": []
           },
-          "preceding": ["own2026_q22e_nl", "own2026_q23_nl", "own2026_q24_nl", "own2026_q25_nl", "own2026_q26_nl"],
+          "preceding": ["own2026_q32e_nl", "own2026_q33_nl", "own2026_q34_nl", "own2026_q35_nl", "own2026_q36_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1713,8 +2173,8 @@
         }
       },
       {
-        "source_id": "own2026_q28_nl",
-        "target_id": "own2026_q28_en",
+        "source_id": "own2026_q38_nl",
+        "target_id": "own2026_q38_en",
         "kind": "question",
         "block": "own2026_closing",
         "block_title": "Closing questions",
@@ -1738,9 +2198,9 @@
         "context": {
           "block": {
             "before": [],
-            "after": ["own2026_q29_nl", "own2026_intro_end_nl"]
+            "after": ["own2026_q39_nl", "own2026_intro_end_nl"]
           },
-          "preceding": ["own2026_q23_nl", "own2026_q24_nl", "own2026_q25_nl", "own2026_q26_nl", "own2026_q27_nl"],
+          "preceding": ["own2026_q33_nl", "own2026_q34_nl", "own2026_q35_nl", "own2026_q36_nl", "own2026_q37_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1752,8 +2212,8 @@
         }
       },
       {
-        "source_id": "own2026_q29_nl",
-        "target_id": "own2026_q29_en",
+        "source_id": "own2026_q39_nl",
+        "target_id": "own2026_q39_en",
         "kind": "question",
         "block": "own2026_closing",
         "block_title": "Closing questions",
@@ -1776,10 +2236,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_q28_nl"],
+            "before": ["own2026_q38_nl"],
             "after": ["own2026_intro_end_nl"]
           },
-          "preceding": ["own2026_q24_nl", "own2026_q25_nl", "own2026_q26_nl", "own2026_q27_nl", "own2026_q28_nl"],
+          "preceding": ["own2026_q34_nl", "own2026_q35_nl", "own2026_q36_nl", "own2026_q37_nl", "own2026_q38_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1811,10 +2271,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_q28_nl", "own2026_q29_nl"],
+            "before": ["own2026_q38_nl", "own2026_q39_nl"],
             "after": []
           },
-          "preceding": ["own2026_q25_nl", "own2026_q26_nl", "own2026_q27_nl", "own2026_q28_nl", "own2026_q29_nl"],
+          "preceding": ["own2026_q35_nl", "own2026_q36_nl", "own2026_q37_nl", "own2026_q38_nl", "own2026_q39_nl"],
           "source_page": {
             "before": [],
             "after": []

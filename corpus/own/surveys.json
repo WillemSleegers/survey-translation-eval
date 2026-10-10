@@ -13,12 +13,20 @@
         "title": "Introduction"
       },
       {
+        "block_id": "own2026_demographics",
+        "title": "Demographics"
+      },
+      {
         "block_id": "own2026_household",
         "title": "Household and family"
       },
       {
         "block_id": "own2026_housing",
         "title": "Housing and neighbourhood"
+      },
+      {
+        "block_id": "own2026_education",
+        "title": "Education"
       },
       {
         "block_id": "own2026_work_income",
@@ -47,6 +55,7 @@
     "program": "own",
     "round": "OWN2026",
     "language": "en",
+    "country": "NL",
     "mode": "web",
     "source_url": "",
     "license": "Written for this corpus (2026); no license chosen yet"
