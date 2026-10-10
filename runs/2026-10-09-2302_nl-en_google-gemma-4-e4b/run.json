@@ -1,0 +1,21 @@
+{
+  "run_id": "2026-10-09-2302_nl-en_google-gemma-4-e4b",
+  "date": "2026-10-09 23:02",
+  "corpus_commit": "80ab1f4a09317ad2f49b74640b44c82bff7ce85d",
+  "provider": "LM Studio",
+  "model": "google/gemma-4-e4b",
+  "params": {
+    "temperature": 0
+  },
+  "direction": "nl-en",
+  "programs": ["eb"],
+  "system_prompt": "You are a professional survey translator. Translate the survey item you are given faithfully, so that it measures the same thing in the target language as in the source. Keep the meaning, the tone and the response scale; do not add, drop or explain anything, and translate all of it, including qualifiers and hedges. Give exactly as many response options as the source, in the same order. Keep the source's typography, ellipses and the punctuation of read-out options.",
+  "item_prompt": "Translate this survey item from {from} into {to}.\n{fielding}\n{stem}Question: {question}\n{options}\n\nAnswer in {to}.",
+  "item_prompts": [
+    {
+      "source_survey_id": "eb1002_en",
+      "target_survey_id": "eb1002_nl",
+      "item_prompt": "Translate this survey item from Dutch into English.\n\n{stem}Question: {question}\n{options}\n\nAnswer in English."
+    }
+  ]
+}
