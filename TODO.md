@@ -25,21 +25,29 @@
 
 ## Translation runs (`scripts/translate.R`)
 
-- [ ] **Context as a parameter**: `run_translation(..., context = ...)` choosing from
-      `block`, `preceding`, `page`, `guidance`, `instructions`, `survey`, and translation
-      memory (fielded targets of `context.block.before`, reported as its own condition).
-- [ ] **JSON-based item prompt**: give the model the element as JSON and ask for the same
-      shape back, with a `{context}` placeholder. Needed for intros, and makes adding
-      `instructions` to the answer shape straightforward.
-- [ ] **Intro pairs**: `translate_item()` assumes a question and will break on them.
-- [ ] Plain-text mode for dedicated translation models (translategemma, Hy-MT2), which
-      expect their own prompt format and won't return structured output.
-- [ ] First real run. Set `model` in `run_translation.R` to a model you have; the default
-      `google/gemma-3-12b` isn't downloaded.
+- [ ] **Consistency within a battery.** Each item is translated on its own, so a battery's
+      shared stem and scale get worded differently from item to item (EB QA1, QC2).
+      Options: the model's own translations of the block's earlier items as context, or
+      translating a battery's stem once and reusing it.
+- [ ] **Battery items start lowercase** ("your life in general?") since the tagged
+      prompts, probably read as a continuation of the stem ending in "…".
+- [ ] **Retry or flag bad replies**: a part returned untranslated is noted but not
+      retried; a stem or question that comes back with extra lines (response options
+      added) isn't flagged.
+- [ ] More context options: `preceding`, `page`, `guidance`, `instructions`, and
+      translation memory (fielded targets of `context.block.before`, reported as its
+      own condition; for nl-en it shows the reference, so it inflates scores).
+- [ ] Dedicated translation models (translategemma, Hy-MT2) expect their own prompt
+      format and may ignore the instructions and context tags; untested.
+- [ ] Intros: the code handles them (`text`), untested since the corpus has none yet.
+- [ ] More runs: en-nl, ESS and ISSP, other models. So far only EB nl-en with
+      gemma-4-e4b.
+- [ ] Decide whether `runs/` goes into git.
 - [ ] Scoring: nothing compares translations with references yet.
 
 ## Other
 
-- [ ] Look at the dashboard: it only passed a typecheck after the blocks and intros change.
+- [ ] Look at the dashboard: it only passed a typecheck after the blocks and intros
+      change, and again after it started showing runs.
 - [ ] README Status section: say where the project stands instead of only pointing to
       `programs.md` and `schema.md`.

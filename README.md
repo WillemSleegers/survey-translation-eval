@@ -1,10 +1,11 @@
 # survey-translation-eval
 
 A corpus of real survey questions in multiple languages, sourced from public multilingual
-survey programs (and eventually contributed items), plus a dashboard for inspecting it.
+survey programs (and eventually contributed items), scripts that translate it with a
+language model, and a dashboard for inspecting both.
 
-No eval or scoring logic lives here — nothing in this repo runs a model or produces a
-score. For benchmarking, each program's `pairs.json` has every source element and its
+No scoring logic lives here: a translation run saves the model's translations next to the
+reference, and comparing them is left to whoever reads the output. For benchmarking, each program's `pairs.json` has every source element and its
 translation as one record, ready to use, with the surrounding elements a translator could
 use as context. Other projects, including [survey-question-eval](https://github.com/)
 (LLM issue-detection benchmark), pull items from it as needed. The intended use is to compare a
@@ -25,12 +26,17 @@ corpus/
   issp/            International Social Survey Programme (same three files)
 sources/
   programs.md      Survey programs used, what's available, and their licensing terms
-dashboard/         Vite + React app for browsing the corpus
+dashboard/         Vite + React app for browsing the corpus and the runs
 scripts/
   corpus.py        Validate and format the corpus JSON, and generate pairs.json
                    (python3 scripts/corpus.py [--format])
-  translate.R      Functions for a benchmark run: translate pairs with any ellmer model
+  translate.R      Functions for a translation run: translate pairs with any ellmer model
   run_translation.R  Settings for a run; source it from the repo root
+  test_string.R    Translate a few items with the same prompts, to try a model or prompt
+                   on the items that go wrong
+runs/
+  <run_id>/        One translation run: run.json (model, settings, prompts) and
+                   translations.json (one record per pair)
 ```
 
 ## Dashboard
@@ -46,8 +52,50 @@ pnpm install
 pnpm dev
 ```
 
-It discovers program folders automatically, so a new `corpus/<program>/` shows up without
-touching the dashboard code.
+It discovers program folders and runs automatically, so a new `corpus/<program>/` or
+`runs/<run_id>/` shows up without touching the dashboard code. A run is one of the versions
+a column can show, for the fieldings it translated; the button next to it shows the run's
+model, settings and prompts.
+
+## Translation runs
+
+Set the model, direction (`en-nl`, or `nl-en` to translate the Dutch back into English),
+programs and context in `scripts/run_translation.R` and run it from the repo root. The
+run is saved to `runs/<time>_<direction>[_<context>]_<model>/`, so a run never overwrites
+another.
+
+How an item is translated:
+
+- **Part by part, in plain text.** A question's stem, question and response options are
+  each their own request; the model returns plain text, not structured output, so any
+  chat model can be used. Each request has the instructions first, the context between
+  `<context>` tags (the rest of the block with `context = "block"`, the item's other
+  parts untranslated, and the parts translated so far), and the text to translate last,
+  between `<translate>` tags. Response options are numbered, and the reply is read back by
+  number.
+- **The survey isn't named in the prompt.** The questionnaires and their translations are
+  public, so a model told which survey an item is from may recall a published version
+  instead of translating. The prompt gives only the country the translation is for.
+- **Adapted items** are translated (or compared) in their faithful version; see
+  `corpus/schema.md`.
+
+Before a run:
+
+- **Turn thinking off** with `api_args = list(reasoning_effort = "none")` on the chat.
+  LM Studio's reasoning setting defaults to on for models like Gemma 4, its toggle in the
+  app can't be relied on, and ellmer's `params(reasoning_effort = ...)` is silently
+  dropped for LM Studio. Thinking slows a run down and changes the translations, and a
+  setting changed during a run mixes both in one run. LM Studio's server log shows
+  `reasoning_tokens` per request, to check.
+- **Try a prompt change on the problem items first** with `scripts/test_string.R`, which
+  uses the same prompts, before a full run.
+- **Change one thing per run**, so two runs can be compared in the dashboard.
+
+`run.json` records what's needed to reproduce a run: the model, `params` and `api_args`,
+direction, programs, context, the system prompt and the prompt templates, both as written
+and as each fielding got them. `translations.json` has a `notes` field per item for
+problems found while reading the reply: a different number of response options than the
+input, or a part returned untranslated.
 
 ## Scope
 

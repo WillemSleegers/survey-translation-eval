@@ -1,12 +1,19 @@
 import { useEffect, useMemo, useState, type MouseEvent as ReactMouseEvent } from 'react'
-import { ChevronLeft, ChevronRight, Info, SearchX } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Info, ScrollText, SearchX } from 'lucide-react'
 import {
   items,
   surveys,
+  runs,
   languageName,
+  runLanguage,
+  isRunVersion,
+  runOf,
+  inRun,
   versionTexts,
   type Item,
   type Pair,
+  type Run,
+  type RunVersion,
   type Survey,
   type Texts,
   type VersionId,
@@ -17,7 +24,14 @@ import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { ButtonGroup } from '@/components/ui/button-group'
 import { Card, CardContent } from '@/components/ui/card'
-import { Popover, PopoverContent, PopoverHeader, PopoverTitle, PopoverTrigger } from '@/components/ui/popover'
+import {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from '@/components/ui/popover'
 import { Input } from '@/components/ui/input'
 import {
   Select,
@@ -128,13 +142,36 @@ const splitByUnit = (pairs: Pair[], versions: VersionId[]) => {
 type Choice = { left: VersionId; right: VersionId }
 const DEFAULT_CHOICE: Choice = { left: 'source', right: 'fielded' }
 
+// A run is named by its model, plus its date when another run used the same model.
+const runLabel = (run: Run) => {
+  const shared = Object.values(runs).filter((r) => r.model === run.model).length > 1
+  return `${languageName(runLanguage(run))} ${run.model}${shared ? ` ${run.date}` : ''}`
+}
+
 const versionLabel = (version: VersionId, { source, target }: Group) =>
-  version === 'source'
-    ? `${languageName(source?.language ?? '')} source`
-    : `${languageName(target?.language ?? '')} ${version}`
+  isRunVersion(version)
+    ? runLabel(runOf(version))
+    : version === 'source'
+      ? `${languageName(source?.language ?? '')} source`
+      : `${languageName(target?.language ?? '')} ${version}`
 
 const versionLang = (version: VersionId, { source, target }: Group) =>
-  version === 'source' ? source?.language : target?.language
+  isRunVersion(version)
+    ? runLanguage(runOf(version))
+    : version === 'source'
+      ? source?.language
+      : target?.language
+
+// The versions a fielding's columns can show: its own, plus every run that translated it.
+const groupVersions = (group: Group): VersionId[] => [
+  'source',
+  'fielded',
+  ...(group.pairs.some((p) => p.translation.faithful) ? (['faithful'] as const) : []),
+  ...Object.keys(runs)
+    .sort()
+    .map((id): RunVersion => `run:${id}`)
+    .filter((v) => group.pairs.some((p) => inRun(p, v))),
+]
 
 // One group per source → target fielding.
 const groupByFielding = (list: Item[]) => {
@@ -268,6 +305,49 @@ function BlockHeader({
   )
 }
 
+// What a run was given for a fielding: the model and its settings, and the prompts.
+function RunPrompt({ run, group }: { run: Run; group: Group }) {
+  const params = Object.entries({ ...run.params, ...run.api_args }).map(([k, v]) => `${k} ${v}`)
+  const forGroup = (p: { source_survey_id: string; target_survey_id: string }) =>
+    p.source_survey_id === group.source?.survey_id &&
+    p.target_survey_id === group.target?.survey_id
+  // Runs from before the item was translated part by part have one prompt per item.
+  const fielding = run.part_prompts?.find(forGroup)
+  const options = fielding?.options_prompt ?? run.options_prompt
+  const prompts = run.part_prompt
+    ? [
+        { label: 'Prompt per part', text: fielding?.part_prompt ?? run.part_prompt },
+        ...(options ? [{ label: 'Response options prompt', text: options }] : []),
+      ]
+    : [{ label: 'Item prompt', text: run.item_prompts?.find(forGroup)?.item_prompt ?? run.item_prompt ?? '' }]
+  return (
+    <Popover>
+      <PopoverTrigger asChild>
+        <Button variant="outline" size="icon" aria-label="Prompt">
+          <ScrollText />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent align="end" className="w-md max-w-[calc(100vw-2rem)]">
+        <PopoverHeader>
+          <PopoverTitle>{run.model}</PopoverTitle>
+          <PopoverDescription>
+            {[run.provider, run.date, ...params, `context ${run.context ?? 'none'}`].join(', ')}
+          </PopoverDescription>
+        </PopoverHeader>
+        {[
+          { label: 'System prompt', text: run.system_prompt },
+          ...prompts,
+        ].map(({ label, text }) => (
+          <div key={label} className="flex flex-col gap-1">
+            <p className="text-muted-foreground">{label}</p>
+            <p className="whitespace-pre-wrap">{text}</p>
+          </div>
+        ))}
+      </PopoverContent>
+    </Popover>
+  )
+}
+
 // Column headers for the cards of a fielding. They line up with the two columns of the cards.
 function ColumnPickers({
   group,
@@ -284,7 +364,8 @@ function ColumnPickers({
     <Card>
       {/* Split like the cards' content; the selects meet at the divider. */}
       <CardContent className="grid grid-cols-2 max-md:flex max-md:gap-2">
-        <div className="flex justify-end pr-4 max-md:pr-0">
+        <div className="flex justify-end gap-2 pr-4 max-md:pr-0">
+          {isRunVersion(choice.left) && <RunPrompt run={runOf(choice.left)} group={group} />}
           <VersionSelect
             label="Left column"
             value={choice.left}
@@ -293,7 +374,7 @@ function ColumnPickers({
             group={group}
           />
         </div>
-        <div className="border-l pl-4 max-md:border-l-0 max-md:pl-0">
+        <div className="flex gap-2 border-l pl-4 max-md:border-l-0 max-md:pl-0">
           <VersionSelect
             label="Right column"
             value={choice.right}
@@ -301,6 +382,7 @@ function ColumnPickers({
             onChange={(right) => onChoice({ ...choice, right })}
             group={group}
           />
+          {isRunVersion(choice.right) && <RunPrompt run={runOf(choice.right)} group={group} />}
         </div>
       </CardContent>
     </Card>
@@ -405,9 +487,7 @@ function BlockPage({
   onChoice: (choice: Choice) => void
   query: string
 }) {
-  const versions: VersionId[] = group.pairs.some((p) => p.translation.faithful)
-    ? ['source', 'fielded', 'faithful']
-    : ['source', 'fielded']
+  const versions = groupVersions(group)
   const column = (version: VersionId): Column => ({
     version,
     label: versionLabel(version, group),

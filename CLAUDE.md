@@ -1,0 +1,19 @@
+# CLAUDE.md
+
+Before changing the translation scripts (`scripts/translate.R`, `run_translation.R`,
+`test_string.R`) or starting a run, read "Translation runs" in README.md. In short:
+
+- Thinking off for every run: `api_args = list(reasoning_effort = "none")`. Don't trust
+  LM Studio's toggle, and `params(reasoning_effort = ...)` is dropped for LM Studio.
+- Don't name the survey in a prompt; the model may recall the published version.
+- Items are translated part by part in plain text, context between `<context>` tags and
+  the text to translate last between `<translate>` tags. Keep it that way: putting the
+  part to translate inside the context (and then asking for only that part) made the
+  model translate the response options into the question.
+- Instructions to the model belong in the system prompt and the prompt templates, which
+  `run.json` saves and the dashboard's Prompt popover shows; code only fills the
+  placeholders with the item and its context. Don't add instructions in code.
+- `str_glue()` evaluates its arguments in order: compute values from `item`, `part`,
+  `to` etc. before the call, or a later argument sees the already-replaced name.
+- Ask before running anything that sends requests to a local model; try prompt changes
+  on the problem items with `test_string.R` before a full run.

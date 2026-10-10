@@ -94,14 +94,106 @@ export const languageName = (code: string) => {
 
 export const PLACEHOLDER = /(\[[^\]]+\])/
 
+// A benchmark run from scripts/translate.R: runs/<run_id>/run.json and translations.json.
+export type Run = {
+  run_id: string
+  date: string
+  corpus_commit: string
+  provider: string
+  model: string
+  params: Record<string, unknown>
+  // Extra fields sent with each request, e.g. { reasoning_effort: 'none' }.
+  api_args?: Record<string, unknown>
+  direction: string
+  programs: string[]
+  // 'none' or 'block'; absent in runs from before it was added, which had none.
+  context?: string
+  system_prompt: string
+  // The template, and (in runs since it was added) as each fielding pair got it: filled in
+  // but for the item itself.
+  item_prompt?: string
+  item_prompts?: { source_survey_id: string; target_survey_id: string; item_prompt: string }[]
+  // Runs since the item is translated part by part: the prompt for each part, and (since
+  // they got their own) the prompt for the response options.
+  part_prompt?: string
+  options_prompt?: string
+  part_prompts?: {
+    source_survey_id: string
+    target_survey_id: string
+    part_prompt: string
+    options_prompt?: string
+  }[]
+}
+
+type RunTranslation = {
+  input_id: string
+  reference_id: string
+  adapted: boolean
+  // A question's parts, or an intro's text
+  stem?: string
+  question?: string
+  options?: string[]
+  text?: string
+  notes: string
+}
+
+const runFiles = import.meta.glob<Run>('../../runs/*/run.json', {
+  eager: true,
+  import: 'default',
+})
+const runTranslationFiles = import.meta.glob<RunTranslation[]>(
+  '../../runs/*/translations.json',
+  { eager: true, import: 'default' },
+)
+
+// A run's folder is named after its run_id.
+const runIdFromPath = (path: string) => path.split('/').at(-2) ?? ''
+
+export const runs: Record<string, Run> = Object.fromEntries(
+  Object.entries(runFiles).map(([path, run]) => [runIdFromPath(path), run]),
+)
+
+// Each run's translations by input_id.
+const runTranslations: Record<string, Map<string, RunTranslation>> = Object.fromEntries(
+  Object.entries(runTranslationFiles).map(([path, rows]) => [
+    runIdFromPath(path),
+    new Map(rows.map((row) => [row.input_id, row])),
+  ]),
+)
+
+// The language a run translated into, e.g. 'en' for 'nl-en'.
+export const runLanguage = (run: Run) => run.direction.split('-')[1]
+
 export type Pair = { item: Item; translation: Translation }
 
 // What a column can show for a source → target pair. A translation without a faithful
-// version wasn't adapted, so its fielded text is the faithful one.
-export type VersionId = 'source' | 'fielded' | 'faithful'
+// version wasn't adapted, so its fielded text is the faithful one. A run shows the model's
+// translation of whichever side the run translated.
+export type RunVersion = `run:${string}`
+export type VersionId = 'source' | 'fielded' | 'faithful' | RunVersion
 
-export const versionTexts = ({ item, translation }: Pair, version: VersionId): Texts => {
+export const isRunVersion = (version: VersionId): version is RunVersion =>
+  version.startsWith('run:')
+
+export const runOf = (version: RunVersion) => runs[version.slice('run:'.length)]
+
+const runTranslation = ({ item, translation }: Pair, version: RunVersion) => {
+  const rows = runTranslations[version.slice('run:'.length)]
+  return rows?.get(translation.item_id) ?? rows?.get(item.item_id)
+}
+
+// Whether a run translated this pair, in either direction.
+export const inRun = (pair: Pair, version: RunVersion) => Boolean(runTranslation(pair, version))
+
+export const versionTexts = (pair: Pair, version: VersionId): Texts => {
+  const { item, translation } = pair
   if (version === 'source') return item
   if (version === 'faithful' && translation.faithful) return { ...translation, ...translation.faithful }
+  if (isRunVersion(version)) {
+    const row = runTranslation(pair, version)
+    return row
+      ? { stem: row.stem, question_text: row.question, response_options: row.options, text: row.text }
+      : {}
+  }
   return translation
 }
