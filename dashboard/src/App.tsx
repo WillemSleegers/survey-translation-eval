@@ -82,6 +82,7 @@ const searchText = (item: Item) =>
     item.stem,
     item.question_text,
     item.text,
+    item.instructions,
     item.topic,
     ...(item.response_options ?? []),
     ...item.translations.flatMap((t) => [
@@ -89,6 +90,7 @@ const searchText = (item: Item) =>
       t.stem,
       t.question_text,
       t.text,
+      t.instructions,
       ...(t.response_options ?? []),
       t.faithful?.stem,
       t.faithful?.question_text,
@@ -418,7 +420,12 @@ function ColumnPickers({
             onChange={(right) => onChoice({ ...choice, right })}
             group={group}
           />
-          {isRunVersion(choice.right) && <RunPrompt run={runOf(choice.right)} group={group} />}
+          {/* At the right edge, above the cards' prompt buttons */}
+          {isRunVersion(choice.right) && (
+            <div className="ml-auto">
+              <RunPrompt run={runOf(choice.right)} group={group} />
+            </div>
+          )}
         </div>
       </CardContent>
     </Card>

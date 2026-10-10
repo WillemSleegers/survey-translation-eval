@@ -25,7 +25,7 @@ chat <- chat_lmstudio(
   api_args = list(reasoning_effort = "none")
 )
 
-pairs <- read_pairs("eb")
+pairs <- read_pairs(c("eb", "own"))
 lookup <- set_names(pairs, map_chr(pairs, pair_key))
 
 # The prompt an item's part ("stem", "question" or "options"), or the whole item
@@ -102,33 +102,14 @@ test_part <- function(item_id, part, translated = list()) {
 
 # Items -------------------------------------------------------------------------------
 
-# Battery items start lowercase ("your life in general?"), probably read as a
-# continuation of the stem ending in "…"; one item from each battery where it happened,
-# with the stem translation it got in run 2026-10-10-1053
-qa2_stem <- list(
-  stem = "What are your expectations for the next 12 months: will the next 12 months be better, worse, or the same regarding …"
-)
-show_prompt("eb1002_qa2_1_nl", "question", qa2_stem)
-test_part("eb1002_qa2_1_nl", "question", qa2_stem)
-
-d71_stem <- list(
-  stem = "When you are with friends or family, would you say that you regularly, sometimes, or never talk about..."
-)
-test_part("eb1002_d71_1_nl", "question", d71_stem)
-
-qc1_stem <- list(stem = "How attached are you to...")
-test_part("eb1002_qc1_1_nl", "question", qc1_stem)
-
-# Whole items: the battery items that came back lowercase part by part, D70 (its scale
-# changed, "on the whole" dropped) and the QA1 battery (its stem worded differently from
-# item to item)
-show_prompt("eb1002_qa2_1_nl", "item")
-c(
-  str_c("eb1002_qa2_", 1:7, "_nl"),
-  str_c("eb1002_qc1_", 1:3, "_nl"),
-  "eb1002_d71_1_nl",
-  "eb1002_d71_3_nl",
-  "eb1002_d70_nl",
-  str_c("eb1002_qa1_", 1:6, "_nl")
-) |>
-  walk(\(item_id) test_part(item_id, "item"))
+# Own survey, whole items with meaning errors in runs 2026-10-10-1727 and -1839:
+# "Ongehuwd en nooit gehuwd geweest" as "Unmarried and never married" (Q6), "familie" as
+# "family" (Q10), "gevolgd" as "completed" (Q16), "opleiding" as "training" or "course"
+# (Q17, Q18) and "tegenwoordig" dropped (Q32e)
+show_prompt("own2026_q16_nl", "item")
+test_part("own2026_q6_nl", "item")
+test_part("own2026_q10_nl", "item")
+test_part("own2026_q16_nl", "item")
+test_part("own2026_q17_nl", "item")
+test_part("own2026_q18_nl", "item")
+test_part("own2026_q32e_nl", "item")

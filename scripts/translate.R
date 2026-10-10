@@ -8,11 +8,12 @@
 # version, so that is what is translated (nl-en) or compared against (en-nl).
 #
 # An item is translated part by part (unit "part"), each part in its own plain-text
-# request: a question's stem (if it has one), then its question, then its response
-# options (if it has any, all in one request, numbered); an intro's text. Each request
-# gives the context first, then the part to translate on its own, so the model needs no
-# structured output and any chat model can be used. With unit "item", the whole item is
-# one request, each part between its own tags (<stem>, <question>, <options>, <intro>),
+# request: a question's stem (if it has one), then its question, then its instructions
+# (if it has any), then its response options (if it has any, all in one request,
+# numbered); an intro's text, then its instructions. Each request gives the context
+# first, then the part to translate on its own, so the model needs no structured output
+# and any chat model can be used. With unit "item", the whole item is one request, each
+# part between its own tags (<stem>, <question>, <instructions>, <options>, <intro>),
 # and the reply is read back by those tags. Which context a run gives is a setting: by
 # default the rest of the item, untranslated, and the parts translated so far; see
 # context_kinds.
@@ -35,8 +36,13 @@
 #                      the item itself
 #   translations.json  one record per pair: input_id (the item translated), reference_id
 #                      (the item to compare with), adapted, and the translation as stem,
-#                      question and options (an intro: text), the same shape as a pair's
-#                      source and target
+#                      question, instructions and options (an intro: text and
+#                      instructions), the same shape as a pair's source and target, and
+#                      replies: the model's replies as they came, by part ("item" for
+#                      unit "item"). The prompts aren't saved: they follow from run.json
+#                      and the corpus, and the dashboard rebuilds them
+#                      (dashboard/src/prompts.ts), so a change to how a prompt is built
+#                      here needs the same change there.
 #
 # Scoring is left to whoever reads the output. Report the two directions separately: the
 # English is the original, not a translation of the Dutch.
@@ -54,12 +60,15 @@ country_names <- c(NL = "the Netherlands", BE = "Belgium", DE = "Germany", FR = 
 default_system_prompt <- str_squish(
   "
   You are a professional survey translator. You translate a survey item one part at a
-  time: its stem, its question or its response options, with the rest of the item given
-  as context. Translate faithfully, so that the item measures the same thing in the
-  target language as in the source. Keep the meaning, the tone and the response scale;
-  do not add, drop or explain anything, and translate all of it, including qualifiers
-  and hedges. Keep the source's capitalization, including the first letter and words in
-  capitals for emphasis, and its punctuation.
+  time: its stem, its question, its instructions or its response options, with the rest
+  of the item given as context. Translate faithfully, so that the item measures the same
+  thing in the target language as in the source. Keep the meaning, the tone and the
+  response scale; do not add, drop or explain anything, and translate all of it,
+  including qualifiers and hedges. Keep the source's capitalization, including the
+  first letter and words in capitals for emphasis, and its punctuation, but follow the
+  target language's conventions for numbers, currency amounts and quotation marks.
+  Translate a unit label as it reads after a number. When translating into English, use
+  British spelling and usage.
 "
 )
 
@@ -71,9 +80,9 @@ default_system_prompt <- str_squish(
 # nothing when it has none; the survey isn't named, so a model translates rather than
 # recalls a published version), {context} (see item_context(): the context kinds the run
 # gives, each under its heading from default_context_headings, or "(none)"), {part}
-# (battery stem, battery item, survey question or survey intro) and {text} (the part to
-# translate; response options numbered, one per line: "1. …"). A literal brace is
-# written doubled: {{ }}.
+# (battery stem, battery item, survey question, survey instructions or survey intro) and
+# {text} (the part to translate; response options numbered, one per line: "1. …"). A
+# literal brace is written doubled: {{ }}.
 default_part_prompt <- "Translate the {part} between the <translate> tags from {from} into {to}. Use what is between the <context> tags only to understand it; don't translate that. Reply with the translation only.
 {fielding}
 <context>
@@ -101,11 +110,14 @@ default_options_prompt <- "Translate the response options between the <translate
 default_item_system_prompt <- str_squish(
   "
   You are a professional survey translator. You translate a survey item: its stem, its
-  question and its response options together. Translate faithfully, so that the item
-  measures the same thing in the target language as in the source. Keep the meaning,
-  the tone and the response scale; do not add, drop or explain anything, and translate
-  all of it, including qualifiers and hedges. Keep the source's capitalization,
-  including the first letter and words in capitals for emphasis, and its punctuation.
+  question, its instructions and its response options together. Translate faithfully,
+  so that the item measures the same thing in the target language as in the source.
+  Keep the meaning, the tone and the response scale; do not add, drop or explain
+  anything, and translate all of it, including qualifiers and hedges. Keep the source's capitalization,
+  including the first letter and words in capitals for emphasis, and its punctuation,
+  but follow the target language's conventions for numbers, currency amounts and
+  quotation marks. Translate a unit label as it reads after a number. When translating
+  into English, use British spelling and usage.
 "
 )
 
@@ -125,6 +137,7 @@ units <- c("part", "item")
 part_names <- c(
   stem = "battery stem",
   question = "survey question",
+  instructions = "survey instructions",
   options = "response options",
   text = "survey intro",
   # The question of an item with a stem
@@ -132,7 +145,13 @@ part_names <- c(
 )
 
 # The tag each part goes between in an item prompt (see item_text())
-part_tags <- c(stem = "stem", question = "question", options = "options", text = "intro")
+part_tags <- c(
+  stem = "stem",
+  question = "question",
+  instructions = "instructions",
+  options = "options",
+  text = "intro"
+)
 
 # The kinds of context a run can give with each part, in the order the prompt shows them:
 #   preceding     up to 5 elements directly before the item, whatever their block
@@ -140,7 +159,6 @@ part_tags <- c(stem = "stem", question = "question", options = "options", text =
 #   page          the other elements on the item's page (no fielding has pages yet)
 #   memory        the block's elements before the item with their fielded translations;
 #                 for nl-en these are the reference, so it inflates scores
-#   instructions  the interviewer or respondent instructions printed with the item
 #   guidance      the program's translator guidance; only when translating the source,
 #                 which it is about and often quotes
 #   item          the item's other parts, untranslated
@@ -148,7 +166,7 @@ part_tags <- c(stem = "stem", question = "question", options = "options", text =
 # Everything but item and translated comes from the corpus (see pair_context()), so a
 # hand-typed item gets only those two.
 context_kinds <- c(
-  "preceding", "block", "page", "memory", "instructions", "guidance", "item", "translated"
+  "preceding", "block", "page", "memory", "guidance", "item", "translated"
 )
 
 # What every part-by-part run had before the context became a setting
@@ -164,19 +182,22 @@ default_context_headings <- list(
   page_before = "Before this item on its page:",
   page_after = "After this item on its page:",
   memory = "Earlier items in this block and their translations:",
-  instructions = "Instructions printed with this item:",
   guidance = "Translator guidance for this item:",
   item = "The other parts of this survey item, untranslated:",
   translated = "The parts of this survey item translated so far:"
 )
 
+# The parts of an element, in order: a question's stem, question, instructions and
+# options, or an intro's text and instructions; a part that is empty is left out
 element_parts <- function(element) {
+  instructions <- if ((element$instructions %||% "") != "") "instructions"
   if (!is.null(element$text)) {
-    return("text")
+    return(c("text", instructions))
   }
   c(
     if (element$stem != "") "stem",
     "question",
+    instructions,
     if (length(element$options) > 0) "options"
   )
 }
@@ -197,12 +218,14 @@ pair_fielding <- function(pair, to) {
 }
 
 # How the prompt shows an element, or the parts of one: "Stem: …", "Question: …",
-# "Response options:" with the options as a list below it, and "Intro: …"
+# "Instructions: …", "Response options:" with the options as a list below it, and
+# "Intro: …"
 format_part <- function(value, part) {
   switch(
     part,
     stem = str_c("Stem: ", value),
     question = str_c("Question: ", value),
+    instructions = str_c("Instructions: ", value),
     options = str_c("Response options:\n", str_c("- ", unlist(value), collapse = "\n")),
     text = str_c("Intro: ", value)
   )
@@ -247,7 +270,6 @@ pair_context <- function(pair, context, side, lookup, context_headings) {
     code <- pair[[str_c(side, "_language")]]
     if (code %in% names(language_names)) language_names[[code]] else code
   }
-  instructions <- pair[[side]]$instructions %||% ""
 
   c(
     if ("preceding" %in% context) {
@@ -274,9 +296,6 @@ pair_context <- function(pair, context, side, lookup, context_headings) {
           )
         }) |>
         format_section(heading = context_headings$memory)
-    },
-    if ("instructions" %in% context && instructions != "") {
-      format_section(context_headings$instructions, instructions)
     },
     if ("guidance" %in% context && side == "source" && (pair$guidance %||% "") != "") {
       format_section(context_headings$guidance, pair$guidance)
@@ -495,7 +514,8 @@ read_item_reply <- function(reply, parts) {
 }
 
 # Translate one element in one request (unit "item"). sections and context_headings: see
-# translate_item(). Returns the translated parts, like translate_item().
+# translate_item(). Returns the translated parts, like translate_item(), with the reply in
+# attribute "replies" as list(item = …).
 translate_whole_item <- function(
   chat,
   item,
@@ -516,7 +536,10 @@ translate_whole_item <- function(
     item_prompt,
     context_headings
   )
-  read_item_reply(send_prompt(chat, prompt, system_prompt), element_parts(item))
+  reply <- send_prompt(chat, prompt, system_prompt)
+  translated <- read_item_reply(reply, element_parts(item))
+  attr(translated, "replies") <- list(item = reply)
+  translated
 }
 
 # Translate one element ({stem, question, options} or {text}) from one language into
@@ -525,7 +548,8 @@ translate_whole_item <- function(
 # context_headings: see default_context_headings. cache is an environment of the
 # translations so far, by part and text, to reuse (see new_cache()), or NULL to translate
 # every part anew. Returns the translated parts, with the names of the reused ones in
-# attribute "reused".
+# attribute "reused" and the model's replies as they came, by part, in attribute
+# "replies".
 translate_item <- function(
   chat,
   item,
@@ -543,6 +567,7 @@ translate_item <- function(
   parts <- element_parts(item)
   translated <- list()
   reused <- character()
+  replies <- list()
 
   for (part in parts) {
     key <- str_c(part, ":", part_text(item, part))
@@ -566,13 +591,15 @@ translate_item <- function(
       context_headings
     )
 
-    translated[[part]] <- translate_part(chat, prompt, part, system_prompt)
+    replies[[part]] <- send_prompt(chat, prompt, system_prompt)
+    translated[[part]] <- read_reply(replies[[part]], part)
     if (!is.null(cache)) {
       cache[[key]] <- translated[[part]]
     }
   }
 
   attr(translated, "reused") <- reused
+  attr(translated, "replies") <- replies
   translated
 }
 
@@ -665,7 +692,7 @@ translate_pairs <- function(
       # Empty: with unit "item", a part missing from the reply. The same as the input:
       # usually the model answering in the input's language.
       map_chr(
-        intersect(names(translation), c("stem", "question", "text")),
+        intersect(names(translation), c("stem", "question", "instructions", "text")),
         \(part) {
           if (translation[[part]] == "") {
             str_c(str_to_sentence(part_names[[part]]), " is missing from the reply.")
@@ -693,12 +720,13 @@ translate_pairs <- function(
         list(
           stem = translation$stem %||% "",
           question = translation$question,
+          instructions = translation$instructions %||% "",
           options = I(translation$options %||% character())
         )
       } else {
-        list(text = translation$text)
+        list(text = translation$text, instructions = translation$instructions %||% "")
       },
-      list(notes = notes)
+      list(notes = notes, replies = attr(translation, "replies"))
     )
   }
 

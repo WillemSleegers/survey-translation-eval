@@ -8,8 +8,8 @@ source("scripts/translate.R")
 direction <- "en-nl" # or "nl-en"
 programs <- c("ess", "eb", "issp")
 unit <- "part" # or "item": the whole item in one request
-# The kinds of context to give: any of preceding, block, page, memory, instructions,
-# guidance, item and translated (see context_kinds in scripts/translate.R)
+# The kinds of context to give: any of preceding, block, page, memory, guidance, item
+# and translated (see context_kinds in scripts/translate.R)
 context <- default_context # e.g. c(default_context, "block")
 reuse <- FALSE # TRUE: a stem, question or options translated before get that translation
 n <- 5 # the first n pairs only, for a quick try; NULL for all

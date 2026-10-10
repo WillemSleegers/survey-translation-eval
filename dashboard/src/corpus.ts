@@ -17,12 +17,13 @@ export type Survey = {
 export type Block = { block_id: string; title: string }
 
 // The text fields of an element: question_text and response_options (and optionally stem)
-// for a question, text for an intro.
+// for a question, text for an intro; instructions for either.
 export type Texts = {
   stem?: string
   question_text?: string
   response_options?: string[]
   text?: string
+  instructions?: string
 }
 
 export type Translation = Texts & {
@@ -33,7 +34,7 @@ export type Translation = Texts & {
   notes: string
   adapted?: boolean
   // Corpus-authored version with the adaptation undone; see corpus/schema.md.
-  faithful?: Texts & { instructions?: string }
+  faithful?: Texts
 }
 
 type SourceItem = Texts & {
@@ -135,7 +136,7 @@ export type Run = {
   context_headings?: Record<string, string>
 }
 
-type RunTranslation = {
+export type RunTranslation = {
   input_id: string
   reference_id: string
   adapted: boolean
@@ -144,7 +145,12 @@ type RunTranslation = {
   question?: string
   options?: string[]
   text?: string
+  // Absent in runs from before instructions were translated
+  instructions?: string
   notes: string
+  // The model's replies as they came, by part ('item' for unit item); absent in runs from
+  // before they were saved.
+  replies?: Record<string, string>
 }
 
 const runFiles = import.meta.glob<Run>('../../runs/*/run.json', {
@@ -187,10 +193,14 @@ export const isRunVersion = (version: VersionId): version is RunVersion =>
 
 export const runOf = (version: RunVersion) => runs[version.slice('run:'.length)]
 
-const runTranslation = ({ item, translation }: Pair, version: RunVersion) => {
-  const rows = runTranslations[version.slice('run:'.length)]
+// A run's translation of a pair, in either direction
+export const runRow = (runId: string, { item, translation }: Pair) => {
+  const rows = runTranslations[runId]
   return rows?.get(translation.item_id) ?? rows?.get(item.item_id)
 }
+
+const runTranslation = (pair: Pair, version: RunVersion) =>
+  runRow(version.slice('run:'.length), pair)
 
 // Whether a run translated this pair, in either direction.
 export const inRun = (pair: Pair, version: RunVersion) => Boolean(runTranslation(pair, version))
@@ -202,7 +212,13 @@ export const versionTexts = (pair: Pair, version: VersionId): Texts => {
   if (isRunVersion(version)) {
     const row = runTranslation(pair, version)
     return row
-      ? { stem: row.stem, question_text: row.question, response_options: row.options, text: row.text }
+      ? {
+          stem: row.stem,
+          question_text: row.question,
+          response_options: row.options,
+          text: row.text,
+          instructions: row.instructions,
+        }
       : {}
   }
   return translation

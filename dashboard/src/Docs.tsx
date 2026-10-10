@@ -28,7 +28,7 @@ const settings: Row[] = [
   {
     name: 'unit',
     values: 'part, item',
-    text: 'part (default): the stem, the question and the response options each in their own request. item: the whole item in one request, each part between its own tags (<stem>, <question>, <options>), read back by those tags. Adds _item to the run name.',
+    text: 'part (default): the stem, the question, the instructions and the response options each in their own request. item: the whole item in one request, each part between its own tags (<stem>, <question>, <instructions>, <options>), read back by those tags. Adds _item to the run name.',
   },
   {
     name: 'context',
@@ -80,7 +80,6 @@ const contextKinds: Row[] = [
     name: 'memory',
     text: 'The block’s earlier items with their fielded translations. For nl-en these are the reference, so it inflates scores; report it as its own condition.',
   },
-  { name: 'instructions', text: 'The interviewer or respondent instructions printed with the item.' },
   {
     name: 'guidance',
     text: 'The program’s translator guidance, only when translating the source.',
@@ -98,7 +97,7 @@ const placeholders: Row[] = [
   { name: '{context}', text: 'The context kinds the run gives, each under its heading, or (none).' },
   {
     name: '{part}',
-    text: 'Unit part: battery stem, battery item (the question of an item with a stem), survey question, response options or survey intro.',
+    text: 'Unit part: battery stem, battery item (the question of an item with a stem), survey question, survey instructions, response options or survey intro.',
   },
   {
     name: '{text}',

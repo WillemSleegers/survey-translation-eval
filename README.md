@@ -55,7 +55,11 @@ pnpm dev
 It discovers program folders and runs automatically, so a new `corpus/<program>/` or
 `runs/<run_id>/` shows up without touching the dashboard code. A run is one of the versions
 a column can show, for the fieldings it translated; the button next to it shows the run's
-model, settings and prompts.
+model, settings and prompts. On each card, a button per run column shows the exact prompts
+that run sent for the item and the model's replies. Runs don't save the prompts: the
+dashboard rebuilds them from `run.json` and the corpus the way `scripts/translate.R` does
+(`dashboard/src/prompts.ts`; keep the two in step), so an item edited since the run shows
+its new text. The replies are saved, in runs since 2026-10-10.
 
 ## Translation runs
 
@@ -67,21 +71,22 @@ run never overwrites another; `<context>` names how the context differs from the
 
 How an item is translated:
 
-- **Part by part, in plain text.** A question's stem, question and response options are
-  each their own request; the model returns plain text, not structured output, so any
-  chat model can be used. Each request has the instructions first, the context between
+- **Part by part, in plain text.** A question's stem, question, instructions and
+  response options are each their own request, as are an intro's text and instructions;
+  the model returns plain text, not structured output, so any chat model can be used.
+  Each request has the model's instructions first, the context between
   `<context>` tags, and the text to translate last, between `<translate>` tags. Response
   options are numbered, and the reply is read back by number.
-- **Or the whole item at once.** With `unit = "item"`, the stem, question and response
-  options go in one request, each between its own tags (`<stem>`, `<question>`,
-  `<options>`), and the reply is read back by those tags. It has its own system prompt
+- **Or the whole item at once.** With `unit = "item"`, the stem, question, instructions
+  and response options go in one request, each between its own tags (`<stem>`,
+  `<question>`, `<instructions>`, `<options>`), and the reply is read back by those tags. It has its own system prompt
   and template (`default_item_system_prompt`, `default_item_prompt`); the context kinds
   `item` and `translated` don't apply, and neither does `reuse`. A part missing from the
   reply is noted.
 - **Context is a setting.** `context` is the set of kinds to give: `preceding` (up to
   five elements before the item), `block` (the rest of its block), `page`, `memory` (the
   block's earlier items with their fielded translations; for nl-en that is the
-  reference, so report it separately), `instructions`, `guidance` (the program's
+  reference, so report it separately), `guidance` (the program's
   translator guidance, only when translating the source), `item` (the item's other
   parts, untranslated) and `translated` (its parts translated so far). The default is
   `item` and `translated`, what every part-by-part run had. `test_string.R` takes item

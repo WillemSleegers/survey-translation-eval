@@ -1,7 +1,16 @@
 import { type CSSProperties, type ReactNode } from 'react'
-import { PLACEHOLDER, versionTexts, type Pair, type Survey, type Texts, type VersionId } from '@/corpus'
+import {
+  isRunVersion,
+  PLACEHOLDER,
+  versionTexts,
+  type Pair,
+  type Survey,
+  type Texts,
+  type VersionId,
+} from '@/corpus'
+import PromptDialog from '@/PromptDialog'
 import { Badge } from '@/components/ui/badge'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
 
@@ -133,6 +142,13 @@ export default function QuestionCard({
     ) : (
       <Highlight text={text ?? ''} query={query} />
     )
+  // The instructions under a question or intro, muted; one per line, as printed.
+  const instructions = (t: Texts, side: 0 | 1) =>
+    t.instructions && (
+      <p data-k={`${key}:i`} className="mt-1 whitespace-pre-line text-pretty text-muted-foreground">
+        {render(t.instructions, side)}
+      </p>
+    )
   const sides = (make: (side: 0 | 1) => ReactNode): Row => [make(0), make(1)]
   const both = (make: (t: Texts, side: 0 | 1) => ReactNode) =>
     sides((side) => make(texts(first, side), side))
@@ -176,13 +192,24 @@ export default function QuestionCard({
 
   const rows: Row[] = []
   if (first.item.kind === 'intro') {
-    rows.push(both((t, side) => <p>{render(t.text, side)}</p>))
+    rows.push(
+      both((t, side) => (
+        <>
+          <p>{render(t.text, side)}</p>
+          {instructions(t, side)}
+        </>
+      )),
+    )
   } else if (first.item.stem) {
     rows.push(
       both((t, side) => (
-        <p data-k={`${key}:stem`} className="-my-1 py-1 font-medium text-pretty">
-          {render(t.stem, side)}
-        </p>
+        // The first item's instructions are the stem's.
+        <>
+          <p data-k={`${key}:stem`} className="-my-1 py-1 font-medium text-pretty">
+            {render(t.stem, side)}
+          </p>
+          {instructions(t, side)}
+        </>
       )),
     )
     const widths = options.map((opts) =>
@@ -252,22 +279,42 @@ export default function QuestionCard({
   } else {
     rows.push(
       both((t, side) => (
-        <p data-k={`${key}:q`} className="-my-1 py-1 font-medium text-pretty">
-          {render(t.question_text, side)}
-        </p>
+        <>
+          <p data-k={`${key}:q`} className="-my-1 py-1 font-medium text-pretty">
+            {render(t.question_text, side)}
+          </p>
+          {instructions(t, side)}
+        </>
       )),
     )
     rows.push(...optionRows())
   }
+
+  const title = first.item.kind === 'intro' ? 'Intro' : unitNumber(pairs)
 
   // One two-column grid of row pairs, so each row starts at the same height in both columns.
   // On a phone the grid is one column and `order` puts all of the first column first.
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-primary">
-          {first.item.kind === 'intro' ? 'Intro' : unitNumber(pairs)}
-        </CardTitle>
+        <CardTitle className="text-primary">{title}</CardTitle>
+        {/* The prompt each run column's translation came from */}
+        {columns.some((c) => isRunVersion(c.version)) && (
+          <CardAction className="flex gap-2">
+            {columns.map(
+              (column) =>
+                isRunVersion(column.version) && (
+                  <PromptDialog
+                    key={column.version}
+                    runId={column.version.slice('run:'.length)}
+                    label={column.label}
+                    title={title}
+                    pairs={pairs}
+                  />
+                ),
+            )}
+          </CardAction>
+        )}
       </CardHeader>
       <CardContent className="grid grid-cols-2 [--oc:4rem] max-md:grid-cols-1 max-md:[--oc:3rem]">
         {rows.flatMap((row, r) =>
