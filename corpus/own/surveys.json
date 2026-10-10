@@ -5,6 +5,7 @@
     "round": "OWN2026",
     "language": "nl",
     "mode": "web",
+    "fielded": false,
     "source_url": "",
     "license": "Written for this corpus (2026); no license chosen yet",
     "blocks": [
@@ -57,6 +58,7 @@
     "language": "en",
     "country": "NL",
     "mode": "web",
+    "fielded": false,
     "source_url": "",
     "license": "Written for this corpus (2026); no license chosen yet"
   }

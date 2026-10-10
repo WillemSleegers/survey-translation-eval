@@ -173,12 +173,16 @@ function useView() {
   return view
 }
 
+// A translation written for the corpus was never fielded: it is the reference.
+const translationName = (version: VersionId, target?: Survey) =>
+  version === 'fielded' && target?.fielded === false ? 'reference' : version
+
 const versionLabel = (version: VersionId, { source, target }: Group) =>
   isRunVersion(version)
     ? runLabel(runOf(version))
     : version === 'source'
       ? `${languageName(source?.language ?? '')} source`
-      : `${languageName(target?.language ?? '')} ${version}`
+      : `${languageName(target?.language ?? '')} ${translationName(version, target)}`
 
 const versionLang = (version: VersionId, { source, target }: Group) =>
   isRunVersion(version)

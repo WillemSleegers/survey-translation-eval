@@ -6,6 +6,8 @@ export type Survey = {
   language: string
   country?: string
   mode: 'interviewer' | 'web' | 'paper' | 'mixed'
+  // false when it was never administered, e.g. written for the corpus
+  fielded?: boolean
   // Source-language fills for the source's placeholders, e.g. { "[country]": "the Netherlands" }.
   placeholders?: Record<string, string>
   source_url: string
