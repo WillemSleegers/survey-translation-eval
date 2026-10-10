@@ -2,11 +2,11 @@
 
 ## Next
 
-Whole-item mode is in (`unit = "item"`, run `2026-10-10-1403`): no lowercase battery
-items, but QB7 left in Dutch and batteries still inconsistent. With gemma-4-e4b neither
-unit translates everything and keeps batteries consistent. Decide between working around
-the model (see "Untranslated parts" and "Consistency within a battery" below) and trying
-a newer, larger open model first (see "Models").
+Whole-item mode is in (`unit = "item"`), and gemma-4-12b does well in both units: no
+Dutch left, no lowercase items, every battery's scale consistent (runs `2026-10-10-1542`
+and `-1547`; see `RESEARCH_QUESTIONS.md`). Candidate working setup: gemma-4-12b, whole
+item. What's left is stem drift in small words within batteries (see "Consistency
+within a battery") and scoring, since the comparisons so far are exact string matches.
 
 ## Corpus
 
@@ -41,10 +41,11 @@ a newer, larger open model first (see "Models").
 ## Translation runs (`scripts/translate.R`)
 
 - [ ] **Consistency within a battery.** Each item is translated on its own, so a battery's
-      shared stem and scale get worded differently from item to item (EB QA1 stem, QC1
-      scale), in both units. Options, most direct first:
+      shared stem and scale get worded differently from item to item. With gemma-4-12b
+      only stems drift, in small words (QA2 "next"/"coming", D71 "If"/"When", QB2
+      "about"/"on"); scales hold. Options, most direct first:
   - Part by part with `reuse = TRUE`: the stem and scale translated once, with the
-    battery's first item, and reused. Exists, never run; compare with `2026-10-10-1341`.
+    battery's first item, and reused. Exists, never run; compare with `2026-10-10-1542`.
   - A battery as one unit (`unit = "battery"`): stem, scale and every item's question in
     one request, one `<question>` tag per item, split back into items when read.
     Consistent by construction, and the tags should keep the capitals as in item mode.
@@ -54,11 +55,13 @@ a newer, larger open model first (see "Models").
       continuation of the English stem ending in "…" in the context (without the
       translated stem they start with a capital). "battery item" in `{part}` and "the
       first letter" in the system prompt took it from 12 items to 5 (`2026-10-10-1341`);
-      an instruction after `</translate>` to 1 in tests. Whole items have none. Not worth
-      more prompt tuning for one small model; ignore the first letter's case in scoring.
-- [ ] **Untranslated parts.** Whole items can come back partly in Dutch: QB7_1 and QB7_2
-      in `2026-10-10-1403` (stem and question; the stem garbled, "Geef aan" became
-      "Indiqueer"). Options:
+      an instruction after `</translate>` to 1 in tests. Whole items have none, and
+      gemma-4-12b has none in either unit. Not worth more prompt tuning; ignore the first
+      letter's case in scoring.
+- [ ] **Untranslated parts.** Smaller models leave parts in Dutch: gemma-4-e4b QB7_1 and
+      QB7_2 as whole items (`2026-10-10-1403`; the stem garbled, "Geef aan" became
+      "Indiqueer"), qwen3.5-9b "Nederland" and "Europa" part by part
+      (`2026-10-10-1552`). gemma-4-12b none. Options, for models that need them:
   - Retry: resend an item whose part comes back untranslated, or fall back to part by
     part (which translated QB7), and say so in `notes`.
   - Better detection: the notes only catch a part identical to the input, so QB7's
@@ -68,19 +71,17 @@ a newer, larger open model first (see "Models").
     the earlier whole-item runs had "Answer in {to}." and still left items in Dutch.
 - [ ] **Flag extra lines**: a stem or question that comes back with extra lines (response
       options added) isn't flagged.
-- [ ] **Models.** Everything so far is gemma-4-e4b, a 4B model; the problems above may be
-      its limits rather than the prompt's. Try a newer, larger open model before tuning
-      more. The Mac (M1 Pro, 16 GB) fits about 12–14B at 4-bit. Downloaded:
-      translategemma-12b-it and -4b-it (own prompt format, see below), qwen3-4b-2507,
-      llama-3.2-1b/3b, smollm3-3b. Check LM Studio for newer 8–14B models.
+- [ ] **Models.** Run: gemma-4-e4b, gemma-4-12b, qwen3.5-9b (EB nl-en, both units);
+      gemma-4-12b is best. The Mac (M1 Pro, 16 GB) fits about 12–14B at 4-bit. Not yet
+      run: translategemma-12b-it and -4b-it (own prompt format, see below),
+      qwen3-4b-2507, llama-3.2-1b/3b, smollm3-3b.
 - [ ] Runs with the other context kinds (`preceding`, `block`, `instructions`,
       `guidance`, `memory`); `page` waits for pages in the corpus. Report `memory` as its
       own condition: for nl-en it shows the reference, so it inflates scores.
 - [ ] Dedicated translation models (translategemma, Hy-MT2) expect their own prompt
       format and may ignore the instructions and context tags; untested.
 - [ ] Intros: the code handles them (`text`), untested since the corpus has none yet.
-- [ ] More runs: en-nl, ESS and ISSP, other models. So far only EB nl-en with
-      gemma-4-e4b.
+- [ ] More runs: en-nl, ESS and ISSP. So far only EB nl-en.
 - [ ] `test_string.R` checks a prompt on a handful of items that went wrong: watch for
       tuning the prompt to one model and to the items it's scored on.
 - [ ] Decide whether `runs/` goes into git.

@@ -5,16 +5,28 @@ that was actually fielded. Before a score means anything, the way a model is ask
 translate has to be settled. These questions are about that setup; each can be answered
 with runs that change one thing.
 
-So far there are five runs, all Eurobarometer 100.2 (38 items), Dutch into English, with
-gemma-4-e4b at temperature 0:
+So far there are eleven runs, all Eurobarometer 100.2 (38 items), Dutch into English, at
+temperature 0 with thinking off. "Context" is what the run gave from the corpus; part by
+part, every request also has the item's other parts and its parts translated so far.
+Since 13:41 the system prompt asks to keep the first letter's capitalization and a
+question with a stem is called a "battery item".
 
-| Run | Unit | Output format | Context | What stood out |
-| --- | --- | --- | --- | --- |
-| 2026-10-10 10:53 | Part by part | Plain text, tagged prompt | None | All items in English; battery items often lowercase; stems vary within a battery |
-| 2026-10-10 10:38 | Part by part | Plain text | None | Response options added to six questions and stems |
-| 2026-10-09 23:11 | Whole item | JSON schema | Block | QC1 scale consistent; stems vary more; QA3 and QC6 still in Dutch |
-| 2026-10-09 23:02 | Whole item | JSON schema | None | QA3 and QC6 questions left in Dutch |
-| 2026-10-09 | Whole item | JSON schema | None | QA3 and QC6 left in Dutch; "on the whole" dropped in D70 |
+| Run | Model | Unit | Output format | Context | What stood out |
+| --- | --- | --- | --- | --- | --- |
+| 2026-10-10 15:57 | qwen3.5-9b | Whole item | Plain text, tags per part | None | QA2_6 lowercase; 70 of 146 options match the source |
+| 2026-10-10 15:52 | qwen3.5-9b | Part by part | Plain text, tagged prompt | None | "Nederland" and "Europa" (QC1) left in Dutch; QC1 scale varies; D71 stem restructured |
+| 2026-10-10 15:47 | gemma-4-12b | Whole item | Plain text, tags per part | None | All in English, no lowercase, every scale consistent; 78 of 146 options match |
+| 2026-10-10 15:42 | gemma-4-12b | Part by part | Plain text, tagged prompt | None | All in English, no lowercase, every scale consistent; 77 of 146 options match |
+| 2026-10-10 14:03 | gemma-4-e4b | Whole item | Plain text, tags per part | None | No lowercase; QB7 stem and questions left in Dutch; QC1 scale varies |
+| 2026-10-10 13:41 | gemma-4-e4b | Part by part | Plain text, tagged prompt | None | Lowercase battery items down from 12 to 5 |
+| 2026-10-10 10:53 | gemma-4-e4b | Part by part | Plain text, tagged prompt | None | All items in English; battery items often lowercase; stems vary within a battery |
+| 2026-10-10 10:38 | gemma-4-e4b | Part by part | Plain text | None | Response options added to six questions and stems |
+| 2026-10-09 23:11 | gemma-4-e4b | Whole item | JSON schema | Block | QC1 scale consistent; stems vary more; QA3 and QC6 still in Dutch |
+| 2026-10-09 23:02 | gemma-4-e4b | Whole item | JSON schema | None | QA3 and QC6 questions left in Dutch |
+| 2026-10-09 | gemma-4-e4b | Whole item | JSON schema | None | QA3 and QC6 left in Dutch; "on the whole" dropped in D70 |
+
+The counts below compare with the English source by exact string, which is crude: a
+synonym counts as a miss.
 
 ## 1. Unit of translation
 
@@ -26,16 +38,25 @@ together), part by part (stem, then question, then options), or a whole battery 
   reply simple and suits dedicated translation models, which return only a translation.
   A battery in one request is the most direct way to keep a shared stem and scale worded
   the same across its items.
-- **So far.** The switch to part by part fixed the untranslated questions, but it also
-  changed the output format (JSON to plain text) at the same time, so the two effects
-  can't be separated. Closeness to the source is about the same: 73 and 74 of 146
-  response options match the English source exactly in the two part-by-part runs.
-  Part by part brought its own problems: options leaking into the question (fixed with
-  the tagged prompt) and battery items starting lowercase.
-- **How to test.** A run setting for the unit (part, item, battery), with whole items in
-  plain text in the same tagged prompt and a fixed reply shape (`Question: …`,
-  `Response options:` numbered). Run Eurobarometer with each and compare completeness,
-  consistency within batteries, and closeness to the reference.
+- **So far.** The unit is now a run setting (`unit = "part"` or `"item"`); whole items go
+  in plain text, each part between its own tags. Per model, part by part against whole
+  item:
+
+  | Model | Left in Dutch | Lowercase | Options matching (of 146) | Batteries with varying stem (of 8) | Batteries with varying scale (of 8) |
+  | --- | --- | --- | --- | --- | --- |
+  | gemma-4-e4b | 0 / 2 | 5 / 0 | 70 / 69 | 4 / 2 | 0 / 3 |
+  | gemma-4-12b | 0 / 0 | 0 / 0 | 77 / 78 | 4 / 2 | 0 / 0 |
+  | qwen3.5-9b | 2 / 0 | 0 / 1 | 76 / 70 | 2 / 2 | 1 / 0 |
+
+  Part by part, a battery item is translated with the English stem ending in "…" right
+  before it, and small models continue that sentence in lowercase; whole items avoid
+  that by design. Whole items had fewer drifting stems with both Gemma models. The
+  unit matters less than the model: gemma-4-12b has no failures in either unit, and the
+  remaining stem drift is in small words ("next" against "coming 12 months", "If"
+  against "When").
+- **How to test.** Still open: a battery as one unit (stem, scale and every item's
+  question in one request), against part by part with `reuse`, for consistency within
+  batteries.
 
 ## 2. Context
 
@@ -63,7 +84,10 @@ Does the format a model has to answer in affect the translation?
   model writes. Plain text works with any model but has to be parsed.
 - **So far.** With a JSON schema, two questions (QA3, QC6) were left in Dutch in all three
   runs while their options were translated. In plain text, part by part, both were
-  translated. Numbered options came back complete in every plain-text run.
+  translated. Whole items in plain text translated QA3 and QC6 too, but gemma-4-e4b left
+  QB7 in Dutch, so the format isn't the whole story for that model. Numbered options came
+  back complete in every plain-text run. With tags per part, gemma-4-e4b leaves out the
+  closing `</options>` tag; the reply is read without it.
 - **How to test.** Same unit and prompt, with the reply as JSON schema against plain text
   with a fixed shape. Count untranslated or incomplete replies, then compare closeness.
 
@@ -99,9 +123,14 @@ size matter?
 
 - **Why it matters.** The answer decides which models are worth running at all, and
   whether the prompt has to suit models that ignore instructions and context.
-- **So far.** Only gemma-4-e4b (about 4B parameters). Also available locally:
-  Qwen3-4B, Llama 3.2 (1B, 3B), SmolLM3-3B, and translategemma (4B, 12B), which uses its
-  own prompt format.
+- **So far.** Three general models, both units (see question 1). gemma-4-12b is the best
+  on every count: everything translated, no lowercase items, every battery's scale
+  consistent, and the most options matching the source. gemma-4-e4b and qwen3.5-9b each
+  have a few small failures (Dutch left in, a lowercase item, a varying scale). Prompt
+  changes aimed at e4b's failures helped only partly; the larger model fixed them
+  without. The Mac (M1 Pro, 16 GB) fits about 12–14B at 4-bit, so gemma-4-26b and -31b
+  are out. Also available locally: Qwen3-4B, Llama 3.2 (1B, 3B), SmolLM3-3B, and
+  translategemma (4B, 12B), which uses its own prompt format.
 - **How to test.** The current setup across the available models, translategemma with its
   own prompt. Both directions, more than one survey.
 
