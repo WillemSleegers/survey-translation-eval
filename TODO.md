@@ -1,5 +1,13 @@
 # TODO
 
+## Next
+
+Add a whole-item mode to `scripts/translate.R` as a run setting (research question 1 in
+`RESEARCH_QUESTIONS.md`): the stem, question and response options in one request, plain
+text in the same tagged prompt, with a fixed reply shape (`Question: …`, `Response
+options:` numbered) that is parsed back. Then run Eurobarometer nl-en with it and compare
+with the part-by-part run `2026-10-10-1053` in the dashboard.
+
 ## Corpus
 
 - [ ] **Intros and pages: PDF pass per program.** The format supports them, but none are
