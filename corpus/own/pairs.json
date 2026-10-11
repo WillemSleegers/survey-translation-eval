@@ -7,6 +7,106 @@
     "source_mode": "web",
     "target_mode": "web",
     "country": "NL",
+    "register": "",
+    "reading_level": "B1",
+    "glossary": [
+      {
+        "term": "geregistreerd partner",
+        "translation": "registered partner"
+      },
+      {
+        "term": "woningcorporatie",
+        "translation": "housing association"
+      },
+      {
+        "term": "huurtoeslag",
+        "translation": "housing benefit (huurtoeslag)"
+      },
+      {
+        "term": "basisonderwijs",
+        "translation": "primary school (basisonderwijs)"
+      },
+      {
+        "term": "vmbo",
+        "translation": "pre-vocational secondary education (vmbo)"
+      },
+      {
+        "term": "mavo",
+        "translation": "pre-vocational secondary education (mavo)"
+      },
+      {
+        "term": "lbo",
+        "translation": "pre-vocational secondary education (lbo)"
+      },
+      {
+        "term": "havo",
+        "translation": "senior general secondary education (havo)"
+      },
+      {
+        "term": "vwo",
+        "translation": "pre-university education (vwo)"
+      },
+      {
+        "term": "mbo",
+        "translation": "secondary vocational education (mbo)"
+      },
+      {
+        "term": "hbo",
+        "translation": "university of applied sciences (hbo)"
+      },
+      {
+        "term": "wo",
+        "translation": "research university (wo)"
+      },
+      {
+        "term": "zzp’er",
+        "translation": "self-employed without employees (zzp’er)"
+      },
+      {
+        "term": "WW",
+        "translation": "unemployment benefit (WW)"
+      },
+      {
+        "term": "bijstand",
+        "translation": "social assistance (bijstand)"
+      },
+      {
+        "term": "WIA",
+        "translation": "disability benefit (WIA)"
+      },
+      {
+        "term": "WAO",
+        "translation": "disability benefit (WAO)"
+      },
+      {
+        "term": "AOW",
+        "translation": "state pension (AOW)"
+      },
+      {
+        "term": "zorgtoeslag",
+        "translation": "healthcare benefit (zorgtoeslag)"
+      },
+      {
+        "term": "kinderopvangtoeslag",
+        "translation": "childcare benefit (kinderopvangtoeslag)"
+      },
+      {
+        "term": "vakantiegeld",
+        "translation": "holiday allowance"
+      },
+      {
+        "term": "eigen risico",
+        "translation": "health insurance excess (eigen risico)"
+      },
+      {
+        "term": "Tweede Kamer",
+        "translation": "House of Representatives"
+      },
+      {
+        "term": "mantelzorg",
+        "translation": "informal care"
+      }
+    ],
     "pairs": [
       {
         "source_id": "own2026_intro_q1_nl",
@@ -281,7 +381,7 @@
         "block_title": "Demographics",
         "topic": "Demographics",
         "adapted": false,
-        "guidance": "Geregistreerd partner: in a registered partnership, a legal union similar to marriage, entered into at the municipality.",
+        "guidance": "",
         "source": {
           "stem": "",
           "question": "Wat is uw burgerlijke staat?",
@@ -511,7 +611,7 @@
         "block_title": "Housing and neighbourhood",
         "topic": "Housing and neighbourhood",
         "adapted": false,
-        "guidance": "A woningcorporatie is a non-profit housing association that rents out social housing.",
+        "guidance": "",
         "source": {
           "stem": "",
           "question": "Bent u eigenaar van uw woning of huurt u die?",
@@ -550,7 +650,7 @@
         "block_title": "Housing and neighbourhood",
         "topic": "Housing and neighbourhood",
         "adapted": false,
-        "guidance": "Huurtoeslag: an income-dependent allowance towards the rent, paid by the Dienst Toeslagen.",
+        "guidance": "",
         "source": {
           "stem": "",
           "question": "Ontvangt u huurtoeslag?",
@@ -897,7 +997,7 @@
         "block_title": "Education",
         "topic": "Education",
         "adapted": false,
-        "guidance": "Vmbo, mavo, lbo: pre-vocational secondary education (mavo and lbo are its predecessors).\nHavo: senior general secondary education; vwo: pre-university secondary education.\nMbo: secondary vocational education.\nHbo: higher professional education at a university of applied sciences (hogeschool).\nWo: academic education at a research university.",
+        "guidance": "",
         "source": {
           "stem": "",
           "question": "Wat is de hoogste opleiding die u heeft gevolgd?",
@@ -1014,7 +1114,7 @@
         "block_title": "Work and income",
         "topic": "Work and income",
         "adapted": false,
-        "guidance": "Zzp’er (zelfstandige zonder personeel): self-employed without employees, often a freelancer.\nArbeidsongeschikt: fully or partly unable to work because of illness or disability, usually with a benefit.",
+        "guidance": "Arbeidsongeschikt: fully or partly unable to work because of illness or disability, usually with a benefit.",
         "source": {
           "stem": "",
           "question": "Welke omschrijving past op dit moment het best bij u?",
@@ -1092,7 +1192,7 @@
         "block_title": "Work and income",
         "topic": "Work and income",
         "adapted": false,
-        "guidance": "WW: unemployment benefit. Bijstand: social assistance, the minimum income from the municipality. WIA and WAO: benefits for those unable to work through illness or disability (WAO is the older scheme). AOW: the state pension. Zorgtoeslag and kinderopvangtoeslag: income-dependent allowances towards health insurance and childcare.",
+        "guidance": "",
         "source": {
           "stem": "",
           "question": "Ontvangt u op dit moment een of meer van de volgende uitkeringen of toeslagen?",
@@ -1209,7 +1309,7 @@
         "block_title": "Work and income",
         "topic": "Work and income",
         "adapted": false,
-        "guidance": "Vakantiegeld: the holiday allowance, usually 8% of the annual salary, paid once a year.",
+        "guidance": "",
         "source": {
           "stem": "",
           "question": "Wat is ongeveer het netto maandinkomen van uw huishouden?",
@@ -1326,7 +1426,7 @@
         "block_title": "Health and healthcare",
         "topic": "Health and healthcare",
         "adapted": false,
-        "guidance": "Eigen risico: the compulsory annual excess (deductible) in Dutch basic health insurance.",
+        "guidance": "",
         "source": {
           "stem": "",
           "question": "Heeft u in de afgelopen 12 maanden zorg uitgesteld of afgezegd vanwege het eigen risico?",
@@ -1595,7 +1695,7 @@
         "block_title": "Society and politics",
         "topic": "Society and politics",
         "adapted": false,
-        "guidance": "The Tweede Kamer is the lower house of the Dutch parliament.",
+        "guidance": "",
         "source": {
           "stem": "Hoeveel vertrouwen heeft u in …",
           "question": "… de Tweede Kamer?",
@@ -2063,7 +2163,7 @@
         "block_title": "Daily life and leisure",
         "topic": "Daily life and leisure",
         "adapted": false,
-        "guidance": "Mantelzorg: unpaid care for a sick or disabled relative, friend or neighbour.",
+        "guidance": "",
         "source": {
           "stem": "",
           "question": "Heeft u in de afgelopen 12 maanden vrijwilligerswerk gedaan?",

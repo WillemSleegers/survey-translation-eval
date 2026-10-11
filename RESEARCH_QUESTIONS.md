@@ -6,7 +6,7 @@ translate has to be settled. These questions are about that setup; each can be a
 with runs that change one thing.
 
 The runs in `runs/` are all Eurobarometer 100.2 (38 items), Dutch into English, at
-temperature 0 with thinking off, with the current prompts. "Context" is what the run gave
+temperature 0 with thinking off, with the prompts from before the changes in question 7. "Context" is what the run gave
 from the corpus; part by part, every request also has the item's other parts and its
 parts translated so far. Earlier runs, with a JSON schema or the first plain-text
 prompts, were removed; the findings below that mention them are in git history
@@ -66,10 +66,10 @@ helps most?
   consistent, but battery stems varied more ("If" against "When", "do you" against
   "would you"). The model saw the Dutch of the other items but not its own English for
   them.
-- **How to test.** Compare no context, the block untranslated, and the block with the
-  model's own translations of earlier items. Translation memory (the fielded translations
-  of earlier items) is a separate condition: for Dutch into English it shows the
-  reference, so it inflates scores.
+- **How to test.** Compare no context, the block untranslated, and the block's earlier
+  items with the run's own translations (`memory`, which now means that; it used to show
+  the fielded translations, a condition that was never run and is gone, since for Dutch
+  into English it showed the reference).
 
 ## 3. Output format
 
@@ -129,6 +129,36 @@ size matter?
   translategemma (4B, 12B), which uses its own prompt format.
 - **How to test.** The current setup across the available models, translategemma with its
   own prompt. Both directions, more than one survey.
+
+## 7. Translating for fielding
+
+Can the prompt produce a translation good enough to field, rather than one that only
+compares well with a reference?
+
+- **Why it matters.** The aim is a translation for a real survey: faithful, not literal,
+  with terms specific to the country (benefits, levels of education) in the form
+  respondents know them, often the translation with the original in parentheses
+  ("housing benefit (huurtoeslag)"). The earlier prompts said "do not add, drop or
+  explain anything" and "keep the source's capitalization and punctuation", which push
+  towards a literal translation and forbid those glosses. The own runs `1727` and `1839`
+  show literal errors: "familie" as "family", "gevolgd" as "completed", "opleiding" as
+  "course".
+- **What changed.** The system prompt now asks for meaning over form (natural wording,
+  restructured sentences, false friends, established scale wording), and ends with what
+  the fielding translated into says about itself in `surveys.json`: country, register,
+  reading level (own: B1) and a glossary of fixed translations, all of it in the system
+  prompt since it's the same for every item. The item's notes on meaning (`guidance`)
+  and its surrounding items each get their own tags in the prompt, instead of one
+  `<context>`, and the instruction comes after the item. `memory` gives the block's
+  earlier items with the run's own translations. Mode was left out: the text shows it,
+  and a translation that changed with the mode would be an adaptation.
+- **So far.** Not run.
+- **How to test.** On own nl-en with gemma-4-12b: the meaning-error items, the glossary
+  items and a battery in `test_string.R`, then two whole-item runs against `1839` (new
+  prompts with `guidance`, then with `memory` added). Glossary renderings taken from
+  the reference match it by construction, so they show the model follows the glossary,
+  not that it translates well. Only own's reference has glosses; ESS, EB and ISSP follow
+  other conventions.
 
 ## Measuring
 

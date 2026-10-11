@@ -58,7 +58,106 @@
     "language": "en",
     "country": "NL",
     "mode": "web",
+    "reading_level": "B1",
     "fielded": false,
+    "glossary": [
+      {
+        "term": "geregistreerd partner",
+        "translation": "registered partner"
+      },
+      {
+        "term": "woningcorporatie",
+        "translation": "housing association"
+      },
+      {
+        "term": "huurtoeslag",
+        "translation": "housing benefit (huurtoeslag)"
+      },
+      {
+        "term": "basisonderwijs",
+        "translation": "primary school (basisonderwijs)"
+      },
+      {
+        "term": "vmbo",
+        "translation": "pre-vocational secondary education (vmbo)"
+      },
+      {
+        "term": "mavo",
+        "translation": "pre-vocational secondary education (mavo)"
+      },
+      {
+        "term": "lbo",
+        "translation": "pre-vocational secondary education (lbo)"
+      },
+      {
+        "term": "havo",
+        "translation": "senior general secondary education (havo)"
+      },
+      {
+        "term": "vwo",
+        "translation": "pre-university education (vwo)"
+      },
+      {
+        "term": "mbo",
+        "translation": "secondary vocational education (mbo)"
+      },
+      {
+        "term": "hbo",
+        "translation": "university of applied sciences (hbo)"
+      },
+      {
+        "term": "wo",
+        "translation": "research university (wo)"
+      },
+      {
+        "term": "zzp’er",
+        "translation": "self-employed without employees (zzp’er)"
+      },
+      {
+        "term": "WW",
+        "translation": "unemployment benefit (WW)"
+      },
+      {
+        "term": "bijstand",
+        "translation": "social assistance (bijstand)"
+      },
+      {
+        "term": "WIA",
+        "translation": "disability benefit (WIA)"
+      },
+      {
+        "term": "WAO",
+        "translation": "disability benefit (WAO)"
+      },
+      {
+        "term": "AOW",
+        "translation": "state pension (AOW)"
+      },
+      {
+        "term": "zorgtoeslag",
+        "translation": "healthcare benefit (zorgtoeslag)"
+      },
+      {
+        "term": "kinderopvangtoeslag",
+        "translation": "childcare benefit (kinderopvangtoeslag)"
+      },
+      {
+        "term": "vakantiegeld",
+        "translation": "holiday allowance"
+      },
+      {
+        "term": "eigen risico",
+        "translation": "health insurance excess (eigen risico)"
+      },
+      {
+        "term": "Tweede Kamer",
+        "translation": "House of Representatives"
+      },
+      {
+        "term": "mantelzorg",
+        "translation": "informal care"
+      }
+    ],
     "source_url": "",
     "license": "Written for this corpus (2026); no license chosen yet"
   }

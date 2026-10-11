@@ -54,6 +54,16 @@ def validate(program):
             err(sid, 'missing blocks (required on a source fielding)')
         if sid not in source_ids and 'blocks' in survey:
             err(sid, 'blocks are only allowed on a source fielding')
+        for field in ('register', 'reading_level'):
+            if field in survey and not (isinstance(survey[field], str) and survey[field]):
+                err(sid, f'{field} must be a non-empty string')
+        glossary = survey.get('glossary', [])
+        if not isinstance(glossary, list) or not all(
+                isinstance(e, dict) and set(e) == {'term', 'translation'}
+                and all(isinstance(v, str) and v for v in e.values()) for e in glossary):
+            err(sid, 'glossary must be a list of {term, translation} with non-empty strings')
+        elif len({e['term'] for e in glossary}) != len(glossary):
+            err(sid, 'duplicate term in glossary')
 
     seen = set()
     for item in items:
@@ -188,6 +198,9 @@ def build_pairs(items, surveys):
                     'source_mode': source_survey['mode'],
                     'target_mode': target_survey['mode'],
                     'country': target_survey.get('country', ''),
+                    'register': target_survey.get('register', ''),
+                    'reading_level': target_survey.get('reading_level', ''),
+                    'glossary': target_survey.get('glossary', []),
                     'pairs': [],
                 }
             titles = {b['block_id']: b['title'] for b in surveys[item['survey_id']]['blocks']}

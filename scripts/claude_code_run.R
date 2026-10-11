@@ -2,8 +2,9 @@
 # are written to a file, Claude Code gives each one to a fresh subagent and writes the
 # replies to another file, and the replies are then read back into a run like any other.
 # The prompts and the reading of the replies are those of scripts/translate.R; only how a
-# prompt reaches the model differs. Unit "item" only: part by part, a part's prompt holds
-# the parts translated before it, so the prompts can't all be written up front.
+# prompt reaches the model differs. Unit "item" only and without memory: part by part, a
+# part's prompt holds the parts translated before it, and memory holds the earlier
+# items' translations, so the prompts can't all be written up front.
 #
 # Run from the repo root: the settings, then step 1; ask Claude Code to translate
 # claude_code/prompts.jsonl into claude_code/replies.jsonl; then step 2.
@@ -14,10 +15,11 @@ source("scripts/translate.R")
 
 direction <- "nl-en"
 programs <- "own"
-context <- character() # any of context_kinds but item and translated
+context <- "guidance" # any of context_kinds but memory, item and translated
 n <- NULL # the first n pairs only, for a quick try; NULL for all
 system_prompt <- default_item_system_prompt
 item_prompt <- default_item_prompt
+fielding_sentences <- default_fielding_sentences
 context_headings <- default_context_headings
 # What run.json records as the model: the model the subagents ran on
 model <- "claude-opus-5-5"
@@ -63,6 +65,9 @@ run_pairs <- function(programs, n) {
 # Step 1: write each pair's system prompt and prompt to prompts_file, one JSON line each
 # with an id and the input_id, without sending anything
 write_prompts <- function() {
+  if ("memory" %in% context) {
+    stop("memory needs the earlier items' replies, so it can't be written up front")
+  }
   sent <- list()
   chat <- claude_code_chat(model, \(prompt, system_prompt) {
     sent[[length(sent) + 1]] <<- list(system = system_prompt, prompt = as.character(prompt))
@@ -80,7 +85,8 @@ write_prompts <- function() {
     NULL,
     NULL,
     item_prompt,
-    context_headings
+    context_headings,
+    fielding_sentences
   ))
   lines <- map2_chr(seq_along(sent), sent, \(id, s) {
     toJSON(
@@ -117,6 +123,7 @@ run_from_replies <- function() {
     context = context,
     system_prompt = system_prompt,
     item_prompt = item_prompt,
+    fielding_sentences = fielding_sentences,
     context_headings = context_headings,
     n = n
   )

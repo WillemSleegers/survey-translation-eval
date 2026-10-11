@@ -74,9 +74,10 @@ How an item is translated:
 - **Part by part, in plain text.** A question's stem, question, instructions and
   response options are each their own request, as are an intro's text and instructions;
   the model returns plain text, not structured output, so any chat model can be used.
-  Each request has the model's instructions first, the context between
-  `<context>` tags, and the text to translate last, between `<translate>` tags. Response
-  options are numbered, and the reply is read back by number.
+  Each request has the context first, each kind under its heading between its own tags
+  (`<guidance>`, `<memory>`, …), then the text to translate between `<translate>` tags,
+  and the instruction last. Response options are numbered, and the reply is read back by
+  number.
 - **Or the whole item at once.** With `unit = "item"`, the stem, question, instructions
   and response options go in one request, each between its own tags (`<stem>`,
   `<question>`, `<instructions>`, `<options>`), and the reply is read back by those tags. It has its own system prompt
@@ -85,19 +86,34 @@ How an item is translated:
   reply is noted.
 - **Context is a setting.** `context` is the set of kinds to give: `preceding` (up to
   five elements before the item), `block` (the rest of its block), `page`, `memory` (the
-  block's earlier items with their fielded translations; for nl-en that is the
-  reference, so report it separately), `guidance` (the program's
-  translator guidance, only when translating the source), `item` (the item's other
-  parts, untranslated) and `translated` (its parts translated so far). The default is
-  `item` and `translated`, what every part-by-part run had. `test_string.R` takes item
-  IDs from the corpus, so a context can be tried on a few items first.
+  block's earlier items with the run's translations of them, so a battery is worded the
+  same throughout), `guidance` (the item's notes on meaning, only when translating the
+  source), `item` (the item's other parts, untranslated) and `translated` (its parts
+  translated so far). The default is `guidance`, `memory`, `item` and `translated`.
+  `test_string.R` takes item IDs from the corpus, so a context can be tried on a few
+  items first.
+- **The system prompt says how to translate**, for meaning rather than word for word,
+  and ends with what the fielding translated into says about itself in `surveys.json`:
+  its country, register, reading level and glossary, each in its sentence from
+  `fielding_sentences`. The glossary gives the fixed translation of terms specific to
+  the country, such as benefits and levels of education, often with the original in
+  parentheses ("housing benefit (huurtoeslag)") because respondents know them by that
+  name.
 - **Reuse, optionally.** With `reuse = TRUE`, a stem, question or list of response options
   whose text was translated before in the run gets that translation again. A battery's
   stem and scale are then translated once, with its first item, and its later items are
   translated with them as context, so they're worded the same throughout.
+- **Checks, optionally.** With `checks = TRUE`, every translation is checked: a glossary
+  term in the source without its translation, common words of the source language
+  left in it, response options missing or added, a part missing or lines added. One
+  with problems is asked once, in the same conversation, for a corrected translation
+  (`retry_prompt`, with a message per problem from `check_messages`); the reply with
+  fewer problems is kept, and what is left goes in `notes`. Meant for use without
+  review, where a flagged item can be held back. They catch mechanical errors, not
+  wrong meanings.
 - **The survey isn't named in the prompt.** The questionnaires and their translations are
   public, so a model told which survey an item is from may recall a published version
-  instead of translating. The prompt gives only the country the translation is for.
+  instead of translating. The prompt gives only what the fielding says about itself.
 - **Adapted items** are translated (or compared) in their faithful version; see
   `corpus/schema.md`.
 
@@ -115,17 +131,21 @@ Before a run:
 
 `run.json` records what's needed to reproduce a run: the model, `params` and `api_args`,
 direction, programs, context, reuse, the system prompt and the prompt templates (both as
-written and as each fielding got them), and the heading each kind of context gets in the
-prompt (`context_headings`). `translations.json` has a `notes` field per item for
+written and as each fielding got them), the sentence each fact about a fielding gets
+(`fielding_sentences`), and the heading each kind of context gets in the prompt
+(`context_headings`). `translations.json` has a `notes` field per item for
 problems found while reading the reply: a different number of response options than the
-input, a part returned untranslated, or parts reused from an earlier item.
+input, a part returned untranslated, or parts reused from an earlier item, and with
+checks the parts retried and the problems left; `retries` holds the retry prompts and
+replies.
 
 **Claude Code instead of an API.** `scripts/claude_code_run.R` writes a run's prompts to
 `claude_code/prompts.jsonl` (gitignored) without sending them. Claude Code gives each one
 to a fresh subagent and writes the replies to `claude_code/replies.jsonl`, and the script
 reads those back into a normal run, with provider `Claude Code`. The prompts and the reading
 of the replies are `translate.R`'s; there's no temperature or other sampling setting, and
-it works for `unit = "item"` only. Own's English reference was drafted by Claude, so a Claude
+it works for `unit = "item"` without `memory` only, since the prompts are written before
+any reply. Own's English reference was drafted by Claude, so a Claude
 run is graded against its own kind of English there.
 
 ## Scope

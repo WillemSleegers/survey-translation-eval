@@ -7,6 +7,9 @@
     "source_mode": "interviewer",
     "target_mode": "interviewer",
     "country": "NL",
+    "register": "",
+    "reading_level": "",
+    "glossary": [],
     "pairs": [
       {
         "source_id": "ess10_a1_en",

@@ -33,12 +33,22 @@ const settings: Row[] = [
   {
     name: 'context',
     values: 'any of the kinds below',
-    text: 'What the prompt shows besides the text to translate, between <context> tags. Default item and translated. With unit item, those two don’t apply.',
+    text: 'What the prompt shows before the text to translate, each kind under its heading and between tags named after it (<guidance>, <memory>, …). Default guidance, memory, item and translated. With unit item, item and translated don’t apply.',
   },
   {
     name: 'reuse',
     values: 'TRUE, FALSE',
     text: 'Unit part only. A stem, question or list of response options translated before in the run gets that translation again, so a battery’s stem and scale are translated once, with its first item. Default FALSE; adds _reuse to the run name.',
+  },
+  {
+    name: 'checks',
+    values: 'TRUE, FALSE',
+    text: 'Check every translation: a glossary term in the source without its translation, common words of the source language left (outside parentheses), response options missing or added, a part missing, lines added. A translation with problems gets the retry prompt in the same conversation, once, and the reply with fewer problems is kept. What is left goes in notes. Default FALSE; adds _checks to the run name.',
+  },
+  {
+    name: 'check_messages, retry_prompt',
+    values: 'a message per check, template',
+    text: 'With checks: the message for each kind of problem (glossary: {term}, {translation}; language: {words}; options: {n}; missing and extra_lines: {part}; all: {from}, {to}), and the prompt asking for a corrected translation, with the problems one per line in {problems}.',
   },
   {
     name: 'n',
@@ -48,7 +58,12 @@ const settings: Row[] = [
   {
     name: 'system_prompt',
     values: 'text',
-    text: 'The instructions the model gets with every request. Default default_system_prompt for unit part and default_item_system_prompt for unit item.',
+    text: 'The instructions the model gets with every request: how to translate, then {fielding}. A template, filled in per fielding pair. Default default_system_prompt for unit part and default_item_system_prompt for unit item.',
+  },
+  {
+    name: 'fielding_sentences',
+    values: 'a sentence per fact',
+    text: 'The sentence each fact about the fielding translated into gets in {fielding}: country, register, reading_level ({country}, {register}, {reading_level}) and glossary ({glossary}, one term per line). A fact the fielding doesn’t have is left out, sentence and all. The facts come from corpus/<program>/surveys.json.',
   },
   {
     name: 'part_prompt, options_prompt',
@@ -63,7 +78,7 @@ const settings: Row[] = [
   {
     name: 'context_headings',
     values: 'a heading per kind',
-    text: 'The heading each kind of context gets in {context}. A kind with nothing to show is left out, heading and all.',
+    text: 'The heading each kind of context gets in {context}, above its tags. A kind with nothing to show is left out, heading, tags and all.',
   },
   {
     name: 'chat',
@@ -78,11 +93,11 @@ const contextKinds: Row[] = [
   { name: 'page', text: 'The other elements on the item’s page. No fielding has pages yet.' },
   {
     name: 'memory',
-    text: 'The block’s earlier items with their fielded translations. For nl-en these are the reference, so it inflates scores; report it as its own condition.',
+    text: 'The block’s earlier items with the run’s translations of them, so a battery’s stem and scale are worded the same throughout. An item the run hasn’t translated is left out. Runs from before it changed had the fielded translations.',
   },
   {
     name: 'guidance',
-    text: 'The program’s translator guidance, only when translating the source.',
+    text: 'The item’s notes on meaning (translator_guidance), only when translating the source. A term with a fixed translation goes in the fielding’s glossary instead.',
   },
   { name: 'item', text: 'Unit part: the item’s other parts, untranslated.' },
   { name: 'translated', text: 'Unit part: the item’s parts translated so far.' },
@@ -92,9 +107,12 @@ const placeholders: Row[] = [
   { name: '{from}, {to}', text: 'The language names, e.g. Dutch and English.' },
   {
     name: '{fielding}',
-    text: 'A sentence naming the country the translation will be fielded in, or nothing. The survey itself is never named, so the model translates rather than recalls a published version.',
+    text: 'In the system prompt: what the fielding translated into says about itself, in the fielding_sentences, or nothing. The survey itself is never named, so the model translates rather than recalls a published version.',
   },
-  { name: '{context}', text: 'The context kinds the run gives, each under its heading, or (none).' },
+  {
+    name: '{context}',
+    text: 'The context kinds the run gives, each under its heading between its own tags, or nothing; the prompt is trimmed, so it then starts at <translate>.',
+  },
   {
     name: '{part}',
     text: 'Unit part: battery stem, battery item (the question of an item with a stem), survey question, survey instructions, response options or survey intro.',
@@ -162,7 +180,7 @@ export default function Docs() {
       />
       <Reference
         title="Prompt placeholders"
-        description="Filled in for each request in the part, options and item prompts. A literal brace is written doubled: {{ }}."
+        description="Filled in for each request in the system prompt and the part, options and item prompts; the system prompt has no {context}, {part} or {text}. A literal brace is written doubled: {{ }}."
         rows={placeholders}
       />
     </>

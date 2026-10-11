@@ -26,6 +26,9 @@ This schema doc applies to every program folder's files alike.
 | `country`    | no       | ISO 3166-1 alpha-2: the country the fielding is for, when the language alone doesn't say (e.g. `nl-BE` vs `nl-NL`, or English for residents of the Netherlands). A translation prompt names it. |
 | `mode`       | yes      | How the fielding is administered: `interviewer` (CAPI/PAPI, read out), `web` (CAWI), `paper` (self-completion), or `mixed` (a source written for several modes). |
 | `fielded`    | no       | `false` when the fielding was never administered, e.g. a questionnaire and reference translation written for the corpus. The dashboard then calls the translation the reference. Absent means fielded. |
+| `register`   | no       | The form of address a translation into this fielding uses, as the prompt's register sentence fills it in, e.g. `formal (u)`. Leave it out where the language has no choice of register. |
+| `reading_level` | no    | The reading level a translation into this fielding is written at, as a CEFR level, e.g. `B1`. |
+| `glossary`   | no       | Terms specific to the country, in the other language of the pair, with the translation a translation into this fielding has to use, as `{"term", "translation"}`, e.g. `{"term": "huurtoeslag", "translation": "housing benefit (huurtoeslag)"}`. The translation keeps the original in parentheses where respondents know the term by its original name. The translation prompt's system prompt lists them all. |
 | `placeholders` | no     | Fills for the source's placeholders, **written in the source language**, for comparing the source against this fielding, e.g. `{"[country]": "the Netherlands", "[nationality]": "Dutch"}`. Absent on source fieldings. See below. |
 | `source_url` | yes      | URL to the questionnaire document this fielding was taken from. |
 | `license`    | yes      | Short license/terms string covering reuse of this fielding's text, e.g. `CC BY-SA 4.0`. See `sources/programs.md` for what each program allows. |
@@ -63,7 +66,7 @@ applies to intros only.
 | `response_options` | question | Array of strings, in order. For `numeric` items, the unit labels of the entry fields (e.g. `["hours", "minutes"]`). Empty array for open-answer questions. |
 | `answer_type`      | question | `choice` (pick from `response_options`), `numeric` (a number is entered; `response_options` holds the unit labels), or `open` (free text). Applies to every translation too. |
 | `instructions`     | yes      | Interviewer/respondent instructions as printed alongside the element, e.g. `CARD 2`. Kept parallel with the translation's `instructions` on purpose, so the two can be compared. `""` when there are none. |
-| `translator_guidance` | no    | The program's own guidance on how the item should be rendered in another language, e.g. `'Can't be too careful': need to be wary or always somewhat suspicious.` Source-only, and never a comparison target — a translation has no counterpart to it. Useful as prompt context when asking a model to translate. |
+| `translator_guidance` | no    | The program's own guidance on how the item should be rendered in another language, e.g. `'Can't be too careful': need to be wary or always somewhat suspicious.` Source-only, and never a comparison target — a translation has no counterpart to it. Useful as prompt context when asking a model to translate. A term with a fixed translation in a fielding goes in that fielding's `glossary` instead. |
 | `topic`            | no       | Free-text, human-readable topic/domain tag, e.g. `Social trust`, `Health`, `Migration`. |
 | `notes`            | yes      | Item-specific remarks only, e.g. a departure from the printed text. Not for provenance that `survey_id` already gives. `""` when there is nothing to say. |
 | `translations`     | no       | Array of translation objects (see below). Defaults to `[]`. |
@@ -120,6 +123,8 @@ A group:
 | `source_language`, `target_language` | ISO 639-1 codes. |
 | `source_mode`, `target_mode` | Each fielding's `mode`. |
 | `country`         | The target fielding's `country`; `""` when it has none. |
+| `register`, `reading_level` | The target fielding's; `""` when it has none. |
+| `glossary`        | The target fielding's; `[]` when it has none. |
 | `pairs`           | The group's pairs (below). |
 
 A pair:

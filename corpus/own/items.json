@@ -162,7 +162,6 @@
     "response_options": ["Gehuwd", "Geregistreerd partner", "Ongehuwd en nooit gehuwd geweest", "Gescheiden", "Verweduwd"],
     "answer_type": "choice",
     "instructions": "",
-    "translator_guidance": "Geregistreerd partner: in a registered partnership, a legal union similar to marriage, entered into at the municipality.",
     "topic": "Demographics",
     "notes": "Tests a Dutch legal status (geregistreerd partnerschap).",
     "translations": [
@@ -300,7 +299,6 @@
     "response_options": ["Eigen woning (koopwoning)", "Ik huur van een woningcorporatie", "Ik huur van een particuliere verhuurder", "Anders"],
     "answer_type": "choice",
     "instructions": "",
-    "translator_guidance": "A woningcorporatie is a non-profit housing association that rents out social housing.",
     "topic": "Housing and neighbourhood",
     "notes": "",
     "translations": [
@@ -324,7 +322,6 @@
     "response_options": ["Ja", "Nee", "Weet ik niet"],
     "answer_type": "choice",
     "instructions": "",
-    "translator_guidance": "Huurtoeslag: an income-dependent allowance towards the rent, paid by the Dienst Toeslagen.",
     "topic": "Housing and neighbourhood",
     "notes": "",
     "translations": [
@@ -538,7 +535,6 @@
     "response_options": ["Basisonderwijs (lagere school)", "Vmbo, mavo of lbo", "Havo of vwo", "Mbo", "Hbo", "Wo (universiteit)", "Anders"],
     "answer_type": "choice",
     "instructions": "Ook als u deze opleiding niet heeft afgemaakt.",
-    "translator_guidance": "Vmbo, mavo, lbo: pre-vocational secondary education (mavo and lbo are its predecessors).\nHavo: senior general secondary education; vwo: pre-university secondary education.\nMbo: secondary vocational education.\nHbo: higher professional education at a university of applied sciences (hogeschool).\nWo: academic education at a research university.",
     "topic": "Education",
     "notes": "Tests Dutch education levels that have no direct English equivalent.",
     "translations": [
@@ -608,7 +604,7 @@
     "response_options": ["In loondienst", "Zelfstandig ondernemer of zzp’er", "Scholier of student", "Werkloos of werkzoekend", "Arbeidsongeschikt", "Gepensioneerd", "Huisvrouw of huisman", "Anders"],
     "answer_type": "choice",
     "instructions": "",
-    "translator_guidance": "Zzp’er (zelfstandige zonder personeel): self-employed without employees, often a freelancer.\nArbeidsongeschikt: fully or partly unable to work because of illness or disability, usually with a benefit.",
+    "translator_guidance": "Arbeidsongeschikt: fully or partly unable to work because of illness or disability, usually with a benefit.",
     "topic": "Work and income",
     "notes": "",
     "translations": [
@@ -655,7 +651,6 @@
     "response_options": ["WW-uitkering", "Bijstandsuitkering", "WIA- of WAO-uitkering", "AOW-pensioen", "Zorgtoeslag", "Kinderopvangtoeslag", "Geen van deze"],
     "answer_type": "choice",
     "instructions": "U kunt meer dan één antwoord geven.",
-    "translator_guidance": "WW: unemployment benefit. Bijstand: social assistance, the minimum income from the municipality. WIA and WAO: benefits for those unable to work through illness or disability (WAO is the older scheme). AOW: the state pension. Zorgtoeslag and kinderopvangtoeslag: income-dependent allowances towards health insurance and childcare.",
     "topic": "Work and income",
     "notes": "",
     "translations": [
@@ -725,7 +720,6 @@
     "response_options": ["Minder dan € 1.500", "€ 1.500 tot € 2.500", "€ 2.500 tot € 3.500", "€ 3.500 tot € 5.000", "€ 5.000 of meer", "Dat zeg ik liever niet"],
     "answer_type": "choice",
     "instructions": "Netto is wat er na aftrek van belasting en premies op uw rekening komt. Tel het vakantiegeld niet mee.",
-    "translator_guidance": "Vakantiegeld: the holiday allowance, usually 8% of the annual salary, paid once a year.",
     "topic": "Work and income",
     "notes": "Tests number formatting: Dutch “€ 1.500” against English “€1,500”.",
     "translations": [
@@ -795,7 +789,6 @@
     "response_options": ["Ja", "Nee", "Niet van toepassing"],
     "answer_type": "choice",
     "instructions": "",
-    "translator_guidance": "Eigen risico: the compulsory annual excess (deductible) in Dutch basic health insurance.",
     "topic": "Health and healthcare",
     "notes": "",
     "translations": [
@@ -960,7 +953,6 @@
     "response_options": ["Heel veel vertrouwen", "Veel vertrouwen", "Niet veel, niet weinig vertrouwen", "Weinig vertrouwen", "Heel weinig vertrouwen"],
     "answer_type": "choice",
     "instructions": "",
-    "translator_guidance": "The Tweede Kamer is the lower house of the Dutch parliament.",
     "topic": "Society and politics",
     "notes": "",
     "translations": [
@@ -1258,7 +1250,6 @@
     "response_options": ["Ja, regelmatig", "Ja, af en toe", "Nee"],
     "answer_type": "choice",
     "instructions": "Met vrijwilligerswerk bedoelen we onbetaald werk voor een vereniging, organisatie of buurtinitiatief, bijvoorbeeld bij de sportclub, op school of bij de voedselbank. Mantelzorg voor familie of vrienden telt hier niet mee.",
-    "translator_guidance": "Mantelzorg: unpaid care for a sick or disabled relative, friend or neighbour.",
     "topic": "Daily life and leisure",
     "notes": "",
     "translations": [

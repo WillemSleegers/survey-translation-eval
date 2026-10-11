@@ -10,6 +10,11 @@ export type Survey = {
   fielded?: boolean
   // Source-language fills for the source's placeholders, e.g. { "[country]": "the Netherlands" }.
   placeholders?: Record<string, string>
+  // What a translation into this fielding is told about it: its form of address, its
+  // reading level (CEFR), and the fixed translations of terms specific to the country.
+  register?: string
+  reading_level?: string
+  glossary?: { term: string; translation: string }[]
   source_url: string
   license: string
   // On a source fielding: its blocks, in questionnaire order.
@@ -118,11 +123,19 @@ export type Run = {
   // Whether a part translated before in the run got that translation again; absent in
   // runs from before it was added, which didn't.
   reuse?: boolean
+  // The system prompt as written; since it is a template too (runs with
+  // fielding_sentences), each fielding pair's filled-in one is in item_prompts or
+  // part_prompts.
   system_prompt: string
   // The template, and (in runs since it was added) as each fielding pair got it: filled in
   // but for the item itself. Runs from before the part-by-part runs, and unit 'item'.
   item_prompt?: string
-  item_prompts?: { source_survey_id: string; target_survey_id: string; item_prompt: string }[]
+  item_prompts?: {
+    source_survey_id: string
+    target_survey_id: string
+    system_prompt?: string
+    item_prompt: string
+  }[]
   // Runs since the item is translated part by part: the prompt for each part, and (since
   // they got their own) the prompt for the response options.
   part_prompt?: string
@@ -130,12 +143,22 @@ export type Run = {
   part_prompts?: {
     source_survey_id: string
     target_survey_id: string
+    system_prompt?: string
     part_prompt: string
     options_prompt?: string
   }[]
   // The heading each kind of context got in the prompt, by kind; block and page as
   // block_before, block_after etc. Absent in runs from before the headings were a setting.
   context_headings?: Record<string, string>
+  // The sentence each fact about the fielding translated into got in the system prompt.
+  // Runs that have it also give each kind of context between its own tags, without a
+  // <context> wrapper, and their memory is the run's own translations.
+  fielding_sentences?: Record<string, string>
+  // Whether each translation was checked and, with problems, retried once; with checks,
+  // the message for each kind of problem and the prompt asking for a corrected one.
+  checks?: boolean
+  check_messages?: Record<string, string>
+  retry_prompt?: string
 }
 
 export type RunTranslation = {
@@ -153,6 +176,8 @@ export type RunTranslation = {
   // The model's replies as they came, by part ('item' for unit item); absent in runs from
   // before they were saved.
   replies?: Record<string, string>
+  // With checks: for the parts retried, the retry prompt and the reply to it
+  retries?: Record<string, { prompt: string; reply: string }>
 }
 
 const runFiles = import.meta.glob<Run>('../../runs/*/run.json', {
@@ -194,6 +219,9 @@ export const isRunVersion = (version: VersionId): version is RunVersion =>
   version.startsWith('run:')
 
 export const runOf = (version: RunVersion) => runs[version.slice('run:'.length)]
+
+// A run's translation of the element with this item_id
+export const runRowById = (runId: string, inputId: string) => runTranslations[runId]?.get(inputId)
 
 // A run's translation of a pair, in either direction
 export const runRow = (runId: string, { item, translation }: Pair) => {

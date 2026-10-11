@@ -2,7 +2,9 @@
 // scripts/translate.R builds them (pair_context(), item_context(), build_prompt(),
 // build_item_prompt()). Runs don't save them; keep this in step with translate.R by hand.
 // The corpus is read as it is now, so an item edited since the run shows its new text.
-import { runRow, type Pair, type Run, type RunTranslation } from '@/corpus'
+// Runs with fielding_sentences give each kind of context between its own tags; earlier
+// runs had them all between <context> tags, and are rebuilt that way.
+import { runRow, runRowById, type Pair, type Run, type RunTranslation } from '@/corpus'
 
 // An element as pairs.json gives it: a question's stem, question and options, or an
 // intro's text; instructions for either.
@@ -125,11 +127,29 @@ const formatElement = (el: Element, withInstructions: boolean) =>
     .map((part) => formatPart(partValue(el, part), part))
     .join('\n')
 
-const formatSection = (heading: string, texts: string[]) =>
-  texts.length ? [`${heading}\n\n${texts.join('\n\n')}`] : []
+// A heading with texts below it: between tags named after the kind (tagged runs), or
+// apart (earlier runs); nothing when there are none
+const formatSection = (tagged: boolean, heading: string, tag: string, texts: string[]) =>
+  !texts.length
+    ? []
+    : tagged
+      ? [`${heading}\n<${tag}>\n${texts.join('\n\n')}\n</${tag}>`]
+      : [`${heading}\n\n${texts.join('\n\n')}`]
 
-const formatParts = (heading: string, parts: [Part, string | string[]][]) =>
-  parts.length ? [`${heading}\n${parts.map(([part, v]) => formatPart(v, part)).join('\n')}`] : []
+const formatParts = (tagged: boolean, heading: string, tag: string, parts: [Part, string | string[]][]) => {
+  if (!parts.length) return []
+  const text = parts.map(([part, v]) => formatPart(v, part)).join('\n')
+  return [tagged ? `${heading}\n<${tag}>\n${text}\n</${tag}>` : `${heading}\n${text}`]
+}
+
+// A run's translation as an element, for memory
+const rowElement = (row: RunTranslation): Element => ({
+  stem: row.stem,
+  question: row.question,
+  options: row.options,
+  text: row.text,
+  instructions: row.instructions,
+})
 
 const partText = (el: Element, part: Part) =>
   part === 'options'
@@ -177,6 +197,7 @@ export function itemPrompts(run: Run, runId: string, pair: Pair): ItemPrompts | 
   const input = corpusPair[side]
   const withInstructions = 'instructions' in row
   const unit = run.unit ?? (run.part_prompt ? 'part' : 'item')
+  const tagged = run.fielding_sentences !== undefined
   const headings = { ...defaultHeadings, ...run.context_headings }
   let context = [run.context ?? []].flat()
   if (unit === 'item') context = context.filter((k) => k !== 'item' && k !== 'translated')
@@ -184,43 +205,64 @@ export function itemPrompts(run: Run, runId: string, pair: Pair): ItemPrompts | 
   // pair_context(): the sections from the corpus
   const lookup = (ids: string[]) =>
     ids.map((id) => corpus.pairs.get(id)).filter((p): p is CorpusPair => Boolean(p))
-  const elements = (heading: string, ids: string[]) =>
+  const elements = (heading: string, tag: string, ids: string[]) =>
     formatSection(
+      tagged,
       heading,
+      tag,
       lookup(ids).map((p) => formatElement(p[side], withInstructions)),
     )
+  // memory: the run's own translations (tagged runs), or the fielded ones (earlier runs)
+  const memoryElement = (p: CorpusPair): Element | undefined => {
+    if (!tagged) return p[other]
+    const memoryRow = runRowById(runId, side === 'source' ? p.source_id : p.target_id)
+    return memoryRow && rowElement(memoryRow)
+  }
+  const memory = lookup(corpusPair.context.block.before).flatMap((p) => {
+    const translation = memoryElement(p)
+    return translation
+      ? [
+          `${languageName(group[`${side}_language`])}:\n${formatElement(p[side], withInstructions)}\n\n` +
+            `${languageName(group[`${other}_language`])}:\n${formatElement(translation, withInstructions)}`,
+        ]
+      : []
+  })
   const page = corpusPair.context[`${side}_page`]
   const instructions = input.instructions ?? ''
   const sections = [
-    ...(context.includes('preceding') ? elements(headings.preceding, corpusPair.context.preceding) : []),
+    ...(context.includes('preceding')
+      ? elements(headings.preceding, 'preceding', corpusPair.context.preceding)
+      : []),
     ...(context.includes('block')
       ? [
-          ...elements(headings.block_before, corpusPair.context.block.before),
-          ...elements(headings.block_after, corpusPair.context.block.after),
+          ...elements(headings.block_before, 'block_before', corpusPair.context.block.before),
+          ...elements(headings.block_after, 'block_after', corpusPair.context.block.after),
         ]
       : []),
     ...(context.includes('page')
-      ? [...elements(headings.page_before, page.before), ...elements(headings.page_after, page.after)]
+      ? [
+          ...elements(headings.page_before, 'page_before', page.before),
+          ...elements(headings.page_after, 'page_after', page.after),
+        ]
       : []),
-    ...(context.includes('memory')
-      ? formatSection(
-          headings.memory,
-          lookup(corpusPair.context.block.before).map(
-            (p) =>
-              `${languageName(group[`${side}_language`])}:\n${formatElement(p[side], withInstructions)}\n\n` +
-              `${languageName(group[`${other}_language`])}:\n${formatElement(p[other], withInstructions)}`,
-          ),
-        )
+    ...(context.includes('memory') ? formatSection(tagged, headings.memory, 'memory', memory) : []),
+    ...(context.includes('instructions') && instructions
+      ? formatSection(tagged, headings.instructions, 'instructions', [instructions])
       : []),
-    ...(context.includes('instructions') && instructions ? formatSection(headings.instructions, [instructions]) : []),
     ...(context.includes('guidance') && side === 'source' && corpusPair.guidance
-      ? formatSection(headings.guidance, [corpusPair.guidance])
+      ? formatSection(tagged, headings.guidance, 'guidance', [corpusPair.guidance])
       : []),
   ]
   const itemContext = (rest: [Part, string | string[]][], translated: [Part, string | string[]][]) => {
-    const all = [...sections, ...formatParts(headings.item, rest), ...formatParts(headings.translated, translated)]
-    return all.length ? all.join('\n\n') : '(none)'
+    const all = [
+      ...sections,
+      ...formatParts(tagged, headings.item, 'item', rest),
+      ...formatParts(tagged, headings.translated, 'translated', translated),
+    ]
+    return all.length || tagged ? all.join('\n\n') : '(none)'
   }
+  // Tagged runs trim the filled-in prompt, so it starts at <translate> without context
+  const finish = (prompt: string) => (tagged ? prompt.trim() : prompt)
 
   // The templates as this fielding pair got them, with {from}, {to} and {fielding} filled
   // in; runs that didn't save those get the templates filled in here, without {fielding}.
@@ -230,13 +272,25 @@ export function itemPrompts(run: Run, runId: string, pair: Pair): ItemPrompts | 
   const template = (fielding: string | undefined, raw: string | undefined) =>
     fielding ?? fill(raw ?? '', general)
   const replies = row.replies ?? {}
+  // With checks: the retry of a part, after its prompt
+  const retry = (key: string, label: string): SentPrompt[] => {
+    const r = row.retries?.[key]
+    return r ? [{ label, prompt: r.prompt, reply: r.reply }] : []
+  }
 
   if (unit === 'item') {
-    const prompt = fillItem(template(run.item_prompts?.find(forGroup)?.item_prompt, run.item_prompt), {
+    const fielding = run.item_prompts?.find(forGroup)
+    const prompt = fillItem(template(fielding?.item_prompt, run.item_prompt), {
       context: itemContext([], []),
       text: itemText(input, withInstructions),
     })
-    return { system: run.system_prompt, prompts: [{ label: 'Prompt', prompt, reply: replies.item }] }
+    return {
+      system: fielding?.system_prompt ?? run.system_prompt,
+      prompts: [
+        { label: 'Prompt', prompt: finish(prompt), reply: replies.item },
+        ...retry('item', 'Retry'),
+      ],
+    }
   }
 
   const fielding = run.part_prompts?.find(forGroup)
@@ -245,10 +299,10 @@ export function itemPrompts(run: Run, runId: string, pair: Pair): ItemPrompts | 
   const parts = elementParts(input, withInstructions)
   const reused = row.notes.match(/Reused from an earlier item: ([^.]*)\./)?.[1].split(', ') ?? []
   const translatedValue = (part: Part) => (part === 'options' ? row.options ?? [] : row[part] ?? '')
-  const prompts = parts.map((part, i): SentPrompt => {
+  const prompts = parts.flatMap((part, i): SentPrompt[] => {
     const name = part === 'question' && input.stem ? partNames.battery_item : partNames[part]
     const label = name[0].toUpperCase() + name.slice(1)
-    if (reused.includes(partNames[part])) return { label: `${label}: reused from an earlier item` }
+    if (reused.includes(partNames[part])) return [{ label: `${label}: reused from an earlier item` }]
     const rest = context.includes('item')
       ? parts.filter((p) => p !== part).map((p): [Part, string | string[]] => [p, partValue(input, p)])
       : []
@@ -260,7 +314,7 @@ export function itemPrompts(run: Run, runId: string, pair: Pair): ItemPrompts | 
       part: name,
       text: partText(input, part),
     })
-    return { label, prompt, reply: replies[part] }
+    return [{ label, prompt: finish(prompt), reply: replies[part] }, ...retry(part, `${label}: retry`)]
   })
-  return { system: run.system_prompt, prompts }
+  return { system: fielding?.system_prompt ?? run.system_prompt, prompts }
 }
