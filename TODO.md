@@ -2,31 +2,33 @@
 
 ## Next
 
-The prompts are now aimed at translations for fielding (see `RESEARCH_QUESTIONS.md`,
-question 7): translate for meaning, the fielding's country, register, reading level and
-glossary in the system prompt, each kind of context in its own tags, and `memory` as the
-run's own translations of the block's earlier items. Untested on a model. Next, with
-gemma-4-12b on own nl-en:
+Each item now gets only its own glossary entries, entries can be phrases as the
+questionnaire has them, and the prompt no longer pushes towards stock phrases (see
+`RESEARCH_QUESTIONS.md`, questions 6 and 7, for the 2026-10-12 runs). Next:
 
-1. **Review own's glossary** (`corpus/own/surveys.json`, `own2026_en`). Choices to check:
-   zzp’er as "self-employed without employees" (the reference has "freelancer"),
-   bijstand and WIA/WAO as single terms the model has to fit into compounds, no entry
-   for "lagere school", hbo as "university of applied sciences".
-2. **`test_string.R`** on the meaning errors, the glossary items and the Q32 battery in
-   order (glosses used? compounds adapted? `memory` too long?).
-3. **Two whole-item runs**, compared with `2026-10-10-1839`: the new prompts with
-   `context = "guidance"`, then with the default (`guidance` and `memory`).
-4. Part by part with the new prompts: check that battery items don't start lowercase
-   now that the system prompt no longer asks to keep the first letter's case.
+1. **Rerun gemma-4-12b and -26b** on own nl-en, whole items: the runs `1717` and `2317`
+   had the agreement-scale entries (since removed) and the old Dutch of Q16 and Q17.
+   Check that the scales are capitalised again and Q17 reads "this level".
+2. **gemma-4-26b won't load** on the PC: LM Studio says it needs 34.6 GB, though it
+   loaded on 2026-10-12. Check its context length in LM Studio.
+3. **Review own's glossary.** zzp’er alone is still "self-employed without employees",
+   while "Zelfstandig ondernemer of zzp’er" is "self-employed or freelancer
+   (zzp’er)"; no entry for "lagere school"; hbo as "university of applied sciences".
+   gemma copies an entry's case, so an entry that is a whole response option may need
+   a capital.
+4. **Items not tuned on** (`gm` nl-en), for a go/no-go on a model.
+5. **Dedicated translation models** (TranslateGemma, Hunyuan-MT) with their own prompt
+   format (question 6).
 
-`test_string.R` with gemma-4-12b (2026-10-11): the glossary works (all but Q19's
-zzp’er), but the meaning errors stay ("family members", "completed", "following a
-course", "tegenwoordig" and "meestal" dropped) and the scale is "Totally agree" for
-"Strongly agree". The aim is fully automatic translation with a local model, so next:
-bigger local models (gemma-4-26b/-31b, on other hardware than the Mac), the Claude Code
-run as a ceiling, and a go/no-go on a full run plus items not tuned on (`gm` nl-en).
-`checks = TRUE` (off by default) catches the glossary misses and retries; untried on a
+`checks = TRUE` (off by default) catches glossary misses and retries; untried on a
 model.
+
+- [ ] **Claude as a ceiling, through the API.** A full run with `chat_anthropic()` in
+      `run_translation.R`, whole items with the default context (`memory` included),
+      on own nl-en and on `gm` nl-en, since own's English reference was drafted by
+      Claude. Six Claude Code subagents (2026-10-12) translated own Q16, Q17, Q21,
+      Q28 and Q31a cleanly, but that isn't a fair test (see README, "Claude Code
+      instead of an API"), so it doesn't count as a result.
 
 ## Corpus
 

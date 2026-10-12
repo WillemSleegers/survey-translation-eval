@@ -127,6 +127,29 @@ size matter?
   without. The Mac (M1 Pro, 16 GB) fits about 12–14B at 4-bit, so gemma-4-26b and -31b
   are out. Also available locally: Qwen3-4B, Llama 3.2 (1B, 3B), SmolLM3-3B, and
   translategemma (4B, 12B), which uses its own prompt format.
+- **So far, on a Windows PC with an RTX 5080 (16 GB), 2026-10-12.** Own nl-en, whole
+  items, default context.
+  - On the prompts of question 7, gemma-4-26b-a4b and qwen3.8-27b (`1611`, `1614`)
+    fixed most of gemma-4-12b's meaning errors ("relatives", "Nowadays" kept, the
+    agreement scale), but both still had "completed" for "gevolgd" (Q16).
+  - With each item's own glossary entries (`1717`, `2317`), neither model is ahead.
+    gemma-4-12b uses the glossary as given; gemma-4-26b translates meaning better but
+    copies the "Dutch (English)" form onto terms without that form, Dutch first,
+    and once broke a sentence with it ("a aanvullende zorgverzekering", Q28).
+    gemma-4-12b turns the trust scale's "Heel veel / Veel" into "A lot / Some" (Q31).
+  - EuroLLM 9B instruct, trained with a European-language focus, translates well where
+    its reply is clean, but can't follow this prompt: whole items, 16 of 59 replies
+    lose their tags and can't be read; part by part, it echoes the context, tags and
+    notes into its translations (both runs deleted). So translation-tuned models struggle
+    with this prompt (context, tags, glossary, memory); whether they translate worse
+    is open. TranslateGemma and Hunyuan-MT (`hy-mt2-7b`) haven't been run. A fair test
+    gives each its own prompt format and only what that format takes; a glossary it
+    can't take could be put into the source before translation.
+  - Not usable on 16 GB: a dense 27B fits only at Q3 (qwen3.8-27b), and muse-glimmer
+    runs partly on the CPU and reasons whatever the reasoning settings.
+  - Six Claude Code subagents translated own Q16, Q17, Q21, Q28 and Q31a cleanly, but
+    that isn't a fair test (see README, "Claude Code instead of an API"); a run
+    through the API is in TODO.md.
 - **How to test.** The current setup across the available models, translategemma with its
   own prompt. Both directions, more than one survey.
 
@@ -143,16 +166,37 @@ compares well with a reference?
   towards a literal translation and forbid those glosses. The own runs `1727` and `1839`
   show literal errors: "familie" as "family", "gevolgd" as "completed", "opleiding" as
   "course".
-- **What changed.** The system prompt now asks for meaning over form (natural wording,
-  restructured sentences, false friends, established scale wording), and ends with what
-  the fielding translated into says about itself in `surveys.json`: country, register,
-  reading level (own: B1) and a glossary of fixed translations, all of it in the system
-  prompt since it's the same for every item. The item's notes on meaning (`guidance`)
+- **What changed.** The system prompt now asks for meaning over form (restructured
+  sentences, false friends), and ends with what the fielding translated into says about
+  itself in `surveys.json`: country, register, reading level (own: B1) and the
+  glossary entries whose term occurs in the item. The item's notes on meaning (`guidance`)
   and its surrounding items each get their own tags in the prompt, instead of one
   `<context>`, and the instruction comes after the item. `memory` gives the block's
   earlier items with the run's own translations. Mode was left out: the text shows it,
   and a translation that changed with the mode would be an adaptation.
-- **So far.** Not run.
+- **So far (2026-10-12, own nl-en, whole items).**
+  - With gemma-4-26b and qwen3.8-27b, most meaning errors went, but "gevolgd" stayed
+    "completed" (Q16), "WIA- of WAO-uitkering" became "disability benefit (WIA) or
+    disability benefit (WAO)", and gemma left zzp’er untranslated.
+  - Rules added to the system prompt for these (parts of an item agreeing, using the
+    glossary as written, merging shared glosses) had no effect, and moved items they
+    weren't about (Q6, Q10). A rule changes how a model writes in general; at the word
+    where it goes wrong, the source words and the fluent English written so far
+    decide. Asking for "what a native speaker would naturally read in a questionnaire"
+    and "established scale wording" pulled the other way, towards stock phrases such
+    as "the highest level of education you have completed", so both were dropped.
+  - What worked is a glossary entry that is the exact unit to copy: a phrase as the
+    questionnaire has it ("WIA- of WAO-uitkering" → "disability benefit (WIA or WAO)",
+    "hoogste opleidingsniveau dat u heeft gevolgd" → "attended"). Since we write the
+    Dutch and the glossary, entries can be phrases: terms combined, and concepts whose
+    obvious translation is wrong. Each item gets only its own entries, so nothing
+    unrelated is there to copy. Q16, Q19 and Q21 then came out right in both models.
+  - The models copy entries as written, including their case: scale labels as entries
+    ("strongly agree") made gemma lowercase the whole scale, and a scale label isn't
+    a glossary term anyway, so those entries were removed.
+  - Where the Dutch itself was unclear, it was changed: Q17's "deze opleiding" only
+    meant the level asked about in Q16, and was read as "course"; Q16 and Q17 now say
+    "opleidingsniveau".
 - **How to test.** On own nl-en with gemma-4-12b: the meaning-error items, the glossary
   items and a battery in `test_string.R`, then two whole-item runs against `1839` (new
   prompts with `guidance`, then with `memory` added). Glossary renderings taken from

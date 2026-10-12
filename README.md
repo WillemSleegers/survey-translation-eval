@@ -152,6 +152,13 @@ it works for `unit = "item"` without `memory` only, since the prompts are writte
 any reply. Own's English reference was drafted by Claude, so a Claude
 run is graded against its own kind of English there.
 
+Such a run isn't comparable with a run through an API, so don't draw conclusions about
+models from it. A subagent gets the run's system prompt as text in the user message,
+inside Claude Code's own system prompt and tool definitions (about 30,000 tokens per
+subagent), and its reply is one draw with Claude Code's sampling. For Claude as a
+ceiling, run `run_translation.R` with `chat_anthropic()` instead, which also costs
+far fewer tokens.
+
 ## Scope
 
 - Real questions and intros from real survey programs, not synthetic items. Elements
