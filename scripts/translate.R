@@ -560,9 +560,11 @@ new_conversation <- function(chat, system_prompt) {
   chat
 }
 
-# Send a prompt in a fresh conversation and return the reply as it came
+# Send a prompt in a fresh conversation and return the reply as it came, as a string
+# (ellmer 0.5 returns an ellmer_output object, which write_json() can't save)
 send_prompt <- function(chat, prompt, system_prompt) {
-  new_conversation(chat, system_prompt)$chat(prompt, echo = "none")
+  new_conversation(chat, system_prompt)$chat(prompt, echo = "none") |>
+    as.character()
 }
 
 # The glossary a pair translated into `to` uses: the target fielding's when translating
@@ -659,7 +661,8 @@ check_element <- function(item, translated, from, to, glossary, check_messages) 
 # list(prompt, reply), problems those left.
 translate_checked <- function(chat, prompt, system_prompt, read, check, checks = NULL) {
   conversation <- new_conversation(chat, system_prompt)
-  reply <- conversation$chat(prompt, echo = "none")
+  reply <- conversation$chat(prompt, echo = "none") |>
+    as.character()
   translation <- read(reply)
   problems <- if (is.null(checks)) character() else check(translation)
   retry <- NULL
@@ -668,7 +671,8 @@ translate_checked <- function(chat, prompt, system_prompt, read, check, checks =
     listed <- str_c("- ", problems, collapse = "\n")
     retry_prompt <- str_glue(checks$retry_prompt, problems = listed) |>
       as.character()
-    retry_reply <- conversation$chat(retry_prompt, echo = "none")
+    retry_reply <- conversation$chat(retry_prompt, echo = "none") |>
+      as.character()
     retry <- list(prompt = retry_prompt, reply = retry_reply)
     retried <- read(retry_reply)
     retried_problems <- check(retried)
