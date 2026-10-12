@@ -105,6 +105,54 @@
       {
         "term": "mantelzorg",
         "translation": "informal care"
+      },
+      {
+        "term": "Belastingdienst",
+        "translation": "Tax and Customs Administration (Belastingdienst)"
+      },
+      {
+        "term": "basisverzekering",
+        "translation": "basic health insurance"
+      },
+      {
+        "term": "aanvullende zorgverzekering",
+        "translation": "supplementary health insurance"
+      },
+      {
+        "term": "Basisonderwijs (lagere school)",
+        "translation": "primary school (basisonderwijs)"
+      },
+      {
+        "term": "Vmbo, mavo of lbo",
+        "translation": "pre-vocational secondary education (vmbo, mavo or lbo)"
+      },
+      {
+        "term": "Havo of vwo",
+        "translation": "senior general secondary or pre-university education (havo or vwo)"
+      },
+      {
+        "term": "Wo (universiteit)",
+        "translation": "research university (wo)"
+      },
+      {
+        "term": "Zelfstandig ondernemer of zzp’er",
+        "translation": "self-employed or freelancer (zzp’er)"
+      },
+      {
+        "term": "Bijstandsuitkering",
+        "translation": "social assistance benefit (bijstand)"
+      },
+      {
+        "term": "WIA- of WAO-uitkering",
+        "translation": "disability benefit (WIA or WAO)"
+      },
+      {
+        "term": "AOW-pensioen",
+        "translation": "state pension (AOW)"
+      },
+      {
+        "term": "hoogste opleidingsniveau dat u heeft gevolgd",
+        "translation": "highest level of education you have attended"
       }
     ],
     "pairs": [
@@ -1000,9 +1048,9 @@
         "guidance": "",
         "source": {
           "stem": "",
-          "question": "Wat is de hoogste opleiding die u heeft gevolgd?",
+          "question": "Wat is het hoogste opleidingsniveau dat u heeft gevolgd?",
           "options": ["Basisonderwijs (lagere school)", "Vmbo, mavo of lbo", "Havo of vwo", "Mbo", "Hbo", "Wo (universiteit)", "Anders"],
-          "instructions": "Ook als u deze opleiding niet heeft afgemaakt.",
+          "instructions": "Ook als u dit niveau niet heeft afgerond.",
           "page": ""
         },
         "target": {
@@ -1039,8 +1087,8 @@
         "guidance": "",
         "source": {
           "stem": "",
-          "question": "Heeft u deze opleiding afgerond met een diploma?",
-          "options": ["Ja", "Nee", "Ik volg deze opleiding nog"],
+          "question": "Heeft u dit opleidingsniveau afgerond met een diploma?",
+          "options": ["Ja", "Nee", "Ik ben hier nog mee bezig"],
           "instructions": "",
           "page": ""
         },

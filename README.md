@@ -98,7 +98,11 @@ How an item is translated:
   `fielding_sentences`. The glossary gives the fixed translation of terms specific to
   the country, such as benefits and levels of education, often with the original in
   parentheses ("housing benefit (huurtoeslag)") because respondents know them by that
-  name.
+  name. For a questionnaire we write ourselves, an entry can also be a phrase as the
+  questionnaire has it: terms combined ("WIA- of WAO-uitkering") or a concept whose
+  obvious translation is wrong. Each item gets only the entries whose term occurs in
+  it, a term found only within a longer one left out, and the system prompt it got is
+  saved with its translation.
 - **Reuse, optionally.** With `reuse = TRUE`, a stem, question or list of response options
   whose text was translated before in the run gets that translation again. A battery's
   stem and scale are then translated once, with its first item, and its later items are

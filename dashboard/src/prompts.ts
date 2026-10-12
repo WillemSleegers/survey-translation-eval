@@ -285,7 +285,7 @@ export function itemPrompts(run: Run, runId: string, pair: Pair): ItemPrompts | 
       text: itemText(input, withInstructions),
     })
     return {
-      system: fielding?.system_prompt ?? run.system_prompt,
+      system: row.system_prompt ?? fielding?.system_prompt ?? run.system_prompt,
       prompts: [
         { label: 'Prompt', prompt: finish(prompt), reply: replies.item },
         ...retry('item', 'Retry'),
@@ -316,5 +316,5 @@ export function itemPrompts(run: Run, runId: string, pair: Pair): ItemPrompts | 
     })
     return [{ label, prompt: finish(prompt), reply: replies[part] }, ...retry(part, `${label}: retry`)]
   })
-  return { system: fielding?.system_prompt ?? run.system_prompt, prompts }
+  return { system: row.system_prompt ?? fielding?.system_prompt ?? run.system_prompt, prompts }
 }

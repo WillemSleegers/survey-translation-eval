@@ -66,7 +66,7 @@ prompt_for <- function(item_id, part, translated = list()) {
   x <- item_pair(item_id)
   kinds <- if (part == "item") setdiff(context, c("item", "translated")) else context
   sections <- pair_context(x$pair, kinds, x$side, lookup, context_headings, memory)
-  fielding <- pair_fielding(x$pair, x$to, fielding_sentences)
+  fielding <- pair_fielding(x$pair, x$to, fielding_sentences, x$pair[[x$side]])
   if (part == "item") {
     build_item_prompt(
       x$pair[[x$side]],
@@ -101,7 +101,7 @@ system_prompt_for <- function(item_id, part) {
     if (part == "item") item_system_prompt else system_prompt,
     x$from,
     x$to,
-    pair_fielding(x$pair, x$to, fielding_sentences)
+    pair_fielding(x$pair, x$to, fielding_sentences, x$pair[[x$side]])
   )
 }
 
@@ -130,7 +130,7 @@ test_part <- function(item_id, part, translated = list()) {
       if (part == "item") read_item_reply(reply, element_parts(input)) else read_reply(reply, part)
     },
     \(output) {
-      glossary <- pair_glossary(x$pair, x$to)
+      glossary <- pair_glossary(x$pair, x$to, input)
       if (part == "item") {
         check_element(input, output, x$from, x$to, glossary, check_messages)
       } else {

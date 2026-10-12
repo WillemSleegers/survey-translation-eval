@@ -58,12 +58,12 @@ const settings: Row[] = [
   {
     name: 'system_prompt',
     values: 'text',
-    text: 'The instructions the model gets with every request: how to translate, then {fielding}. A template, filled in per fielding pair. Default default_system_prompt for unit part and default_item_system_prompt for unit item.',
+    text: 'The instructions the model gets with every request: how to translate, then {fielding}. A template, filled in per item: its fielding and the glossary entries whose term occurs in it. Default default_system_prompt for unit part and default_item_system_prompt for unit item.',
   },
   {
     name: 'fielding_sentences',
     values: 'a sentence per fact',
-    text: 'The sentence each fact about the fielding translated into gets in {fielding}: country, register, reading_level ({country}, {register}, {reading_level}) and glossary ({glossary}, one term per line). A fact the fielding doesn’t have is left out, sentence and all. The facts come from corpus/<program>/surveys.json.',
+    text: 'The sentence each fact about the fielding translated into gets in {fielding}: country, register, reading_level ({country}, {register}, {reading_level}) and glossary ({glossary}: the entries whose term occurs in the item, one per line; a term found only within a longer one, as WIA in “WIA- of WAO-uitkering”, is left out). A fact the fielding doesn’t have is left out, sentence and all. The facts come from corpus/<program>/surveys.json.',
   },
   {
     name: 'part_prompt, options_prompt',

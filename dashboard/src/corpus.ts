@@ -176,6 +176,9 @@ export type RunTranslation = {
   // The model's replies as they came, by part ('item' for unit item); absent in runs from
   // before they were saved.
   replies?: Record<string, string>
+  // The system prompt the item got, with only its glossary entries; absent in runs from
+  // before it was saved, which gave every item the whole glossary.
+  system_prompt?: string
   // With checks: for the parts retried, the retry prompt and the reply to it
   retries?: Record<string, { prompt: string; reply: string }>
 }

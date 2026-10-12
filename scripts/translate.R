@@ -66,13 +66,11 @@ country_names <- c(NL = "the Netherlands", BE = "Belgium", DE = "Germany", FR = 
 # How to translate, the same for both units
 translation_principles <- str_squish(
   "
-  Translate for meaning, not word for word: write what a native speaker of the target
-  language would naturally read in a questionnaire, and restructure a sentence where the
-  target language needs it. The translation has to measure the same thing as the source,
-  so keep the meaning, the tone, every qualifier and hedge, and the response scale: its
+  Translate for meaning, not word for word, and restructure a sentence where the target
+  language needs it. The translation has to measure the same thing as the source, so
+  keep the meaning, the tone, every qualifier and hedge, and the response scale: its
   number of points, its balance and its order. Where a word's closest counterpart means
-  something else, choose the word that carries the meaning. For standard response
-  scales, use the established wording in the target language. Add nothing and leave
+  something else, choose the word that carries the meaning. Add nothing and leave
   nothing out, except what the glossary asks for. Keep emphasis, such as words in
   capitals. Follow the target language's conventions for numbers, currency amounts and
   quotation marks, and translate a unit label as it reads after a number. When
@@ -99,7 +97,8 @@ default_system_prompt <- str_c(
 
 # The sentence each fact about the fielding translated into gets in {fielding}, by field
 # of surveys.json; a fact the fielding doesn't have is left out, sentence and all.
-# {glossary} is the glossary's entries, one per line: "term: translation".
+# {glossary} is the entries of the glossary whose term occurs in the item, one per line:
+# "term: translation" (see item_glossary()).
 default_fielding_sentences <- list(
   country = "The translation will be answered by respondents in {country}.",
   register = "Address the respondent in the {register} form.",
@@ -107,11 +106,11 @@ default_fielding_sentences <- list(
   glossary = str_c(
     str_squish(
       "
-      Some terms are specific to the country, such as the names of benefits, institutions
-      and levels of education. Respondents know them by their original names, from
-      letters and websites. The glossary gives the translation to use for each of them:
-      use it wherever the term occurs, including the original in parentheses where the
-      glossary gives one. Where the term is inflected or part of a compound, adapt the
+      The glossary gives the translation to use for terms and phrases in this item: use
+      it wherever the term occurs, including the original in parentheses where the
+      glossary gives one, since respondents know some terms, such as the names of
+      benefits, institutions and levels of education, by their original names, from
+      letters and websites. Where the term is inflected or part of a compound, adapt the
       translation to fit the sentence.
     "
     ),
@@ -272,17 +271,22 @@ element_parts <- function(element) {
 # says about itself, each fact in its sentence from fielding_sentences (see
 # default_fielding_sentences), the glossary as a paragraph of its own; nothing when it
 # says nothing. The fielding translated into is the target when translating the source,
-# and otherwise the source, which has none of these.
-pair_fielding <- function(pair, to, fielding_sentences) {
+# and otherwise the source, which has none of these. With an element, the glossary has
+# only the entries whose term occurs in it (see item_glossary()); without, all of them.
+pair_fielding <- function(pair, to, fielding_sentences, element = NULL) {
   if (pair$target_language != to) {
     return("")
   }
   country <- pair$country %||% ""
+  glossary <- pair$glossary %||% list()
+  if (!is.null(element)) {
+    glossary <- item_glossary(glossary, element_text(element))
+  }
   values <- list(
     country = if (country %in% names(country_names)) country_names[[country]] else country,
     register = pair$register %||% "",
     reading_level = pair$reading_level %||% "",
-    glossary = map_chr(pair$glossary %||% list(), \(entry) {
+    glossary = map_chr(glossary, \(entry) {
       str_c(entry$term, ": ", entry$translation)
     }) |>
       str_c(collapse = "\n")
@@ -568,20 +572,48 @@ send_prompt <- function(chat, prompt, system_prompt) {
 }
 
 # The glossary a pair translated into `to` uses: the target fielding's when translating
-# into the target (see pair_fielding()), otherwise none
-pair_glossary <- function(pair, to) {
-  if (pair$target_language == to) pair$glossary %||% list() else list()
+# into the target (see pair_fielding()), only the entries whose term occurs in the
+# element (see item_glossary()), otherwise none
+pair_glossary <- function(pair, to, element) {
+  if (pair$target_language == to) {
+    item_glossary(pair$glossary %||% list(), element_text(element))
+  } else {
+    list()
+  }
 }
 
-# Whether a glossary term occurs in a text, case aside: as a word of its own or before a
-# hyphen ("WAO-uitkering"), and a term of six letters or more also at the start of a
-# compound ("bijstandsuitkering"), so a short one like "wo" doesn't match "woont"
-term_in <- function(text, term) {
+# A glossary term as a pattern, case aside: as a word of its own or before a hyphen
+# ("WAO-uitkering"), and a term of six letters or more also at the start of a compound
+# ("bijstandsuitkering"), so a short one like "wo" doesn't match "woont"
+term_pattern <- function(term) {
   after <- if (str_length(term) >= 6) "" else "(?!\\p{L})"
-  str_detect(
-    text,
-    regex(str_c("(?<!\\p{L})", str_escape(term), after), ignore_case = TRUE)
-  )
+  regex(str_c("(?<!\\p{L})", str_escape(term), after), ignore_case = TRUE)
+}
+
+# Whether a glossary term occurs in a text (see term_pattern())
+term_in <- function(text, term) {
+  str_detect(text, term_pattern(term))
+}
+
+# The glossary entries whose term occurs in a text, in the glossary's order. The longest
+# terms are matched first and taken out of the text, so a term that occurs only within a
+# longer one ("WIA" in "WIA- of WAO-uitkering") is left out: the longer one's translation
+# covers it.
+item_glossary <- function(glossary, text) {
+  terms <- map_chr(glossary, "term")
+  found <- logical(length(glossary))
+  for (i in order(-str_length(terms))) {
+    if (term_in(text, terms[[i]])) {
+      found[[i]] <- TRUE
+      text <- str_replace_all(text, term_pattern(terms[[i]]), " ")
+    }
+  }
+  glossary[found]
+}
+
+# The text of an element's parts, one per line, for finding glossary terms in it
+element_text <- function(element) {
+  str_c(unlist(element[element_parts(element)]), collapse = "\n")
 }
 
 # Whether a text has a glossary translation, case aside: its words, and the original in
@@ -935,9 +967,11 @@ translate_pairs <- function(
     message(input_id)
 
     sections <- pair_context(pair, context, side, lookup, context_headings, memory)
-    fielding <- pair_fielding(pair, to, fielding_sentences)
+    fielding <- pair_fielding(pair, to, fielding_sentences, input)
     pair_system_prompt <- fill_system_prompt(system_prompt, from, to, fielding)
-    pair_checks <- if (!is.null(checks)) c(checks, list(glossary = pair_glossary(pair, to)))
+    pair_checks <- if (!is.null(checks)) {
+      c(checks, list(glossary = pair_glossary(pair, to, input)))
+    }
     translation <- if (unit == "item") {
       translate_whole_item(
         chat,
@@ -1020,7 +1054,11 @@ translate_pairs <- function(
     results[[length(results) + 1]] <- c(
       list(input_id = input_id, reference_id = reference_id, adapted = pair$adapted),
       element,
-      list(notes = notes, replies = attr(translation, "replies")),
+      list(
+        notes = notes,
+        system_prompt = pair_system_prompt,
+        replies = attr(translation, "replies")
+      ),
       if (length(attr(translation, "retries")) > 0) {
         list(retries = attr(translation, "retries"))
       }
@@ -1181,7 +1219,8 @@ run_translation <- function(
   from <- str_split_1(direction, "-")[1]
   to <- str_split_1(direction, "-")[2]
   # The system prompt and the unit's templates as written and as each fielding pair got
-  # them
+  # them, with the whole glossary; each item's system prompt, with only its glossary
+  # entries, is saved with its translation
   templates <- if (unit == "item") {
     list(item_prompt = item_prompt)
   } else {
