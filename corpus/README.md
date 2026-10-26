@@ -9,12 +9,12 @@ needs PyYAML.
 
 ## Files
 
-- `survey.json`: the survey: its title, license, source language and blocks,
-  and its items, one record per source-language element (a question or an
-  intro), in questionnaire order, with its translations nested inside, each with
-  its language. A survey's translations into one language are a version, whose
-  ID is the survey's and the language's (`ess10_nl`). Where a questionnaire came
-  from, with its documents, is in `sources/programs.md`.
+- `survey.json`: the survey: its title, license and source language, and its
+  blocks in questionnaire order, each with its items: one record per
+  source-language element (a question or an intro), with its translations nested
+  inside, each with its language. A survey's translations into one language are
+  a version, whose ID is the survey's and the language's (`ess10_nl`). Where a
+  questionnaire came from, with its documents, is in `sources/programs.md`.
 - `briefs.json`: one record per language translated into, with what a
   translation into it is given: who it is for (country, register, reading
   level), the glossary, and the fills for placeholders. A program without briefs
@@ -65,10 +65,10 @@ occurs.
 
 A block is an unbroken run of elements about one subject that belong together:
 an intro, the battery it introduces, and the questions around it on the same
-theme (ESS10 B6–B12a, trust in institutions). Every element is in exactly one
-block, blocks don't nest, and the survey lists them all in questionnaire order;
-a translation takes its element's block. Unlike a block, a `topic` can recur
-across the questionnaire.
+theme (ESS10 B6–B12a, trust in institutions). The survey lists its blocks in
+questionnaire order, each with its elements, so every element is in exactly one
+block; blocks don't nest, and a translation takes its element's block. Unlike a
+block, a `topic` can recur across the questionnaire.
 
 A page is what one respondent sees at once: a printed page in a paper
 questionnaire, or a screen where a web or CAPI script defines one. It is

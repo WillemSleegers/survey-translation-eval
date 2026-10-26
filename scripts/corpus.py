@@ -111,7 +111,8 @@ def validate(program):
     err = lambda where, msg: errors.append(f'{program.name}/{where}: {msg}')
     survey = json.loads((program / 'survey.json').read_text())
     sid = survey.get('survey_id', '?')
-    items = survey.get('items', [])
+    blocks = survey.get('blocks', [])
+    items = [item for block in blocks for item in block.get('items', [])]
     briefs = load_briefs(program)
     own = program.name in OWN
     if own:
@@ -176,22 +177,13 @@ def validate(program):
             for ph in used - fills.keys():
                 err(tid, f'no fill for {ph} in the placeholders of its brief')
 
-    # Blocks: every element is in one of the survey's blocks, each block is one unbroken
-    # run of elements, and the blocks list follows questionnaire order with none unused
-    declared = [b.get('block_id') for b in survey.get('blocks', [])]
-    if len(set(declared)) != len(declared):
+    # Blocks: unique, and none empty
+    ids = [b.get('block_id') for b in blocks]
+    if len(set(ids)) != len(ids):
         err(sid, 'duplicate block_id in blocks')
-    order = []
-    for item in items:
-        block = item.get('block')
-        if block not in declared:
-            err(item.get('item_id', '?'), f'block {block!r} is not in {sid} blocks')
-        elif not order or order[-1] != block:
-            if block in order:
-                err(item['item_id'], f'block {block} is interrupted by another block')
-            order.append(block)
-    if not errors and order != declared:
-        err(sid, 'blocks must list every block used, in questionnaire order')
+    for block in blocks:
+        if not block.get('items'):
+            err(block.get('block_id', '?'), 'a block needs at least one element')
     return survey, briefs, errors
 
 
@@ -241,9 +233,9 @@ def number_questions(items):
         else:
             number, stem, letter = number + 1, item.get('stem') or '', 'a' if item.get('stem') else ''
         if 'question_number' not in item:
-            # A new question: its number goes after block, where the other questions have it
+            # A new question: its number goes after kind, where the other questions have it
             fields = list(item.items())
-            at = list(item).index('block') + 1
+            at = list(item).index('kind') + 1
             item.clear()
             item.update(fields[:at] + [('question_number', '')] + fields[at:])
         item['question_number'] = f'{number}{letter}'
@@ -283,9 +275,8 @@ def build_pairs(survey, briefs):
     faithful version where there is one. Each pair's context names the other pairs of its
     group that share its block or page, or precede it."""
     brief_for = {b['language']: b for b in briefs}
-    titles = {b['block_id']: b['title'] for b in survey['blocks']}
     groups = {}
-    for item in survey['items']:
+    for block, item in ((b, i) for b in survey['blocks'] for i in b['items']):
         for t in item.get('translations', []):
             key = t['language']
             brief = brief_for.get(key, {})
@@ -306,8 +297,8 @@ def build_pairs(survey, briefs):
                 'source_id': item['item_id'],
                 'target_id': t['item_id'],
                 'kind': item['kind'],
-                'block': item['block'],
-                'block_title': titles[item['block']],
+                'block': block['block_id'],
+                'block_title': block['title'],
                 'topic': item.get('topic', ''),
                 'adapted': bool(t.get('adapted')),
                 'guidance': fill(item.get('translator_guidance', ''), fills),

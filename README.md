@@ -19,8 +19,8 @@ corpus/
   README.md        What the files are for, and the conventions for adding to them
   schema.yaml      The fields of each file's records; corpus.py checks the files against it
   ess/             European Social Survey
-    survey.json    The survey: title, license, source language, blocks, and one record
-                   per question or intro, translation(s) nested inside
+    survey.json    The survey: title, license, source language, and its blocks, each
+                   with one record per question or intro, translation(s) nested inside
     briefs.json    Per language: what a translation into it is given (country, glossary,
                    placeholder fills)
     pairs.json     Generated for benchmarking: source–translation pairs per version, with

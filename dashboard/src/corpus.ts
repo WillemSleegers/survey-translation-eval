@@ -55,7 +55,6 @@ export type Translation = Texts & {
 type SourceItem = Texts & {
   item_id: string
   kind: 'question' | 'intro'
-  block: string
   page?: string
   question_number?: string
   variable?: string
@@ -69,12 +68,16 @@ type SourceItem = Texts & {
 
 export type Item = Omit<SourceItem, 'translations'> & {
   survey_id: string
+  // Its block's block_id
+  block: string
   program: string
   translations: Translation[]
 }
 
-// survey.json: the survey with its elements
-const surveyFiles = import.meta.glob<Survey & { items: SourceItem[] }>(
+// survey.json: the survey, with its elements in its blocks
+const surveyFiles = import.meta.glob<
+  Omit<Survey, 'blocks'> & { blocks: (Block & { items: SourceItem[] })[] }
+>(
   '../../corpus/*/survey.json',
   { eager: true, import: 'default' },
 )
@@ -87,7 +90,10 @@ const briefFiles = import.meta.glob<Brief[]>('../../corpus/*/briefs.json', {
 const programFromPath = (path: string) => path.split('/').at(-2) ?? ''
 
 export const surveys: Record<string, Survey> = Object.fromEntries(
-  Object.values(surveyFiles).map(({ items: _, ...s }) => [s.survey_id, s]),
+  Object.values(surveyFiles).map((s) => [
+    s.survey_id,
+    { ...s, blocks: s.blocks.map(({ block_id, title }) => ({ block_id, title })) },
+  ]),
 )
 
 // The own survey, which we wrote: its translation was never fielded but written for the
@@ -111,15 +117,18 @@ const briefs = new Map(
 export const briefFor = (target?: Version) => target && briefs.get(target.version_id)
 
 export const items: Item[] = Object.entries(surveyFiles).flatMap(([path, survey]) =>
-  survey.items.map((item) => ({
-    ...item,
-    survey_id: survey.survey_id,
-    translations: (item.translations ?? []).map((t) => ({
-      ...t,
-      version_id: versionId(survey.survey_id, t.language),
+  survey.blocks.flatMap((block) =>
+    block.items.map((item) => ({
+      ...item,
+      survey_id: survey.survey_id,
+      block: block.block_id,
+      translations: (item.translations ?? []).map((t) => ({
+        ...t,
+        version_id: versionId(survey.survey_id, t.language),
+      })),
+      program: programFromPath(path),
     })),
-    program: programFromPath(path),
-  })),
+  ),
 )
 
 // Every version translated into, by version_id

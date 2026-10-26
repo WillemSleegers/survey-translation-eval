@@ -44,12 +44,7 @@ records:
         required: true
         type: list
         of: block
-        description: In questionnaire order.
-      items:
-        required: true
-        type: list
-        of: element
-        description: In questionnaire order.
+        description: In questionnaire order, with its elements.
 
   block:
     fields:
@@ -63,6 +58,11 @@ records:
         type: string
         nonempty: true
         description: Written by the corpus, in English; not survey text.
+      items:
+        required: true
+        type: list
+        of: element
+        description: In questionnaire order; at least one.
 
   brief:
     description: What a translation into a language is given.
@@ -122,10 +122,6 @@ records:
         required: true
         type: string
         values: [question, intro]
-      block:
-        required: true
-        type: string
-        description: Its block's block_id.
       page:
         type: string
         nonempty: true
@@ -192,8 +188,8 @@ records:
 
   translation:
     description: >-
-      Its fields mean the same as the element's; kind, block, question_number,
-      variable and answer_type it takes from the element.
+      Its fields mean the same as the element's; its kind, block,
+      question_number, variable and answer_type are the element's.
     fields:
       item_id:
         required: true
