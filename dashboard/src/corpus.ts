@@ -15,14 +15,17 @@ export type Version = { version_id: string; language: string }
 
 const versionId = (surveyId: string, language: string) => `${surveyId}_${language}`
 
+// The ISO 639-1 part of a BCP 47 tag: en of en-GB
+export const languageCode = (tag: string) => tag.split('-')[0]
+
 export type Block = { block_id: string; title: string }
 
 // What a translation into a language is given (briefs.json): who it is for, the fixed
 // translations of terms, and source-language fills for the source's placeholders, e.g.
 // { "[country]": "the Netherlands" }.
 export type Brief = {
-  language: string
-  country?: string
+  target_language: string
+  respondent_country?: string
   register?: string
   reading_level?: string
   glossary?: { term: string; translation: string }[]
@@ -107,7 +110,7 @@ export const isOwn = (survey?: Survey) => ownSurveys.has(survey?.survey_id ?? ''
 const briefs = new Map(
   Object.entries(briefFiles).flatMap(([path, rows]) => {
     const { survey_id } = surveyFiles[path.replace('briefs.json', 'survey.json')]
-    return rows.map((b) => [versionId(survey_id, b.language), b])
+    return rows.map((b) => [versionId(survey_id, languageCode(b.target_language)), b])
   }),
 )
 

@@ -5,7 +5,7 @@
 // The corpus is read as it is now, so an item edited since the run shows its new text.
 // Runs with fielding_sentences give each kind of context between its own tags; earlier
 // runs had them all between <context> tags, and are rebuilt that way.
-import type { Pair, Run, RunTranslation } from '@/corpus'
+import { languageCode, type Pair, type Run, type RunTranslation } from '@/corpus'
 import { pairGroups, type CorpusPair } from '@/pairs'
 
 // An element as a pair's side gives it: a question's stem, question and options, or an
@@ -28,6 +28,7 @@ const corpusGroups = new Map(
 
 const languageNames: Record<string, string> = {
   en: 'English',
+  'en-GB': 'British English',
   nl: 'Dutch',
   de: 'German',
   fr: 'French',
@@ -171,7 +172,7 @@ export function itemPrompts(
   const { group } = corpus
 
   const [from, to] = run.direction.split('-')
-  const side = group.source_language === from ? 'source' : 'target'
+  const side = languageCode(group.source_language) === from ? 'source' : 'target'
   const other = side === 'source' ? 'target' : 'source'
   const input = corpusPair[side]
   const withInstructions = 'instructions' in row

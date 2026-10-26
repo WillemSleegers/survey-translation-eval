@@ -63,7 +63,7 @@ const settings: Row[] = [
   {
     name: 'fielding_sentences',
     values: 'a sentence per fact',
-    text: 'The sentence each fact of the brief of the version translated into gets in {fielding}: country, register, reading_level ({country}, {register}, {reading_level}) and glossary ({glossary}: the entries whose term occurs in the item, one per line; a term found only within a longer one, as WIA in “WIA- of WAO-uitkering”, is left out). A fact the brief doesn’t have is left out, sentence and all. The briefs are in corpus/<program>/briefs.json.',
+    text: 'The sentence each fact of the brief of the version translated into gets in {fielding}: respondent_country, register, reading_level ({respondent_country}, {register}, {reading_level}) and glossary ({glossary}: the entries whose term occurs in the item, one per line; a term found only within a longer one, as WIA in “WIA- of WAO-uitkering”, is left out). A fact the brief doesn’t have is left out, sentence and all. The briefs are in corpus/<program>/briefs.json.',
   },
   {
     name: 'part_prompt, options_prompt',
@@ -104,7 +104,7 @@ const contextKinds: Row[] = [
 ]
 
 const placeholders: Row[] = [
-  { name: '{from}, {to}', text: 'The language names, e.g. Dutch and English.' },
+  { name: '{from}, {to}', text: 'The language names, from the tags of the survey’s source_language and the brief’s target_language, e.g. Dutch and British English (en-GB).' },
   {
     name: '{fielding}',
     text: 'In the system prompt: what the brief of the version translated into gives, in the fielding_sentences, or nothing. The survey itself is never named, so the model translates rather than recalls a published version.',

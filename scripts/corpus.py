@@ -95,6 +95,11 @@ def check_value(value, spec, err, where, field, kind):
                 check_record(entry, spec['of'], err, at, kind)
 
 
+def language_code(tag):
+    """The ISO 639-1 part of a BCP 47 tag: `en` of `en-GB`."""
+    return (tag or '').split('-')[0]
+
+
 def load_briefs(program):
     """The program's briefs: for each version translated into, what a translation into
     it is given. A program without any has no briefs.json."""
@@ -119,16 +124,16 @@ def validate(program):
     for i, brief in enumerate(briefs):
         where = f'briefs.json[{i}]'
         check_record(brief, 'brief', err, where)
-        if brief.get('language') not in translated:
-            err(where, f'no item is translated into {brief.get("language")}')
+        if language_code(brief.get('target_language')) not in translated:
+            err(where, f'no item is translated into {brief.get("target_language")}')
         terms = [e.get('term') for e in brief.get('glossary', []) if isinstance(e, dict)]
         if len(set(terms)) != len(terms):
             err(where, 'duplicate term in glossary')
         if not all(PLACEHOLDER.fullmatch(k) for k in brief.get('placeholders', {})):
             err(where, 'every key of placeholders must be a [placeholder]')
-    if len(briefs) != len({b.get('language') for b in briefs}):
+    if len(briefs) != len({language_code(b.get('target_language')) for b in briefs}):
         err('briefs.json', 'more than one brief for a language')
-    brief_for = {b.get('language'): b for b in briefs}
+    brief_for = {language_code(b.get('target_language')): b for b in briefs}
 
     seen = set()
     for item in items:
@@ -146,7 +151,7 @@ def validate(program):
         for t in item.get('translations', []):
             tid = t.get('item_id', '?')
             language = t.get('language')
-            if language == survey.get('source_language'):
+            if language == language_code(survey.get('source_language')):
                 err(tid, f'translated into the source language {language}')
             if language in languages:
                 err(tid, f'a second translation into {language}')

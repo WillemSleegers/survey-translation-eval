@@ -40,7 +40,9 @@ records:
         required: true
         type: string
         nonempty: true
-        description: ISO 639-1, e.g. `en`.
+        description: >-
+          A BCP 47 tag: ISO 639-1, with a region where the variety matters, e.g.
+          `en-GB`. The prompts name it, e.g. British English.
       blocks:
         required: true
         type: list
@@ -68,16 +70,18 @@ records:
   brief:
     description: What a translation into a language is given.
     fields:
-      language:
+      target_language:
         required: true
         type: string
         nonempty: true
-        description: The language translated into.
-      country:
+        description: >-
+          The language translated into, as a BCP 47 tag like source_language, e.g.
+          `en-GB`. Its ISO 639-1 part is the version's language.
+      respondent_country:
         type: string
         nonempty: true
         description: >-
-          Who the translation is for, ISO 3166-1 alpha-2, e.g. `NL`.
+          Where the respondents live, ISO 3166-1 alpha-2, e.g. `NL`.
       register:
         type: string
         nonempty: true
@@ -270,10 +274,10 @@ records:
     fields:
       survey_id: {}
       version_id:
-        description: The survey_id and target_language, e.g. `ess10_nl`.
+        description: The survey_id and the version's language, e.g. `ess10_nl`.
       source_language: {}
       target_language: {}
-      country: {}
+      respondent_country: {}
       register: {}
       reading_level: {}
       glossary: {}

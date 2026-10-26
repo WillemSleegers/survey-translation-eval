@@ -43,7 +43,7 @@ export type PairGroup = {
   version_id: string
   source_language: string
   target_language: string
-  country: string
+  respondent_country: string
   register: string
   reading_level: string
   glossary: { term: string; translation: string }[]
@@ -103,8 +103,8 @@ const buildGroups = (): PairGroup[] => {
           survey_id: item.survey_id,
           version_id: translation.version_id,
           source_language: survey.source_language,
-          target_language: translation.language,
-          country: brief?.country ?? '',
+          target_language: brief?.target_language ?? translation.language,
+          respondent_country: brief?.respondent_country ?? '',
           register: brief?.register ?? '',
           reading_level: brief?.reading_level ?? '',
           glossary: brief?.glossary ?? [],

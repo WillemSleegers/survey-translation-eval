@@ -24,8 +24,8 @@ system_prompt <- if (unit == "item") default_item_system_prompt else default_sys
 part_prompt <- default_part_prompt
 options_prompt <- default_options_prompt
 item_prompt <- default_item_prompt
-# The sentence each fact about the fielding translated into (country, register, reading
-# level, glossary) gets in the system prompt
+# The sentence each fact about the fielding translated into (respondent_country,
+# register, reading level, glossary) gets in the system prompt
 fielding_sentences <- default_fielding_sentences
 # The heading of each kind of context in the prompt, by kind
 context_headings <- default_context_headings

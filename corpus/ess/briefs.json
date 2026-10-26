@@ -1,7 +1,7 @@
 [
   {
-    "language": "nl",
-    "country": "NL",
+    "target_language": "nl",
+    "respondent_country": "NL",
     "placeholders": {
       "[country]": "the Netherlands",
       "[nationality]": "Dutch",

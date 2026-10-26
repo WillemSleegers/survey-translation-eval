@@ -21,7 +21,12 @@
 # untranslated, and the parts translated so far; see context_kinds.
 #
 # The system prompt ends with what the fielding translated into says about itself: its
-# country, register, reading level and glossary (see default_fielding_sentences).
+# respondents' country, register, reading level and glossary (see
+# default_fielding_sentences).
+#
+# Languages are BCP 47 tags (en-GB, nl): a direction gives only the languages, and the
+# pair's tags, from the survey's source_language and the brief's target_language, give
+# the variety the prompts name, e.g. British English.
 #
 # With reuse, a part whose text was translated before in the run (the same battery stem,
 # question or list of response options) gets that translation again instead of a new
@@ -57,7 +62,23 @@ library(ellmer)
 
 # Functions ---------------------------------------------------------------------------
 
-language_names <- c(en = "English", nl = "Dutch", de = "German", fr = "French")
+language_names <- c(
+  en = "English",
+  "en-GB" = "British English",
+  nl = "Dutch",
+  de = "German",
+  fr = "French"
+)
+
+# The name of a language tag, e.g. British English for en-GB
+language_name <- function(tag) {
+  if (tag %in% names(language_names)) language_names[[tag]] else tag
+}
+
+# The ISO 639-1 part of a language tag: en of en-GB
+language_code <- function(tag) {
+  str_extract(tag, "^[^-]+")
+}
 
 country_names <- c(NL = "the Netherlands", BE = "Belgium", DE = "Germany", FR = "France")
 
@@ -71,8 +92,7 @@ translation_principles <- str_squish(
   something else, choose the word that carries the meaning. Add nothing and leave
   nothing out, except what the glossary asks for. Keep emphasis, such as words in
   capitals. Follow the target language's conventions for numbers, currency amounts and
-  quotation marks, and translate a unit label as it reads after a number. When
-  translating into English, use British spelling and usage.
+  quotation marks, and translate a unit label as it reads after a number.
 "
 )
 
@@ -94,12 +114,12 @@ default_system_prompt <- str_c(
 )
 
 # The sentence each fact about the version translated into gets in {fielding}, by field
-# of its brief in briefs.json (country, register, reading level, glossary); a fact the
-# brief doesn't have is left out, sentence and all.
+# of its brief in briefs.json (respondent_country, register, reading level, glossary); a
+# fact the brief doesn't have is left out, sentence and all.
 # {glossary} is the entries of the glossary whose term occurs in the item, one per line:
 # "term: translation" (see item_glossary()).
 default_fielding_sentences <- list(
-  country = "The translation will be answered by respondents in {country}.",
+  respondent_country = "The translation will be answered by respondents in {respondent_country}.",
   register = "Address the respondent in the {register} form.",
   reading_level = "Write in plain language, at CEFR level {reading_level}.",
   glossary = str_c(
@@ -276,13 +296,17 @@ pair_fielding <- function(pair, to, fielding_sentences, element = NULL) {
   if (pair$target_language != to) {
     return("")
   }
-  country <- pair$country %||% ""
+  respondent_country <- pair$respondent_country %||% ""
   glossary <- pair$glossary %||% list()
   if (!is.null(element)) {
     glossary <- item_glossary(glossary, element_text(element))
   }
   values <- list(
-    country = if (country %in% names(country_names)) country_names[[country]] else country,
+    respondent_country = if (respondent_country %in% names(country_names)) {
+      country_names[[respondent_country]]
+    } else {
+      respondent_country
+    },
     register = pair$register %||% "",
     reading_level = pair$reading_level %||% "",
     glossary = map_chr(glossary, \(entry) {
@@ -308,8 +332,8 @@ pair_fielding <- function(pair, to, fielding_sentences, element = NULL) {
 fill_system_prompt <- function(system_prompt, from, to, fielding) {
   str_glue(
     system_prompt,
-    from = language_names[[from]],
-    to = language_names[[to]],
+    from = language_name(from),
+    to = language_name(to),
     fielding = fielding
   ) |>
     str_trim()
@@ -367,8 +391,7 @@ pair_context <- function(pair, context, side, lookup, context_headings, memory =
   }
   page <- pair$context[[str_c(side, "_page")]]
   language <- function(side) {
-    code <- pair[[str_c(side, "_language")]]
-    if (code %in% names(language_names)) language_names[[code]] else code
+    language_name(pair[[str_c(side, "_language")]])
   }
 
   c(
@@ -410,8 +433,8 @@ pair_context <- function(pair, context, side, lookup, context_headings, memory =
 fielding_prompt <- function(prompt, from, to, fielding) {
   str_glue(
     prompt,
-    from = language_names[[from]],
-    to = language_names[[to]],
+    from = language_name(from),
+    to = language_name(to),
     fielding = fielding,
     context = "{context}",
     part = "{part}",
@@ -488,7 +511,7 @@ read_pairs <- function(programs) {
       unique()
 
     map(languages, \(language) {
-      brief <- detect(briefs, \(b) b$language == language) %||% list()
+      brief <- detect(briefs, \(b) language_code(b$target_language) == language) %||% list()
       fills <- brief$placeholders %||% list()
       pairs <- elements |>
         map(\(e) {
@@ -519,8 +542,8 @@ read_pairs <- function(programs) {
         survey_id = survey$survey_id,
         version_id = str_c(survey$survey_id, "_", language),
         source_language = survey$source_language,
-        target_language = language,
-        country = brief$country %||% "",
+        target_language = brief$target_language %||% language,
+        respondent_country = brief$respondent_country %||% "",
         register = brief$register %||% "",
         reading_level = brief$reading_level %||% "",
         glossary = brief$glossary %||% list()
@@ -635,8 +658,8 @@ build_prompt <- function(
 
   str_glue(
     if (part == "options") options_prompt else part_prompt,
-    from = language_names[[from]],
-    to = language_names[[to]],
+    from = language_name(from),
+    to = language_name(to),
     fielding = fielding,
     context = part_context,
     part = part_name,
@@ -730,7 +753,7 @@ check_part <- function(input, output, part, from, to, glossary, check_messages) 
   # The values evaluated first and given as an environment, since str_glue() would
   # evaluate arguments passed on through ... where they don't exist
   message_for <- function(kind, ...) {
-    values <- c(list(...), from = language_names[[from]], to = language_names[[to]])
+    values <- c(list(...), from = language_name(from), to = language_name(to))
     str_glue(check_messages[[kind]], .envir = list2env(values, parent = emptyenv())) |>
       as.character()
   }
@@ -741,7 +764,7 @@ check_part <- function(input, output, part, from, to, glossary, check_messages) 
   }
   left <- str_extract_all(str_remove_all(output_text, "\\([^)]*\\)"), "\\p{L}+")[[1]] |>
     str_to_lower() |>
-    intersect(common_words[[from]] %||% character())
+    intersect(common_words[[language_code(from)]] %||% character())
 
   c(
     if (part == "options" && length(output) != length(input)) {
@@ -842,8 +865,8 @@ build_item_prompt <- function(
 
   str_glue(
     item_prompt,
-    from = language_names[[from]],
-    to = language_names[[to]],
+    from = language_name(from),
+    to = language_name(to),
     fielding = fielding,
     context = sections_text,
     text = text
@@ -1040,24 +1063,28 @@ translate_pairs <- function(
   memory = new_cache(),
   checks = NULL
 ) {
-  from <- str_split_1(direction, "-")[1]
-  to <- str_split_1(direction, "-")[2]
+  codes <- str_split_1(direction, "-")
 
   results <- list()
 
   for (pair in pairs) {
     # Which side is translated and which is the reference to compare against
-    if (pair$source_language == from && pair$target_language == to) {
+    languages <- language_code(c(pair$source_language, pair$target_language))
+    if (identical(languages, codes)) {
       side <- "source"
       input_id <- pair$source_id
       reference_id <- pair$target_id
-    } else if (pair$source_language == to && pair$target_language == from) {
+    } else if (identical(languages, rev(codes))) {
       side <- "target"
       input_id <- pair$target_id
       reference_id <- pair$source_id
     } else {
       next
     }
+    # The languages as the pair tags them
+    other <- setdiff(c("source", "target"), side)
+    from <- pair[[str_c(side, "_language")]]
+    to <- pair[[str_c(other, "_language")]]
     input <- pair[[side]]
     message(input_id)
 
@@ -1331,8 +1358,7 @@ run_translation <- function(
     pairs <- head(pairs, n)
   }
 
-  from <- str_split_1(direction, "-")[1]
-  to <- str_split_1(direction, "-")[2]
+  codes <- str_split_1(direction, "-")
   # The system prompt and the unit's templates as written and as each version got
   # them, with the whole glossary; each item's system prompt, with only its glossary
   # entries, is saved with its translation
@@ -1342,8 +1368,17 @@ run_translation <- function(
     list(part_prompt = part_prompt, options_prompt = options_prompt)
   }
   fielding_prompts <- pairs |>
-    keep(\(pair) setequal(c(pair$source_language, pair$target_language), c(from, to))) |>
+    keep(\(pair) {
+      setequal(language_code(c(pair$source_language, pair$target_language)), codes)
+    }) |>
     map(\(pair) {
+      # The languages as the pair tags them
+      tags <- c(pair$source_language, pair$target_language)
+      if (language_code(tags[1]) != codes[1]) {
+        tags <- rev(tags)
+      }
+      from <- tags[1]
+      to <- tags[2]
       fielding <- pair_fielding(pair, to, fielding_sentences)
       c(
         list(

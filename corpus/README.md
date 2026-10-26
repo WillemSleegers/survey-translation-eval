@@ -15,9 +15,11 @@ It needs PyYAML.
   a version, whose ID is the survey's and the language's (`ess10_nl`). Where a
   questionnaire came from, with its documents, is in `sources/programs.md`.
 - `briefs.json`: one record per language translated into, with what a
-  translation into it is given: who it is for (country, register, reading
-  level), the glossary, and the fills for placeholders. A program without briefs
-  has no `briefs.json`.
+  translation into it is given: the language as a tag (`en-GB`), who it is for
+  (respondent_country, register, reading level), the glossary, and the fills for
+  placeholders. A program without briefs has no `briefs.json`. The survey's
+  source_language is a tag too; the prompts name the language from it, e.g.
+  British English.
 
 For benchmarking, the dashboard builds each version's pairs from these files and
 offers them as a download: one pair per source element and translation, in

@@ -2,7 +2,7 @@
   "survey_id": "issp2014",
   "title": "ISSP2014",
   "license": "No stated license (ISSP documentation via GESIS, ZA6670); cite ISSP Research Group (2016), International Social Survey Programme: Citizenship II - ISSP 2014",
-  "source_language": "en",
+  "source_language": "en-GB",
   "blocks": [
     {
       "block_id": "issp2014_good_citizen",

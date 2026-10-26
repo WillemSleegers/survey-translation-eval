@@ -22,8 +22,8 @@ corpus/
   ess/             European Social Survey
     survey.json    The survey: title, license, source language, and its blocks, each
                    with one record per question or intro, translation(s) nested inside
-    briefs.json    Per language: what a translation into it is given (country, glossary,
-                   placeholder fills)
+    briefs.json    Per language: what a translation into it is given (language tag,
+                   respondent_country, glossary, placeholder fills)
   eb/              Eurobarometer (same files)
   issp/            International Social Survey Programme (same files)
 sources/
@@ -105,8 +105,8 @@ How an item is translated:
   `test_string.R` takes item IDs from the corpus, so a context can be tried on a few
   items first.
 - **The system prompt says how to translate**, for meaning rather than word for word,
-  and ends with what the version's brief in `briefs.json` gives (country, register,
-  reading level, glossary), each in its sentence from `fielding_sentences`. The
+  and ends with what the version's brief in `briefs.json` gives (respondent_country,
+  register, reading level, glossary), each in its sentence from `fielding_sentences`. The
   glossary gives the fixed translation of terms specific to the country, such as benefits and levels of education, often with the original in
   parentheses ("housing benefit (huurtoeslag)") because respondents know them by that
   name. For a questionnaire we write ourselves, an entry can also be a phrase as the
