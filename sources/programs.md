@@ -29,6 +29,8 @@ Checked 2026-09-24 via web search — verify current terms before importing at s
   "Transcription" in `corpus/README.md`). Variable names from the ESS10
   codebook: https://stessrelpubprodwe.blob.core.windows.net/data/round10/survey/ESS10_appendix_a7_e03_2.pdf
   Left out: B14/B24 (party lists are country-specific, not translations).
+- The English is British: the source writes "organisation". Its
+  `source_language` is `en-GB` (2026-10-26).
 
 ## ISSP (International Social Survey Programme)
 
@@ -48,6 +50,9 @@ Checked 2026-09-24 via web search — verify current terms before importing at s
   - The source's `(COUNTRY)` is normalised to `[country]`. The source's interviewer notes
     go into `translator_guidance`, marked `Interviewer note:`, since the Dutch
     self-completion version has no interviewer.
+- The English is British: an ISSP source questionnaire writes "would you vote in
+  favour or would you vote against?", and Citizenship II's "organization" is
+  also Oxford spelling. Its `source_language` is `en-GB` (2026-10-26).
 
 ## LISS panel (CentERdata, Dutch)
 
@@ -97,6 +102,8 @@ Checked 2026-09-24 via web search — verify current terms before importing at s
     `HIDESPECIAL` (don't know, refusal, none, other) are left out.
   - Text is extracted from word coordinates (`pdftotext -bbox`, English column only),
     because `-layout` drops some grid headers in this PDF.
+  - The English is British (Irish, as above): it writes "defence". Its
+    `source_language` is `en-GB` (2026-10-26).
 
 ## ISSP — newer rounds for the Netherlands
 
@@ -134,8 +141,11 @@ Checked 2026-09-24 via web search — verify current terms before importing at s
     benchmark. Q37–38 seem adapted from the Brief Resilience Scale but don't use its
     English wording.
   - The English options for school types (Q8a, Q8b) add glosses (`Havo (senior general
-    secondary education)`), kept as fielded.
+secondary education)`), kept as fielded.
   - The Dutch version has a GGD-panel sign-up after S2 that the English one lacks; left out.
+  - The English is mostly British ("neighbour", "paediatric nurse", "GP"), but
+    the consent text has "analyzed". Its brief's `target_language` is `en-GB`
+    (2026-10-26).
 - The Volwassenen en Ouderen monitor 2024 (18+) is the larger sibling: Dutch base
   questionnaire at https://www.rivm.nl/documenten/basisvragenlijst-gezondheidsmonitor-volwassenen-en-ouderen-2024,
   an English PDF apparently at GGD Regio Utrecht (https://ggdru.nl/thema/gezondheidsmonitor/),
@@ -156,7 +166,7 @@ Checked 2026-09-24 via web search — verify current terms before importing at s
     `translator_guidance`;
   - false friends and idioms (familie/gezin, rondkomen, de eindjes aan elkaar knopen,
     gezellig), the generic “je” (32e), and Dutch number formatting (24).
-  The source items' `notes` name the case each one tests.
+    The source items' `notes` name the case each one tests.
 - **The English is a draft reference written by Claude, not yet reviewed.** It assumes the
   same audience as the Gezondheidsmonitor's English version: English speakers living in the
   Netherlands. Dutch names they would see on official letters are kept in brackets
