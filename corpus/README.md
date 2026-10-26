@@ -9,15 +9,16 @@ needs PyYAML.
 
 ## Files
 
-- `surveys.json`: the survey: its title, license, source language and blocks,
-  and its versions, the translations it has, each with an ID and a language.
-  Where a questionnaire came from, with its documents, is in
-  `sources/programs.md`.
-- `briefs.json`: one record per version, with what a translation into it is
-  given: who it is for (country, register, reading level), the glossary, and the
-  fills for placeholders. A program without briefs has no `briefs.json`.
-- `items.json`: one record per source-language element (a question or an intro),
-  in questionnaire order, with its translations nested inside.
+- `survey.json`: the survey: its title, license, source language and blocks,
+  and its items, one record per source-language element (a question or an
+  intro), in questionnaire order, with its translations nested inside, each with
+  its language. A survey's translations into one language are a version, whose
+  ID is the survey's and the language's (`ess10_nl`). Where a questionnaire came
+  from, with its documents, is in `sources/programs.md`.
+- `briefs.json`: one record per language translated into, with what a
+  translation into it is given: who it is for (country, register, reading
+  level), the glossary, and the fills for placeholders. A program without briefs
+  has no `briefs.json`.
 - `pairs.json`: generated from the others, never edited by hand. One group per
   version, each with one pair per source element and translation, in
   questionnaire order. This is the file to benchmark on: give a model `source`

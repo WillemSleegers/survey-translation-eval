@@ -1,6 +1,6 @@
 # Survey programs
 
-Candidate sources for the corpus (see `corpus/<program>/items.json` per program), and
+Candidate sources for the corpus (see `corpus/<program>/survey.json` per program), and
 what's known about access and licensing.
 
 **Intros and pages (2026-10-09):** the format now has intros and pages, but none have been
@@ -21,7 +21,7 @@ Checked 2026-09-24 via web search — verify current terms before importing at s
 - **Pulled in (2026-09-25)**: 7 ESS Round 10 core items (A1, A2, A4/ppltrst, A5/pplfair,
   A6/pplhlp, B1/polintr, B2 political efficacy), each as an English source + Dutch (NL)
   fielded pair, transcribed verbatim from the two PDFs below. 14 records total in
-  `corpus/ess/items.json`.
+  `corpus/ess/survey.json`.
   - English source: https://www.europeansocialsurvey.org/sites/default/files/2023-06/ESS-Round-10-Source-Questionnaire_FINAL_A.pdf
   - Dutch (NL) fielded: https://stessrelpubprodwe.blob.core.windows.net/data/round10/fieldwork/netherlands/ESS10_questionnaires_NL.pdf
 - **Extended (2026-09-26)**: all of ESS10 core sections A and B, 52 source items with a
@@ -117,7 +117,7 @@ Checked 2026-09-24 via web search — verify current terms before importing at s
   reused if RIVM, the title and the year are cited. The PDFs carry no notice of their own.
 - **Pulled in (2026-10-10)**: all of the Gezondheidsmonitor Jongvolwassenen 2024 (ages
   16–25, web): questions 1–123, the section intros, the supplementary and prize questions
-  and the closing text, 150 elements in `corpus/gm/items.json`, Dutch source + English.
+  and the closing text, 150 elements in `corpus/gm/survey.json`, Dutch source + English.
   - Dutch: https://www.rivm.nl/sites/default/files/2025-02/Vragenlijst%20Gezondheidsmonitor%20Jongvolwassenen%202024.pdf
   - English: https://www.rivm.nl/sites/default/files/2025-02/Questionnaire%20Public%20Health%20Monitor%20Young%20Adults%202024.pdf
 - Things to know:
@@ -144,7 +144,7 @@ Checked 2026-09-24 via web search — verify current terms before importing at s
 ## Own survey (`own`)
 
 - A Dutch questionnaire written for this corpus (2026-10-10): 59 elements in
-  `corpus/own/items.json`, a general-population web survey with “u”. No model can have seen
+  `corpus/own/survey.json`, a general-population web survey with “u”. No model can have seen
   it, and there are no licence questions; it is CC BY 4.0. There is no document beyond
   the corpus file.
 - Written to test known problems as well as to cover the usual question types:

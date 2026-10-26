@@ -14,10 +14,10 @@ line at the end and leave it.
 
 The argument is a translation `item_id` (e.g. `eb1002_d70_nl`), a source `item_id` (then
 ask which translation if there is more than one), or pasted text. For pasted text, search
-`corpus/*/items.json` for it:
+`corpus/*/survey.json` for it:
 
 ```sh
-grep -rl "<distinctive phrase>" corpus/*/items.json
+grep -rl "<distinctive phrase>" corpus/*/survey.json
 ```
 
 If nothing or more than one pair matches, ask rather than guess.
@@ -25,8 +25,8 @@ If nothing or more than one pair matches, ask rather than guess.
 ## 2. Compare and describe
 
 Read the source element (`stem`, `question_text`, `response_options`, `instructions` for a
-question; `text`, `instructions` for an intro) and the translation side by side. Fill the source's placeholders from the target fielding's
-`placeholders` in `surveys.json` first; a filled placeholder is never an adaptation.
+question; `text`, `instructions` for an intro) and the translation side by side. Fill the source's placeholders from the target version's
+`placeholders` in `briefs.json` first; a filled placeholder is never an adaptation.
 
 Name what the translation does that a faithful translation wouldn't, concretely enough
 that a reader can see it without opening the PDF: what was added, dropped, moved or

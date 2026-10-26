@@ -1,5 +1,5 @@
 // Shapes follow corpus/schema.yaml.
-// A questionnaire in its source language, and its translations (versions).
+// A questionnaire in its source language.
 export type Survey = {
   survey_id: string
   // The questionnaire edition, for display, e.g. 'ESS10'
@@ -8,18 +8,20 @@ export type Survey = {
   source_language: string
   // In questionnaire order
   blocks: Block[]
-  versions: Version[]
 }
 
+// A version: a survey's translations into one language, e.g. ess10_nl
 export type Version = { version_id: string; language: string }
+
+const versionId = (surveyId: string, language: string) => `${surveyId}_${language}`
 
 export type Block = { block_id: string; title: string }
 
-// What a translation into a version is given (briefs.json): who it is for, the fixed
+// What a translation into a language is given (briefs.json): who it is for, the fixed
 // translations of terms, and source-language fills for the source's placeholders, e.g.
 // { "[country]": "the Netherlands" }.
 export type Brief = {
-  version_id: string
+  language: string
   country?: string
   register?: string
   reading_level?: string
@@ -39,6 +41,8 @@ export type Texts = {
 
 export type Translation = Texts & {
   item_id: string
+  language: string
+  // Added on load, from the survey_id and language
   version_id: string
   page?: string
   instructions: string
@@ -50,7 +54,6 @@ export type Translation = Texts & {
 
 type SourceItem = Texts & {
   item_id: string
-  survey_id: string
   kind: 'question' | 'intro'
   block: string
   page?: string
@@ -61,22 +64,20 @@ type SourceItem = Texts & {
   translator_guidance?: string
   topic?: string
   notes: string
-  translations?: Translation[]
+  translations?: Omit<Translation, 'version_id'>[]
 }
 
 export type Item = Omit<SourceItem, 'translations'> & {
+  survey_id: string
   program: string
   translations: Translation[]
 }
 
-const itemFiles = import.meta.glob<SourceItem[]>('../../corpus/*/items.json', {
-  eager: true,
-  import: 'default',
-})
-const surveyFiles = import.meta.glob<Survey[]>('../../corpus/*/surveys.json', {
-  eager: true,
-  import: 'default',
-})
+// survey.json: the survey with its elements
+const surveyFiles = import.meta.glob<Survey & { items: SourceItem[] }>(
+  '../../corpus/*/survey.json',
+  { eager: true, import: 'default' },
+)
 
 const briefFiles = import.meta.glob<Brief[]>('../../corpus/*/briefs.json', {
   eager: true,
@@ -86,14 +87,7 @@ const briefFiles = import.meta.glob<Brief[]>('../../corpus/*/briefs.json', {
 const programFromPath = (path: string) => path.split('/').at(-2) ?? ''
 
 export const surveys: Record<string, Survey> = Object.fromEntries(
-  Object.values(surveyFiles)
-    .flat()
-    .map((s) => [s.survey_id, s]),
-)
-
-// Every version, by version_id
-export const versions: Record<string, Version> = Object.fromEntries(
-  Object.values(surveys).flatMap((s) => s.versions.map((v) => [v.version_id, v])),
+  Object.values(surveyFiles).map(({ items: _, ...s }) => [s.survey_id, s]),
 )
 
 // The own survey, which we wrote: its translation was never fielded but written for the
@@ -101,22 +95,38 @@ export const versions: Record<string, Version> = Object.fromEntries(
 const ownSurveys = new Set(
   Object.entries(surveyFiles)
     .filter(([path]) => programFromPath(path) === 'own')
-    .flatMap(([, rows]) => rows.map((s) => s.survey_id)),
+    .map(([, s]) => s.survey_id),
 )
 export const isOwn = (survey?: Survey) => ownSurveys.has(survey?.survey_id ?? '')
 
-const briefs = Object.values(briefFiles).flat()
+// The briefs by version_id; a program's briefs are for its survey
+const briefs = new Map(
+  Object.entries(briefFiles).flatMap(([path, rows]) => {
+    const { survey_id } = surveyFiles[path.replace('briefs.json', 'survey.json')]
+    return rows.map((b) => [versionId(survey_id, b.language), b])
+  }),
+)
 
 // The brief for translating into a version, if it has one
-export const briefFor = (target?: Version) =>
-  briefs.find((b) => b.version_id === target?.version_id)
+export const briefFor = (target?: Version) => target && briefs.get(target.version_id)
 
-export const items: Item[] = Object.entries(itemFiles).flatMap(([path, rows]) =>
-  rows.map((item) => ({
+export const items: Item[] = Object.entries(surveyFiles).flatMap(([path, survey]) =>
+  survey.items.map((item) => ({
     ...item,
-    translations: item.translations ?? [],
+    survey_id: survey.survey_id,
+    translations: (item.translations ?? []).map((t) => ({
+      ...t,
+      version_id: versionId(survey.survey_id, t.language),
+    })),
     program: programFromPath(path),
   })),
+)
+
+// Every version translated into, by version_id
+export const versions: Record<string, Version> = Object.fromEntries(
+  items.flatMap((item) =>
+    item.translations.map((t) => [t.version_id, { version_id: t.version_id, language: t.language }]),
+  ),
 )
 
 const displayNames = new Intl.DisplayNames(['en'], { type: 'language' })

@@ -1,6 +1,6 @@
 [
   {
-    "version_id": "ess10_nl",
+    "language": "nl",
     "country": "NL",
     "placeholders": {
       "[country]": "the Netherlands",
