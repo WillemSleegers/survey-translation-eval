@@ -21,7 +21,7 @@ system_prompt <- default_item_system_prompt
 item_prompt <- default_item_prompt
 fielding_sentences <- default_fielding_sentences
 context_headings <- default_context_headings
-# What run.json records as the model: the model the subagents ran on
+# What the run records as the model: the model the subagents ran on
 model <- "claude-opus-5-5"
 
 dir <- "claude_code"
@@ -31,7 +31,7 @@ replies_file <- file.path(dir, "replies.jsonl")
 # Functions ---------------------------------------------------------------------------
 
 # Stands in for an ellmer chat object, with the methods translate.R calls: respond(prompt,
-# system_prompt) gives the reply, and run.json records provider "Claude Code", the model,
+# system_prompt) gives the reply, and the run records provider "Claude Code", the model,
 # and no params.
 claude_code_chat <- function(model, respond) {
   settings <- S7::new_class(

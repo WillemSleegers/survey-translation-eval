@@ -18,7 +18,7 @@ Before changing the translation scripts (`scripts/translate.R`, `run_translation
   part to translate inside the context (and then asking for only that part) made the
   model translate the response options into the question.
 - Instructions to the model belong in the system prompt, the prompt templates and the
-  context headings, which `run.json` saves and the dashboard's Prompt popover shows; code
+  context headings, which a run saves and the dashboard's Prompt popover shows; code
   only fills the placeholders with the item and its context. Don't add instructions or
   headings in code.
 - `str_glue()` evaluates its arguments in order: compute values from `item`, `part`,

@@ -33,22 +33,19 @@
 # scripts/run_translation.R for the settings of a run. Paths are relative to the repo
 # root.
 #
-# run_translation() writes to runs/<run_id>/:
-#   run.json           the provider, model, settings (params and api_args), direction,
-#                      context (the kinds given), reuse, prompts, fielding sentences and
-#                      context headings, so the run can be reproduced; part_prompts (or
-#                      item_prompts) holds the system prompt and the templates as each
-#                      version got them, filled in but for the item itself
-#   translations.json  one record per pair: input_id (the item translated), reference_id
-#                      (the item to compare with), adapted, and the translation as stem,
-#                      question, instructions and options (an intro: text and
-#                      instructions), the same shape as a pair's source and target, and
-#                      replies: the model's replies as they came, by part ("item" for
-#                      unit "item"). With checks, retries: by part, the retry prompt and
-#                      the reply to it, for the parts retried. The other prompts aren't
-#                      saved: they follow from run.json and the corpus, and the dashboard
-#                      rebuilds them (dashboard/src/prompts.ts), so a change to how a
-#                      prompt is built here needs the same change there.
+# run_translation() writes runs/<run_id>.json:
+#   the run_id, provider, model, settings (params and api_args), direction, context (the
+#   kinds given), reuse, prompts, fielding sentences and context headings, so the run can
+#   be reproduced; part_prompts (or item_prompts) holds the system prompt and the
+#   templates as each version got them, filled in but for the item itself
+#   translations: one record per pair: input_id (the item translated), reference_id (the
+#   item to compare with), adapted, and the translation as stem, question, instructions
+#   and options (an intro: text and instructions), the same shape as a pair's source and
+#   target, and replies: the model's replies as they came, by part ("item" for unit
+#   "item"). With checks, retries: by part, the retry prompt and the reply to it, for the
+#   parts retried. The other prompts aren't saved: they follow from the run's settings
+#   and the corpus, and the dashboard rebuilds them (dashboard/src/prompts.ts), so a
+#   change to how a prompt is built here needs the same change there.
 #
 # Scoring is left to whoever reads the output. Report the two directions separately: the
 # English is the original, not a translation of the Dutch.
@@ -1069,9 +1066,9 @@ translate_pairs <- function(
   results
 }
 
-# Write run.json and translations.json to runs/<run_id>/. prompts is the system prompt
-# and the templates of the unit, as written and as each version got them (see
-# fill_system_prompt() and fielding_prompt()).
+# Write the run, its settings and translations, to runs/<run_id>.json. prompts is the
+# system prompt and the templates of the unit, as written and as each version got them
+# (see fill_system_prompt() and fielding_prompt()).
 save_run <- function(
   results,
   chat,
@@ -1087,8 +1084,8 @@ save_run <- function(
   run_id,
   started
 ) {
-  run_dir <- file.path("runs", run_id)
-  dir.create(run_dir, recursive = TRUE, showWarnings = FALSE)
+  run_file <- file.path("runs", str_c(run_id, ".json"))
+  dir.create("runs", showWarnings = FALSE)
 
   write_json(
     list(
@@ -1109,25 +1106,19 @@ save_run <- function(
       c(
         prompts,
         list(fielding_sentences = fielding_sentences, context_headings = context_headings),
-        checks
+        checks,
+        list(translations = results)
       ),
-    file.path(run_dir, "run.json"),
+    run_file,
     auto_unbox = TRUE,
     pretty = TRUE
   )
 
-  write_json(
-    results,
-    file.path(run_dir, "translations.json"),
-    auto_unbox = TRUE,
-    pretty = TRUE
-  )
-
-  invisible(run_dir)
+  invisible(run_file)
 }
 
-# A run: translate the pairs of the given programs and save them to runs/<run_id>/. The
-# run_id defaults to the start time, direction, context (how it differs from
+# A run: translate the pairs of the given programs and save them to runs/<run_id>.json.
+# The run_id defaults to the start time, direction, context (how it differs from
 # default_context: the kinds added, then "no-" and those left out), "reuse" (with reuse)
 # and model, e.g. 2026-10-09-1432_nl-en_block_google-gemma-4-e4b.
 # unit: "part" (part by part) or "item" (the whole item in one request; adds "_item" to
@@ -1263,7 +1254,7 @@ run_translation <- function(
     if (reuse) new_cache(),
     checks = checks
   )
-  run_dir <- save_run(
+  run_file <- save_run(
     results,
     chat,
     direction,
@@ -1278,7 +1269,7 @@ run_translation <- function(
     run_id,
     started
   )
-  message("Saved to ", run_dir)
+  message("Saved to ", run_file)
 
   invisible(results)
 }

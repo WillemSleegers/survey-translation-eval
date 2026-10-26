@@ -107,7 +107,7 @@ model.
       the corpus.
 - [ ] **Translator notes**: let the model add notes for the reviewer (ambiguities,
       uncertain terms) after its translation, in a `<translator_notes>` tag saved in
-      `translations.json` and shown in the dashboard. After the new prompts have been
+      the run's `translations` and shown in the dashboard. After the new prompts have been
       tried without it. Part by part, the reply would then be read by tag too.
 - [ ] **Register for en-nl**: no Dutch version's brief has `register` yet ("u" or "je");
       set it before an en-nl run with the new prompts.

@@ -141,7 +141,8 @@ export const languageName = (code: string) => {
 
 export const PLACEHOLDER = /(\[[^\]]+\])/
 
-// A benchmark run from scripts/translate.R: runs/<run_id>/run.json and translations.json.
+// A benchmark run from scripts/translate.R, its settings: runs/<run_id>.json without its
+// translations.
 export type Run = {
   run_id: string
   date: string
@@ -222,27 +223,20 @@ export type RunTranslation = {
   retries?: Record<string, { prompt: string; reply: string }>
 }
 
-const runFiles = import.meta.glob<Run>('../../runs/*/run.json', {
-  eager: true,
-  import: 'default',
-})
-const runTranslationFiles = import.meta.glob<RunTranslation[]>(
-  '../../runs/*/translations.json',
+const runFiles = import.meta.glob<Run & { translations: RunTranslation[] }>(
+  '../../runs/*.json',
   { eager: true, import: 'default' },
 )
 
-// A run's folder is named after its run_id.
-const runIdFromPath = (path: string) => path.split('/').at(-2) ?? ''
-
 export const runs: Record<string, Run> = Object.fromEntries(
-  Object.entries(runFiles).map(([path, run]) => [runIdFromPath(path), run]),
+  Object.values(runFiles).map(({ translations: _, ...run }) => [run.run_id, run]),
 )
 
 // Each run's translations by input_id.
 const runTranslations: Record<string, Map<string, RunTranslation>> = Object.fromEntries(
-  Object.entries(runTranslationFiles).map(([path, rows]) => [
-    runIdFromPath(path),
-    new Map(rows.map((row) => [row.input_id, row])),
+  Object.values(runFiles).map((run) => [
+    run.run_id,
+    new Map(run.translations.map((row) => [row.input_id, row])),
   ]),
 )
 

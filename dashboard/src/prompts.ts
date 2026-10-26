@@ -1,6 +1,7 @@
-// The prompts a run sent for an item, rebuilt from run.json and corpus/*/pairs.json the way
-// scripts/translate.R builds them (pair_context(), item_context(), build_prompt(),
-// build_item_prompt()). Runs don't save them; keep this in step with translate.R by hand.
+// The prompts a run sent for an item, rebuilt from runs/<run_id>.json and
+// corpus/*/pairs.json the way scripts/translate.R builds them (pair_context(),
+// item_context(), build_prompt(), build_item_prompt()). Runs don't save them; keep this
+// in step with translate.R by hand.
 // The corpus is read as it is now, so an item edited since the run shows its new text.
 // Runs with fielding_sentences give each kind of context between its own tags; earlier
 // runs had them all between <context> tags, and are rebuilt that way.

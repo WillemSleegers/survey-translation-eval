@@ -1,0 +1,569 @@
+{
+  "run_id": "2026-10-10-1547_nl-en_item_google-gemma-4-12b",
+  "date": "2026-10-10 15:47",
+  "corpus_commit": "035969d0e278ee39e671b32953cc1df623479649",
+  "provider": "LM Studio",
+  "model": "google/gemma-4-12b",
+  "params": {
+    "temperature": 0
+  },
+  "api_args": {
+    "reasoning_effort": "none"
+  },
+  "direction": "nl-en",
+  "programs": [
+    "eb"
+  ],
+  "unit": "item",
+  "context": [],
+  "reuse": false,
+  "system_prompt": "You are a professional survey translator. You translate a survey item: its stem, its question and its response options together. Translate faithfully, so that the item measures the same thing in the target language as in the source. Keep the meaning, the tone and the response scale; do not add, drop or explain anything, and translate all of it, including qualifiers and hedges. Keep the source's capitalization, including the first letter and words in capitals for emphasis, and its punctuation.",
+  "item_prompt": "Translate the survey item between the <translate> tags from {from} into {to}. Use what is between the <context> tags only to understand it; don't translate that. Reply with the translation only, each part between the same tags as in the item, and the response options each on its own line after the same number.\n{fielding}\n<context>\n{context}\n</context>\n\n<translate>\n{text}\n</translate>",
+  "item_prompts": [
+    {
+      "survey_id": "eb1002",
+      "version_id": "eb1002_nl",
+      "item_prompt": "Translate the survey item between the <translate> tags from Dutch into English. Use what is between the <context> tags only to understand it; don't translate that. Reply with the translation only, each part between the same tags as in the item, and the response options each on its own line after the same number.\n\n<context>\n{context}\n</context>\n\n<translate>\n{text}\n</translate>"
+    }
+  ],
+  "context_headings": {
+    "preceding": "Directly before this item in the questionnaire:",
+    "block_before": "Before this item in its block of questions:",
+    "block_after": "After this item in its block of questions:",
+    "page_before": "Before this item on its page:",
+    "page_after": "After this item on its page:",
+    "memory": "Earlier items in this block and their translations:",
+    "instructions": "Instructions printed with this item:",
+    "guidance": "Translator guidance for this item:",
+    "item": "The other parts of this survey item, untranslated:",
+    "translated": "The parts of this survey item translated so far:"
+  },
+  "translations": [
+    {
+      "input_id": "eb1002_d70_nl",
+      "reference_id": "eb1002_d70_en",
+      "adapted": true,
+      "stem": "",
+      "question": "Are you overall very satisfied, quite satisfied, not very satisfied or not at all satisfied with the life you lead?",
+      "options": [
+        "Very satisfied",
+        "Quite satisfied",
+        "Not very satisfied",
+        "Not at all satisfied"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_d71_1_nl",
+      "reference_id": "eb1002_d71_1_en",
+      "adapted": false,
+      "stem": "When you are with friends or family, would you say that you regularly, sometimes or never talk about …",
+      "question": "National political affairs",
+      "options": [
+        "Regularly",
+        "Sometimes",
+        "Never"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_d71_2_nl",
+      "reference_id": "eb1002_d71_2_en",
+      "adapted": false,
+      "stem": "When you are with friends or family, would you say that you regularly, sometimes or never talk about …",
+      "question": "European political affairs",
+      "options": [
+        "Regularly",
+        "Sometimes",
+        "Never"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_d71_3_nl",
+      "reference_id": "eb1002_d71_3_en",
+      "adapted": false,
+      "stem": "When you are with friends or family, would you say that you regularly, sometimes or never talk about …",
+      "question": "Local political matters",
+      "options": [
+        "Regularly",
+        "Sometimes",
+        "Never"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_qa1_1_nl",
+      "reference_id": "eb1002_qa1_1_en",
+      "adapted": false,
+      "stem": "How do you rate the current state of affairs in each of the following areas?",
+      "question": "The situation in the Netherlands in general",
+      "options": [
+        "Very good",
+        "Rather good",
+        "Rather bad",
+        "Very bad"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_qa1_2_nl",
+      "reference_id": "eb1002_qa1_2_en",
+      "adapted": false,
+      "stem": "How do you rate the current state of affairs in each of the following areas?",
+      "question": "The economic situation in the Netherlands",
+      "options": [
+        "Very good",
+        "Rather good",
+        "Rather bad",
+        "Very bad"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_qa1_3_nl",
+      "reference_id": "eb1002_qa1_3_en",
+      "adapted": false,
+      "stem": "How do you rate the current state of affairs in each of the following areas?",
+      "question": "The situation of the European economy",
+      "options": [
+        "Very good",
+        "Rather good",
+        "Rather bad",
+        "Very bad"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_qa1_4_nl",
+      "reference_id": "eb1002_qa1_4_en",
+      "adapted": false,
+      "stem": "How do you rate the current state of affairs in each of the following areas?",
+      "question": "The situation regarding your own work",
+      "options": [
+        "Very good",
+        "Rather good",
+        "Rather bad",
+        "Very bad"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_qa1_5_nl",
+      "reference_id": "eb1002_qa1_5_en",
+      "adapted": false,
+      "stem": "How do you rate the current state of affairs in each of the following areas?",
+      "question": "The financial situation of your own household",
+      "options": [
+        "Very good",
+        "Rather good",
+        "Rather bad",
+        "Very bad"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_qa1_6_nl",
+      "reference_id": "eb1002_qa1_6_en",
+      "adapted": false,
+      "stem": "How do you rate the current state of affairs in each of the following areas?",
+      "question": "The employment situation in the Netherlands",
+      "options": [
+        "Very good",
+        "Rather good",
+        "Rather bad",
+        "Very bad"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_qa2_1_nl",
+      "reference_id": "eb1002_qa2_1_en",
+      "adapted": false,
+      "stem": "What are your expectations for the next 12 months: will the next 12 months be better, worse or the same in terms of …",
+      "question": "Your life in general?",
+      "options": [
+        "Better",
+        "Worse",
+        "The same"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_qa2_2_nl",
+      "reference_id": "eb1002_qa2_2_en",
+      "adapted": false,
+      "stem": "What are your expectations for the coming 12 months: will the next 12 months be better, worse or the same in terms of …",
+      "question": "The situation in the Netherlands in general",
+      "options": [
+        "Better",
+        "Worse",
+        "The same"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_qa2_3_nl",
+      "reference_id": "eb1002_qa2_3_en",
+      "adapted": false,
+      "stem": "What are your expectations for the next 12 months: will the next 12 months be better, worse or the same in terms of …",
+      "question": "The economic situation in the Netherlands?",
+      "options": [
+        "Better",
+        "Worse",
+        "The same"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_qa2_4_nl",
+      "reference_id": "eb1002_qa2_4_en",
+      "adapted": false,
+      "stem": "What are your expectations for the next 12 months: will the next 12 months be better, worse or the same in terms of …",
+      "question": "The financial situation of your own household?",
+      "options": [
+        "Better",
+        "Worse",
+        "The same"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_qa2_5_nl",
+      "reference_id": "eb1002_qa2_5_en",
+      "adapted": false,
+      "stem": "What are your expectations for the next 12 months: will the next 12 months be better, worse or the same in terms of …",
+      "question": "The employment situation in the Netherlands?",
+      "options": [
+        "Better",
+        "Worse",
+        "The same"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_qa2_6_nl",
+      "reference_id": "eb1002_qa2_6_en",
+      "adapted": false,
+      "stem": "What are your expectations for the coming 12 months: will the next 12 months be better, worse or the same in terms of …",
+      "question": "The situation regarding your own work?",
+      "options": [
+        "Better",
+        "Worse",
+        "The same"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_qa2_7_nl",
+      "reference_id": "eb1002_qa2_7_en",
+      "adapted": false,
+      "stem": "What are your expectations for the next 12 months: will the next 12 months be better, worse or the same in terms of …",
+      "question": "The economic situation in the European Union?",
+      "options": [
+        "Better",
+        "Worse",
+        "The same"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_qa3_nl",
+      "reference_id": "eb1002_qa3_en",
+      "adapted": false,
+      "stem": "",
+      "question": "What do you think are currently the two most important issues in the Netherlands?",
+      "options": [
+        "Crime",
+        "The economic situation",
+        "Rising prices/inflation/cost of living",
+        "Taxes",
+        "Unemployment",
+        "Terrorism",
+        "Housing",
+        "National debt",
+        "Immigration",
+        "Health",
+        "The education system",
+        "Pensions",
+        "The environment and climate change",
+        "Energy supply",
+        "The international situation"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_qb2_1_nl",
+      "reference_id": "eb1002_qb2_1_en",
+      "adapted": false,
+      "stem": "What is your opinion about the following points? Indicate for each point whether you are for or against it.",
+      "question": "A common foreign policy of the EU member states",
+      "options": [
+        "For",
+        "Against"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_qb2_2_nl",
+      "reference_id": "eb1002_qb2_2_en",
+      "adapted": false,
+      "stem": "What is your opinion about the following points? Indicate for each point whether you are for or against it.",
+      "question": "A common defense and security policy of the European member states",
+      "options": [
+        "For",
+        "Against"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_qb2_3_nl",
+      "reference_id": "eb1002_qb2_3_en",
+      "adapted": false,
+      "stem": "What is your opinion about the following points? Indicate for each point whether you are for or against it.",
+      "question": "The common commercial policy of the EU",
+      "options": [
+        "For",
+        "Against"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_qb2_4_nl",
+      "reference_id": "eb1002_qb2_4_en",
+      "adapted": false,
+      "stem": "What is your opinion on the following points? Indicate for each point whether you are for or against it.",
+      "question": "A common European policy on migration",
+      "options": [
+        "For",
+        "Against"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_qb2_5_nl",
+      "reference_id": "eb1002_qb2_5_en",
+      "adapted": false,
+      "stem": "What is your opinion about the following points? Indicate for each point whether you are for or against it.",
+      "question": "A common energy policy of the EU member states",
+      "options": [
+        "For",
+        "Against"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_qb2_6_nl",
+      "reference_id": "eb1002_qb2_6_en",
+      "adapted": false,
+      "stem": "What is your opinion on the following points? Indicate for each point whether you are for or against it.",
+      "question": "A further expansion of the EU with other countries in the future",
+      "options": [
+        "For",
+        "Against"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_qb2_7_nl",
+      "reference_id": "eb1002_qb2_7_en",
+      "adapted": false,
+      "stem": "What is your opinion on the following points? Indicate for each point whether you are for or against it.",
+      "question": "The free movement of EU citizens, who can live, work, study and do business anywhere in the EU",
+      "options": [
+        "For",
+        "Against"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_qb2_8_nl",
+      "reference_id": "eb1002_qb2_8_en",
+      "adapted": false,
+      "stem": "What is your opinion about the following points? Indicate for each point whether you are for or against it.",
+      "question": "A common health policy of the EU",
+      "options": [
+        "For",
+        "Against"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_qb7_1_nl",
+      "reference_id": "eb1002_qb7_1_en",
+      "adapted": false,
+      "stem": "Indicate whether the following statements evoke a positive or negative feeling in you",
+      "question": "Immigration of people from other EU member states",
+      "options": [
+        "Very positive",
+        "Rather positive",
+        "Rather negative",
+        "Very negative"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_qb7_2_nl",
+      "reference_id": "eb1002_qb7_2_en",
+      "adapted": false,
+      "stem": "Indicate whether the following statements evoke a positive or negative feeling in you",
+      "question": "Immigration of people from outside the EU",
+      "options": [
+        "Very positive",
+        "Rather positive",
+        "Rather negative",
+        "Very negative"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_qb8_1_nl",
+      "reference_id": "eb1002_qb8_1_en",
+      "adapted": false,
+      "stem": "Please indicate whether you completely agree, somewhat agree, somewhat disagree or completely disagree with the following statements.",
+      "question": "Immigrants make a positive contribution to the Netherlands",
+      "options": [
+        "Completely agree",
+        "Somewhat agree",
+        "Somewhat disagree",
+        "Completely disagree"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_qb8_2_nl",
+      "reference_id": "eb1002_qb8_2_en",
+      "adapted": false,
+      "stem": "Please indicate whether you completely agree, somewhat agree, somewhat disagree or completely disagree with the following statements.",
+      "question": "The Netherlands should help refugees",
+      "options": [
+        "Completely agree",
+        "Somewhat agree",
+        "Somewhat disagree",
+        "Completely disagree"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_qc1_1_nl",
+      "reference_id": "eb1002_qc1_1_en",
+      "adapted": false,
+      "stem": "How attached are you to ...",
+      "question": "Your city or village",
+      "options": [
+        "Strongly attached",
+        "Rather attached",
+        "Not very attached",
+        "Not at all attached"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_qc1_2_nl",
+      "reference_id": "eb1002_qc1_2_en",
+      "adapted": false,
+      "stem": "How attached are you to ...",
+      "question": "The Netherlands",
+      "options": [
+        "Strongly attached",
+        "Rather attached",
+        "Not very attached",
+        "Not at all attached"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_qc1_3_nl",
+      "reference_id": "eb1002_qc1_3_en",
+      "adapted": false,
+      "stem": "How attached are you to ...",
+      "question": "The European Union",
+      "options": [
+        "Strongly attached",
+        "Rather attached",
+        "Not very attached",
+        "Not at all attached"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_qc1_4_nl",
+      "reference_id": "eb1002_qc1_4_en",
+      "adapted": false,
+      "stem": "How attached are you to ...",
+      "question": "Europe",
+      "options": [
+        "Strongly attached",
+        "Rather attached",
+        "Not very attached",
+        "Not at all attached"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_qc2_1_nl",
+      "reference_id": "eb1002_qc2_1_en",
+      "adapted": false,
+      "stem": "Can you say to what extent each of the following statements does or does not correspond with your own opinion.",
+      "question": "You feel like a citizen of the European Union",
+      "options": [
+        "Yes, certainly",
+        "Yes, to some extent",
+        "No, not really",
+        "No, certainly not"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_qc2_2_nl",
+      "reference_id": "eb1002_qc2_2_en",
+      "adapted": false,
+      "stem": "Can you say to what extent each of the following statements does or does not correspond with your own opinion.",
+      "question": "You know what your rights are as a citizen of the EU",
+      "options": [
+        "Yes, certainly",
+        "Yes, to some extent",
+        "No, not really",
+        "No, certainly not"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_qc2_3_nl",
+      "reference_id": "eb1002_qc2_3_en",
+      "adapted": false,
+      "stem": "Can you say to what extent each of the following statements does or does not correspond with your own opinion.",
+      "question": "You would like to know more about your rights as a citizen of the EU",
+      "options": [
+        "Yes, certainly",
+        "Yes, to some extent",
+        "No, not really",
+        "No, certainly not"
+      ],
+      "notes": ""
+    },
+    {
+      "input_id": "eb1002_qc6_nl",
+      "reference_id": "eb1002_qc6_en",
+      "adapted": false,
+      "stem": "",
+      "question": "Which values are personally most important to you from the list below?",
+      "options": [
+        "The rule of law",
+        "Respect for human life",
+        "Human rights",
+        "Individual freedom",
+        "Democracy",
+        "Peace",
+        "Equality",
+        "Solidarity, support for others",
+        "Tolerance",
+        "Religion",
+        "Self-fulfillment",
+        "Respect for other cultures",
+        "Respect for our planet"
+      ],
+      "notes": ""
+    }
+  ]
+}

@@ -38,8 +38,8 @@ scripts/
   test_string.R    Translate a few items with the same prompts, to try a model or prompt
                    on the items that go wrong
 runs/
-  <run_id>/        One translation run: run.json (model, settings, prompts) and
-                   translations.json (one record per pair)
+  <run_id>.json    One translation run: its run_id, model, settings and prompts, and
+                   its translations (one record per pair)
 ```
 
 ## Dashboard
@@ -56,11 +56,11 @@ pnpm dev
 ```
 
 It discovers program folders and runs automatically, so a new `corpus/<program>/` or
-`runs/<run_id>/` shows up without touching the dashboard code. A run is one of the versions
+`runs/<run_id>.json` shows up without touching the dashboard code. A run is one of the versions
 a column can show, for the versions it translated; the button next to it shows the run's
 model, settings and prompts. On each card, a button per run column shows the exact prompts
 that run sent for the item and the model's replies. Runs don't save the prompts: the
-dashboard rebuilds them from `run.json` and the corpus the way `scripts/translate.R` does
+dashboard rebuilds them from the run's settings and the corpus the way `scripts/translate.R` does
 (`dashboard/src/prompts.ts`; keep the two in step), so an item edited since the run shows
 its new text. The replies are saved, in runs since 2026-10-10.
 
@@ -68,7 +68,7 @@ its new text. The replies are saved, in runs since 2026-10-10.
 
 Set the model, direction (`en-nl`, or `nl-en` to translate the Dutch back into English),
 programs, unit and context in `scripts/run_translation.R` and run it from the repo root.
-The run is saved to `runs/<time>_<direction>[_<context>][_reuse][_item]_<model>/`, so a
+The run is saved to `runs/<time>_<direction>[_<context>][_reuse][_item]_<model>.json`, so a
 run never overwrites another; `<context>` names how the context differs from the default (e.g.
 `block`, `no-item`).
 
@@ -135,11 +135,11 @@ Before a run:
   uses the same prompts, before a full run.
 - **Change one thing per run**, so two runs can be compared in the dashboard.
 
-`run.json` records what's needed to reproduce a run: the model, `params` and `api_args`,
+A run's file records what's needed to reproduce it: the model, `params` and `api_args`,
 direction, programs, context, reuse, the system prompt and the prompt templates (both as
 written and as each version got them), the sentence each fact of a brief gets
 (`fielding_sentences`), and the heading each kind of context gets in the prompt
-(`context_headings`). `translations.json` has a `notes` field per item for
+(`context_headings`). Each of its `translations` has a `notes` field for
 problems found while reading the reply: a different number of response options than the
 input, a part returned untranslated, or parts reused from an earlier item, and with
 checks the parts retried and the problems left; `retries` holds the retry prompts and
