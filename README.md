@@ -177,6 +177,13 @@ far fewer tokens.
   comparison, not fidelity to the original PDF. Treat this corpus as a derived work, and
   go to `source_url` if you need the questionnaire exactly as published.
 
+## License
+
+The code is under the MIT License (`LICENSE`). The corpus texts are not: each fielding's
+`license` in its program's `surveys.json` gives the terms of its questionnaire and
+translation, and `sources/programs.md` what each program allows. The own survey (`own`),
+written for this corpus, is CC BY 4.0.
+
 ## Status
 
 See `sources/programs.md` for candidate sources and `corpus/schema.md` for the item
