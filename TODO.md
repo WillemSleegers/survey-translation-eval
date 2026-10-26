@@ -66,6 +66,9 @@ model.
 
 ## Translation runs (`scripts/translate.R`)
 
+The runs cited below (`2026-10-10-…`) were removed on 2026-10-26; they are in
+git history (`b963107`).
+
 - [ ] **Consistency within a battery.** Each item is translated on its own, so a battery's
       shared stem and scale get worded differently from item to item. With gemma-4-12b
       only stems drift, in small words (QA2 "next"/"coming", D71 "If"/"When", QB2

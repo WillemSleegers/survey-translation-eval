@@ -5,16 +5,19 @@ that was actually fielded. Before a score means anything, the way a model is ask
 translate has to be settled. These questions are about that setup; each can be answered
 with runs that change one thing.
 
-The runs in `runs/` are all Eurobarometer 100.2 (38 items), Dutch into English, at
-temperature 0 with thinking off, with the prompts from before the changes in question 7. "Context" is what the run gave
-from the corpus; part by part, every request also has the item's other parts and its
-parts translated so far. Earlier runs, with a JSON schema or the first plain-text
-prompts, were removed; the findings below that mention them are in git history
-(`0feb7d5`). The own runs (2026-10-10 `1727` and `1839`, 2026-10-12 `1611`, `1614`,
-`1717` and `2317`) were removed on 2026-10-26, when 34 items were added, the items
-renumbered and given IDs from variable names; they are in git history (`e7428d7`). Item numbers of the own survey below are
-the old ones: Q10 is now Q12, Q16 Q21, Q17 Q22, Q19 Q26, Q21 Q30, Q28 Q49 and Q31 Q56;
-Q6 is unchanged.
+The runs below were all Eurobarometer 100.2 (38 items), Dutch into English, at
+temperature 0 with thinking off, with the prompts from before the changes in
+question 7. They were removed on 2026-10-26, being stale after the changes to
+the prompts and the corpus; they are in git history (`b963107`). "Context" is
+what the run gave from the corpus; part by part, every request also has the
+item's other parts and its parts translated so far. Earlier runs, with a JSON
+schema or the first plain-text prompts, were removed; the findings below that
+mention them are in git history (`0feb7d5`). The own runs (2026-10-10 `1727` and
+`1839`, 2026-10-12 `1611`, `1614`, `1717` and `2317`) were removed on
+2026-10-26, when 34 items were added, the items renumbered and given IDs from
+variable names; they are in git history (`e7428d7`). Item numbers of the own
+survey below are the old ones: Q10 is now Q12, Q16 Q21, Q17 Q22, Q19 Q26, Q21
+Q30, Q28 Q49 and Q31 Q56; Q6 is unchanged.
 
 | Run | Model | Unit | Output format | Context | What stood out |
 | --- | --- | --- | --- | --- | --- |
