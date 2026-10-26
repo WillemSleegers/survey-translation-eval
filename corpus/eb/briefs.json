@@ -1,7 +1,7 @@
 [
   {
-    "source_survey_id": "eb1002_en",
-    "target_survey_id": "eb1002_nl",
+    "version_id": "eb1002_nl",
+    "country": "NL",
     "placeholders": {
       "[country]": "the Netherlands",
       "[nationality]": "Dutch"

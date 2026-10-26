@@ -20,10 +20,12 @@ corpus/
   schema.yaml      The fields of each file's records; corpus.py checks the files against it
   ess/             European Social Survey
     items.json     One record per question or intro, translation(s) nested inside
-    surveys.json   One record per fielding (program/round/language), with its blocks
-    briefs.json    Per translation direction: placeholder fills (and for own, the glossary)
-    pairs.json     Generated for benchmarking: source–translation pairs per fielding pair,
-                   with context
+    surveys.json   The survey: title, license, source language, blocks, and its versions
+                   (translations)
+    briefs.json    Per version: what a translation into it is given (country, glossary,
+                   placeholder fills)
+    pairs.json     Generated for benchmarking: source–translation pairs per version, with
+                   context
   eb/              Eurobarometer (same files)
   issp/            International Social Survey Programme (same files)
 sources/
@@ -43,7 +45,7 @@ runs/
 
 ## Dashboard
 
-A browse-and-compare view, grouped by source → target fielding and block: source and translation
+A browse-and-compare view, grouped by the version translated into and by block: source and translation
 side by side, response options aligned by position so a shifted or missing option is visible
 at a glance. Filter by topic and language and search across question text and IDs; matches
 are highlighted. `[country]` placeholders are filled in from the direction's brief and marked.
@@ -56,7 +58,7 @@ pnpm dev
 
 It discovers program folders and runs automatically, so a new `corpus/<program>/` or
 `runs/<run_id>/` shows up without touching the dashboard code. A run is one of the versions
-a column can show, for the fieldings it translated; the button next to it shows the run's
+a column can show, for the versions it translated; the button next to it shows the run's
 model, settings and prompts. On each card, a button per run column shows the exact prompts
 that run sent for the item and the model's replies. Runs don't save the prompts: the
 dashboard rebuilds them from `run.json` and the corpus the way `scripts/translate.R` does
@@ -95,10 +97,9 @@ How an item is translated:
   `test_string.R` takes item IDs from the corpus, so a context can be tried on a few
   items first.
 - **The system prompt says how to translate**, for meaning rather than word for word,
-  and ends with what the fielding translated into says about itself in `surveys.json`
-  (country, register, reading level) and the glossary of the direction's brief in
-  `briefs.json`, each in its sentence from `fielding_sentences`. The glossary gives the fixed translation of terms specific to
-  the country, such as benefits and levels of education, often with the original in
+  and ends with what the version's brief in `briefs.json` gives (country, register,
+  reading level, glossary), each in its sentence from `fielding_sentences`. The
+  glossary gives the fixed translation of terms specific to the country, such as benefits and levels of education, often with the original in
   parentheses ("housing benefit (huurtoeslag)") because respondents know them by that
   name. For a questionnaire we write ourselves, an entry can also be a phrase as the
   questionnaire has it, for terms combined ("WIA- of WAO-uitkering"); how one item's
@@ -119,7 +120,7 @@ How an item is translated:
   wrong meanings.
 - **The survey isn't named in the prompt.** The questionnaires and their translations are
   public, so a model told which survey an item is from may recall a published version
-  instead of translating. The prompt gives only what the fielding says about itself.
+  instead of translating. The prompt gives only what the version's brief says.
 - **Adapted items** are translated (or compared) in their faithful version; see
   `corpus/README.md` (Adaptations).
 
@@ -137,7 +138,7 @@ Before a run:
 
 `run.json` records what's needed to reproduce a run: the model, `params` and `api_args`,
 direction, programs, context, reuse, the system prompt and the prompt templates (both as
-written and as each fielding got them), the sentence each fact about a fielding gets
+written and as each version got them), the sentence each fact of a brief gets
 (`fielding_sentences`), and the heading each kind of context gets in the prompt
 (`context_headings`). `translations.json` has a `notes` field per item for
 problems found while reading the reply: a different number of response options than the
@@ -170,20 +171,21 @@ far fewer tokens.
   its translation(s) are kept as separate records (each with its own `item_id`), nested
   under the source item rather than merged — a translation is not assumed to preserve
   every property of the original (wording, difficulty, connotation can shift).
-- Every item records where it came from (`source_url`) and under what terms
-  (`license`), so downstream reuse is traceable per item, not just per program.
+- Every survey records under what terms its text may be reused (`license`), and
+  `sources/programs.md` where each questionnaire came from, with its documents.
 - **Items are sourced from real questionnaires but are not necessarily verbatim.** Where
   the original documents make a source and its translation non-comparable — for example
   when the source carries translator-facing glosses that no national instrument contains —
   the text is adjusted so the pair can be compared. Adjustments serve translation
   comparison, not fidelity to the original PDF. Treat this corpus as a derived work, and
-  go to `source_url` if you need the questionnaire exactly as published.
+  go to the documents in `sources/programs.md` if you need the questionnaire exactly as
+  published.
 
 ## License
 
-The code is under the MIT License (`LICENSE`). The corpus texts are not: each fielding's
+The code is under the MIT License (`LICENSE`). The corpus texts are not: each survey's
 `license` in its program's `surveys.json` gives the terms of its questionnaire and
-translation, and `sources/programs.md` what each program allows. The own survey (`own`),
+translations, and `sources/programs.md` what each program allows. The own survey (`own`),
 written for this corpus, is CC BY 4.0.
 
 ## Status

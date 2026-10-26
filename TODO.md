@@ -109,8 +109,8 @@ model.
       uncertain terms) after its translation, in a `<translator_notes>` tag saved in
       `translations.json` and shown in the dashboard. After the new prompts have been
       tried without it. Part by part, the reply would then be read by tag too.
-- [ ] **Register for en-nl**: no Dutch fielding has `register` yet ("u" or "je"); set it
-      before an en-nl run with the new prompts.
+- [ ] **Register for en-nl**: no Dutch version's brief has `register` yet ("u" or "je");
+      set it before an en-nl run with the new prompts.
 - [ ] Dedicated translation models (translategemma, Hy-MT2) expect their own prompt
       format and may ignore the instructions and context tags; untested.
 - [ ] Intros: the code handles them (`text`), untested since the corpus has none yet.

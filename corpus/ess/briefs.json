@@ -1,7 +1,7 @@
 [
   {
-    "source_survey_id": "ess10_en",
-    "target_survey_id": "ess10_nl",
+    "version_id": "ess10_nl",
+    "country": "NL",
     "placeholders": {
       "[country]": "the Netherlands",
       "[nationality]": "Dutch",

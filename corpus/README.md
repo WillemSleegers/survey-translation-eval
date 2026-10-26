@@ -9,17 +9,17 @@ needs PyYAML.
 
 ## Files
 
-- `surveys.json`: one record per fielding, a questionnaire edition in one
-  language, with where it came from and under what terms.
-- `briefs.json`: one record per translation direction, with what a translation
-  in that direction is given beyond the two fieldings: the glossary and the
-  fills for placeholders. What describes the target text itself (country,
-  register, reading level) is in `surveys.json`. A program without briefs has no
-  `briefs.json`.
+- `surveys.json`: the survey: its title, license, source language and blocks,
+  and its versions, the translations it has, each with an ID and a language.
+  Where a questionnaire came from, with its documents, is in
+  `sources/programs.md`.
+- `briefs.json`: one record per version, with what a translation into it is
+  given: who it is for (country, register, reading level), the glossary, and the
+  fills for placeholders. A program without briefs has no `briefs.json`.
 - `items.json`: one record per source-language element (a question or an intro),
   in questionnaire order, with its translations nested inside.
 - `pairs.json`: generated from the others, never edited by hand. One group per
-  direction, each with one pair per source element and translation, in
+  version, each with one pair per source element and translation, in
   questionnaire order. This is the file to benchmark on: give a model `source`
   and ask for that shape, and its answer compares with `target` field by field
   and option by option. `context` names the pairs a translator could use as
@@ -31,14 +31,14 @@ needs PyYAML.
 
 The own survey (`own/`) is the one program we write ourselves; `OWN` in
 `scripts/corpus.py` lists it. Its English was never fielded but written for the
-corpus, so the dashboard calls it the reference, and it has no source document
-(`source_url: null`). We add and move its elements, so its IDs come from names
-instead of numbers and adding an element changes no other element's ID: a
-question's from its `variable` (`own2026_voluntary_excess_nl`), an intro's from
-a name of its own (`own2026_intro_housing_nl`), and a translation takes the same
-name with its language. `corpus.py --format` numbers its questions in order;
-consecutive questions with the same stem are one battery, with one number and a
-letter per item (`58a`). A new question can leave out its `question_number`.
+corpus, so the dashboard calls it the reference, and it has no source document.
+We add and move its elements, so its IDs come from names instead of numbers and
+adding an element changes no other element's ID: a question's from its
+`variable` (`own2026_voluntary_excess_nl`), an intro's from a name of its own
+(`own2026_intro_housing_nl`), and a translation takes the same name with its
+language. `corpus.py --format` numbers its questions in order; consecutive
+questions with the same stem are one battery, with one number and a letter per
+item (`58a`). A new question can leave out its `question_number`.
 
 ## Glossary
 
@@ -65,9 +65,9 @@ occurs.
 A block is an unbroken run of elements about one subject that belong together:
 an intro, the battery it introduces, and the questions around it on the same
 theme (ESS10 B6–B12a, trust in institutions). Every element is in exactly one
-block, blocks don't nest, and the source fielding lists them all in
-questionnaire order; a translation takes its element's block. Unlike a block, a
-`topic` can recur across the questionnaire.
+block, blocks don't nest, and the survey lists them all in questionnaire order;
+a translation takes its element's block. Unlike a block, a `topic` can recur
+across the questionnaire.
 
 A page is what one respondent sees at once: a printed page in a paper
 questionnaire, or a screen where a web or CAPI script defines one. It is
@@ -77,16 +77,16 @@ screens the document doesn't define.
 
 ## Placeholders
 
-Source questions contain placeholders that each fielding fills in: the source
-has `...the political system in [country] allows people like you...`, the Dutch
+Source questions contain placeholders that each version fills in: the source has
+`...the political system in [country] allows people like you...`, the Dutch
 `...het politieke systeem in Nederland mensen zoals u...`.
 
 The placeholder stays in the source on purpose: one source element is shared by
 every translation of it, so resolving it there would be wrong the moment a
-second country is added. The fills are in the direction's brief, written in the
+second country is added. The fills are in the version's brief, written in the
 source language: for Dutch, `[country]` is `the Netherlands`, not `Nederland`.
 Filled in, the source reads as the English a faithful translation into that
-fielding would start from. A source has to be filled in before it is compared
+version would start from. A source has to be filled in before it is compared
 with a translation; `pairs.json` does this, capitalising a fill that starts a
 sentence.
 

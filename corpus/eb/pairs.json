@@ -1,11 +1,9 @@
 [
   {
-    "source_survey_id": "eb1002_en",
-    "target_survey_id": "eb1002_nl",
+    "survey_id": "eb1002",
+    "version_id": "eb1002_nl",
     "source_language": "en",
     "target_language": "nl",
-    "source_mode": "mixed",
-    "target_mode": "web",
     "country": "NL",
     "register": "",
     "reading_level": "",

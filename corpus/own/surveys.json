@@ -1,11 +1,9 @@
 [
   {
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "title": "Own survey 2026",
-    "language": "nl",
-    "mode": "web",
-    "source_url": null,
     "license": "CC BY 4.0",
+    "source_language": "nl",
     "blocks": [
       {
         "block_id": "own2026_introduction",
@@ -47,16 +45,12 @@
         "block_id": "own2026_closing",
         "title": "Closing questions"
       }
+    ],
+    "versions": [
+      {
+        "version_id": "own2026_en",
+        "language": "en"
+      }
     ]
-  },
-  {
-    "survey_id": "own2026_en",
-    "title": "Own survey 2026",
-    "language": "en",
-    "country": "NL",
-    "mode": "web",
-    "reading_level": "B1",
-    "source_url": null,
-    "license": "CC BY 4.0"
   }
 ]

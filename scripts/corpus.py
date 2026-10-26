@@ -67,8 +67,7 @@ def check_record(record, name, err, where, kind=None):
 def check_value(value, spec, err, where, field, kind):
     """Check a field's value against its spec in schema.yaml (see check_record())."""
     if value is None:
-        if not spec.get('nullable'):
-            err(where, f'{field} must not be null')
+        err(where, f'{field} must not be null')
         return
     kind_of = spec['type']
     if kind_of == 'string':
@@ -99,9 +98,8 @@ def check_value(value, spec, err, where, field, kind):
 
 
 def load_briefs(program):
-    """The program's briefs: for each direction translated, what a translation in that
-    direction is given beyond the fieldings themselves. A program without any has no
-    briefs.json."""
+    """The program's briefs: for each version translated into, what a translation into
+    it is given. A program without any has no briefs.json."""
     path = program / 'briefs.json'
     return json.loads(path.read_text()) if path.exists() else []
 
@@ -116,54 +114,54 @@ def validate(program):
     if own:
         number_questions(items)
 
-    source_ids = {item.get('survey_id') for item in items}
+    # Versions: unique, each of one survey
+    survey_of, language_of = {}, {}
     for sid, survey in surveys.items():
-        check_record(survey, 'fielding', err, sid)
-        if survey.get('source_url', '') is None and not own:
-            err(sid, 'source_url is null only in the own survey, which has no source document')
-        if sid in source_ids and 'blocks' not in survey:
-            err(sid, 'missing blocks (required on a source fielding)')
-        if sid not in source_ids and 'blocks' in survey:
-            err(sid, 'blocks are only allowed on a source fielding')
+        check_record(survey, 'survey', err, sid)
+        for version in survey.get('versions', []):
+            vid = version.get('version_id') if isinstance(version, dict) else None
+            if vid in survey_of:
+                err(sid, f'duplicate version_id {vid}')
+            survey_of[vid], language_of[vid] = sid, version.get('language')
 
-    # Briefs: one per direction that items.json translates, at most
-    directions = {(item.get('survey_id'), t.get('survey_id'))
-                  for item in items for t in item.get('translations', [])}
+    # Briefs: at most one per version that items are translated into
+    translated = {t.get('version_id') for item in items for t in item.get('translations', [])}
     for i, brief in enumerate(briefs):
         where = f'briefs.json[{i}]'
-        direction = (brief.get('source_survey_id'), brief.get('target_survey_id'))
         check_record(brief, 'brief', err, where)
-        if direction not in directions:
-            err(where, f'no item is translated from {direction[0]} into {direction[1]}')
+        if brief.get('version_id') not in translated:
+            err(where, f'no item is translated into {brief.get("version_id")}')
         terms = [e.get('term') for e in brief.get('glossary', []) if isinstance(e, dict)]
         if len(set(terms)) != len(terms):
             err(where, 'duplicate term in glossary')
         if not all(PLACEHOLDER.fullmatch(k) for k in brief.get('placeholders', {})):
             err(where, 'every key of placeholders must be a [placeholder]')
-    if len(briefs) != len({(b.get('source_survey_id'), b.get('target_survey_id')) for b in briefs}):
-        err('briefs.json', 'more than one brief for a direction')
-    brief_for = {(b.get('source_survey_id'), b.get('target_survey_id')): b for b in briefs}
+    if len(briefs) != len({b.get('version_id') for b in briefs}):
+        err('briefs.json', 'more than one brief for a version')
+    brief_for = {b.get('version_id'): b for b in briefs}
 
     seen = set()
     for item in items:
         kind = item.get('kind')
-        check_record(item, 'element', err, item.get('item_id', '?'), kind)
+        iid = item.get('item_id', '?')
+        check_record(item, 'element', err, iid, kind)
         if kind not in KINDS:
             continue
+        if item.get('survey_id') not in surveys:
+            err(iid, f'unknown survey_id {item.get("survey_id")}')
         for r in [item] + item.get('translations', []):
-            iid = r.get('item_id', '?')
-            if iid in seen:
-                err(iid, 'duplicate item_id')
-            seen.add(iid)
-            if r.get('survey_id') not in surveys:
-                err(iid, f'unknown survey_id {r.get("survey_id")}')
+            if r.get('item_id', '?') in seen:
+                err(r.get('item_id', '?'), 'duplicate item_id')
+            seen.add(r.get('item_id', '?'))
         if own:
-            check_stable_ids(item, surveys, err)
+            check_stable_ids(item, surveys, language_of, err)
         used = set(PLACEHOLDER.findall(' '.join(
             [item.get(f) or '' for f in ('stem', 'question_text', 'text', 'instructions')]
             + item.get('response_options', []))))
         for t in item.get('translations', []):
             tid = t.get('item_id', '?')
+            if survey_of.get(t.get('version_id')) != item.get('survey_id'):
+                err(tid, f'{t.get("version_id")} is not a version of {item.get("survey_id")}')
             if bool(t.get('adapted')) != t.get('notes', '').startswith('Deliberate adaptation:'):
                 err(tid, 'adapted: true and notes starting "Deliberate adaptation:" must go together')
             faithful = t.get('faithful')
@@ -179,14 +177,14 @@ def validate(program):
                 if item.get('answer_type') == 'choice' and \
                         len(item['response_options']) != len(t['response_options']):
                     err(tid, 'response option count differs from source')
-            fills = brief_for.get((item.get('survey_id'), t['survey_id']), {}).get('placeholders', {})
+            fills = brief_for.get(t.get('version_id'), {}).get('placeholders', {})
             for ph in used - fills.keys():
                 err(tid, f'no fill for {ph} in the placeholders of its brief')
 
-    # Blocks: every element is in one of its fielding's blocks, each block is one unbroken
+    # Blocks: every element is in one of its survey's blocks, each block is one unbroken
     # run of elements, and the blocks list follows questionnaire order with none unused
-    for sid in source_ids & surveys.keys():
-        declared = [b.get('block_id') for b in surveys[sid].get('blocks', [])]
+    for sid, survey in surveys.items():
+        declared = [b.get('block_id') for b in survey.get('blocks', [])]
         if len(set(declared)) != len(declared):
             err(sid, 'duplicate block_id in blocks')
         order = []
@@ -205,18 +203,21 @@ def validate(program):
     return items, surveys, briefs, errors
 
 
-def stable_id(survey, name):
-    """An element's ID in a program of OWN: the survey_id's prefix, the
-    name, and the fielding's language (`own2026_age_nl`)."""
-    prefix = survey['survey_id'].removesuffix('_' + survey['language'])
-    return f"{prefix}_{name}_{survey['language']}"
+def stable_id(survey_id, name, language):
+    """An element's ID in a program of OWN: the survey, the name and the language
+    (`own2026_age_nl`)."""
+    return f'{survey_id}_{name}_{language}'
 
 
-def check_stable_ids(item, surveys, err):
-    """In a program of OWN, a question's ID comes from its variable and
-    an intro's from a name of its own after `intro_`, in the source and every translation,
-    so that adding or moving an element changes no other element's ID."""
+def check_stable_ids(item, surveys, language_of, err):
+    """In a program of OWN, a question's ID comes from its variable and an intro's from a
+    name of its own after `intro_`, in the source and every translation, so that adding
+    or moving an element changes no other element's ID."""
     iid = item.get('item_id', '?')
+    survey = surveys.get(item.get('survey_id'))
+    if survey is None:
+        return
+    sid, source_language = survey['survey_id'], survey.get('source_language')
     if item.get('kind') == 'question':
         name = item.get('variable', '')
         if not NAME.fullmatch(name):
@@ -224,17 +225,17 @@ def check_stable_ids(item, surveys, err):
                      'of lowercase letters, digits and underscores')
             return
     else:
-        source = surveys[item['survey_id']]
-        language = '_' + source['language']
-        name = iid.removeprefix(source['survey_id'].removesuffix(language) + '_').removesuffix(language)
+        name = iid.removeprefix(sid + '_').removesuffix('_' + source_language)
         if not (name.startswith('intro_') and NAME.fullmatch(name)):
             err(iid, 'an intro in the own survey needs an ID '
-                     f'{stable_id(source, "intro_<name>")}')
+                     f'{stable_id(sid, "intro_<name>", source_language)}')
             return
-    for r in [item] + item.get('translations', []):
-        survey = surveys.get(r.get('survey_id'))
-        if survey and r.get('item_id') != stable_id(survey, name):
-            err(r.get('item_id', '?'), f'item_id must be {stable_id(survey, name)}')
+    if iid != stable_id(sid, name, source_language):
+        err(iid, f'item_id must be {stable_id(sid, name, source_language)}')
+    for t in item.get('translations', []):
+        language = language_of.get(t.get('version_id'))
+        if language and t.get('item_id') != stable_id(sid, name, language):
+            err(t.get('item_id', '?'), f'item_id must be {stable_id(sid, name, language)}')
 
 
 def number_questions(items):
@@ -290,32 +291,32 @@ def before_after(ids, i, within):
 
 
 def build_pairs(items, surveys, briefs):
-    """The program's source–translation pairs, grouped by fielding pair (source survey →
-    target survey). The source's placeholders are filled in from the direction's brief;
-    the target is the faithful version where there is one. Each pair's context names the
-    other pairs of its group that share its block or page, or precede it."""
-    brief_for = {(b['source_survey_id'], b['target_survey_id']): b for b in briefs}
+    """The program's source–translation pairs, grouped by the version translated into.
+    The source's placeholders are filled in from the version's brief; the target is the
+    faithful version where there is one. Each pair's context names the other pairs of its
+    group that share its block or page, or precede it."""
+    brief_for = {b['version_id']: b for b in briefs}
+    language_of = {v['version_id']: v['language']
+                   for survey in surveys.values() for v in survey.get('versions', [])}
     groups = {}
     for item in items:
+        survey = surveys[item['survey_id']]
         for t in item.get('translations', []):
-            key = (item['survey_id'], t['survey_id'])
+            key = t['version_id']
             brief = brief_for.get(key, {})
             if key not in groups:
-                source_survey, target_survey = surveys[item['survey_id']], surveys[t['survey_id']]
                 groups[key] = {
-                    'source_survey_id': item['survey_id'],
-                    'target_survey_id': t['survey_id'],
-                    'source_language': source_survey['language'],
-                    'target_language': target_survey['language'],
-                    'source_mode': source_survey['mode'],
-                    'target_mode': target_survey['mode'],
-                    'country': target_survey.get('country', ''),
-                    'register': target_survey.get('register', ''),
-                    'reading_level': target_survey.get('reading_level', ''),
+                    'survey_id': item['survey_id'],
+                    'version_id': key,
+                    'source_language': survey['source_language'],
+                    'target_language': language_of[key],
+                    'country': brief.get('country', ''),
+                    'register': brief.get('register', ''),
+                    'reading_level': brief.get('reading_level', ''),
                     'glossary': brief.get('glossary', []),
                     'pairs': [],
                 }
-            titles = {b['block_id']: b['title'] for b in surveys[item['survey_id']]['blocks']}
+            titles = {b['block_id']: b['title'] for b in survey['blocks']}
             fills = brief.get('placeholders', {})
             groups[key]['pairs'].append({
                 'source_id': item['item_id'],

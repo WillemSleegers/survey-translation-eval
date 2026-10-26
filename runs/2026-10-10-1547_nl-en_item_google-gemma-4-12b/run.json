@@ -19,8 +19,8 @@
   "item_prompt": "Translate the survey item between the <translate> tags from {from} into {to}. Use what is between the <context> tags only to understand it; don't translate that. Reply with the translation only, each part between the same tags as in the item, and the response options each on its own line after the same number.\n{fielding}\n<context>\n{context}\n<\/context>\n\n<translate>\n{text}\n<\/translate>",
   "item_prompts": [
     {
-      "source_survey_id": "eb1002_en",
-      "target_survey_id": "eb1002_nl",
+      "survey_id": "eb1002",
+      "version_id": "eb1002_nl",
       "item_prompt": "Translate the survey item between the <translate> tags from Dutch into English. Use what is between the <context> tags only to understand it; don't translate that. Reply with the translation only, each part between the same tags as in the item, and the response options each on its own line after the same number.\n\n<context>\n{context}\n<\/context>\n\n<translate>\n{text}\n<\/translate>"
     }
   ],

@@ -1,11 +1,9 @@
 [
   {
-    "source_survey_id": "issp2014_en",
-    "target_survey_id": "issp2014_nl",
+    "survey_id": "issp2014",
+    "version_id": "issp2014_nl",
     "source_language": "en",
     "target_language": "nl",
-    "source_mode": "mixed",
-    "target_mode": "paper",
     "country": "NL",
     "register": "",
     "reading_level": "",

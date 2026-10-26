@@ -1,7 +1,8 @@
 [
   {
-    "source_survey_id": "own2026_nl",
-    "target_survey_id": "own2026_en",
+    "version_id": "own2026_en",
+    "country": "NL",
+    "reading_level": "B1",
     "glossary": [
       {
         "term": "Geregistreerd partner",

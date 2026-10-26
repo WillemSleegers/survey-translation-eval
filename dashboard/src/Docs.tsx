@@ -58,12 +58,12 @@ const settings: Row[] = [
   {
     name: 'system_prompt',
     values: 'text',
-    text: 'The instructions the model gets with every request: how to translate, then {fielding}. A template, filled in per item: its fielding and the glossary entries whose term occurs in it. Default default_system_prompt for unit part and default_item_system_prompt for unit item.',
+    text: 'The instructions the model gets with every request: how to translate, then {fielding}. A template, filled in per item: its version’s brief, with the glossary entries whose term occurs in it. Default default_system_prompt for unit part and default_item_system_prompt for unit item.',
   },
   {
     name: 'fielding_sentences',
     values: 'a sentence per fact',
-    text: 'The sentence each fact about the fielding translated into gets in {fielding}: country, register, reading_level ({country}, {register}, {reading_level}) and glossary ({glossary}: the entries whose term occurs in the item, one per line; a term found only within a longer one, as WIA in “WIA- of WAO-uitkering”, is left out). A fact the fielding doesn’t have is left out, sentence and all. Country, register and reading level come from corpus/<program>/surveys.json, the glossary from the direction’s brief in briefs.json.',
+    text: 'The sentence each fact of the brief of the version translated into gets in {fielding}: country, register, reading_level ({country}, {register}, {reading_level}) and glossary ({glossary}: the entries whose term occurs in the item, one per line; a term found only within a longer one, as WIA in “WIA- of WAO-uitkering”, is left out). A fact the brief doesn’t have is left out, sentence and all. The briefs are in corpus/<program>/briefs.json.',
   },
   {
     name: 'part_prompt, options_prompt',
@@ -90,7 +90,7 @@ const settings: Row[] = [
 const contextKinds: Row[] = [
   { name: 'preceding', text: 'Up to five elements directly before the item, whatever their block.' },
   { name: 'block', text: 'The other elements of the item’s block, before and after it.' },
-  { name: 'page', text: 'The other elements on the item’s page. No fielding has pages yet.' },
+  { name: 'page', text: 'The other elements on the item’s page. No survey has pages yet.' },
   {
     name: 'memory',
     text: 'The block’s earlier items with the run’s translations of them, so a battery’s stem and scale are worded the same throughout. An item the run hasn’t translated is left out. Runs from before it changed had the fielded translations.',
@@ -107,7 +107,7 @@ const placeholders: Row[] = [
   { name: '{from}, {to}', text: 'The language names, e.g. Dutch and English.' },
   {
     name: '{fielding}',
-    text: 'In the system prompt: what the fielding translated into says about itself, in the fielding_sentences, or nothing. The survey itself is never named, so the model translates rather than recalls a published version.',
+    text: 'In the system prompt: what the brief of the version translated into gives, in the fielding_sentences, or nothing. The survey itself is never named, so the model translates rather than recalls a published version.',
   },
   {
     name: '{context}',

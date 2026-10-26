@@ -1,11 +1,9 @@
 [
   {
-    "survey_id": "gmjv2024_nl",
+    "survey_id": "gmjv2024",
     "title": "GM Jongvolwassenen 2024",
-    "language": "nl",
-    "mode": "web",
-    "source_url": "https://www.rivm.nl/sites/default/files/2025-02/Vragenlijst%20Gezondheidsmonitor%20Jongvolwassenen%202024.pdf",
     "license": "No open license stated; RIVM permits reuse of information from its publications with attribution (https://www.rivm.nl/disclaimer-copyright). Cite RIVM and GGD GHOR Nederland, Gezondheidsmonitor Jongvolwassenen 2024, Vragenlijst (2025)",
+    "source_language": "nl",
     "blocks": [
       {
         "block_id": "gmjv2024_introduction",
@@ -159,14 +157,12 @@
         "block_id": "gmjv2024_end",
         "title": "End of questionnaire"
       }
+    ],
+    "versions": [
+      {
+        "version_id": "gmjv2024_en",
+        "language": "en"
+      }
     ]
-  },
-  {
-    "survey_id": "gmjv2024_en",
-    "title": "GM Jongvolwassenen 2024",
-    "language": "en",
-    "mode": "web",
-    "source_url": "https://www.rivm.nl/sites/default/files/2025-02/Questionnaire%20Public%20Health%20Monitor%20Young%20Adults%202024.pdf",
-    "license": "No open license stated; RIVM permits reuse of information from its publications with attribution (https://www.rivm.nl/disclaimer-copyright). Cite RIVM and GGD GHOR Nederland, Gezondheidsmonitor Jongvolwassenen 2024, Vragenlijst (2025)"
   }
 ]

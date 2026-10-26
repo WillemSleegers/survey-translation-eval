@@ -145,8 +145,8 @@ Checked 2026-09-24 via web search — verify current terms before importing at s
 
 - A Dutch questionnaire written for this corpus (2026-10-10): 59 elements in
   `corpus/own/items.json`, a general-population web survey with “u”. No model can have seen
-  it, and there are no licence questions, though no license has been chosen yet.
-  `source_url` is empty, since there is no document beyond the corpus file.
+  it, and there are no licence questions; it is CC BY 4.0. There is no document beyond
+  the corpus file.
 - Written to test known problems as well as to cover the usual question types:
   - battery stems ending in “…” with items that continue them (14a–e with verb-second word
     order, 29a–c as subordinate clauses, 31a–e);

@@ -33,8 +33,8 @@ type CorpusPair = {
 }
 
 type Group = {
-  source_survey_id: string
-  target_survey_id: string
+  survey_id: string
+  version_id: string
   source_language: string
   target_language: string
   pairs: CorpusPair[]
@@ -44,10 +44,10 @@ const groups = Object.values(
   import.meta.glob<Group[]>('../../corpus/*/pairs.json', { eager: true, import: 'default' }),
 ).flat()
 
-const groupKey = (source: string, target: string) => `${source}>${target}`
+// The groups by the version translated into
 const corpusGroups = new Map(
   groups.map((g) => [
-    groupKey(g.source_survey_id, g.target_survey_id),
+    g.version_id,
     { group: g, pairs: new Map(g.pairs.map((p) => [p.source_id, p])) },
   ]),
 )
@@ -186,7 +186,7 @@ export type ItemPrompts = { system: string; prompts: SentPrompt[] }
 // where the run saved it; undefined when the run didn't translate the pair.
 export function itemPrompts(run: Run, runId: string, pair: Pair): ItemPrompts | undefined {
   const row: RunTranslation | undefined = runRow(runId, pair)
-  const corpus = corpusGroups.get(groupKey(pair.item.survey_id, pair.translation.survey_id))
+  const corpus = corpusGroups.get(pair.translation.version_id)
   const corpusPair = corpus?.pairs.get(pair.item.item_id)
   if (!row || !corpus || !corpusPair) return undefined
   const { group } = corpus
@@ -264,10 +264,9 @@ export function itemPrompts(run: Run, runId: string, pair: Pair): ItemPrompts | 
   // Tagged runs trim the filled-in prompt, so it starts at <translate> without context
   const finish = (prompt: string) => (tagged ? prompt.trim() : prompt)
 
-  // The templates as this fielding pair got them, with {from}, {to} and {fielding} filled
-  // in; runs that didn't save those get the templates filled in here, without {fielding}.
-  const forGroup = (p: { source_survey_id: string; target_survey_id: string }) =>
-    p.source_survey_id === group.source_survey_id && p.target_survey_id === group.target_survey_id
+  // The templates as this version got them, with {from}, {to} and {fielding} filled in;
+  // runs that didn't save those get the templates filled in here, without {fielding}.
+  const forGroup = (p: { version_id: string }) => p.version_id === group.version_id
   const general = { from: languageName(from), to: languageName(to), fielding: '' }
   const template = (fielding: string | undefined, raw: string | undefined) =>
     fielding ?? fill(raw ?? '', general)

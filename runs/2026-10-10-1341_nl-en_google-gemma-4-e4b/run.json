@@ -31,8 +31,8 @@
   },
   "part_prompts": [
     {
-      "source_survey_id": "eb1002_en",
-      "target_survey_id": "eb1002_nl",
+      "survey_id": "eb1002",
+      "version_id": "eb1002_nl",
       "part_prompt": "Translate the {part} between the <translate> tags from Dutch into English. Use what is between the <context> tags only to understand it; don't translate that. Reply with the translation only.\n\n<context>\n{context}\n<\/context>\n\n<translate>\n{text}\n<\/translate>",
       "options_prompt": "Translate the response options between the <translate> tags from Dutch into English. Use what is between the <context> tags only to understand them; don't translate that. Reply with the translated options only, each on its own line after the same number.\n\n<context>\n{context}\n<\/context>\n\n<translate>\n{text}\n<\/translate>"
     }

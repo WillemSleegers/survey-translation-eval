@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState, type MouseEvent as ReactMouseEvent } from 'react'
-import { ChevronLeft, ChevronRight, Info, ScrollText, SearchX } from 'lucide-react'
+import { ChevronLeft, ChevronRight, ScrollText, SearchX } from 'lucide-react'
 import {
   items,
   surveys,
+  versions,
   briefFor,
   isOwn,
   runs,
@@ -18,6 +19,7 @@ import {
   type RunVersion,
   type Survey,
   type Texts,
+  type Version,
   type VersionId,
 } from '@/corpus'
 import QuestionCard, { type Column } from '@/QuestionCard'
@@ -70,8 +72,8 @@ const collectTargetLanguages = () => {
   const codes = new Set<string>()
   for (const item of items) {
     for (const t of item.translations) {
-      const survey = surveys[t.survey_id]
-      if (survey) codes.add(survey.language)
+      const version = versions[t.version_id]
+      if (version) codes.add(version.language)
     }
   }
   return [...codes].sort()
@@ -104,10 +106,11 @@ const searchText = (item: Item) =>
     .join(' ')
     .toLowerCase()
 
+// The pairs of one version: its survey, and the version translated into
 type Group = {
   key: string
-  source?: Survey
-  target?: Survey
+  survey?: Survey
+  target?: Version
   pairs: Pair[]
 }
 
@@ -176,21 +179,21 @@ function useView() {
 }
 
 // The own survey's translation was never fielded: it is the reference.
-const translationName = (version: VersionId, target?: Survey) =>
-  version === 'fielded' && isOwn(target) ? 'reference' : version
+const translationName = (version: VersionId, survey?: Survey) =>
+  version === 'fielded' && isOwn(survey) ? 'reference' : version
 
-const versionLabel = (version: VersionId, { source, target }: Group) =>
+const versionLabel = (version: VersionId, { survey, target }: Group) =>
   isRunVersion(version)
     ? runLabel(runOf(version))
     : version === 'source'
-      ? `${languageName(source?.language ?? '')} source`
-      : `${languageName(target?.language ?? '')} ${translationName(version, target)}`
+      ? `${languageName(survey?.source_language ?? '')} source`
+      : `${languageName(target?.language ?? '')} ${translationName(version, survey)}`
 
-const versionLang = (version: VersionId, { source, target }: Group) =>
+const versionLang = (version: VersionId, { survey, target }: Group) =>
   isRunVersion(version)
     ? runLanguage(runOf(version))
     : version === 'source'
-      ? source?.language
+      ? survey?.source_language
       : target?.language
 
 // The versions a fielding's columns can show: its own, plus every run that translated it.
@@ -204,18 +207,18 @@ const groupVersions = (group: Group): VersionId[] => [
     .filter((v) => group.pairs.some((p) => inRun(p, v))),
 ]
 
-// One group per source → target fielding.
-const groupByFielding = (list: Item[]) => {
+// One group per version translated into.
+const groupByVersion = (list: Item[]) => {
   const groups = new Map<string, Group>()
   for (const item of list) {
     for (const translation of item.translations) {
-      const key = `${item.survey_id}>${translation.survey_id}`
+      const key = translation.version_id
       let group = groups.get(key)
       if (!group) {
         group = {
           key,
-          source: surveys[item.survey_id],
-          target: surveys[translation.survey_id],
+          survey: surveys[item.survey_id],
+          target: versions[translation.version_id],
           pairs: [],
         }
         groups.set(key, group)
@@ -257,38 +260,8 @@ function VersionSelect({
   )
 }
 
-// The source PDFs of a fielding, behind an info button.
-function Sources({ group: { source, target } }: { group: Group }) {
-  const links = [
-    { survey: source, label: `${languageName(source?.language ?? '')} source` },
-    { survey: target, label: `${languageName(target?.language ?? '')} translation` },
-  ].filter(({ survey }) => survey?.source_url)
-  if (links.length === 0) return null
-  return (
-    <Popover>
-      <PopoverTrigger asChild>
-        <Button variant="outline" size="icon" aria-label="Sources">
-          <Info />
-        </Button>
-      </PopoverTrigger>
-      <PopoverContent align="end" className="w-56">
-        <PopoverHeader>
-          <PopoverTitle>Sources</PopoverTitle>
-        </PopoverHeader>
-        {links.map(({ survey, label }) => (
-          <Button key={label} variant="outline" asChild>
-            <a href={survey!.source_url!} target="_blank" rel="noreferrer">
-              {label}
-            </a>
-          </Button>
-        ))}
-      </PopoverContent>
-    </Popover>
-  )
-}
-
-// The page title: the survey's title above the block title, with the sources and the
-// previous and next block on the right.
+// The page title: the survey's title above the block title, with the previous and next
+// block on the right.
 function BlockHeader({
   page: { group, block },
   current,
@@ -300,17 +273,16 @@ function BlockHeader({
   count: number
   onPage: (page: number) => void
 }) {
-  const source = group.source
+  const survey = group.survey
   return (
     <div className="flex items-end justify-between gap-4">
       <div className="flex min-w-0 flex-col gap-1">
-        <p className="text-sm font-medium text-primary">{source?.title}</p>
+        <p className="text-sm font-medium text-primary">{survey?.title}</p>
         <h2 className="text-2xl font-semibold tracking-tight text-balance">
-          {source?.blocks?.find((b) => b.block_id === block)?.title ?? block}
+          {survey?.blocks.find((b) => b.block_id === block)?.title ?? block}
         </h2>
       </div>
       <div className="flex shrink-0 items-center gap-2">
-        <Sources group={group} />
         <ButtonGroup>
           <Button
             variant="outline"
@@ -339,9 +311,7 @@ function BlockHeader({
 // What a run was given for a fielding: the model and its settings, and the prompts.
 function RunPrompt({ run, group }: { run: Run; group: Group }) {
   const params = Object.entries({ ...run.params, ...run.api_args }).map(([k, v]) => `${k} ${v}`)
-  const forGroup = (p: { source_survey_id: string; target_survey_id: string }) =>
-    p.source_survey_id === group.source?.survey_id &&
-    p.target_survey_id === group.target?.survey_id
+  const forGroup = (p: { version_id: string }) => p.version_id === group.target?.version_id
   // Runs from before the item was translated part by part have one prompt per item.
   const fielding = run.part_prompts?.find(forGroup)
   const options = fielding?.options_prompt ?? run.options_prompt
@@ -556,7 +526,7 @@ function BlockPage({
             key={unit[0].translation.item_id}
             pairs={unit}
             columns={[column(choice.left), column(choice.right)]}
-            placeholders={briefFor(group.source, group.target)?.placeholders}
+            placeholders={briefFor(group.target)?.placeholders}
             query={query}
           />
         ))}
@@ -585,7 +555,7 @@ export default function App() {
       .map((item) => ({
         ...item,
         translations: item.translations.filter(
-          (t) => language === 'all' || surveys[t.survey_id]?.language === language,
+          (t) => language === 'all' || versions[t.version_id]?.language === language,
         ),
       }))
       .filter((item) => survey === 'all' || item.survey_id === survey)
@@ -594,7 +564,7 @@ export default function App() {
       .filter((item) => !q || searchText(item).includes(q))
   }, [query, survey, topic, language])
 
-  const pages = useMemo(() => paginate(groupByFielding(visible)), [visible])
+  const pages = useMemo(() => paginate(groupByVersion(visible)), [visible])
   const q = query.trim()
   const current = Math.min(page, pages.length - 1)
 

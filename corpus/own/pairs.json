@@ -1,11 +1,9 @@
 [
   {
-    "source_survey_id": "own2026_nl",
-    "target_survey_id": "own2026_en",
+    "survey_id": "own2026",
+    "version_id": "own2026_en",
     "source_language": "nl",
     "target_language": "en",
-    "source_mode": "web",
-    "target_mode": "web",
     "country": "NL",
     "register": "",
     "reading_level": "B1",

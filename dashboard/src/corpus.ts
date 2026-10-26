@@ -1,30 +1,28 @@
 // Shapes follow corpus/schema.yaml.
+// A questionnaire in its source language, and its translations (versions).
 export type Survey = {
   survey_id: string
   // The questionnaire edition, for display, e.g. 'ESS10'
   title: string
-  language: string
-  country?: string
-  mode: 'interviewer' | 'web' | 'paper' | 'mixed'
-  // What a translation into this fielding is told about it: its form of address and its
-  // reading level (CEFR).
-  register?: string
-  reading_level?: string
-  // null in the own survey, which has no source document
-  source_url: string | null
   license: string
-  // On a source fielding: its blocks, in questionnaire order.
-  blocks?: Block[]
+  source_language: string
+  // In questionnaire order
+  blocks: Block[]
+  versions: Version[]
 }
+
+export type Version = { version_id: string; language: string }
 
 export type Block = { block_id: string; title: string }
 
-// What a translation in one direction is given beyond the fieldings (briefs.json): the
-// fixed translations of terms, and source-language fills for the source's placeholders,
-// e.g. { "[country]": "the Netherlands" }.
+// What a translation into a version is given (briefs.json): who it is for, the fixed
+// translations of terms, and source-language fills for the source's placeholders, e.g.
+// { "[country]": "the Netherlands" }.
 export type Brief = {
-  source_survey_id: string
-  target_survey_id: string
+  version_id: string
+  country?: string
+  register?: string
+  reading_level?: string
   glossary?: { term: string; translation: string }[]
   placeholders?: Record<string, string>
 }
@@ -41,7 +39,7 @@ export type Texts = {
 
 export type Translation = Texts & {
   item_id: string
-  survey_id: string
+  version_id: string
   page?: string
   instructions: string
   notes: string
@@ -93,6 +91,11 @@ export const surveys: Record<string, Survey> = Object.fromEntries(
     .map((s) => [s.survey_id, s]),
 )
 
+// Every version, by version_id
+export const versions: Record<string, Version> = Object.fromEntries(
+  Object.values(surveys).flatMap((s) => s.versions.map((v) => [v.version_id, v])),
+)
+
 // The own survey, which we wrote: its translation was never fielded but written for the
 // corpus, as the reference.
 const ownSurveys = new Set(
@@ -104,11 +107,9 @@ export const isOwn = (survey?: Survey) => ownSurveys.has(survey?.survey_id ?? ''
 
 const briefs = Object.values(briefFiles).flat()
 
-// The brief for translating from one fielding into another, if it has one
-export const briefFor = (source?: Survey, target?: Survey) =>
-  briefs.find(
-    (b) => b.source_survey_id === source?.survey_id && b.target_survey_id === target?.survey_id,
-  )
+// The brief for translating into a version, if it has one
+export const briefFor = (target?: Version) =>
+  briefs.find((b) => b.version_id === target?.version_id)
 
 export const items: Item[] = Object.entries(itemFiles).flatMap(([path, rows]) =>
   rows.map((item) => ({
@@ -152,15 +153,15 @@ export type Run = {
   // runs from before it was added, which didn't.
   reuse?: boolean
   // The system prompt as written; since it is a template too (runs with
-  // fielding_sentences), each fielding pair's filled-in one is in item_prompts or
+  // fielding_sentences), each version's filled-in one is in item_prompts or
   // part_prompts.
   system_prompt: string
-  // The template, and (in runs since it was added) as each fielding pair got it: filled in
-  // but for the item itself. Runs from before the part-by-part runs, and unit 'item'.
+  // The template, and (in runs since it was added) as each version got it: filled in but
+  // for the item itself. Runs from before the part-by-part runs, and unit 'item'.
   item_prompt?: string
   item_prompts?: {
-    source_survey_id: string
-    target_survey_id: string
+    survey_id: string
+    version_id: string
     system_prompt?: string
     item_prompt: string
   }[]
@@ -169,8 +170,8 @@ export type Run = {
   part_prompt?: string
   options_prompt?: string
   part_prompts?: {
-    source_survey_id: string
-    target_survey_id: string
+    survey_id: string
+    version_id: string
     system_prompt?: string
     part_prompt: string
     options_prompt?: string

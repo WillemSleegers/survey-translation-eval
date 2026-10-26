@@ -1,11 +1,9 @@
 [
   {
-    "survey_id": "ess10_en",
+    "survey_id": "ess10",
     "title": "ESS10",
-    "language": "en",
-    "mode": "interviewer",
-    "source_url": "https://www.europeansocialsurvey.org/sites/default/files/2023-06/ESS-Round-10-Source-Questionnaire_FINAL_A.pdf",
     "license": "CC BY-SA 4.0 (ESS documentation)",
+    "source_language": "en",
     "blocks": [
       {
         "block_id": "ess10_media_use",
@@ -75,15 +73,12 @@
         "block_id": "ess10_immigration",
         "title": "Immigration"
       }
+    ],
+    "versions": [
+      {
+        "version_id": "ess10_nl",
+        "language": "nl"
+      }
     ]
-  },
-  {
-    "survey_id": "ess10_nl",
-    "title": "ESS10",
-    "language": "nl",
-    "country": "NL",
-    "mode": "interviewer",
-    "source_url": "https://stessrelpubprodwe.blob.core.windows.net/data/round10/fieldwork/netherlands/ESS10_questionnaires_NL.pdf",
-    "license": "CC BY-SA 4.0 (ESS documentation)"
   }
 ]

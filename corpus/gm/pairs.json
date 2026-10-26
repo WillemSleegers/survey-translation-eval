@@ -1,11 +1,9 @@
 [
   {
-    "source_survey_id": "gmjv2024_nl",
-    "target_survey_id": "gmjv2024_en",
+    "survey_id": "gmjv2024",
+    "version_id": "gmjv2024_en",
     "source_language": "nl",
     "target_language": "en",
-    "source_mode": "web",
-    "target_mode": "web",
     "country": "",
     "register": "",
     "reading_level": "",

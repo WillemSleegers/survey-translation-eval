@@ -38,7 +38,7 @@
 #                      context (the kinds given), reuse, prompts, fielding sentences and
 #                      context headings, so the run can be reproduced; part_prompts (or
 #                      item_prompts) holds the system prompt and the templates as each
-#                      fielding pair got them, filled in but for the item itself
+#                      version got them, filled in but for the item itself
 #   translations.json  one record per pair: input_id (the item translated), reference_id
 #                      (the item to compare with), adapted, and the translation as stem,
 #                      question, instructions and options (an intro: text and
@@ -95,9 +95,9 @@ default_system_prompt <- str_c(
   "\n\n{fielding}"
 )
 
-# The sentence each fact about the fielding translated into gets in {fielding}, by field
-# of surveys.json, and the glossary of the direction's brief (briefs.json); a fact the
-# fielding doesn't have is left out, sentence and all.
+# The sentence each fact about the version translated into gets in {fielding}, by field
+# of its brief in briefs.json (country, register, reading level, glossary); a fact the
+# brief doesn't have is left out, sentence and all.
 # {glossary} is the entries of the glossary whose term occurs in the item, one per line:
 # "term: translation" (see item_glossary()).
 default_fielding_sentences <- list(
@@ -337,9 +337,9 @@ format_element <- function(element) {
     str_c(collapse = "\n")
 }
 
-# Where pairs are looked up by context: the fielding pair and the source_id
+# Where pairs are looked up by context: the version translated into and the source_id
 pair_key <- function(pair, source_id = pair$source_id) {
-  str_c(pair$source_survey_id, ">", pair$target_survey_id, ":", source_id)
+  str_c(pair$version_id, ":", source_id)
 }
 
 # A heading with elements (or other texts) below it between tags, apart; nothing when
@@ -432,8 +432,8 @@ read_pairs <- function(programs) {
           pair,
           group[intersect(
             c(
-              "source_survey_id", "target_survey_id", "source_language",
-              "target_language", "country", "register", "reading_level", "glossary"
+              "survey_id", "version_id", "source_language", "target_language",
+              "country", "register", "reading_level", "glossary"
             ),
             names(group)
           )],
@@ -1070,7 +1070,7 @@ translate_pairs <- function(
 }
 
 # Write run.json and translations.json to runs/<run_id>/. prompts is the system prompt
-# and the templates of the unit, as written and as each fielding pair got them (see
+# and the templates of the unit, as written and as each version got them (see
 # fill_system_prompt() and fielding_prompt()).
 save_run <- function(
   results,
@@ -1219,7 +1219,7 @@ run_translation <- function(
 
   from <- str_split_1(direction, "-")[1]
   to <- str_split_1(direction, "-")[2]
-  # The system prompt and the unit's templates as written and as each fielding pair got
+  # The system prompt and the unit's templates as written and as each version got
   # them, with the whole glossary; each item's system prompt, with only its glossary
   # entries, is saved with its translation
   templates <- if (unit == "item") {
@@ -1233,8 +1233,8 @@ run_translation <- function(
       fielding <- pair_fielding(pair, to, fielding_sentences)
       c(
         list(
-          source_survey_id = pair$source_survey_id,
-          target_survey_id = pair$target_survey_id,
+          survey_id = pair$survey_id,
+          version_id = pair$version_id,
           system_prompt = fill_system_prompt(system_prompt, from, to, fielding)
         ),
         map(templates, \(template) fielding_prompt(template, from, to, fielding))

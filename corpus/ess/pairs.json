@@ -1,11 +1,9 @@
 [
   {
-    "source_survey_id": "ess10_en",
-    "target_survey_id": "ess10_nl",
+    "survey_id": "ess10",
+    "version_id": "ess10_nl",
     "source_language": "en",
     "target_language": "nl",
-    "source_mode": "interviewer",
-    "target_mode": "interviewer",
     "country": "NL",
     "register": "",
     "reading_level": "",

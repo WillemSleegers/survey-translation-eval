@@ -1,11 +1,9 @@
 [
   {
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "title": "ISSP2014",
-    "language": "en",
-    "mode": "mixed",
-    "source_url": "https://access.gesis.org/dbk/58833",
     "license": "No stated license (ISSP documentation via GESIS, ZA6670); cite ISSP Research Group (2016), International Social Survey Programme: Citizenship II - ISSP 2014",
+    "source_language": "en",
     "blocks": [
       {
         "block_id": "issp2014_good_citizen",
@@ -79,15 +77,12 @@
         "block_id": "issp2014_political_news",
         "title": "Political news"
       }
+    ],
+    "versions": [
+      {
+        "version_id": "issp2014_nl",
+        "language": "nl"
+      }
     ]
-  },
-  {
-    "survey_id": "issp2014_nl",
-    "title": "ISSP2014",
-    "language": "nl",
-    "country": "NL",
-    "mode": "paper",
-    "source_url": "https://access.gesis.org/dbk/58879",
-    "license": "No stated license (ISSP documentation via GESIS, ZA6670); cite ISSP Research Group (2016), International Social Survey Programme: Citizenship II - ISSP 2014"
   }
 ]

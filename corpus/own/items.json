@@ -1,7 +1,7 @@
 [
   {
     "item_id": "own2026_intro_welcome_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "intro",
     "block": "own2026_introduction",
     "text": "Welkom bij dit onderzoek. In deze vragenlijst stellen we u vragen over uw woonsituatie, uw werk, uw gezondheid en hoe u over een aantal zaken in de samenleving denkt. Het invullen duurt ongeveer 15 minuten. Er zijn geen goede of foute antwoorden: het gaat om uw eigen mening en ervaringen. Uw antwoorden worden vertrouwelijk behandeld.",
@@ -11,7 +11,7 @@
     "translations": [
       {
         "item_id": "own2026_intro_welcome_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "text": "Welcome to this survey. In this questionnaire we ask you about your living situation, your work, your health and what you think about a number of issues in society. It takes about 15 minutes to complete. There are no right or wrong answers: we are interested in your own opinions and experiences. Your answers will be treated confidentially.",
         "instructions": "",
         "notes": ""
@@ -20,7 +20,7 @@
   },
   {
     "item_id": "own2026_intro_demographics_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "intro",
     "block": "own2026_demographics",
     "text": "We beginnen met een paar vragen over uzelf.",
@@ -30,7 +30,7 @@
     "translations": [
       {
         "item_id": "own2026_intro_demographics_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "text": "We will start with a few questions about yourself.",
         "instructions": "",
         "notes": ""
@@ -39,7 +39,7 @@
   },
   {
     "item_id": "own2026_gender_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_demographics",
     "question_number": "1",
@@ -53,7 +53,7 @@
     "translations": [
       {
         "item_id": "own2026_gender_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "What is your gender?",
         "response_options": ["Man", "Woman", "Other", "I'd rather not say"],
         "instructions": "",
@@ -63,7 +63,7 @@
   },
   {
     "item_id": "own2026_age_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_demographics",
     "question_number": "2",
@@ -77,7 +77,7 @@
     "translations": [
       {
         "item_id": "own2026_age_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "How old are you?",
         "response_options": ["years"],
         "instructions": "",
@@ -87,7 +87,7 @@
   },
   {
     "item_id": "own2026_birth_country_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_demographics",
     "question_number": "3",
@@ -101,7 +101,7 @@
     "translations": [
       {
         "item_id": "own2026_birth_country_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "In which country were you born?",
         "response_options": ["The Netherlands", "Another country"],
         "instructions": "",
@@ -111,7 +111,7 @@
   },
   {
     "item_id": "own2026_birth_country_father_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_demographics",
     "question_number": "4",
@@ -125,7 +125,7 @@
     "translations": [
       {
         "item_id": "own2026_birth_country_father_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "In which country was your father born?",
         "response_options": ["The Netherlands", "Another country", "Don't know"],
         "instructions": "",
@@ -135,7 +135,7 @@
   },
   {
     "item_id": "own2026_birth_country_mother_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_demographics",
     "question_number": "5",
@@ -149,7 +149,7 @@
     "translations": [
       {
         "item_id": "own2026_birth_country_mother_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "In which country was your mother born?",
         "response_options": ["The Netherlands", "Another country", "Don't know"],
         "instructions": "",
@@ -159,7 +159,7 @@
   },
   {
     "item_id": "own2026_marital_status_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_demographics",
     "question_number": "6",
@@ -173,7 +173,7 @@
     "translations": [
       {
         "item_id": "own2026_marital_status_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "What is your marital status?",
         "response_options": ["Married", "Registered partner", "Never married", "Divorced", "Widowed"],
         "instructions": "",
@@ -183,7 +183,7 @@
   },
   {
     "item_id": "own2026_postcode_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_demographics",
     "question_number": "7",
@@ -198,7 +198,7 @@
     "translations": [
       {
         "item_id": "own2026_postcode_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "What are the four digits of your postcode?",
         "response_options": [],
         "instructions": "For example, 1234 if your postcode is 1234 AB.",
@@ -208,7 +208,7 @@
   },
   {
     "item_id": "own2026_household_size_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_household",
     "question_number": "8",
@@ -223,7 +223,7 @@
     "translations": [
       {
         "item_id": "own2026_household_size_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "How many people are there in your household, including yourself?",
         "response_options": ["people"],
         "instructions": "Include children who live with you for part of the week. Do not include children who live in rented rooms elsewhere, for example as students.",
@@ -233,7 +233,7 @@
   },
   {
     "item_id": "own2026_household_type_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_household",
     "question_number": "9",
@@ -247,7 +247,7 @@
     "translations": [
       {
         "item_id": "own2026_household_type_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "Which situation best describes your household?",
         "response_options": ["I live alone", "I live with a partner, without children", "I live with a partner and child(ren)", "I live alone with my child(ren)", "I live with my parent(s)", "Other"],
         "instructions": "",
@@ -257,7 +257,7 @@
   },
   {
     "item_id": "own2026_partner_status_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_household",
     "question_number": "10",
@@ -271,7 +271,7 @@
     "translations": [
       {
         "item_id": "own2026_partner_status_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "Which situation best describes you and your partner?",
         "response_options": ["We are married", "We are registered partners", "We live together, but are not married or registered partners", "We do not live together"],
         "instructions": "",
@@ -281,7 +281,7 @@
   },
   {
     "item_id": "own2026_partner_year_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_household",
     "question_number": "11",
@@ -295,7 +295,7 @@
     "translations": [
       {
         "item_id": "own2026_partner_year_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "In what year did you marry or become registered partners?",
         "response_options": [],
         "instructions": "",
@@ -305,7 +305,7 @@
   },
   {
     "item_id": "own2026_contact_relatives_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_household",
     "question_number": "12",
@@ -320,7 +320,7 @@
     "translations": [
       {
         "item_id": "own2026_contact_relatives_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "How often do you have contact with relatives who do not live with you?",
         "response_options": ["Every day", "At least once a week", "At least once a month", "Less than once a month", "Never"],
         "instructions": "Contact by phone, video call or messages also counts.",
@@ -330,7 +330,7 @@
   },
   {
     "item_id": "own2026_intro_housing_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "intro",
     "block": "own2026_housing",
     "text": "De volgende vragen gaan over uw woning en de buurt waarin u woont.",
@@ -340,7 +340,7 @@
     "translations": [
       {
         "item_id": "own2026_intro_housing_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "text": "The next questions are about your home and the neighbourhood you live in.",
         "instructions": "",
         "notes": ""
@@ -349,7 +349,7 @@
   },
   {
     "item_id": "own2026_tenure_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_housing",
     "question_number": "13",
@@ -363,7 +363,7 @@
     "translations": [
       {
         "item_id": "own2026_tenure_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "Do you own or rent your home?",
         "response_options": ["Owned", "Rented from a housing association", "Rented from a private landlord", "Other"],
         "instructions": "",
@@ -373,7 +373,7 @@
   },
   {
     "item_id": "own2026_housing_association_satisfaction_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_housing",
     "question_number": "14",
@@ -387,7 +387,7 @@
     "translations": [
       {
         "item_id": "own2026_housing_association_satisfaction_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "How satisfied are you with your housing association?",
         "response_options": ["0 – Very dissatisfied", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Very satisfied"],
         "instructions": "Give a score from 0 to 10.",
@@ -397,7 +397,7 @@
   },
   {
     "item_id": "own2026_maintenance_complaint_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_housing",
     "question_number": "15",
@@ -411,7 +411,7 @@
     "translations": [
       {
         "item_id": "own2026_maintenance_complaint_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "In the past 12 months, have you complained to your housing association or landlord about overdue repairs?",
         "response_options": ["Yes", "No", "Not applicable"],
         "instructions": "",
@@ -421,7 +421,7 @@
   },
   {
     "item_id": "own2026_housing_benefit_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_housing",
     "question_number": "16",
@@ -435,7 +435,7 @@
     "translations": [
       {
         "item_id": "own2026_housing_benefit_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "Do you receive housing benefit (huurtoeslag)?",
         "response_options": ["Yes", "No", "I don't know"],
         "instructions": "",
@@ -445,7 +445,7 @@
   },
   {
     "item_id": "own2026_rent_affordability_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_housing",
     "question_number": "17",
@@ -459,7 +459,7 @@
     "translations": [
       {
         "item_id": "own2026_rent_affordability_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "How easy or difficult is it for you to pay your rent, once your housing benefit (huurtoeslag) has been taken into account?",
         "response_options": ["Very difficult", "Difficult", "Neither difficult nor easy", "Easy", "Very easy"],
         "instructions": "",
@@ -469,7 +469,7 @@
   },
   {
     "item_id": "own2026_home_satisfaction_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_housing",
     "question_number": "18",
@@ -483,7 +483,7 @@
     "translations": [
       {
         "item_id": "own2026_home_satisfaction_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "How satisfied are you with your home?",
         "response_options": ["0 – Very dissatisfied", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Very satisfied"],
         "instructions": "Give a score from 0 to 10.",
@@ -493,7 +493,7 @@
   },
   {
     "item_id": "own2026_neighbourhood_get_along_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_housing",
     "question_number": "19a",
@@ -508,7 +508,7 @@
     "translations": [
       {
         "item_id": "own2026_neighbourhood_get_along_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "stem": "For each of the following statements, please indicate to what extent you agree or disagree. In my neighbourhood …",
         "question_text": "… people get along well with each other.",
         "response_options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
@@ -519,7 +519,7 @@
   },
   {
     "item_id": "own2026_neighbourhood_at_home_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_housing",
     "question_number": "19b",
@@ -534,7 +534,7 @@
     "translations": [
       {
         "item_id": "own2026_neighbourhood_at_home_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "stem": "For each of the following statements, please indicate to what extent you agree or disagree. In my neighbourhood …",
         "question_text": "… I feel at home.",
         "response_options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
@@ -545,7 +545,7 @@
   },
   {
     "item_id": "own2026_neighbourhood_strangers_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_housing",
     "question_number": "19c",
@@ -560,7 +560,7 @@
     "translations": [
       {
         "item_id": "own2026_neighbourhood_strangers_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "stem": "For each of the following statements, please indicate to what extent you agree or disagree. In my neighbourhood …",
         "question_text": "… people hardly know each other.",
         "response_options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
@@ -571,7 +571,7 @@
   },
   {
     "item_id": "own2026_neighbourhood_unsafe_evening_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_housing",
     "question_number": "19d",
@@ -586,7 +586,7 @@
     "translations": [
       {
         "item_id": "own2026_neighbourhood_unsafe_evening_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "stem": "For each of the following statements, please indicate to what extent you agree or disagree. In my neighbourhood …",
         "question_text": "… it is not safe on the streets in the evening.",
         "response_options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
@@ -597,7 +597,7 @@
   },
   {
     "item_id": "own2026_neighbourhood_nuisance_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_housing",
     "question_number": "19e",
@@ -612,7 +612,7 @@
     "translations": [
       {
         "item_id": "own2026_neighbourhood_nuisance_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "stem": "For each of the following statements, please indicate to what extent you agree or disagree. In my neighbourhood …",
         "question_text": "… there is a lot of nuisance from traffic, noise or litter.",
         "response_options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
@@ -623,7 +623,7 @@
   },
   {
     "item_id": "own2026_neighbourhood_safety_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_housing",
     "question_number": "20",
@@ -637,7 +637,7 @@
     "translations": [
       {
         "item_id": "own2026_neighbourhood_safety_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "In general, in my own neighbourhood I feel …",
         "response_options": ["very safe", "safe", "neither safe nor unsafe", "unsafe", "very unsafe"],
         "instructions": "",
@@ -647,7 +647,7 @@
   },
   {
     "item_id": "own2026_intro_education_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "intro",
     "block": "own2026_education",
     "text": "De volgende vragen gaan over uw opleiding.",
@@ -657,7 +657,7 @@
     "translations": [
       {
         "item_id": "own2026_intro_education_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "text": "The next questions are about your education.",
         "instructions": "",
         "notes": ""
@@ -666,7 +666,7 @@
   },
   {
     "item_id": "own2026_education_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_education",
     "question_number": "21",
@@ -680,7 +680,7 @@
     "translations": [
       {
         "item_id": "own2026_education_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "What is the highest level of education you have attended?",
         "response_options": ["Did not attend school", "Primary education (basisonderwijs)", "Pre-vocational secondary education (VMBO, MAVO or LBO)", "Senior general secondary or pre-university education (HAVO or VWO)", "Secondary vocational education (MBO)", "Higher vocational education (HBO)", "University education (WO)", "Other"],
         "instructions": "Include it even if you did not complete it.",
@@ -690,7 +690,7 @@
   },
   {
     "item_id": "own2026_education_diploma_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_education",
     "question_number": "22",
@@ -704,7 +704,7 @@
     "translations": [
       {
         "item_id": "own2026_education_diploma_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "Did you obtain a diploma at this level?",
         "response_options": ["Yes", "No", "I am still studying at this level"],
         "instructions": "",
@@ -714,7 +714,7 @@
   },
   {
     "item_id": "own2026_education_father_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_education",
     "question_number": "23",
@@ -728,7 +728,7 @@
     "translations": [
       {
         "item_id": "own2026_education_father_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "What is the highest level of education your father attended?",
         "response_options": ["Did not attend school", "Primary education (basisonderwijs)", "Pre-vocational secondary education (VMBO, MAVO or LBO)", "Senior general secondary or pre-university education (HAVO or VWO)", "Secondary vocational education (MBO)", "Higher vocational education (HBO)", "University education (WO)", "Other", "I don't know"],
         "instructions": "Include it even if he did not complete it.",
@@ -738,7 +738,7 @@
   },
   {
     "item_id": "own2026_education_mother_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_education",
     "question_number": "24",
@@ -752,7 +752,7 @@
     "translations": [
       {
         "item_id": "own2026_education_mother_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "What is the highest level of education your mother attended?",
         "response_options": ["Did not attend school", "Primary education (basisonderwijs)", "Pre-vocational secondary education (VMBO, MAVO or LBO)", "Senior general secondary or pre-university education (HAVO or VWO)", "Secondary vocational education (MBO)", "Higher vocational education (HBO)", "University education (WO)", "Other", "I don't know"],
         "instructions": "Include it even if she did not complete it.",
@@ -762,7 +762,7 @@
   },
   {
     "item_id": "own2026_current_education_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_education",
     "question_number": "25",
@@ -776,7 +776,7 @@
     "translations": [
       {
         "item_id": "own2026_current_education_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "Are you currently studying?",
         "response_options": ["Yes, full-time", "Yes, part-time", "No"],
         "instructions": "Do not count courses or training for your work.",
@@ -786,7 +786,7 @@
   },
   {
     "item_id": "own2026_work_status_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_work_income",
     "question_number": "26",
@@ -801,7 +801,7 @@
     "translations": [
       {
         "item_id": "own2026_work_status_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "Which of these best describes your current situation?",
         "response_options": ["In paid employment", "Self-employed or freelancer (zzp'er)", "Pupil or student", "Unemployed or looking for work", "Unable to work due to illness or disability", "Retired", "Homemaker", "Other"],
         "instructions": "",
@@ -811,7 +811,7 @@
   },
   {
     "item_id": "own2026_self_employed_side_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_work_income",
     "question_number": "27",
@@ -825,7 +825,7 @@
     "translations": [
       {
         "item_id": "own2026_self_employed_side_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "Besides your job as an employee, do you also work as a self-employed person or freelancer (zzp'er)?",
         "response_options": ["Yes", "No"],
         "instructions": "",
@@ -835,7 +835,7 @@
   },
   {
     "item_id": "own2026_self_employed_years_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_work_income",
     "question_number": "28",
@@ -849,7 +849,7 @@
     "translations": [
       {
         "item_id": "own2026_self_employed_years_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "How many years have you been working as a self-employed person or freelancer (zzp'er)?",
         "response_options": ["years"],
         "instructions": "",
@@ -859,7 +859,7 @@
   },
   {
     "item_id": "own2026_contract_hours_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_work_income",
     "question_number": "29",
@@ -873,7 +873,7 @@
     "translations": [
       {
         "item_id": "own2026_contract_hours_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "How many hours a week do you work according to your contract?",
         "response_options": ["hours a week"],
         "instructions": "If you have a zero-hours contract or no fixed hours, enter how many hours you work on average. If you have more than one job, add up the hours.",
@@ -883,7 +883,7 @@
   },
   {
     "item_id": "own2026_benefits_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_work_income",
     "question_number": "30",
@@ -897,7 +897,7 @@
     "translations": [
       {
         "item_id": "own2026_benefits_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "Do you currently receive any of the following benefits?",
         "response_options": ["Unemployment benefit (WW-uitkering)", "Social assistance benefit (bijstand)", "Disability benefit (WIA or WAO)", "State pension (AOW)", "Healthcare benefit (zorgtoeslag)", "Childcare benefit (kinderopvangtoeslag)", "None of these"],
         "instructions": "You may give more than one answer.",
@@ -907,7 +907,7 @@
   },
   {
     "item_id": "own2026_unemployment_benefit_duration_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_work_income",
     "question_number": "31",
@@ -921,7 +921,7 @@
     "translations": [
       {
         "item_id": "own2026_unemployment_benefit_duration_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "How long have you been receiving unemployment benefit (WW-uitkering)?",
         "response_options": ["Less than 3 months", "3 to 12 months", "1 year or more"],
         "instructions": "",
@@ -931,7 +931,7 @@
   },
   {
     "item_id": "own2026_social_assistance_application_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_work_income",
     "question_number": "32",
@@ -945,7 +945,7 @@
     "translations": [
       {
         "item_id": "own2026_social_assistance_application_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "In the past 12 months, have you applied to your municipality for social assistance benefit (bijstand)?",
         "response_options": ["Yes", "No"],
         "instructions": "",
@@ -955,7 +955,7 @@
   },
   {
     "item_id": "own2026_disability_benefit_work_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_work_income",
     "question_number": "33",
@@ -969,7 +969,7 @@
     "translations": [
       {
         "item_id": "own2026_disability_benefit_work_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "Do you work in addition to receiving your disability benefit (WIA or WAO)?",
         "response_options": ["Yes, as an employee", "Yes, as a self-employed person", "No"],
         "instructions": "",
@@ -979,7 +979,7 @@
   },
   {
     "item_id": "own2026_disability_benefit_reassessment_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_work_income",
     "question_number": "34",
@@ -993,7 +993,7 @@
     "translations": [
       {
         "item_id": "own2026_disability_benefit_reassessment_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "In the past 12 months, have you been reassessed for your disability benefit (WIA or WAO)?",
         "response_options": ["Yes", "No"],
         "instructions": "",
@@ -1003,7 +1003,7 @@
   },
   {
     "item_id": "own2026_other_pension_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_work_income",
     "question_number": "35",
@@ -1017,7 +1017,7 @@
     "translations": [
       {
         "item_id": "own2026_other_pension_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "Besides your state pension (AOW), do you also receive a pension from a pension fund or insurer?",
         "response_options": ["Yes", "No", "I don't know"],
         "instructions": "",
@@ -1027,7 +1027,7 @@
   },
   {
     "item_id": "own2026_state_pension_age_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_work_income",
     "question_number": "36",
@@ -1041,7 +1041,7 @@
     "translations": [
       {
         "item_id": "own2026_state_pension_age_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "At what age do you expect to start receiving your state pension (AOW)?",
         "response_options": ["years"],
         "instructions": "",
@@ -1051,7 +1051,7 @@
   },
   {
     "item_id": "own2026_benefit_repayment_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_work_income",
     "question_number": "37",
@@ -1065,7 +1065,7 @@
     "translations": [
       {
         "item_id": "own2026_benefit_repayment_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "In the past 12 months, have you had to pay back any housing benefit (huurtoeslag), healthcare benefit (zorgtoeslag) or childcare benefit (kinderopvangtoeslag)?",
         "response_options": ["Yes", "No", "I don't know"],
         "instructions": "",
@@ -1075,7 +1075,7 @@
   },
   {
     "item_id": "own2026_make_ends_meet_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_work_income",
     "question_number": "38",
@@ -1089,7 +1089,7 @@
     "translations": [
       {
         "item_id": "own2026_make_ends_meet_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "How easy or difficult is it to make ends meet on your household's income?",
         "response_options": ["Very difficult", "Difficult", "Neither difficult nor easy", "Easy", "Very easy"],
         "instructions": "",
@@ -1099,7 +1099,7 @@
   },
   {
     "item_id": "own2026_cut_back_groceries_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_work_income",
     "question_number": "39",
@@ -1113,7 +1113,7 @@
     "translations": [
       {
         "item_id": "own2026_cut_back_groceries_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "In the past 12 months, have you ever had to cut back on groceries to make ends meet?",
         "response_options": ["Yes, often", "Yes, occasionally", "No"],
         "instructions": "",
@@ -1123,7 +1123,7 @@
   },
   {
     "item_id": "own2026_household_income_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_work_income",
     "question_number": "40",
@@ -1137,7 +1137,7 @@
     "translations": [
       {
         "item_id": "own2026_household_income_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "Roughly what is your household's net monthly income?",
         "response_options": ["Less than €1,500", "€1,500 to €2,500", "€2,500 to €3,500", "€3,500 to €5,000", "€5,000 or more", "I'd rather not say"],
         "instructions": "Net income is what is paid into your account after tax and contributions. Do not include holiday allowance.",
@@ -1147,7 +1147,7 @@
   },
   {
     "item_id": "own2026_holiday_allowance_payment_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_work_income",
     "question_number": "41",
@@ -1161,7 +1161,7 @@
     "translations": [
       {
         "item_id": "own2026_holiday_allowance_payment_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "How is your holiday allowance paid?",
         "response_options": ["All at once, usually in May or June", "Every month, with my salary", "I do not receive holiday allowance"],
         "instructions": "",
@@ -1171,7 +1171,7 @@
   },
   {
     "item_id": "own2026_holiday_allowance_use_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_work_income",
     "question_number": "42",
@@ -1185,7 +1185,7 @@
     "translations": [
       {
         "item_id": "own2026_holiday_allowance_use_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "What do you mainly use your holiday allowance for?",
         "response_options": ["Holidays", "Savings", "Fixed monthly costs or bills", "Paying off debts", "Something else"],
         "instructions": "",
@@ -1195,7 +1195,7 @@
   },
   {
     "item_id": "own2026_tax_return_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_work_income",
     "question_number": "43",
@@ -1209,7 +1209,7 @@
     "translations": [
       {
         "item_id": "own2026_tax_return_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "Who files your income tax return with the Tax Administration (Belastingdienst)?",
         "response_options": ["I do it myself", "My partner", "Someone else, for example a relative or tax adviser", "I do not have to file a tax return", "I don't know"],
         "instructions": "",
@@ -1219,7 +1219,7 @@
   },
   {
     "item_id": "own2026_health_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_health",
     "question_number": "44",
@@ -1233,7 +1233,7 @@
     "translations": [
       {
         "item_id": "own2026_health_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "In general, how would you describe your health?",
         "response_options": ["Very good", "Good", "Fair", "Poor", "Very poor"],
         "instructions": "",
@@ -1243,7 +1243,7 @@
   },
   {
     "item_id": "own2026_gp_visit_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_health",
     "question_number": "45",
@@ -1257,7 +1257,7 @@
     "translations": [
       {
         "item_id": "own2026_gp_visit_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "In the past 12 months, have you seen a GP about your own health?",
         "response_options": ["Yes", "No"],
         "instructions": "A consultation by phone or video call also counts.",
@@ -1267,7 +1267,7 @@
   },
   {
     "item_id": "own2026_care_postponed_excess_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_health",
     "question_number": "46",
@@ -1281,7 +1281,7 @@
     "translations": [
       {
         "item_id": "own2026_care_postponed_excess_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "In the past 12 months, have you postponed or cancelled care because of your health insurance excess (eigen risico)?",
         "response_options": ["Yes", "No", "Not applicable"],
         "instructions": "",
@@ -1291,7 +1291,7 @@
   },
   {
     "item_id": "own2026_voluntary_excess_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_health",
     "question_number": "47",
@@ -1305,7 +1305,7 @@
     "translations": [
       {
         "item_id": "own2026_voluntary_excess_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "Have you voluntarily increased your health insurance excess (eigen risico)?",
         "response_options": ["Yes", "No", "I don't know"],
         "instructions": "",
@@ -1315,7 +1315,7 @@
   },
   {
     "item_id": "own2026_premium_affordability_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_health",
     "question_number": "48",
@@ -1329,7 +1329,7 @@
     "translations": [
       {
         "item_id": "own2026_premium_affordability_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "How easy or difficult is it for you to pay your health insurance premium, once your healthcare benefit (zorgtoeslag) has been taken into account?",
         "response_options": ["Very difficult", "Difficult", "Neither difficult nor easy", "Easy", "Very easy"],
         "instructions": "",
@@ -1339,7 +1339,7 @@
   },
   {
     "item_id": "own2026_supplementary_insurance_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_health",
     "question_number": "49",
@@ -1353,7 +1353,7 @@
     "translations": [
       {
         "item_id": "own2026_supplementary_insurance_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "Do you have supplementary health insurance in addition to your basic health insurance?",
         "response_options": ["Yes", "No", "I don't know"],
         "instructions": "",
@@ -1363,7 +1363,7 @@
   },
   {
     "item_id": "own2026_health_insurer_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_health",
     "question_number": "50",
@@ -1377,7 +1377,7 @@
     "translations": [
       {
         "item_id": "own2026_health_insurer_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "With which health insurer do you have your basic health insurance?",
         "response_options": [],
         "instructions": "Type the name of your health insurer.",
@@ -1387,7 +1387,7 @@
   },
   {
     "item_id": "own2026_supplementary_insurance_care_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_health",
     "question_number": "51",
@@ -1401,7 +1401,7 @@
     "translations": [
       {
         "item_id": "own2026_supplementary_insurance_care_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "What care did you take out supplementary health insurance for?",
         "response_options": ["Dentist", "Physiotherapy", "Glasses or contact lenses", "Care abroad", "Something else"],
         "instructions": "You may give more than one answer.",
@@ -1411,7 +1411,7 @@
   },
   {
     "item_id": "own2026_supplementary_insurance_cancelled_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_health",
     "question_number": "52",
@@ -1425,7 +1425,7 @@
     "translations": [
       {
         "item_id": "own2026_supplementary_insurance_cancelled_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "In the past 12 months, have you cancelled or reduced your supplementary health insurance because it became too expensive?",
         "response_options": ["Yes", "No"],
         "instructions": "",
@@ -1435,7 +1435,7 @@
   },
   {
     "item_id": "own2026_hard_to_get_going_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_health",
     "question_number": "53a",
@@ -1450,7 +1450,7 @@
     "translations": [
       {
         "item_id": "own2026_hard_to_get_going_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "stem": "Recently, how often do you …",
         "question_text": "… find it hard to get going in the morning?",
         "response_options": ["Never", "Sometimes", "Often", "Always"],
@@ -1461,7 +1461,7 @@
   },
   {
     "item_id": "own2026_worked_up_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_health",
     "question_number": "53b",
@@ -1476,7 +1476,7 @@
     "translations": [
       {
         "item_id": "own2026_worked_up_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "stem": "Recently, how often do you …",
         "question_text": "… get worked up about little things?",
         "response_options": ["Never", "Sometimes", "Often", "Always"],
@@ -1487,7 +1487,7 @@
   },
   {
     "item_id": "own2026_no_motivation_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_health",
     "question_number": "53c",
@@ -1502,7 +1502,7 @@
     "translations": [
       {
         "item_id": "own2026_no_motivation_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "stem": "Recently, how often do you …",
         "question_text": "… not feel like doing anything at all?",
         "response_options": ["Never", "Sometimes", "Often", "Always"],
@@ -1513,7 +1513,7 @@
   },
   {
     "item_id": "own2026_intro_society_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "intro",
     "block": "own2026_society",
     "text": "Nu volgen enkele vragen over de samenleving en de politiek.",
@@ -1523,7 +1523,7 @@
     "translations": [
       {
         "item_id": "own2026_intro_society_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "text": "The next questions are about society and politics.",
         "instructions": "",
         "notes": ""
@@ -1532,7 +1532,7 @@
   },
   {
     "item_id": "own2026_political_interest_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_society",
     "question_number": "54",
@@ -1546,7 +1546,7 @@
     "translations": [
       {
         "item_id": "own2026_political_interest_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "How interested are you in politics?",
         "response_options": ["Very interested", "Quite interested", "Not very interested", "Not at all interested"],
         "instructions": "",
@@ -1556,7 +1556,7 @@
   },
   {
     "item_id": "own2026_voted_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_society",
     "question_number": "55",
@@ -1570,7 +1570,7 @@
     "translations": [
       {
         "item_id": "own2026_voted_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "Did you vote in the last election for the House of Representatives?",
         "response_options": ["Yes", "No", "I was not eligible to vote", "I'd rather not say"],
         "instructions": "",
@@ -1580,7 +1580,7 @@
   },
   {
     "item_id": "own2026_trust_parliament_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_society",
     "question_number": "56a",
@@ -1595,7 +1595,7 @@
     "translations": [
       {
         "item_id": "own2026_trust_parliament_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "stem": "How much trust do you have in …",
         "question_text": "… the House of Representatives?",
         "response_options": ["A great deal of trust", "Quite a lot of trust", "Neither a lot nor a little trust", "Little trust", "Very little trust"],
@@ -1606,7 +1606,7 @@
   },
   {
     "item_id": "own2026_trust_courts_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_society",
     "question_number": "56b",
@@ -1621,7 +1621,7 @@
     "translations": [
       {
         "item_id": "own2026_trust_courts_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "stem": "How much trust do you have in …",
         "question_text": "… the courts?",
         "response_options": ["A great deal of trust", "Quite a lot of trust", "Neither a lot nor a little trust", "Little trust", "Very little trust"],
@@ -1632,7 +1632,7 @@
   },
   {
     "item_id": "own2026_trust_police_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_society",
     "question_number": "56c",
@@ -1647,7 +1647,7 @@
     "translations": [
       {
         "item_id": "own2026_trust_police_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "stem": "How much trust do you have in …",
         "question_text": "… the police?",
         "response_options": ["A great deal of trust", "Quite a lot of trust", "Neither a lot nor a little trust", "Little trust", "Very little trust"],
@@ -1658,7 +1658,7 @@
   },
   {
     "item_id": "own2026_trust_municipality_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_society",
     "question_number": "56d",
@@ -1673,7 +1673,7 @@
     "translations": [
       {
         "item_id": "own2026_trust_municipality_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "stem": "How much trust do you have in …",
         "question_text": "… the municipality where you live?",
         "response_options": ["A great deal of trust", "Quite a lot of trust", "Neither a lot nor a little trust", "Little trust", "Very little trust"],
@@ -1684,7 +1684,7 @@
   },
   {
     "item_id": "own2026_trust_tax_authority_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_society",
     "question_number": "56e",
@@ -1699,7 +1699,7 @@
     "translations": [
       {
         "item_id": "own2026_trust_tax_authority_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "stem": "How much trust do you have in …",
         "question_text": "… the Tax Administration (Belastingdienst)?",
         "response_options": ["A great deal of trust", "Quite a lot of trust", "Neither a lot nor a little trust", "Little trust", "Very little trust"],
@@ -1710,7 +1710,7 @@
   },
   {
     "item_id": "own2026_tax_letter_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_society",
     "question_number": "57",
@@ -1724,7 +1724,7 @@
     "translations": [
       {
         "item_id": "own2026_tax_letter_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "In the past 12 months, have you received a letter from the Tax Administration (Belastingdienst) that you found hard to understand?",
         "response_options": ["Yes", "No", "I don't know"],
         "instructions": "",
@@ -1734,7 +1734,7 @@
   },
   {
     "item_id": "own2026_voting_important_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_society",
     "question_number": "58a",
@@ -1749,7 +1749,7 @@
     "translations": [
       {
         "item_id": "own2026_voting_important_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "stem": "To what extent do you agree or disagree with the following statements?",
         "question_text": "It is important that everyone votes.",
         "response_options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
@@ -1760,7 +1760,7 @@
   },
   {
     "item_id": "own2026_politicians_promises_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_society",
     "question_number": "58b",
@@ -1775,7 +1775,7 @@
     "translations": [
       {
         "item_id": "own2026_politicians_promises_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "stem": "To what extent do you agree or disagree with the following statements?",
         "question_text": "Politicians promise a lot, but usually little comes of it.",
         "response_options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
@@ -1786,7 +1786,7 @@
   },
   {
     "item_id": "own2026_government_interference_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_society",
     "question_number": "58c",
@@ -1801,7 +1801,7 @@
     "translations": [
       {
         "item_id": "own2026_government_interference_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "stem": "To what extent do you agree or disagree with the following statements?",
         "question_text": "The government should not interfere in how people arrange their lives.",
         "response_options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
@@ -1812,7 +1812,7 @@
   },
   {
     "item_id": "own2026_no_say_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_society",
     "question_number": "58d",
@@ -1828,7 +1828,7 @@
     "translations": [
       {
         "item_id": "own2026_no_say_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "stem": "To what extent do you agree or disagree with the following statements?",
         "question_text": "People like me have no say in what the government does.",
         "response_options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
@@ -1839,7 +1839,7 @@
   },
   {
     "item_id": "own2026_free_speech_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_society",
     "question_number": "58e",
@@ -1855,7 +1855,7 @@
     "translations": [
       {
         "item_id": "own2026_free_speech_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "stem": "To what extent do you agree or disagree with the following statements?",
         "question_text": "Nowadays you can no longer say what you think.",
         "response_options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
@@ -1866,7 +1866,7 @@
   },
   {
     "item_id": "own2026_benefit_rules_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_society",
     "question_number": "58f",
@@ -1881,7 +1881,7 @@
     "translations": [
       {
         "item_id": "own2026_benefit_rules_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "stem": "To what extent do you agree or disagree with the following statements?",
         "question_text": "The rules for housing benefit (huurtoeslag), healthcare benefit (zorgtoeslag) and childcare benefit (kinderopvangtoeslag) are too complicated.",
         "response_options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
@@ -1892,7 +1892,7 @@
   },
   {
     "item_id": "own2026_unemployed_take_any_job_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_society",
     "question_number": "58g",
@@ -1907,7 +1907,7 @@
     "translations": [
       {
         "item_id": "own2026_unemployed_take_any_job_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "stem": "To what extent do you agree or disagree with the following statements?",
         "question_text": "People on unemployment benefit (WW-uitkering) should take any job that is available.",
         "response_options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
@@ -1918,7 +1918,7 @@
   },
   {
     "item_id": "own2026_social_assistance_in_return_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_society",
     "question_number": "58h",
@@ -1933,7 +1933,7 @@
     "translations": [
       {
         "item_id": "own2026_social_assistance_in_return_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "stem": "To what extent do you agree or disagree with the following statements?",
         "question_text": "People on social assistance benefit (bijstand) should do something in return for their benefit.",
         "response_options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
@@ -1944,7 +1944,7 @@
   },
   {
     "item_id": "own2026_lower_excess_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_society",
     "question_number": "58i",
@@ -1959,7 +1959,7 @@
     "translations": [
       {
         "item_id": "own2026_lower_excess_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "stem": "To what extent do you agree or disagree with the following statements?",
         "question_text": "The health insurance excess (eigen risico) should be lowered.",
         "response_options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
@@ -1970,7 +1970,7 @@
   },
   {
     "item_id": "own2026_physio_basic_insurance_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_society",
     "question_number": "58j",
@@ -1985,7 +1985,7 @@
     "translations": [
       {
         "item_id": "own2026_physio_basic_insurance_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "stem": "To what extent do you agree or disagree with the following statements?",
         "question_text": "Physiotherapy should be covered by basic health insurance.",
         "response_options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
@@ -1996,7 +1996,7 @@
   },
   {
     "item_id": "own2026_parliament_listens_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_society",
     "question_number": "58k",
@@ -2011,7 +2011,7 @@
     "translations": [
       {
         "item_id": "own2026_parliament_listens_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "stem": "To what extent do you agree or disagree with the following statements?",
         "question_text": "The House of Representatives does not listen enough to ordinary people.",
         "response_options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
@@ -2022,7 +2022,7 @@
   },
   {
     "item_id": "own2026_carers_support_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_society",
     "question_number": "58l",
@@ -2037,7 +2037,7 @@
     "translations": [
       {
         "item_id": "own2026_carers_support_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "stem": "To what extent do you agree or disagree with the following statements?",
         "question_text": "Informal carers get too little support from their municipality.",
         "response_options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
@@ -2048,7 +2048,7 @@
   },
   {
     "item_id": "own2026_commute_mode_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_daily_life",
     "question_number": "59",
@@ -2062,7 +2062,7 @@
     "translations": [
       {
         "item_id": "own2026_commute_mode_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "How do you usually travel to work or to your place of study?",
         "response_options": ["On foot", "By bicycle or e-bike", "By scooter or moped", "By car", "By public transport", "I work or study from home", "Not applicable"],
         "instructions": "Choose how you travel the greater part of the distance.",
@@ -2072,7 +2072,7 @@
   },
   {
     "item_id": "own2026_commute_time_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_daily_life",
     "question_number": "60",
@@ -2086,7 +2086,7 @@
     "translations": [
       {
         "item_id": "own2026_commute_time_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "On a normal weekday, how much time in total do you spend travelling to and from work or your place of study?",
         "response_options": ["hours", "minutes"],
         "instructions": "",
@@ -2096,7 +2096,7 @@
   },
   {
     "item_id": "own2026_volunteering_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_daily_life",
     "question_number": "61",
@@ -2110,7 +2110,7 @@
     "translations": [
       {
         "item_id": "own2026_volunteering_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "In the past 12 months, have you done any voluntary work?",
         "response_options": ["Yes, regularly", "Yes, occasionally", "No"],
         "instructions": "By voluntary work we mean unpaid work for a club, organisation or neighbourhood initiative, for example at a sports club, at a school or at the food bank. Informal care for relatives or friends does not count here.",
@@ -2120,7 +2120,7 @@
   },
   {
     "item_id": "own2026_informal_care_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_daily_life",
     "question_number": "62",
@@ -2134,7 +2134,7 @@
     "translations": [
       {
         "item_id": "own2026_informal_care_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "Are you currently providing informal care?",
         "response_options": ["Yes", "No"],
         "instructions": "Informal care is long-term, unpaid care for someone close to you who is ill or needs help, for example your partner, a parent or a child. Care you give as part of your job or as a volunteer does not count.",
@@ -2144,7 +2144,7 @@
   },
   {
     "item_id": "own2026_meet_friends_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_daily_life",
     "question_number": "63",
@@ -2159,7 +2159,7 @@
     "translations": [
       {
         "item_id": "own2026_meet_friends_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "How often do you meet up with friends or acquaintances to do something enjoyable together?",
         "response_options": ["Several times a week", "About once a week", "A few times a month", "About once a month", "Less than once a month", "Never"],
         "instructions": "",
@@ -2169,7 +2169,7 @@
   },
   {
     "item_id": "own2026_leisure_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_daily_life",
     "question_number": "64",
@@ -2183,7 +2183,7 @@
     "translations": [
       {
         "item_id": "own2026_leisure_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "What do you most like to do in your free time?",
         "response_options": [],
         "instructions": "Type your answer in the text box.",
@@ -2193,7 +2193,7 @@
   },
   {
     "item_id": "own2026_survey_experience_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_closing",
     "question_number": "65",
@@ -2207,7 +2207,7 @@
     "translations": [
       {
         "item_id": "own2026_survey_experience_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "How did you find filling in this questionnaire?",
         "response_options": ["Very pleasant", "Pleasant", "Neither pleasant nor unpleasant", "Unpleasant", "Very unpleasant"],
         "instructions": "",
@@ -2217,7 +2217,7 @@
   },
   {
     "item_id": "own2026_survey_comments_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "question",
     "block": "own2026_closing",
     "question_number": "66",
@@ -2231,7 +2231,7 @@
     "translations": [
       {
         "item_id": "own2026_survey_comments_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "question_text": "Do you have any comments on this questionnaire or on the topics it covered?",
         "response_options": [],
         "instructions": "This is optional.",
@@ -2241,7 +2241,7 @@
   },
   {
     "item_id": "own2026_intro_end_nl",
-    "survey_id": "own2026_nl",
+    "survey_id": "own2026",
     "kind": "intro",
     "block": "own2026_closing",
     "text": "Dit was de laatste vraag. Hartelijk dank voor uw deelname! Klik op 'Versturen' om uw antwoorden te verzenden.",
@@ -2251,7 +2251,7 @@
     "translations": [
       {
         "item_id": "own2026_intro_end_en",
-        "survey_id": "own2026_en",
+        "version_id": "own2026_en",
         "text": "That was the last question. Thank you very much for taking part! Click 'Submit' to send your answers.",
         "instructions": "",
         "notes": ""

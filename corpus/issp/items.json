@@ -1,7 +1,7 @@
 [
   {
     "item_id": "issp2014_q1_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_good_citizen",
     "question_number": "Q1",
@@ -16,7 +16,7 @@
     "translations": [
       {
         "item_id": "issp2014_q1_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Er bestaan uiteenlopende meningen over wat men moet doen om een goede burger te zijn. Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
         "question_text": "Altijd uw stem uitbrengen bij verkiezingen",
         "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
@@ -27,7 +27,7 @@
   },
   {
     "item_id": "issp2014_q2_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_good_citizen",
     "question_number": "Q2",
@@ -42,7 +42,7 @@
     "translations": [
       {
         "item_id": "issp2014_q2_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Er bestaan uiteenlopende meningen over wat men moet doen om een goede burger te zijn. Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
         "question_text": "Nooit proberen belastingen te ontduiken",
         "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
@@ -53,7 +53,7 @@
   },
   {
     "item_id": "issp2014_q3_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_good_citizen",
     "question_number": "Q3",
@@ -68,7 +68,7 @@
     "translations": [
       {
         "item_id": "issp2014_q3_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Er bestaan uiteenlopende meningen over wat men moet doen om een goede burger te zijn. Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
         "question_text": "Altijd de wetten en regelgevingen naleven",
         "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
@@ -79,7 +79,7 @@
   },
   {
     "item_id": "issp2014_q4_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_good_citizen",
     "question_number": "Q4",
@@ -94,7 +94,7 @@
     "translations": [
       {
         "item_id": "issp2014_q4_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Er bestaan uiteenlopende meningen over wat men moet doen om een goede burger te zijn. Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
         "question_text": "Kritisch in de gaten houden wat de overheid doet",
         "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
@@ -105,7 +105,7 @@
   },
   {
     "item_id": "issp2014_q5_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_good_citizen",
     "question_number": "Q5",
@@ -119,7 +119,7 @@
     "translations": [
       {
         "item_id": "issp2014_q5_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Er bestaan uiteenlopende meningen over wat men moet doen om een goede burger te zijn. Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
         "question_text": "Actief zijn in sociale of politieke organisaties",
         "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
@@ -130,7 +130,7 @@
   },
   {
     "item_id": "issp2014_q6_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_good_citizen",
     "question_number": "Q6",
@@ -144,7 +144,7 @@
     "translations": [
       {
         "item_id": "issp2014_q6_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Er bestaan uiteenlopende meningen over wat men moet doen om een goede burger te zijn. Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
         "question_text": "Mensen met een andere mening proberen te begrijpen",
         "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
@@ -155,7 +155,7 @@
   },
   {
     "item_id": "issp2014_q7_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_good_citizen",
     "question_number": "Q7",
@@ -169,7 +169,7 @@
     "translations": [
       {
         "item_id": "issp2014_q7_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Er bestaan uiteenlopende meningen over wat men moet doen om een goede burger te zijn. Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
         "question_text": "Producten kiezen vanwege politieke, morele of milieuoverwegingen, ook al zijn die wat duurder",
         "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
@@ -180,7 +180,7 @@
   },
   {
     "item_id": "issp2014_q8_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_good_citizen",
     "question_number": "Q8",
@@ -195,7 +195,7 @@
     "translations": [
       {
         "item_id": "issp2014_q8_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Er bestaan uiteenlopende meningen over wat men moet doen om een goede burger te zijn. Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
         "question_text": "Mensen in Nederland helpen die het slechter hebben dan uzelf",
         "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
@@ -206,7 +206,7 @@
   },
   {
     "item_id": "issp2014_q9_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_good_citizen",
     "question_number": "Q9",
@@ -221,7 +221,7 @@
     "translations": [
       {
         "item_id": "issp2014_q9_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Er bestaan uiteenlopende meningen over wat men moet doen om een goede burger te zijn. Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
         "question_text": "Mensen in de rest van de wereld helpen die het slechter hebben dan uzelf",
         "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
@@ -232,7 +232,7 @@
   },
   {
     "item_id": "issp2014_q10_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_tolerance",
     "question_number": "Q10",
@@ -247,7 +247,7 @@
     "translations": [
       {
         "item_id": "issp2014_q10_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Er zijn verschillende groepen in de samenleving. In welke mate moet men volgende groepen toestaan openbare bijeenkomsten te houden?",
         "question_text": "Religieuze extremisten",
         "response_options": ["Moet zeker worden toegestaan", "Moet misschien worden toegestaan", "Moet misschien niet worden toegestaan", "Moet zeker niet worden toegestaan", "Weet niet"],
@@ -258,7 +258,7 @@
   },
   {
     "item_id": "issp2014_q11_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_tolerance",
     "question_number": "Q11",
@@ -272,7 +272,7 @@
     "translations": [
       {
         "item_id": "issp2014_q11_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Er zijn verschillende groepen in de samenleving. In welke mate moet men volgende groepen toestaan openbare bijeenkomsten te houden?",
         "question_text": "Mensen die de regering door middel van geweld willen omverwerpen",
         "response_options": ["Moet zeker worden toegestaan", "Moet misschien worden toegestaan", "Moet misschien niet worden toegestaan", "Moet zeker niet worden toegestaan", "Weet niet"],
@@ -283,7 +283,7 @@
   },
   {
     "item_id": "issp2014_q12_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_tolerance",
     "question_number": "Q12",
@@ -298,7 +298,7 @@
     "translations": [
       {
         "item_id": "issp2014_q12_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Er zijn verschillende groepen in de samenleving. In welke mate moet men volgende groepen toestaan openbare bijeenkomsten te houden?",
         "question_text": "Mensen met raciale- of etnische vooroordelen",
         "response_options": ["Moet zeker worden toegestaan", "Moet misschien worden toegestaan", "Moet misschien niet worden toegestaan", "Moet zeker niet worden toegestaan", "Weet niet"],
@@ -309,7 +309,7 @@
   },
   {
     "item_id": "issp2014_q13_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_political_actions",
     "question_number": "Q13",
@@ -324,7 +324,7 @@
     "translations": [
       {
         "item_id": "issp2014_q13_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Er zijn verschillende manieren waarop mensen sociaal of politiek actief kunnen zijn. Kunt u aangeven of u ooit aan de navolgende activiteiten hebt deelgenomen of dat in de toekomst zou doen? Ook participatie via het internet telt mee.",
         "question_text": "Meedoen aan een handtekeningenactie",
         "response_options": ["Heb ik afgelopen jaar gedaan", "Heb ik langer geleden gedaan", "Nooit gedaan, maar zal het misschien doen", "Nooit gedaan en zal het ook nooit doen", "Weet niet"],
@@ -335,7 +335,7 @@
   },
   {
     "item_id": "issp2014_q14_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_political_actions",
     "question_number": "Q14",
@@ -350,7 +350,7 @@
     "translations": [
       {
         "item_id": "issp2014_q14_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Er zijn verschillende manieren waarop mensen sociaal of politiek actief kunnen zijn. Kunt u aangeven of u ooit aan de navolgende activiteiten hebt deelgenomen of dat in de toekomst zou doen? Ook participatie via het internet telt mee.",
         "question_text": "Boycotten of bewust kopen van bepaalde producten vanwege van politieke redenen, ethische redenen of milieuredenen",
         "response_options": ["Heb ik afgelopen jaar gedaan", "Heb ik langer geleden gedaan", "Nooit gedaan, maar zal het misschien doen", "Nooit gedaan en zal het ook nooit doen", "Weet niet"],
@@ -361,7 +361,7 @@
   },
   {
     "item_id": "issp2014_q15_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_political_actions",
     "question_number": "Q15",
@@ -376,7 +376,7 @@
     "translations": [
       {
         "item_id": "issp2014_q15_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Er zijn verschillende manieren waarop mensen sociaal of politiek actief kunnen zijn. Kunt u aangeven of u ooit aan de navolgende activiteiten hebt deelgenomen of dat in de toekomst zou doen? Ook participatie via het internet telt mee.",
         "question_text": "Deelnemen aan een demonstratie",
         "response_options": ["Heb ik afgelopen jaar gedaan", "Heb ik langer geleden gedaan", "Nooit gedaan, maar zal het misschien doen", "Nooit gedaan en zal het ook nooit doen", "Weet niet"],
@@ -387,7 +387,7 @@
   },
   {
     "item_id": "issp2014_q16_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_political_actions",
     "question_number": "Q16",
@@ -402,7 +402,7 @@
     "translations": [
       {
         "item_id": "issp2014_q16_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Er zijn verschillende manieren waarop mensen sociaal of politiek actief kunnen zijn. Kunt u aangeven of u ooit aan de navolgende activiteiten hebt deelgenomen of dat in de toekomst zou doen? Ook participatie via het internet telt mee.",
         "question_text": "Bijwonen van een politieke vergadering of bijeenkomst",
         "response_options": ["Heb ik afgelopen jaar gedaan", "Heb ik langer geleden gedaan", "Nooit gedaan, maar zal het misschien doen", "Nooit gedaan en zal het ook nooit doen", "Weet niet"],
@@ -413,7 +413,7 @@
   },
   {
     "item_id": "issp2014_q17_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_political_actions",
     "question_number": "Q17",
@@ -428,7 +428,7 @@
     "translations": [
       {
         "item_id": "issp2014_q17_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Er zijn verschillende manieren waarop mensen sociaal of politiek actief kunnen zijn. Kunt u aangeven of u ooit aan de navolgende activiteiten hebt deelgenomen of dat in de toekomst zou doen? Ook participatie via het internet telt mee.",
         "question_text": "Contact opnemen met een politicus of ambtenaar om uw mening te uiten (of geprobeerd contact op te nemen)",
         "response_options": ["Heb ik afgelopen jaar gedaan", "Heb ik langer geleden gedaan", "Nooit gedaan, maar zal het misschien doen", "Nooit gedaan en zal het ook nooit doen", "Weet niet"],
@@ -439,7 +439,7 @@
   },
   {
     "item_id": "issp2014_q18_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_political_actions",
     "question_number": "Q18",
@@ -454,7 +454,7 @@
     "translations": [
       {
         "item_id": "issp2014_q18_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Er zijn verschillende manieren waarop mensen sociaal of politiek actief kunnen zijn. Kunt u aangeven of u ooit aan de navolgende activiteiten hebt deelgenomen of dat in de toekomst zou doen? Ook participatie via het internet telt mee.",
         "question_text": "Het geven of inzamelen van geld voor een sociale of politieke activiteit",
         "response_options": ["Heb ik afgelopen jaar gedaan", "Heb ik langer geleden gedaan", "Nooit gedaan, maar zal het misschien doen", "Nooit gedaan en zal het ook nooit doen", "Weet niet"],
@@ -465,7 +465,7 @@
   },
   {
     "item_id": "issp2014_q19_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_political_actions",
     "question_number": "Q19",
@@ -480,7 +480,7 @@
     "translations": [
       {
         "item_id": "issp2014_q19_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Er zijn verschillende manieren waarop mensen sociaal of politiek actief kunnen zijn. Kunt u aangeven of u ooit aan de navolgende activiteiten hebt deelgenomen of dat in de toekomst zou doen? Ook participatie via het internet telt mee.",
         "question_text": "Contact leggen met de media of verschijnen in de media om uw mening te uiten",
         "response_options": ["Heb ik afgelopen jaar gedaan", "Heb ik langer geleden gedaan", "Nooit gedaan, maar zal het misschien doen", "Nooit gedaan en zal het ook nooit doen", "Weet niet"],
@@ -491,7 +491,7 @@
   },
   {
     "item_id": "issp2014_q20_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_political_actions",
     "question_number": "Q20",
@@ -506,7 +506,7 @@
     "translations": [
       {
         "item_id": "issp2014_q20_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Er zijn verschillende manieren waarop mensen sociaal of politiek actief kunnen zijn. Kunt u aangeven of u ooit aan de navolgende activiteiten hebt deelgenomen of dat in de toekomst zou doen? Ook participatie via het internet telt mee.",
         "question_text": "Uiten van politieke meningen op het internet",
         "response_options": ["Heb ik afgelopen jaar gedaan", "Heb ik langer geleden gedaan", "Nooit gedaan, maar zal het misschien doen", "Nooit gedaan en zal het ook nooit doen", "Weet niet"],
@@ -517,7 +517,7 @@
   },
   {
     "item_id": "issp2014_q21_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_media_use",
     "question_number": "Q21",
@@ -530,7 +530,7 @@
     "translations": [
       {
         "item_id": "issp2014_q21_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "question_text": "Hoe vaak gebruikt u de media, met inbegrip van televisie, kranten, radio en internet, om politiek nieuws of informatie te verkrijgen?",
         "response_options": ["Meerdere keren op een dag", "Eén keer per dag", "5 of 6 dagen per week", "3 of 4 dagen per week", "1 of 2 dagen per week", "Minder dan 1 dag per week", "Nooit", "Weet niet"],
         "instructions": "",
@@ -540,7 +540,7 @@
   },
   {
     "item_id": "issp2014_q22_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_social_contacts",
     "question_number": "Q22",
@@ -553,7 +553,7 @@
     "translations": [
       {
         "item_id": "issp2014_q22_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "question_text": "Gemiddeld genomen, met hoeveel mensen heeft u contact op een gewone weekdag? Tel hierbij ook de mensen met wie u samenleeft. We zijn geïnteresseerd in alle individuele contacten met mensen met wie u praat om wat dan ook te bespreken. Het kan zowel om persoonlijk contact gaan als om contact via de telefoon, per e-mail of op internet. Alleen mensen meerekenen die u daadwerkelijk kent.",
         "response_options": ["0-4 personen", "5-9 personen", "10-19 personen", "20-49 personen", "50 of meer personen", "Weet niet"],
         "instructions": "",
@@ -563,7 +563,7 @@
   },
   {
     "item_id": "issp2014_q23_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_membership",
     "question_number": "Q23",
@@ -577,7 +577,7 @@
     "translations": [
       {
         "item_id": "issp2014_q23_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Mensen kunnen tot verschillende groepen of verenigingen behoren. Kan u voor elke groep of vereniging aangeven of u ooit lid bent geweest? Indien u nu lid bent, geef aan of u actief of niet actief deelneemt aan de activiteiten.",
         "question_text": "Een politieke partij",
         "response_options": ["Nu Lid Actieve deelname", "Nu Lid Geen actieve deelname", "Vroeger lid", "Nooit lid geweest", "Weet niet"],
@@ -588,7 +588,7 @@
   },
   {
     "item_id": "issp2014_q24_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_membership",
     "question_number": "Q24",
@@ -602,7 +602,7 @@
     "translations": [
       {
         "item_id": "issp2014_q24_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Mensen kunnen tot verschillende groepen of verenigingen behoren. Kan u voor elke groep of vereniging aangeven of u ooit lid bent geweest? Indien u nu lid bent, geef aan of u actief of niet actief deelneemt aan de activiteiten.",
         "question_text": "Een vakbond, organisatie voor zelfstandigen of beroepsvereniging",
         "response_options": ["Nu Lid Actieve deelname", "Nu Lid Geen actieve deelname", "Vroeger lid", "Nooit lid geweest", "Weet niet"],
@@ -613,7 +613,7 @@
   },
   {
     "item_id": "issp2014_q25_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_membership",
     "question_number": "Q25",
@@ -627,7 +627,7 @@
     "translations": [
       {
         "item_id": "issp2014_q25_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Mensen kunnen tot verschillende groepen of verenigingen behoren. Kan u voor elke groep of vereniging aangeven of u ooit lid bent geweest? Indien u nu lid bent, geef aan of u actief of niet actief deelneemt aan de activiteiten.",
         "question_text": "Een kerk of andere religieuze organisatie",
         "response_options": ["Nu Lid Actieve deelname", "Nu Lid Geen actieve deelname", "Vroeger lid", "Nooit lid geweest", "Weet niet"],
@@ -638,7 +638,7 @@
   },
   {
     "item_id": "issp2014_q26_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_membership",
     "question_number": "Q26",
@@ -652,7 +652,7 @@
     "translations": [
       {
         "item_id": "issp2014_q26_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Mensen kunnen tot verschillende groepen of verenigingen behoren. Kan u voor elke groep of vereniging aangeven of u ooit lid bent geweest? Indien u nu lid bent, geef aan of u actief of niet actief deelneemt aan de activiteiten.",
         "question_text": "Een sport-, vrijetijds- of culturele vereniging",
         "response_options": ["Nu Lid Actieve deelname", "Nu Lid Geen actieve deelname", "Vroeger lid", "Nooit lid geweest", "Weet niet"],
@@ -663,7 +663,7 @@
   },
   {
     "item_id": "issp2014_q27_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_membership",
     "question_number": "Q27",
@@ -677,7 +677,7 @@
     "translations": [
       {
         "item_id": "issp2014_q27_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Mensen kunnen tot verschillende groepen of verenigingen behoren. Kan u voor elke groep of vereniging aangeven of u ooit lid bent geweest? Indien u nu lid bent, geef aan of u actief of niet actief deelneemt aan de activiteiten.",
         "question_text": "Een andere vrijwilligersorganisatie",
         "response_options": ["Nu Lid Actieve deelname", "Nu Lid Geen actieve deelname", "Vroeger lid", "Nooit lid geweest", "Weet niet"],
@@ -688,7 +688,7 @@
   },
   {
     "item_id": "issp2014_q28_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_democratic_rights",
     "question_number": "Q28",
@@ -702,7 +702,7 @@
     "translations": [
       {
         "item_id": "issp2014_q28_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Er bestaan verschillende meningen over de rechten van burgers in een democratie Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
         "question_text": "Dat alle burgers een goede levensstandaard hebben",
         "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
@@ -713,7 +713,7 @@
   },
   {
     "item_id": "issp2014_q29_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_democratic_rights",
     "question_number": "Q29",
@@ -728,7 +728,7 @@
     "translations": [
       {
         "item_id": "issp2014_q29_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Er bestaan verschillende meningen over de rechten van burgers in een democratie Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
         "question_text": "Dat overheden de rechten van minderheden respecteren en beschermen",
         "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
@@ -739,7 +739,7 @@
   },
   {
     "item_id": "issp2014_q30_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_democratic_rights",
     "question_number": "Q30",
@@ -753,7 +753,7 @@
     "translations": [
       {
         "item_id": "issp2014_q30_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Er bestaan verschillende meningen over de rechten van burgers in een democratie Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
         "question_text": "Dat mensen meer kansen krijgen om deel te nemen aan publieke besluitvorming",
         "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
@@ -764,7 +764,7 @@
   },
   {
     "item_id": "issp2014_q31_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_democratic_rights",
     "question_number": "Q31",
@@ -778,7 +778,7 @@
     "translations": [
       {
         "item_id": "issp2014_q31_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Er bestaan verschillende meningen over de rechten van burgers in een democratie Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
         "question_text": "Dat burgers mogen overgaan tot burgerlijke ongehoorzaamheid als zij het niet eens zijn met de overheid",
         "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
@@ -789,7 +789,7 @@
   },
   {
     "item_id": "issp2014_q32_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_democratic_rights",
     "question_number": "Q32",
@@ -804,7 +804,7 @@
     "translations": [
       {
         "item_id": "issp2014_q32_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Er bestaan verschillende meningen over de rechten van burgers in een democratie Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
         "question_text": "Dat de overheden democratische rechten respecteren, ongeacht de omstandigheden",
         "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
@@ -815,7 +815,7 @@
   },
   {
     "item_id": "issp2014_q33_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_democratic_rights",
     "question_number": "Q33",
@@ -829,7 +829,7 @@
     "translations": [
       {
         "item_id": "issp2014_q33_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Er bestaan verschillende meningen over de rechten van burgers in een democratie Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
         "question_text": "Dat mensen die veroordeeld zijn voor ernstige misdaden hun burgerrechten verliezen",
         "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
@@ -840,7 +840,7 @@
   },
   {
     "item_id": "issp2014_q34_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_democratic_rights",
     "question_number": "Q34",
@@ -854,7 +854,7 @@
     "translations": [
       {
         "item_id": "issp2014_q34_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Er bestaan verschillende meningen over de rechten van burgers in een democratie Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
         "question_text": "Dat mensen die al lang in een land verblijven maar niet de nationaliteit hebben, het recht hebben om te stemmen tijdens de landelijke verkiezingen",
         "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
@@ -865,7 +865,7 @@
   },
   {
     "item_id": "issp2014_q35_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_democratic_rights",
     "question_number": "Q35",
@@ -879,7 +879,7 @@
     "translations": [
       {
         "item_id": "issp2014_q35_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Er bestaan verschillende meningen over de rechten van burgers in een democratie Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
         "question_text": "Dat burgers het recht hebben om niet te stemmen",
         "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
@@ -890,7 +890,7 @@
   },
   {
     "item_id": "issp2014_q36_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_democratic_rights",
     "question_number": "Q36",
@@ -904,7 +904,7 @@
     "translations": [
       {
         "item_id": "issp2014_q36_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Er bestaan verschillende meningen over de rechten van burgers in een democratie Kunt u op een schaal van 1 tot 7 aangeven wat volgens u hiervoor belangrijk is?",
         "question_text": "Dat gezondheidszorg voor iedereen beschikbaar moet zijn",
         "response_options": ["1 – Helemaal niet belangrijk", "2", "3", "4", "5", "6", "7 – Heel erg belangrijk", "Weet niet"],
@@ -915,7 +915,7 @@
   },
   {
     "item_id": "issp2014_q37_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_political_efficacy",
     "question_number": "Q37",
@@ -929,7 +929,7 @@
     "translations": [
       {
         "item_id": "issp2014_q37_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "In welke mate bent u het eens of oneens met de volgende bewering?",
         "question_text": "Mensen zoals ik hebben helemaal geen zeggenschap over wat de overheid doet",
         "response_options": ["Sterk mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Sterk mee oneens", "Weet niet"],
@@ -940,7 +940,7 @@
   },
   {
     "item_id": "issp2014_q38_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_political_efficacy",
     "question_number": "Q38",
@@ -954,7 +954,7 @@
     "translations": [
       {
         "item_id": "issp2014_q38_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "In welke mate bent u het eens of oneens met de volgende beweringen?",
         "question_text": "Ik geloof niet dat het de overheid iets uitmaakt wat mensen zoals ik denken",
         "response_options": ["Sterk mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Sterk mee oneens", "Weet niet"],
@@ -965,7 +965,7 @@
   },
   {
     "item_id": "issp2014_q39_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_political_efficacy",
     "question_number": "Q39",
@@ -979,7 +979,7 @@
     "translations": [
       {
         "item_id": "issp2014_q39_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "In welke mate bent u het eens of oneens met de volgende beweringen?",
         "question_text": "Ik heb het gevoel dat ik redelijk goed begrijp wat de belangrijke politieke vraagstukken in Nederland zijn",
         "response_options": ["Sterk mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Sterk mee oneens", "Weet niet"],
@@ -990,7 +990,7 @@
   },
   {
     "item_id": "issp2014_q40_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_political_efficacy",
     "question_number": "Q40",
@@ -1004,7 +1004,7 @@
     "translations": [
       {
         "item_id": "issp2014_q40_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "In welke mate bent u het eens of oneens met de volgende beweringen?",
         "question_text": "Ik denk dat de meeste mensen in Nederland beter geïnformeerd zijn over de overheid en de politiek dan ik",
         "response_options": ["Sterk mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Sterk mee oneens", "Weet niet"],
@@ -1015,7 +1015,7 @@
   },
   {
     "item_id": "issp2014_q41_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_political_efficacy",
     "question_number": "Q41",
@@ -1029,7 +1029,7 @@
     "translations": [
       {
         "item_id": "issp2014_q41_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Stel u voor dat het parlement een wet in overweging neemt die u als onrechtvaardig of schadelijk beschouwt",
         "question_text": "Als dat het geval zou zijn: Hoe waarschijnlijk is het dat u alleen of met anderen er iets aan zou trachten te doen?",
         "response_options": ["Heel waarschijnlijk", "Redelijk waarschijnlijk", "Niet erg waarschijnlijk", "Heel onwaarschijnlijk", "Weet niet"],
@@ -1040,7 +1040,7 @@
   },
   {
     "item_id": "issp2014_q42_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_political_efficacy",
     "question_number": "Q42",
@@ -1054,7 +1054,7 @@
     "translations": [
       {
         "item_id": "issp2014_q42_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Stel u voor dat het parlement een wet in overweging neemt die u als onrechtvaardig of schadelijk beschouwt",
         "question_text": "En als u zoiets zou doen: Hoe waarschijnlijk is het dat het parlement serieuze aandacht zou hebben voor uw eisen?",
         "response_options": ["Heel waarschijnlijk", "Redelijk waarschijnlijk", "Niet erg waarschijnlijk", "Heel onwaarschijnlijk", "Weet niet"],
@@ -1065,7 +1065,7 @@
   },
   {
     "item_id": "issp2014_q43_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_political_interest",
     "question_number": "Q43",
@@ -1078,7 +1078,7 @@
     "translations": [
       {
         "item_id": "issp2014_q43_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "question_text": "Hoe geïnteresseerd bent u persoonlijk in politiek?",
         "response_options": ["Heel erg geïnteresseerd", "Tamelijk geïnteresseerd", "Niet erg geïnteresseerd", "Helemaal niet geïnteresseerd", "Weet niet"],
         "instructions": "",
@@ -1088,7 +1088,7 @@
   },
   {
     "item_id": "issp2014_q44_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_left_right",
     "question_number": "Q44",
@@ -1101,7 +1101,7 @@
     "translations": [
       {
         "item_id": "issp2014_q44_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "question_text": "In de politiek wordt soms over links en rechts gesproken. Waar zou u zichzelf plaatsen op een schaal van 0 tot 10, waarbij ’0’ links en ’10’ rechts aangeeft?",
         "response_options": ["0 – Links", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Rechts", "Weet niet"],
         "instructions": "",
@@ -1111,7 +1111,7 @@
   },
   {
     "item_id": "issp2014_q45_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_political_trust",
     "question_number": "Q45",
@@ -1125,7 +1125,7 @@
     "translations": [
       {
         "item_id": "issp2014_q45_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "In hoeverre bent u het eens of oneens met de volgende beweringen?",
         "question_text": "Meestal kun je erop vertrouwen dat de mensen bij de overheid het juiste doen",
         "response_options": ["Sterk mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Sterk mee oneens", "Weet niet"],
@@ -1136,7 +1136,7 @@
   },
   {
     "item_id": "issp2014_q46_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_political_trust",
     "question_number": "Q46",
@@ -1150,7 +1150,7 @@
     "translations": [
       {
         "item_id": "issp2014_q46_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "In hoeverre bent u het eens of oneens met de volgende beweringen?",
         "question_text": "De meeste politici zitten alleen in de politiek uit eigenbelang",
         "response_options": ["Sterk mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Sterk mee oneens", "Weet niet"],
@@ -1161,7 +1161,7 @@
   },
   {
     "item_id": "issp2014_q47_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_social_trust",
     "question_number": "Q47",
@@ -1174,7 +1174,7 @@
     "translations": [
       {
         "item_id": "issp2014_q47_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "question_text": "Hoe vaak denkt u dat mensen proberen misbruik van u te maken als ze daartoe de kans krijgen, en hoe vaak denkt u dat ze u juist eerlijk proberen te behandelen?",
         "response_options": ["Bijna altijd probeert men misbruik van mij te maken", "Meestal probeert men misbruik van mij te maken", "Meestal probeert men eerlijk te zijn", "Bijna altijd probeert men eerlijk te zijn", "Weet niet"],
         "instructions": "",
@@ -1184,7 +1184,7 @@
   },
   {
     "item_id": "issp2014_q48_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_social_trust",
     "question_number": "Q48",
@@ -1197,7 +1197,7 @@
     "translations": [
       {
         "item_id": "issp2014_q48_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "question_text": "Algemeen genomen, vindt u dat mensen te vertrouwen zijn of dat men niet voorzichtig genoeg kan zijn in de omgang met mensen?",
         "response_options": ["De mensen zijn bijna altijd te vertrouwen", "De mensen zijn meestal te vertrouwen", "Men kan meestal niet voorzichtig genoeg zijn in de omgang met mensen", "Men kan nooit voorzichtig genoeg zijn in de omgang met mensen", "Weet niet"],
         "instructions": "",
@@ -1207,7 +1207,7 @@
   },
   {
     "item_id": "issp2014_q49_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_political_discussion",
     "question_number": "Q49",
@@ -1220,7 +1220,7 @@
     "translations": [
       {
         "item_id": "issp2014_q49_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "question_text": "Als u vrienden, familie of collega’s ontmoet, hoe vaak praat u dan over politiek?",
         "response_options": ["Vaak", "Soms", "Zelden", "Nooit", "Weet niet"],
         "instructions": "",
@@ -1230,7 +1230,7 @@
   },
   {
     "item_id": "issp2014_q50_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_political_discussion",
     "question_number": "Q50",
@@ -1243,7 +1243,7 @@
     "translations": [
       {
         "item_id": "issp2014_q50_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "question_text": "Als u een uitgesproken mening hebt over een politieke kwestie, hoe vaak probeert u vrienden, familie of collega’s dan te overtuigen van uw mening?",
         "response_options": ["Vaak", "Soms", "Zelden", "Nooit", "Weet niet"],
         "instructions": "",
@@ -1253,7 +1253,7 @@
   },
   {
     "item_id": "issp2014_q51_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_political_parties",
     "question_number": "Q51",
@@ -1267,7 +1267,7 @@
     "translations": [
       {
         "item_id": "issp2014_q51_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Wat betreft de Nederlandse politiek: In hoeverre bent u het eens of oneens met de volgende beweringen?",
         "question_text": "De politieke partijen moedigen de mensen aan om politiek actief te worden",
         "response_options": ["Sterk mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Sterk mee oneens", "Weet niet"],
@@ -1278,7 +1278,7 @@
   },
   {
     "item_id": "issp2014_q52_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_political_parties",
     "question_number": "Q52",
@@ -1292,7 +1292,7 @@
     "translations": [
       {
         "item_id": "issp2014_q52_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Wat betreft de Nederlandse politiek: In hoeverre bent u het eens of oneens met de volgende beweringen?",
         "question_text": "De politieke partijen leggen de kiezers geen echte beleidskeuzes voor",
         "response_options": ["Sterk mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Sterk mee oneens", "Weet niet"],
@@ -1303,7 +1303,7 @@
   },
   {
     "item_id": "issp2014_q53_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_political_parties",
     "question_number": "Q53",
@@ -1317,7 +1317,7 @@
     "translations": [
       {
         "item_id": "issp2014_q53_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Wat betreft de Nederlandse politiek: In hoeverre bent u het eens of oneens met de volgende beweringen?",
         "question_text": "Referenda zijn een goede manier om over belangrijke politieke kwesties te beslissen",
         "response_options": ["Sterk mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Sterk mee oneens", "Weet niet"],
@@ -1328,7 +1328,7 @@
   },
   {
     "item_id": "issp2014_q54_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_elections",
     "question_number": "Q54",
@@ -1341,7 +1341,7 @@
     "translations": [
       {
         "item_id": "issp2014_q54_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "question_text": "Als u denkt aan de laatste landelijke verkiezing in Nederland (12 september 2012), hoe eerlijk is volgens u toen de telling van de stemmen verlopen?",
         "response_options": ["Heel eerlijk", "Behoorlijk eerlijk", "Niet eerlijk en niet oneerlijk", "Behoorlijk oneerlijk", "Heel oneerlijk", "Weet niet"],
         "instructions": "",
@@ -1351,7 +1351,7 @@
   },
   {
     "item_id": "issp2014_q55_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_elections",
     "question_number": "Q55",
@@ -1364,7 +1364,7 @@
     "translations": [
       {
         "item_id": "issp2014_q55_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "question_text": "Als u denkt aan de laatste landelijke verkiezing in Nederland (12 september 2012), hoe eerlijk waren de mogelijkheden voor de kandidaten en de partijen om campagne te voeren?",
         "response_options": ["Heel eerlijk", "Behoorlijk eerlijk", "Niet eerlijk en niet oneerlijk", "Behoorlijk oneerlijk", "Heel oneerlijk", "Weet niet"],
         "instructions": "",
@@ -1374,7 +1374,7 @@
   },
   {
     "item_id": "issp2014_q56_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_public_service",
     "question_number": "Q56",
@@ -1388,7 +1388,7 @@
     "translations": [
       {
         "item_id": "issp2014_q56_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "question_text": "Als u denkt aan de overheid in Nederland, hoe toegewijd is die om de mensen van dienst te zijn?",
         "response_options": ["Heel toegewijd", "Redelijk toegewijd", "Niet erg toegewijd", "Helemaal niet toegewijd", "Weet niet"],
         "instructions": "",
@@ -1398,7 +1398,7 @@
   },
   {
     "item_id": "issp2014_q57_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_public_service",
     "question_number": "Q57",
@@ -1412,7 +1412,7 @@
     "translations": [
       {
         "item_id": "issp2014_q57_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "question_text": "Hoe wijdverspreid is volgens u corruptie bij de overheid in Nederland?",
         "response_options": ["Daar is nauwelijks iemand bij betrokken", "Een klein aantal mensen is daarbij betrokken", "Een behoorlijk aantal mensen is daarbij betrokken", "Veel mensen zijn daarbij betrokken", "Bijna iedereen is daarbij betrokken", "Weet niet"],
         "instructions": "",
@@ -1422,7 +1422,7 @@
   },
   {
     "item_id": "issp2014_q58_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_democracy",
     "question_number": "Q58",
@@ -1436,7 +1436,7 @@
     "translations": [
       {
         "item_id": "issp2014_q58_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Kunt u op een schaal van 0 tot 10 aangeven hoe goed volgens u de democratie in Nederland werkt?",
         "question_text": "Hoe goed werkt de democratie in Nederland op dit moment?",
         "response_options": ["0 – Heel slecht", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Heel goed", "Weet niet"],
@@ -1447,7 +1447,7 @@
   },
   {
     "item_id": "issp2014_q59_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_democracy",
     "question_number": "Q59",
@@ -1461,7 +1461,7 @@
     "translations": [
       {
         "item_id": "issp2014_q59_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Kunt u op een schaal van 0 tot 10 aangeven hoe goed volgens u de democratie in Nederland werkt?",
         "question_text": "Hoe goed werkte de democratie in Nederland 10 jaar geleden?",
         "response_options": ["0 – Heel slecht", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Heel goed", "Weet niet"],
@@ -1472,7 +1472,7 @@
   },
   {
     "item_id": "issp2014_q60_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_democracy",
     "question_number": "Q60",
@@ -1486,7 +1486,7 @@
     "translations": [
       {
         "item_id": "issp2014_q60_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Kunt u op een schaal van 0 tot 10 aangeven hoe goed volgens u de democratie in Nederland werkt?",
         "question_text": "Hoe goed zal de democratie in Nederland over 10 jaar werken?",
         "response_options": ["0 – Heel slecht", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Heel goed", "Weet niet"],
@@ -1497,7 +1497,7 @@
   },
   {
     "item_id": "issp2014_q61_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_political_news",
     "question_number": "Q61",
@@ -1511,7 +1511,7 @@
     "translations": [
       {
         "item_id": "issp2014_q61_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Hoe vaak doet u, over het algemeen genomen, het volgende?",
         "question_text": "Lezen over politiek in de krant",
         "response_options": ["Meerdere keren op een dag", "Eén keer per dag", "5 of 6 dagen per week", "3 of 4 dagen per week", "1-2 dagen per week", "Minder dan 1 dag per week", "Nooit", "Weet niet"],
@@ -1522,7 +1522,7 @@
   },
   {
     "item_id": "issp2014_q62_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_political_news",
     "question_number": "Q62",
@@ -1536,7 +1536,7 @@
     "translations": [
       {
         "item_id": "issp2014_q62_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Hoe vaak doet u, over het algemeen genomen, het volgende?",
         "question_text": "Kijken naar politiek nieuws op televisie",
         "response_options": ["Meerdere keren op een dag", "Eén keer per dag", "5 of 6 dagen per week", "3 of 4 dagen per week", "1-2 dagen per week", "Minder dan 1 dag per week", "Nooit", "Weet niet"],
@@ -1547,7 +1547,7 @@
   },
   {
     "item_id": "issp2014_q63_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_political_news",
     "question_number": "Q63",
@@ -1561,7 +1561,7 @@
     "translations": [
       {
         "item_id": "issp2014_q63_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Hoe vaak doet u, over het algemeen genomen, het volgende?",
         "question_text": "Luisteren naar politiek nieuws op de radio",
         "response_options": ["Meerdere keren op een dag", "Eén keer per dag", "5 of 6 dagen per week", "3 of 4 dagen per week", "1-2 dagen per week", "Minder dan 1 dag per week", "Nooit", "Weet niet"],
@@ -1572,7 +1572,7 @@
   },
   {
     "item_id": "issp2014_q64_en",
-    "survey_id": "issp2014_en",
+    "survey_id": "issp2014",
     "kind": "question",
     "block": "issp2014_political_news",
     "question_number": "Q64",
@@ -1586,7 +1586,7 @@
     "translations": [
       {
         "item_id": "issp2014_q64_nl",
-        "survey_id": "issp2014_nl",
+        "version_id": "issp2014_nl",
         "stem": "Hoe vaak doet u, over het algemeen genomen, het volgende?",
         "question_text": "Via internet politiek nieuws of politieke informatie verkrijgen",
         "response_options": ["Meerdere keren op een dag", "Eén keer per dag", "5 of 6 dagen per week", "3 of 4 dagen per week", "1-2 dagen per week", "Minder dan 1 dag per week", "Nooit", "Weet niet"],

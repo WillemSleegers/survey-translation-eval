@@ -1,11 +1,9 @@
 [
   {
-    "survey_id": "eb1002_en",
+    "survey_id": "eb1002",
     "title": "EB100.2",
-    "language": "en",
-    "mode": "mixed",
-    "source_url": "https://access.gesis.org/dbk/77803",
     "license": "CC BY 4.0 (European Commission reuse policy, Decision 2011/833/EU)",
+    "source_language": "en",
     "blocks": [
       {
         "block_id": "eb1002_life_satisfaction",
@@ -43,15 +41,12 @@
         "block_id": "eb1002_personal_values",
         "title": "Personal values"
       }
+    ],
+    "versions": [
+      {
+        "version_id": "eb1002_nl",
+        "language": "nl"
+      }
     ]
-  },
-  {
-    "survey_id": "eb1002_nl",
-    "title": "EB100.2",
-    "language": "nl",
-    "country": "NL",
-    "mode": "web",
-    "source_url": "https://access.gesis.org/dbk/77847",
-    "license": "CC BY 4.0 (European Commission reuse policy, Decision 2011/833/EU)"
   }
 ]
