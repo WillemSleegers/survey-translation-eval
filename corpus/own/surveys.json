@@ -6,8 +6,9 @@
     "language": "nl",
     "mode": "web",
     "fielded": false,
-    "source_url": "",
-    "license": "Written for this corpus (2026); no license chosen yet",
+    "numbering": "generated",
+    "source_url": null,
+    "license": "CC BY 4.0 (written for this corpus, 2026)",
     "blocks": [
       {
         "block_id": "own2026_introduction",
@@ -62,8 +63,8 @@
     "fielded": false,
     "glossary": [
       {
-        "term": "geregistreerd partner",
-        "translation": "registered partner"
+        "term": "Geregistreerd partner",
+        "translation": "Registered partner"
       },
       {
         "term": "woningcorporatie",
@@ -74,72 +75,24 @@
         "translation": "housing benefit (huurtoeslag)"
       },
       {
-        "term": "basisonderwijs",
-        "translation": "primary school (basisonderwijs)"
+        "term": "Mbo",
+        "translation": "Secondary vocational education (MBO)"
       },
       {
-        "term": "vmbo",
-        "translation": "pre-vocational secondary education (vmbo)"
+        "term": "Hbo",
+        "translation": "Higher vocational education (HBO)"
       },
       {
-        "term": "mavo",
-        "translation": "pre-vocational secondary education (mavo)"
+        "term": "WW-uitkering",
+        "translation": "Unemployment benefit (WW-uitkering)"
       },
       {
-        "term": "lbo",
-        "translation": "pre-vocational secondary education (lbo)"
+        "term": "Zorgtoeslag",
+        "translation": "Healthcare benefit (zorgtoeslag)"
       },
       {
-        "term": "havo",
-        "translation": "senior general secondary education (havo)"
-      },
-      {
-        "term": "vwo",
-        "translation": "pre-university education (vwo)"
-      },
-      {
-        "term": "mbo",
-        "translation": "secondary vocational education (mbo)"
-      },
-      {
-        "term": "hbo",
-        "translation": "university of applied sciences (hbo)"
-      },
-      {
-        "term": "wo",
-        "translation": "research university (wo)"
-      },
-      {
-        "term": "zzp’er",
-        "translation": "self-employed without employees (zzp’er)"
-      },
-      {
-        "term": "WW",
-        "translation": "unemployment benefit (WW)"
-      },
-      {
-        "term": "bijstand",
-        "translation": "social assistance (bijstand)"
-      },
-      {
-        "term": "WIA",
-        "translation": "disability benefit (WIA)"
-      },
-      {
-        "term": "WAO",
-        "translation": "disability benefit (WAO)"
-      },
-      {
-        "term": "AOW",
-        "translation": "state pension (AOW)"
-      },
-      {
-        "term": "zorgtoeslag",
-        "translation": "healthcare benefit (zorgtoeslag)"
-      },
-      {
-        "term": "kinderopvangtoeslag",
-        "translation": "childcare benefit (kinderopvangtoeslag)"
+        "term": "Kinderopvangtoeslag",
+        "translation": "Childcare benefit (kinderopvangtoeslag)"
       },
       {
         "term": "vakantiegeld",
@@ -159,7 +112,7 @@
       },
       {
         "term": "Belastingdienst",
-        "translation": "Tax and Customs Administration (Belastingdienst)"
+        "translation": "Tax Administration (Belastingdienst)"
       },
       {
         "term": "basisverzekering",
@@ -171,42 +124,38 @@
       },
       {
         "term": "Basisonderwijs (lagere school)",
-        "translation": "primary school (basisonderwijs)"
+        "translation": "Primary education (basisonderwijs)"
       },
       {
         "term": "Vmbo, mavo of lbo",
-        "translation": "pre-vocational secondary education (vmbo, mavo or lbo)"
+        "translation": "Pre-vocational secondary education (VMBO, MAVO or LBO)"
       },
       {
         "term": "Havo of vwo",
-        "translation": "senior general secondary or pre-university education (havo or vwo)"
+        "translation": "Senior general secondary or pre-university education (HAVO or VWO)"
       },
       {
         "term": "Wo (universiteit)",
-        "translation": "research university (wo)"
+        "translation": "University education (WO)"
       },
       {
-        "term": "Zelfstandig ondernemer of zzp’er",
-        "translation": "self-employed or freelancer (zzp’er)"
+        "term": "Zelfstandig ondernemer of zzp'er",
+        "translation": "Self-employed or freelancer (zzp'er)"
       },
       {
         "term": "Bijstandsuitkering",
-        "translation": "social assistance benefit (bijstand)"
+        "translation": "Social assistance benefit (bijstand)"
       },
       {
         "term": "WIA- of WAO-uitkering",
-        "translation": "disability benefit (WIA or WAO)"
+        "translation": "Disability benefit (WIA or WAO)"
       },
       {
         "term": "AOW-pensioen",
-        "translation": "state pension (AOW)"
-      },
-      {
-        "term": "hoogste opleidingsniveau dat u heeft gevolgd",
-        "translation": "highest level of education you have attended"
+        "translation": "State pension (AOW)"
       }
     ],
-    "source_url": "",
-    "license": "Written for this corpus (2026); no license chosen yet"
+    "source_url": null,
+    "license": "CC BY 4.0 (written for this corpus, 2026)"
   }
 ]

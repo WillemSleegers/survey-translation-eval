@@ -3,7 +3,9 @@
     python3 scripts/corpus.py            validate every program folder, and check that
                                          formatting and pairs.json are up to date
     python3 scripts/corpus.py --format   also rewrite items.json and surveys.json in
-                                         canonical formatting and regenerate pairs.json
+                                         canonical formatting, number the questions of a
+                                         fielding with generated numbering, and regenerate
+                                         pairs.json
 """
 import json
 import re
@@ -15,6 +17,8 @@ PLACEHOLDER = re.compile(r'\[[^\]]+\]')
 KINDS = {'question', 'intro'}
 ANSWER_TYPES = {'choice', 'numeric', 'open'}
 MODES = {'interviewer', 'web', 'paper', 'mixed'}
+# A variable name, and an intro's name, in a fielding whose question numbers are generated
+NAME = re.compile(r'[a-z][a-z0-9_]*')
 # Fields that belong to one kind of element only
 QUESTION_ONLY = {'question_number', 'variable', 'stem', 'question_text', 'response_options',
                  'answer_type'}
@@ -48,12 +52,17 @@ def validate(program):
     for sid, survey in surveys.items():
         if survey.get('mode') not in MODES:
             err(sid, f'mode must be one of {sorted(MODES)}')
+        url = survey.get('source_url', '')
+        if not (isinstance(url, str) and url or url is None and survey.get('fielded') is False):
+            err(sid, 'source_url must be a URL, or null on a fielding with fielded: false')
     source_ids = {item.get('survey_id') for item in items}
     for sid, survey in surveys.items():
         if sid in source_ids and 'blocks' not in survey:
             err(sid, 'missing blocks (required on a source fielding)')
         if sid not in source_ids and 'blocks' in survey:
             err(sid, 'blocks are only allowed on a source fielding')
+        if 'numbering' in survey and (survey['numbering'] != 'generated' or sid not in source_ids):
+            err(sid, 'numbering must be "generated", and only on a source fielding')
         for field in ('register', 'reading_level'):
             if field in survey and not (isinstance(survey[field], str) and survey[field]):
                 err(sid, f'{field} must be a non-empty string')
@@ -87,8 +96,11 @@ def validate(program):
             seen.add(iid)
             if r.get('survey_id') not in surveys:
                 err(iid, f'unknown survey_id {r.get("survey_id")}')
+        generated = surveys.get(item.get('survey_id'), {}).get('numbering') == 'generated'
+        if generated:
+            check_stable_ids(item, surveys, err)
         if kind == 'question':
-            for field in ('question_number', 'answer_type'):
+            for field in ('answer_type',) if generated else ('question_number', 'answer_type'):
                 if field not in item:
                     err(item['item_id'], f'missing {field}')
             if item.get('answer_type') not in ANSWER_TYPES:
@@ -149,6 +161,64 @@ def validate(program):
         if not errors and order != declared:
             err(sid, 'blocks must list every block used, in questionnaire order')
     return items, surveys, errors
+
+
+def stable_id(survey, name):
+    """An element's ID in a fielding with generated numbering: the survey_id's prefix, the
+    name, and the fielding's language (`own2026_age_nl`)."""
+    prefix = survey['survey_id'].removesuffix('_' + survey['language'])
+    return f"{prefix}_{name}_{survey['language']}"
+
+
+def check_stable_ids(item, surveys, err):
+    """In a fielding with generated numbering, a question's ID comes from its variable and
+    an intro's from a name of its own after `intro_`, in the source and every translation,
+    so that adding or moving an element changes no other element's ID."""
+    iid = item.get('item_id', '?')
+    if item.get('kind') == 'question':
+        name = item.get('variable', '')
+        if not NAME.fullmatch(name):
+            err(iid, 'a question in a fielding with generated numbering needs a variable '
+                     'of lowercase letters, digits and underscores')
+            return
+    else:
+        source = surveys[item['survey_id']]
+        language = '_' + source['language']
+        name = iid.removeprefix(source['survey_id'].removesuffix(language) + '_').removesuffix(language)
+        if not (name.startswith('intro_') and NAME.fullmatch(name)):
+            err(iid, 'an intro in a fielding with generated numbering needs an ID '
+                     f'{stable_id(source, "intro_<name>")}')
+            return
+    for r in [item] + item.get('translations', []):
+        survey = surveys.get(r.get('survey_id'))
+        if survey and r.get('item_id') != stable_id(survey, name):
+            err(r.get('item_id', '?'), f'item_id must be {stable_id(survey, name)}')
+
+
+def number_questions(items, surveys):
+    """Number the questions of each fielding with generated numbering in questionnaire
+    order. Consecutive questions with the same stem are one battery: one number, with a
+    letter for each item (`58a`)."""
+    numbers = {}
+    for item in items:
+        if surveys[item['survey_id']].get('numbering') != 'generated':
+            continue
+        number, stem, letter = numbers.get(item['survey_id'], (0, '', ''))
+        if item['kind'] != 'question':
+            numbers[item['survey_id']] = (number, '', '')
+            continue
+        if item.get('stem') and item['stem'] == stem:
+            letter = chr(ord(letter) + 1)
+        else:
+            number, stem, letter = number + 1, item.get('stem') or '', 'a' if item.get('stem') else ''
+        numbers[item['survey_id']] = (number, stem, letter)
+        if 'question_number' not in item:
+            # A new question: its number goes after block, where the other questions have it
+            fields = list(item.items())
+            at = list(item).index('block') + 1
+            item.clear()
+            item.update(fields[:at] + [('question_number', '')] + fields[at:])
+        item['question_number'] = f'{number}{letter}'
 
 
 def fill(text, fills):
@@ -238,6 +308,7 @@ def main():
         errors += errs
         if errs:
             continue
+        number_questions(items, surveys)
         pairs = build_pairs(items, surveys)
         for name, data in (('items.json', items), ('surveys.json', list(surveys.values())),
                            ('pairs.json', pairs)):

@@ -275,7 +275,7 @@ function Sources({ group: { source, target } }: { group: Group }) {
         </PopoverHeader>
         {links.map(({ survey, label }) => (
           <Button key={label} variant="outline" asChild>
-            <a href={survey!.source_url} target="_blank" rel="noreferrer">
+            <a href={survey!.source_url!} target="_blank" rel="noreferrer">
               {label}
             </a>
           </Button>

@@ -10,7 +10,11 @@ temperature 0 with thinking off, with the prompts from before the changes in que
 from the corpus; part by part, every request also has the item's other parts and its
 parts translated so far. Earlier runs, with a JSON schema or the first plain-text
 prompts, were removed; the findings below that mention them are in git history
-(`0feb7d5`).
+(`0feb7d5`). The own runs (2026-10-10 `1727` and `1839`, 2026-10-12 `1611`, `1614`,
+`1717` and `2317`) were removed on 2026-10-26, when 34 items were added, the items
+renumbered and given IDs from variable names; they are in git history (`e7428d7`). Item numbers of the own survey below are
+the old ones: Q10 is now Q12, Q16 Q21, Q17 Q22, Q19 Q26, Q21 Q30, Q28 Q49 and Q31 Q56;
+Q6 is unchanged.
 
 | Run | Model | Unit | Output format | Context | What stood out |
 | --- | --- | --- | --- | --- | --- |

@@ -7,17 +7,22 @@ questionnaire has them, and the prompt no longer pushes towards stock phrases (s
 `RESEARCH_QUESTIONS.md`, questions 6 and 7, for the 2026-10-12 runs). Next:
 
 1. **Rerun gemma-4-12b and -26b** on own nl-en, whole items: the runs `1717` and `2317`
-   had the agreement-scale entries (since removed) and the old Dutch of Q16 and Q17.
-   Check that the scales are capitalised again and Q17 reads "this level".
+   had the agreement-scale entries (since removed), the old Dutch of Q16 and Q17 and
+   the glossary before its review (2026-10-26), and predate the 34 items added that
+   day, which put every glossary entry in at least three items, mostly mid-sentence;
+   the runs were removed with the renumbering (in git history, `e7428d7`). Check that the scales and the options of Q6, Q21 and Q30 are capitalised,
+   that entries written with a capital for an option ("WW-uitkering" → "Unemployment
+   benefit (WW)") are lowercased mid-sentence (Q31, Q58g), and that Q22 reads "this
+   level". Both runs added the Dutch in parentheses to entries without it (Q6
+   "registered partner (geregistreerd partner)", Q13, Q49, Q56a); if they still do,
+   it's a prompt problem, not the glossary's. The glossary no longer has the phrase
+   entry for "gevolgd" (removed 2026-10-26: not a term); check whether Q21, Q23 and Q24
+   read "attended" or "completed" without it. If "completed", the item's
+   `translator_guidance` is the place to explain it, not the glossary.
 2. **gemma-4-26b won't load** on the PC: LM Studio says it needs 34.6 GB, though it
    loaded on 2026-10-12. Check its context length in LM Studio.
-3. **Review own's glossary.** zzp’er alone is still "self-employed without employees",
-   while "Zelfstandig ondernemer of zzp’er" is "self-employed or freelancer
-   (zzp’er)"; no entry for "lagere school"; hbo as "university of applied sciences".
-   gemma copies an entry's case, so an entry that is a whole response option may need
-   a capital.
-4. **Items not tuned on** (`gm` nl-en), for a go/no-go on a model.
-5. **Dedicated translation models** (TranslateGemma, Hunyuan-MT) with their own prompt
+3. **Items not tuned on** (`gm` nl-en), for a go/no-go on a model.
+4. **Dedicated translation models** (TranslateGemma, Hunyuan-MT) with their own prompt
    format (question 6).
 
 `checks = TRUE` (off by default) catches glossary misses and retries; untried on a
@@ -27,7 +32,7 @@ model.
       `run_translation.R`, whole items with the default context (`memory` included),
       on own nl-en and on `gm` nl-en, since own's English reference was drafted by
       Claude. Six Claude Code subagents (2026-10-12) translated own Q16, Q17, Q21,
-      Q28 and Q31a cleanly, but that isn't a fair test (see README, "Claude Code
+      Q28 and Q31a (now Q21, Q22, Q30, Q49, Q56a) cleanly, but that isn't a fair test (see README, "Claude Code
       instead of an API"), so it doesn't count as a result.
 
 ## Corpus
@@ -55,8 +60,7 @@ model.
       the "version voted April 30, 2013").
 - [ ] More languages and rounds. The Gezondheidsmonitor (`gm`) and our own survey (`own`)
       are NL → EN; the rest is EN → NL.
-- [ ] **Review the English of `own`** (Claude's draft) before using it as a reference, and
-      choose a license for it.
+- [ ] **Review the English of `own`** (Claude's draft) before using it as a reference.
 - [ ] `gm` and `own` aren't in the default `programs` of `scripts/translate.R`,
       `run_translation.R` and `test_string.R` yet.
 

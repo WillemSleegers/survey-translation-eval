@@ -15,7 +15,8 @@ export type Survey = {
   register?: string
   reading_level?: string
   glossary?: { term: string; translation: string }[]
-  source_url: string
+  // null for a fielding written for the corpus, which has no source document
+  source_url: string | null
   license: string
   // On a source fielding: its blocks, in questionnaire order.
   blocks?: Block[]

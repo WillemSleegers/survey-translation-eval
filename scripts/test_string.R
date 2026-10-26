@@ -155,30 +155,38 @@ test_part <- function(item_id, part, translated = list()) {
 
 # Items -------------------------------------------------------------------------------
 
-# Own survey, whole items with meaning errors in runs 2026-10-10-1727 and -1839:
-# "Ongehuwd en nooit gehuwd geweest" as "Unmarried and never married" (Q6), "familie" as
-# "family" (Q10), "gevolgd" as "completed" (Q16), "opleiding" as "training" or "course"
-# (Q17, Q18) and "tegenwoordig" dropped (Q32e, below with its battery)
-show_prompt("own2026_q16_nl", "item")
-test_part("own2026_q6_nl", "item")
-test_part("own2026_q10_nl", "item")
-test_part("own2026_q16_nl", "item")
-test_part("own2026_q17_nl", "item")
-test_part("own2026_q18_nl", "item")
+# Own survey, whole items with meaning errors in runs 2026-10-10-1727 and -1839 (then
+# numbered Q6, Q10, Q16, Q17, Q18 and Q32e): "Ongehuwd en nooit gehuwd geweest" as
+# "Unmarried and never married" (Q6), "familie" as "family" (Q12), "gevolgd" as
+# "completed" (Q21, and Q23 for the father), "opleiding" as "training"
+# or "course" (Q22, Q25) and "tegenwoordig" dropped (Q58e, below with its battery)
+show_prompt("own2026_education_nl", "item")
+test_part("own2026_marital_status_nl", "item")
+test_part("own2026_contact_relatives_nl", "item")
+test_part("own2026_education_nl", "item")
+test_part("own2026_education_diploma_nl", "item")
+test_part("own2026_education_father_nl", "item")
+test_part("own2026_current_education_nl", "item")
 
-# Glossary terms: in the question (Q12, Q27, Q31a), in the options (Q19, Q21), in a
-# compound (Q21 "Bijstandsuitkering") and two to merge (Q21 "WIA- of WAO-uitkering")
-test_part("own2026_q12_nl", "item")
-test_part("own2026_q19_nl", "item")
-test_part("own2026_q21_nl", "item")
-test_part("own2026_q27_nl", "item")
-test_part("own2026_q31a_nl", "item")
+# Glossary terms: in the question (Q16, Q46, Q56a), in the options (Q26, Q30), in a
+# compound (Q30 "Bijstandsuitkering", Q55 "Tweede Kamerverkiezingen") and two to merge
+# (Q30 "WIA- of WAO-uitkering"); mid-sentence, where an entry written with a capital
+# for an option has to be lowercased (Q10, Q31), and three in one sentence (Q37)
+test_part("own2026_housing_benefit_nl", "item")
+test_part("own2026_work_status_nl", "item")
+test_part("own2026_benefits_nl", "item")
+test_part("own2026_care_postponed_excess_nl", "item")
+test_part("own2026_trust_parliament_nl", "item")
+test_part("own2026_partner_status_nl", "item")
+test_part("own2026_unemployment_benefit_duration_nl", "item")
+test_part("own2026_benefit_repayment_nl", "item")
+test_part("own2026_voted_nl", "item")
 
 # A battery in order, so each item has the earlier ones in memory
 memory <- new_cache()
-test_part("own2026_q32a_nl", "item")
-test_part("own2026_q32b_nl", "item")
-test_part("own2026_q32c_nl", "item")
-test_part("own2026_q32d_nl", "item")
-show_prompt("own2026_q32e_nl", "item")
-test_part("own2026_q32e_nl", "item")
+test_part("own2026_voting_important_nl", "item")
+test_part("own2026_politicians_promises_nl", "item")
+test_part("own2026_government_interference_nl", "item")
+test_part("own2026_no_say_nl", "item")
+show_prompt("own2026_free_speech_nl", "item")
+test_part("own2026_free_speech_nl", "item")

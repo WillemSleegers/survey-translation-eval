@@ -11,8 +11,8 @@
     "reading_level": "B1",
     "glossary": [
       {
-        "term": "geregistreerd partner",
-        "translation": "registered partner"
+        "term": "Geregistreerd partner",
+        "translation": "Registered partner"
       },
       {
         "term": "woningcorporatie",
@@ -23,72 +23,24 @@
         "translation": "housing benefit (huurtoeslag)"
       },
       {
-        "term": "basisonderwijs",
-        "translation": "primary school (basisonderwijs)"
+        "term": "Mbo",
+        "translation": "Secondary vocational education (MBO)"
       },
       {
-        "term": "vmbo",
-        "translation": "pre-vocational secondary education (vmbo)"
+        "term": "Hbo",
+        "translation": "Higher vocational education (HBO)"
       },
       {
-        "term": "mavo",
-        "translation": "pre-vocational secondary education (mavo)"
+        "term": "WW-uitkering",
+        "translation": "Unemployment benefit (WW-uitkering)"
       },
       {
-        "term": "lbo",
-        "translation": "pre-vocational secondary education (lbo)"
+        "term": "Zorgtoeslag",
+        "translation": "Healthcare benefit (zorgtoeslag)"
       },
       {
-        "term": "havo",
-        "translation": "senior general secondary education (havo)"
-      },
-      {
-        "term": "vwo",
-        "translation": "pre-university education (vwo)"
-      },
-      {
-        "term": "mbo",
-        "translation": "secondary vocational education (mbo)"
-      },
-      {
-        "term": "hbo",
-        "translation": "university of applied sciences (hbo)"
-      },
-      {
-        "term": "wo",
-        "translation": "research university (wo)"
-      },
-      {
-        "term": "zzp’er",
-        "translation": "self-employed without employees (zzp’er)"
-      },
-      {
-        "term": "WW",
-        "translation": "unemployment benefit (WW)"
-      },
-      {
-        "term": "bijstand",
-        "translation": "social assistance (bijstand)"
-      },
-      {
-        "term": "WIA",
-        "translation": "disability benefit (WIA)"
-      },
-      {
-        "term": "WAO",
-        "translation": "disability benefit (WAO)"
-      },
-      {
-        "term": "AOW",
-        "translation": "state pension (AOW)"
-      },
-      {
-        "term": "zorgtoeslag",
-        "translation": "healthcare benefit (zorgtoeslag)"
-      },
-      {
-        "term": "kinderopvangtoeslag",
-        "translation": "childcare benefit (kinderopvangtoeslag)"
+        "term": "Kinderopvangtoeslag",
+        "translation": "Childcare benefit (kinderopvangtoeslag)"
       },
       {
         "term": "vakantiegeld",
@@ -108,7 +60,7 @@
       },
       {
         "term": "Belastingdienst",
-        "translation": "Tax and Customs Administration (Belastingdienst)"
+        "translation": "Tax Administration (Belastingdienst)"
       },
       {
         "term": "basisverzekering",
@@ -120,45 +72,41 @@
       },
       {
         "term": "Basisonderwijs (lagere school)",
-        "translation": "primary school (basisonderwijs)"
+        "translation": "Primary education (basisonderwijs)"
       },
       {
         "term": "Vmbo, mavo of lbo",
-        "translation": "pre-vocational secondary education (vmbo, mavo or lbo)"
+        "translation": "Pre-vocational secondary education (VMBO, MAVO or LBO)"
       },
       {
         "term": "Havo of vwo",
-        "translation": "senior general secondary or pre-university education (havo or vwo)"
+        "translation": "Senior general secondary or pre-university education (HAVO or VWO)"
       },
       {
         "term": "Wo (universiteit)",
-        "translation": "research university (wo)"
+        "translation": "University education (WO)"
       },
       {
-        "term": "Zelfstandig ondernemer of zzp’er",
-        "translation": "self-employed or freelancer (zzp’er)"
+        "term": "Zelfstandig ondernemer of zzp'er",
+        "translation": "Self-employed or freelancer (zzp'er)"
       },
       {
         "term": "Bijstandsuitkering",
-        "translation": "social assistance benefit (bijstand)"
+        "translation": "Social assistance benefit (bijstand)"
       },
       {
         "term": "WIA- of WAO-uitkering",
-        "translation": "disability benefit (WIA or WAO)"
+        "translation": "Disability benefit (WIA or WAO)"
       },
       {
         "term": "AOW-pensioen",
-        "translation": "state pension (AOW)"
-      },
-      {
-        "term": "hoogste opleidingsniveau dat u heeft gevolgd",
-        "translation": "highest level of education you have attended"
+        "translation": "State pension (AOW)"
       }
     ],
     "pairs": [
       {
-        "source_id": "own2026_intro_q1_nl",
-        "target_id": "own2026_intro_q1_en",
+        "source_id": "own2026_intro_welcome_nl",
+        "target_id": "own2026_intro_welcome_en",
         "kind": "intro",
         "block": "own2026_introduction",
         "block_title": "Introduction",
@@ -192,8 +140,8 @@
         }
       },
       {
-        "source_id": "own2026_intro_q1_2_nl",
-        "target_id": "own2026_intro_q1_2_en",
+        "source_id": "own2026_intro_demographics_nl",
+        "target_id": "own2026_intro_demographics_en",
         "kind": "intro",
         "block": "own2026_demographics",
         "block_title": "Demographics",
@@ -213,9 +161,9 @@
         "context": {
           "block": {
             "before": [],
-            "after": ["own2026_q1_nl", "own2026_q2_nl", "own2026_q3_nl", "own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl", "own2026_q7_nl"]
+            "after": ["own2026_gender_nl", "own2026_age_nl", "own2026_birth_country_nl", "own2026_birth_country_father_nl", "own2026_birth_country_mother_nl", "own2026_marital_status_nl", "own2026_postcode_nl"]
           },
-          "preceding": ["own2026_intro_q1_nl"],
+          "preceding": ["own2026_intro_welcome_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -227,8 +175,8 @@
         }
       },
       {
-        "source_id": "own2026_q1_nl",
-        "target_id": "own2026_q1_en",
+        "source_id": "own2026_gender_nl",
+        "target_id": "own2026_gender_en",
         "kind": "question",
         "block": "own2026_demographics",
         "block_title": "Demographics",
@@ -245,16 +193,16 @@
         "target": {
           "stem": "",
           "question": "What is your gender?",
-          "options": ["Man", "Woman", "Other", "I’d rather not say"],
+          "options": ["Man", "Woman", "Other", "I'd rather not say"],
           "instructions": "",
           "page": ""
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q1_2_nl"],
-            "after": ["own2026_q2_nl", "own2026_q3_nl", "own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl", "own2026_q7_nl"]
+            "before": ["own2026_intro_demographics_nl"],
+            "after": ["own2026_age_nl", "own2026_birth_country_nl", "own2026_birth_country_father_nl", "own2026_birth_country_mother_nl", "own2026_marital_status_nl", "own2026_postcode_nl"]
           },
-          "preceding": ["own2026_intro_q1_nl", "own2026_intro_q1_2_nl"],
+          "preceding": ["own2026_intro_welcome_nl", "own2026_intro_demographics_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -266,8 +214,8 @@
         }
       },
       {
-        "source_id": "own2026_q2_nl",
-        "target_id": "own2026_q2_en",
+        "source_id": "own2026_age_nl",
+        "target_id": "own2026_age_en",
         "kind": "question",
         "block": "own2026_demographics",
         "block_title": "Demographics",
@@ -290,10 +238,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q1_2_nl", "own2026_q1_nl"],
-            "after": ["own2026_q3_nl", "own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl", "own2026_q7_nl"]
+            "before": ["own2026_intro_demographics_nl", "own2026_gender_nl"],
+            "after": ["own2026_birth_country_nl", "own2026_birth_country_father_nl", "own2026_birth_country_mother_nl", "own2026_marital_status_nl", "own2026_postcode_nl"]
           },
-          "preceding": ["own2026_intro_q1_nl", "own2026_intro_q1_2_nl", "own2026_q1_nl"],
+          "preceding": ["own2026_intro_welcome_nl", "own2026_intro_demographics_nl", "own2026_gender_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -305,8 +253,8 @@
         }
       },
       {
-        "source_id": "own2026_q3_nl",
-        "target_id": "own2026_q3_en",
+        "source_id": "own2026_birth_country_nl",
+        "target_id": "own2026_birth_country_en",
         "kind": "question",
         "block": "own2026_demographics",
         "block_title": "Demographics",
@@ -329,10 +277,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q1_2_nl", "own2026_q1_nl", "own2026_q2_nl"],
-            "after": ["own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl", "own2026_q7_nl"]
+            "before": ["own2026_intro_demographics_nl", "own2026_gender_nl", "own2026_age_nl"],
+            "after": ["own2026_birth_country_father_nl", "own2026_birth_country_mother_nl", "own2026_marital_status_nl", "own2026_postcode_nl"]
           },
-          "preceding": ["own2026_intro_q1_nl", "own2026_intro_q1_2_nl", "own2026_q1_nl", "own2026_q2_nl"],
+          "preceding": ["own2026_intro_welcome_nl", "own2026_intro_demographics_nl", "own2026_gender_nl", "own2026_age_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -344,8 +292,8 @@
         }
       },
       {
-        "source_id": "own2026_q4_nl",
-        "target_id": "own2026_q4_en",
+        "source_id": "own2026_birth_country_father_nl",
+        "target_id": "own2026_birth_country_father_en",
         "kind": "question",
         "block": "own2026_demographics",
         "block_title": "Demographics",
@@ -362,16 +310,16 @@
         "target": {
           "stem": "",
           "question": "In which country was your father born?",
-          "options": ["The Netherlands", "Another country", "Don’t know"],
+          "options": ["The Netherlands", "Another country", "Don't know"],
           "instructions": "",
           "page": ""
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q1_2_nl", "own2026_q1_nl", "own2026_q2_nl", "own2026_q3_nl"],
-            "after": ["own2026_q5_nl", "own2026_q6_nl", "own2026_q7_nl"]
+            "before": ["own2026_intro_demographics_nl", "own2026_gender_nl", "own2026_age_nl", "own2026_birth_country_nl"],
+            "after": ["own2026_birth_country_mother_nl", "own2026_marital_status_nl", "own2026_postcode_nl"]
           },
-          "preceding": ["own2026_intro_q1_nl", "own2026_intro_q1_2_nl", "own2026_q1_nl", "own2026_q2_nl", "own2026_q3_nl"],
+          "preceding": ["own2026_intro_welcome_nl", "own2026_intro_demographics_nl", "own2026_gender_nl", "own2026_age_nl", "own2026_birth_country_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -383,8 +331,8 @@
         }
       },
       {
-        "source_id": "own2026_q5_nl",
-        "target_id": "own2026_q5_en",
+        "source_id": "own2026_birth_country_mother_nl",
+        "target_id": "own2026_birth_country_mother_en",
         "kind": "question",
         "block": "own2026_demographics",
         "block_title": "Demographics",
@@ -401,16 +349,16 @@
         "target": {
           "stem": "",
           "question": "In which country was your mother born?",
-          "options": ["The Netherlands", "Another country", "Don’t know"],
+          "options": ["The Netherlands", "Another country", "Don't know"],
           "instructions": "",
           "page": ""
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q1_2_nl", "own2026_q1_nl", "own2026_q2_nl", "own2026_q3_nl", "own2026_q4_nl"],
-            "after": ["own2026_q6_nl", "own2026_q7_nl"]
+            "before": ["own2026_intro_demographics_nl", "own2026_gender_nl", "own2026_age_nl", "own2026_birth_country_nl", "own2026_birth_country_father_nl"],
+            "after": ["own2026_marital_status_nl", "own2026_postcode_nl"]
           },
-          "preceding": ["own2026_intro_q1_2_nl", "own2026_q1_nl", "own2026_q2_nl", "own2026_q3_nl", "own2026_q4_nl"],
+          "preceding": ["own2026_intro_demographics_nl", "own2026_gender_nl", "own2026_age_nl", "own2026_birth_country_nl", "own2026_birth_country_father_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -422,8 +370,8 @@
         }
       },
       {
-        "source_id": "own2026_q6_nl",
-        "target_id": "own2026_q6_en",
+        "source_id": "own2026_marital_status_nl",
+        "target_id": "own2026_marital_status_en",
         "kind": "question",
         "block": "own2026_demographics",
         "block_title": "Demographics",
@@ -446,10 +394,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q1_2_nl", "own2026_q1_nl", "own2026_q2_nl", "own2026_q3_nl", "own2026_q4_nl", "own2026_q5_nl"],
-            "after": ["own2026_q7_nl"]
+            "before": ["own2026_intro_demographics_nl", "own2026_gender_nl", "own2026_age_nl", "own2026_birth_country_nl", "own2026_birth_country_father_nl", "own2026_birth_country_mother_nl"],
+            "after": ["own2026_postcode_nl"]
           },
-          "preceding": ["own2026_q1_nl", "own2026_q2_nl", "own2026_q3_nl", "own2026_q4_nl", "own2026_q5_nl"],
+          "preceding": ["own2026_gender_nl", "own2026_age_nl", "own2026_birth_country_nl", "own2026_birth_country_father_nl", "own2026_birth_country_mother_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -461,8 +409,8 @@
         }
       },
       {
-        "source_id": "own2026_q7_nl",
-        "target_id": "own2026_q7_en",
+        "source_id": "own2026_postcode_nl",
+        "target_id": "own2026_postcode_en",
         "kind": "question",
         "block": "own2026_demographics",
         "block_title": "Demographics",
@@ -485,10 +433,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q1_2_nl", "own2026_q1_nl", "own2026_q2_nl", "own2026_q3_nl", "own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl"],
+            "before": ["own2026_intro_demographics_nl", "own2026_gender_nl", "own2026_age_nl", "own2026_birth_country_nl", "own2026_birth_country_father_nl", "own2026_birth_country_mother_nl", "own2026_marital_status_nl"],
             "after": []
           },
-          "preceding": ["own2026_q2_nl", "own2026_q3_nl", "own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl"],
+          "preceding": ["own2026_age_nl", "own2026_birth_country_nl", "own2026_birth_country_father_nl", "own2026_birth_country_mother_nl", "own2026_marital_status_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -500,14 +448,14 @@
         }
       },
       {
-        "source_id": "own2026_q8_nl",
-        "target_id": "own2026_q8_en",
+        "source_id": "own2026_household_size_nl",
+        "target_id": "own2026_household_size_en",
         "kind": "question",
         "block": "own2026_household",
         "block_title": "Household and family",
         "topic": "Household and family",
         "adapted": false,
-        "guidance": "‘Op kamers wonen’: living away from home in a rented room, typically as a student.",
+        "guidance": "'Op kamers wonen': living away from home in a rented room, typically as a student.",
         "source": {
           "stem": "",
           "question": "Uit hoeveel personen bestaat uw huishouden, uzelf meegerekend?",
@@ -525,9 +473,9 @@
         "context": {
           "block": {
             "before": [],
-            "after": ["own2026_q9_nl", "own2026_q10_nl"]
+            "after": ["own2026_household_type_nl", "own2026_partner_status_nl", "own2026_partner_year_nl", "own2026_contact_relatives_nl"]
           },
-          "preceding": ["own2026_q3_nl", "own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl", "own2026_q7_nl"],
+          "preceding": ["own2026_birth_country_nl", "own2026_birth_country_father_nl", "own2026_birth_country_mother_nl", "own2026_marital_status_nl", "own2026_postcode_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -539,8 +487,8 @@
         }
       },
       {
-        "source_id": "own2026_q9_nl",
-        "target_id": "own2026_q9_en",
+        "source_id": "own2026_household_type_nl",
+        "target_id": "own2026_household_type_en",
         "kind": "question",
         "block": "own2026_household",
         "block_title": "Household and family",
@@ -563,10 +511,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_q8_nl"],
-            "after": ["own2026_q10_nl"]
+            "before": ["own2026_household_size_nl"],
+            "after": ["own2026_partner_status_nl", "own2026_partner_year_nl", "own2026_contact_relatives_nl"]
           },
-          "preceding": ["own2026_q4_nl", "own2026_q5_nl", "own2026_q6_nl", "own2026_q7_nl", "own2026_q8_nl"],
+          "preceding": ["own2026_birth_country_father_nl", "own2026_birth_country_mother_nl", "own2026_marital_status_nl", "own2026_postcode_nl", "own2026_household_size_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -578,14 +526,92 @@
         }
       },
       {
-        "source_id": "own2026_q10_nl",
-        "target_id": "own2026_q10_en",
+        "source_id": "own2026_partner_status_nl",
+        "target_id": "own2026_partner_status_en",
         "kind": "question",
         "block": "own2026_household",
         "block_title": "Household and family",
         "topic": "Household and family",
         "adapted": false,
-        "guidance": "‘Familie’ means relatives in general, not the respondent’s own household or nuclear family (‘gezin’).",
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Welke situatie past het best bij u en uw partner?",
+          "options": ["We zijn getrouwd", "We zijn geregistreerd partners", "We wonen samen, maar zijn niet getrouwd en geen geregistreerd partners", "We wonen niet samen"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "Which situation best describes you and your partner?",
+          "options": ["We are married", "We are registered partners", "We live together, but are not married or registered partners", "We do not live together"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_household_size_nl", "own2026_household_type_nl"],
+            "after": ["own2026_partner_year_nl", "own2026_contact_relatives_nl"]
+          },
+          "preceding": ["own2026_birth_country_mother_nl", "own2026_marital_status_nl", "own2026_postcode_nl", "own2026_household_size_nl", "own2026_household_type_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_partner_year_nl",
+        "target_id": "own2026_partner_year_en",
+        "kind": "question",
+        "block": "own2026_household",
+        "block_title": "Household and family",
+        "topic": "Household and family",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "In welk jaar bent u getrouwd of geregistreerd partner geworden?",
+          "options": [],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "In what year did you marry or become registered partners?",
+          "options": [],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_household_size_nl", "own2026_household_type_nl", "own2026_partner_status_nl"],
+            "after": ["own2026_contact_relatives_nl"]
+          },
+          "preceding": ["own2026_marital_status_nl", "own2026_postcode_nl", "own2026_household_size_nl", "own2026_household_type_nl", "own2026_partner_status_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_contact_relatives_nl",
+        "target_id": "own2026_contact_relatives_en",
+        "kind": "question",
+        "block": "own2026_household",
+        "block_title": "Household and family",
+        "topic": "Household and family",
+        "adapted": false,
+        "guidance": "'Familie' means relatives in general, not the respondent's own household or nuclear family ('gezin').",
         "source": {
           "stem": "",
           "question": "Hoe vaak heeft u contact met familie die niet bij u in huis woont?",
@@ -602,10 +628,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_q8_nl", "own2026_q9_nl"],
+            "before": ["own2026_household_size_nl", "own2026_household_type_nl", "own2026_partner_status_nl", "own2026_partner_year_nl"],
             "after": []
           },
-          "preceding": ["own2026_q5_nl", "own2026_q6_nl", "own2026_q7_nl", "own2026_q8_nl", "own2026_q9_nl"],
+          "preceding": ["own2026_postcode_nl", "own2026_household_size_nl", "own2026_household_type_nl", "own2026_partner_status_nl", "own2026_partner_year_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -617,8 +643,8 @@
         }
       },
       {
-        "source_id": "own2026_intro_q11_nl",
-        "target_id": "own2026_intro_q11_en",
+        "source_id": "own2026_intro_housing_nl",
+        "target_id": "own2026_intro_housing_en",
         "kind": "intro",
         "block": "own2026_housing",
         "block_title": "Housing and neighbourhood",
@@ -638,9 +664,9 @@
         "context": {
           "block": {
             "before": [],
-            "after": ["own2026_q11_nl", "own2026_q12_nl", "own2026_q13_nl", "own2026_q14a_nl", "own2026_q14b_nl", "own2026_q14c_nl", "own2026_q14d_nl", "own2026_q14e_nl", "own2026_q15_nl"]
+            "after": ["own2026_tenure_nl", "own2026_housing_association_satisfaction_nl", "own2026_maintenance_complaint_nl", "own2026_housing_benefit_nl", "own2026_rent_affordability_nl", "own2026_home_satisfaction_nl", "own2026_neighbourhood_get_along_nl", "own2026_neighbourhood_at_home_nl", "own2026_neighbourhood_strangers_nl", "own2026_neighbourhood_unsafe_evening_nl", "own2026_neighbourhood_nuisance_nl", "own2026_neighbourhood_safety_nl"]
           },
-          "preceding": ["own2026_q6_nl", "own2026_q7_nl", "own2026_q8_nl", "own2026_q9_nl", "own2026_q10_nl"],
+          "preceding": ["own2026_household_size_nl", "own2026_household_type_nl", "own2026_partner_status_nl", "own2026_partner_year_nl", "own2026_contact_relatives_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -652,8 +678,8 @@
         }
       },
       {
-        "source_id": "own2026_q11_nl",
-        "target_id": "own2026_q11_en",
+        "source_id": "own2026_tenure_nl",
+        "target_id": "own2026_tenure_en",
         "kind": "question",
         "block": "own2026_housing",
         "block_title": "Housing and neighbourhood",
@@ -676,10 +702,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q11_nl"],
-            "after": ["own2026_q12_nl", "own2026_q13_nl", "own2026_q14a_nl", "own2026_q14b_nl", "own2026_q14c_nl", "own2026_q14d_nl", "own2026_q14e_nl", "own2026_q15_nl"]
+            "before": ["own2026_intro_housing_nl"],
+            "after": ["own2026_housing_association_satisfaction_nl", "own2026_maintenance_complaint_nl", "own2026_housing_benefit_nl", "own2026_rent_affordability_nl", "own2026_home_satisfaction_nl", "own2026_neighbourhood_get_along_nl", "own2026_neighbourhood_at_home_nl", "own2026_neighbourhood_strangers_nl", "own2026_neighbourhood_unsafe_evening_nl", "own2026_neighbourhood_nuisance_nl", "own2026_neighbourhood_safety_nl"]
           },
-          "preceding": ["own2026_q7_nl", "own2026_q8_nl", "own2026_q9_nl", "own2026_q10_nl", "own2026_intro_q11_nl"],
+          "preceding": ["own2026_household_type_nl", "own2026_partner_status_nl", "own2026_partner_year_nl", "own2026_contact_relatives_nl", "own2026_intro_housing_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -691,8 +717,86 @@
         }
       },
       {
-        "source_id": "own2026_q12_nl",
-        "target_id": "own2026_q12_en",
+        "source_id": "own2026_housing_association_satisfaction_nl",
+        "target_id": "own2026_housing_association_satisfaction_en",
+        "kind": "question",
+        "block": "own2026_housing",
+        "block_title": "Housing and neighbourhood",
+        "topic": "Housing and neighbourhood",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Hoe tevreden bent u met uw woningcorporatie?",
+          "options": ["0 – Zeer ontevreden", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Zeer tevreden"],
+          "instructions": "Geef een cijfer van 0 tot en met 10.",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "How satisfied are you with your housing association?",
+          "options": ["0 – Very dissatisfied", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Very satisfied"],
+          "instructions": "Give a score from 0 to 10.",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_housing_nl", "own2026_tenure_nl"],
+            "after": ["own2026_maintenance_complaint_nl", "own2026_housing_benefit_nl", "own2026_rent_affordability_nl", "own2026_home_satisfaction_nl", "own2026_neighbourhood_get_along_nl", "own2026_neighbourhood_at_home_nl", "own2026_neighbourhood_strangers_nl", "own2026_neighbourhood_unsafe_evening_nl", "own2026_neighbourhood_nuisance_nl", "own2026_neighbourhood_safety_nl"]
+          },
+          "preceding": ["own2026_partner_status_nl", "own2026_partner_year_nl", "own2026_contact_relatives_nl", "own2026_intro_housing_nl", "own2026_tenure_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_maintenance_complaint_nl",
+        "target_id": "own2026_maintenance_complaint_en",
+        "kind": "question",
+        "block": "own2026_housing",
+        "block_title": "Housing and neighbourhood",
+        "topic": "Housing and neighbourhood",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Heeft u in de afgelopen 12 maanden bij uw woningcorporatie of verhuurder geklaagd over achterstallig onderhoud?",
+          "options": ["Ja", "Nee", "Niet van toepassing"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "In the past 12 months, have you complained to your housing association or landlord about overdue repairs?",
+          "options": ["Yes", "No", "Not applicable"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_housing_nl", "own2026_tenure_nl", "own2026_housing_association_satisfaction_nl"],
+            "after": ["own2026_housing_benefit_nl", "own2026_rent_affordability_nl", "own2026_home_satisfaction_nl", "own2026_neighbourhood_get_along_nl", "own2026_neighbourhood_at_home_nl", "own2026_neighbourhood_strangers_nl", "own2026_neighbourhood_unsafe_evening_nl", "own2026_neighbourhood_nuisance_nl", "own2026_neighbourhood_safety_nl"]
+          },
+          "preceding": ["own2026_partner_year_nl", "own2026_contact_relatives_nl", "own2026_intro_housing_nl", "own2026_tenure_nl", "own2026_housing_association_satisfaction_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_housing_benefit_nl",
+        "target_id": "own2026_housing_benefit_en",
         "kind": "question",
         "block": "own2026_housing",
         "block_title": "Housing and neighbourhood",
@@ -709,16 +813,16 @@
         "target": {
           "stem": "",
           "question": "Do you receive housing benefit (huurtoeslag)?",
-          "options": ["Yes", "No", "I don’t know"],
+          "options": ["Yes", "No", "I don't know"],
           "instructions": "",
           "page": ""
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q11_nl", "own2026_q11_nl"],
-            "after": ["own2026_q13_nl", "own2026_q14a_nl", "own2026_q14b_nl", "own2026_q14c_nl", "own2026_q14d_nl", "own2026_q14e_nl", "own2026_q15_nl"]
+            "before": ["own2026_intro_housing_nl", "own2026_tenure_nl", "own2026_housing_association_satisfaction_nl", "own2026_maintenance_complaint_nl"],
+            "after": ["own2026_rent_affordability_nl", "own2026_home_satisfaction_nl", "own2026_neighbourhood_get_along_nl", "own2026_neighbourhood_at_home_nl", "own2026_neighbourhood_strangers_nl", "own2026_neighbourhood_unsafe_evening_nl", "own2026_neighbourhood_nuisance_nl", "own2026_neighbourhood_safety_nl"]
           },
-          "preceding": ["own2026_q8_nl", "own2026_q9_nl", "own2026_q10_nl", "own2026_intro_q11_nl", "own2026_q11_nl"],
+          "preceding": ["own2026_contact_relatives_nl", "own2026_intro_housing_nl", "own2026_tenure_nl", "own2026_housing_association_satisfaction_nl", "own2026_maintenance_complaint_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -730,8 +834,47 @@
         }
       },
       {
-        "source_id": "own2026_q13_nl",
-        "target_id": "own2026_q13_en",
+        "source_id": "own2026_rent_affordability_nl",
+        "target_id": "own2026_rent_affordability_en",
+        "kind": "question",
+        "block": "own2026_housing",
+        "block_title": "Housing and neighbourhood",
+        "topic": "Housing and neighbourhood",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Hoe makkelijk of moeilijk kunt u uw huur betalen, na aftrek van de huurtoeslag?",
+          "options": ["Zeer moeilijk", "Moeilijk", "Niet moeilijk, niet makkelijk", "Makkelijk", "Zeer makkelijk"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "How easy or difficult is it for you to pay your rent, once your housing benefit (huurtoeslag) has been taken into account?",
+          "options": ["Very difficult", "Difficult", "Neither difficult nor easy", "Easy", "Very easy"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_housing_nl", "own2026_tenure_nl", "own2026_housing_association_satisfaction_nl", "own2026_maintenance_complaint_nl", "own2026_housing_benefit_nl"],
+            "after": ["own2026_home_satisfaction_nl", "own2026_neighbourhood_get_along_nl", "own2026_neighbourhood_at_home_nl", "own2026_neighbourhood_strangers_nl", "own2026_neighbourhood_unsafe_evening_nl", "own2026_neighbourhood_nuisance_nl", "own2026_neighbourhood_safety_nl"]
+          },
+          "preceding": ["own2026_intro_housing_nl", "own2026_tenure_nl", "own2026_housing_association_satisfaction_nl", "own2026_maintenance_complaint_nl", "own2026_housing_benefit_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_home_satisfaction_nl",
+        "target_id": "own2026_home_satisfaction_en",
         "kind": "question",
         "block": "own2026_housing",
         "block_title": "Housing and neighbourhood",
@@ -754,10 +897,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q11_nl", "own2026_q11_nl", "own2026_q12_nl"],
-            "after": ["own2026_q14a_nl", "own2026_q14b_nl", "own2026_q14c_nl", "own2026_q14d_nl", "own2026_q14e_nl", "own2026_q15_nl"]
+            "before": ["own2026_intro_housing_nl", "own2026_tenure_nl", "own2026_housing_association_satisfaction_nl", "own2026_maintenance_complaint_nl", "own2026_housing_benefit_nl", "own2026_rent_affordability_nl"],
+            "after": ["own2026_neighbourhood_get_along_nl", "own2026_neighbourhood_at_home_nl", "own2026_neighbourhood_strangers_nl", "own2026_neighbourhood_unsafe_evening_nl", "own2026_neighbourhood_nuisance_nl", "own2026_neighbourhood_safety_nl"]
           },
-          "preceding": ["own2026_q9_nl", "own2026_q10_nl", "own2026_intro_q11_nl", "own2026_q11_nl", "own2026_q12_nl"],
+          "preceding": ["own2026_tenure_nl", "own2026_housing_association_satisfaction_nl", "own2026_maintenance_complaint_nl", "own2026_housing_benefit_nl", "own2026_rent_affordability_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -769,8 +912,8 @@
         }
       },
       {
-        "source_id": "own2026_q14a_nl",
-        "target_id": "own2026_q14a_en",
+        "source_id": "own2026_neighbourhood_get_along_nl",
+        "target_id": "own2026_neighbourhood_get_along_en",
         "kind": "question",
         "block": "own2026_housing",
         "block_title": "Housing and neighbourhood",
@@ -793,10 +936,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q11_nl", "own2026_q11_nl", "own2026_q12_nl", "own2026_q13_nl"],
-            "after": ["own2026_q14b_nl", "own2026_q14c_nl", "own2026_q14d_nl", "own2026_q14e_nl", "own2026_q15_nl"]
+            "before": ["own2026_intro_housing_nl", "own2026_tenure_nl", "own2026_housing_association_satisfaction_nl", "own2026_maintenance_complaint_nl", "own2026_housing_benefit_nl", "own2026_rent_affordability_nl", "own2026_home_satisfaction_nl"],
+            "after": ["own2026_neighbourhood_at_home_nl", "own2026_neighbourhood_strangers_nl", "own2026_neighbourhood_unsafe_evening_nl", "own2026_neighbourhood_nuisance_nl", "own2026_neighbourhood_safety_nl"]
           },
-          "preceding": ["own2026_q10_nl", "own2026_intro_q11_nl", "own2026_q11_nl", "own2026_q12_nl", "own2026_q13_nl"],
+          "preceding": ["own2026_housing_association_satisfaction_nl", "own2026_maintenance_complaint_nl", "own2026_housing_benefit_nl", "own2026_rent_affordability_nl", "own2026_home_satisfaction_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -808,8 +951,8 @@
         }
       },
       {
-        "source_id": "own2026_q14b_nl",
-        "target_id": "own2026_q14b_en",
+        "source_id": "own2026_neighbourhood_at_home_nl",
+        "target_id": "own2026_neighbourhood_at_home_en",
         "kind": "question",
         "block": "own2026_housing",
         "block_title": "Housing and neighbourhood",
@@ -832,10 +975,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q11_nl", "own2026_q11_nl", "own2026_q12_nl", "own2026_q13_nl", "own2026_q14a_nl"],
-            "after": ["own2026_q14c_nl", "own2026_q14d_nl", "own2026_q14e_nl", "own2026_q15_nl"]
+            "before": ["own2026_intro_housing_nl", "own2026_tenure_nl", "own2026_housing_association_satisfaction_nl", "own2026_maintenance_complaint_nl", "own2026_housing_benefit_nl", "own2026_rent_affordability_nl", "own2026_home_satisfaction_nl", "own2026_neighbourhood_get_along_nl"],
+            "after": ["own2026_neighbourhood_strangers_nl", "own2026_neighbourhood_unsafe_evening_nl", "own2026_neighbourhood_nuisance_nl", "own2026_neighbourhood_safety_nl"]
           },
-          "preceding": ["own2026_intro_q11_nl", "own2026_q11_nl", "own2026_q12_nl", "own2026_q13_nl", "own2026_q14a_nl"],
+          "preceding": ["own2026_maintenance_complaint_nl", "own2026_housing_benefit_nl", "own2026_rent_affordability_nl", "own2026_home_satisfaction_nl", "own2026_neighbourhood_get_along_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -847,8 +990,8 @@
         }
       },
       {
-        "source_id": "own2026_q14c_nl",
-        "target_id": "own2026_q14c_en",
+        "source_id": "own2026_neighbourhood_strangers_nl",
+        "target_id": "own2026_neighbourhood_strangers_en",
         "kind": "question",
         "block": "own2026_housing",
         "block_title": "Housing and neighbourhood",
@@ -871,10 +1014,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q11_nl", "own2026_q11_nl", "own2026_q12_nl", "own2026_q13_nl", "own2026_q14a_nl", "own2026_q14b_nl"],
-            "after": ["own2026_q14d_nl", "own2026_q14e_nl", "own2026_q15_nl"]
+            "before": ["own2026_intro_housing_nl", "own2026_tenure_nl", "own2026_housing_association_satisfaction_nl", "own2026_maintenance_complaint_nl", "own2026_housing_benefit_nl", "own2026_rent_affordability_nl", "own2026_home_satisfaction_nl", "own2026_neighbourhood_get_along_nl", "own2026_neighbourhood_at_home_nl"],
+            "after": ["own2026_neighbourhood_unsafe_evening_nl", "own2026_neighbourhood_nuisance_nl", "own2026_neighbourhood_safety_nl"]
           },
-          "preceding": ["own2026_q11_nl", "own2026_q12_nl", "own2026_q13_nl", "own2026_q14a_nl", "own2026_q14b_nl"],
+          "preceding": ["own2026_housing_benefit_nl", "own2026_rent_affordability_nl", "own2026_home_satisfaction_nl", "own2026_neighbourhood_get_along_nl", "own2026_neighbourhood_at_home_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -886,8 +1029,8 @@
         }
       },
       {
-        "source_id": "own2026_q14d_nl",
-        "target_id": "own2026_q14d_en",
+        "source_id": "own2026_neighbourhood_unsafe_evening_nl",
+        "target_id": "own2026_neighbourhood_unsafe_evening_en",
         "kind": "question",
         "block": "own2026_housing",
         "block_title": "Housing and neighbourhood",
@@ -896,7 +1039,7 @@
         "guidance": "",
         "source": {
           "stem": "Kunt u voor elk van de volgende uitspraken aangeven in hoeverre u het ermee eens of oneens bent? In mijn buurt …",
-          "question": "… is het ’s avonds op straat niet veilig.",
+          "question": "… is het 's avonds op straat niet veilig.",
           "options": ["Helemaal mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Helemaal mee oneens"],
           "instructions": "",
           "page": ""
@@ -910,10 +1053,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q11_nl", "own2026_q11_nl", "own2026_q12_nl", "own2026_q13_nl", "own2026_q14a_nl", "own2026_q14b_nl", "own2026_q14c_nl"],
-            "after": ["own2026_q14e_nl", "own2026_q15_nl"]
+            "before": ["own2026_intro_housing_nl", "own2026_tenure_nl", "own2026_housing_association_satisfaction_nl", "own2026_maintenance_complaint_nl", "own2026_housing_benefit_nl", "own2026_rent_affordability_nl", "own2026_home_satisfaction_nl", "own2026_neighbourhood_get_along_nl", "own2026_neighbourhood_at_home_nl", "own2026_neighbourhood_strangers_nl"],
+            "after": ["own2026_neighbourhood_nuisance_nl", "own2026_neighbourhood_safety_nl"]
           },
-          "preceding": ["own2026_q12_nl", "own2026_q13_nl", "own2026_q14a_nl", "own2026_q14b_nl", "own2026_q14c_nl"],
+          "preceding": ["own2026_rent_affordability_nl", "own2026_home_satisfaction_nl", "own2026_neighbourhood_get_along_nl", "own2026_neighbourhood_at_home_nl", "own2026_neighbourhood_strangers_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -925,8 +1068,8 @@
         }
       },
       {
-        "source_id": "own2026_q14e_nl",
-        "target_id": "own2026_q14e_en",
+        "source_id": "own2026_neighbourhood_nuisance_nl",
+        "target_id": "own2026_neighbourhood_nuisance_en",
         "kind": "question",
         "block": "own2026_housing",
         "block_title": "Housing and neighbourhood",
@@ -949,10 +1092,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q11_nl", "own2026_q11_nl", "own2026_q12_nl", "own2026_q13_nl", "own2026_q14a_nl", "own2026_q14b_nl", "own2026_q14c_nl", "own2026_q14d_nl"],
-            "after": ["own2026_q15_nl"]
+            "before": ["own2026_intro_housing_nl", "own2026_tenure_nl", "own2026_housing_association_satisfaction_nl", "own2026_maintenance_complaint_nl", "own2026_housing_benefit_nl", "own2026_rent_affordability_nl", "own2026_home_satisfaction_nl", "own2026_neighbourhood_get_along_nl", "own2026_neighbourhood_at_home_nl", "own2026_neighbourhood_strangers_nl", "own2026_neighbourhood_unsafe_evening_nl"],
+            "after": ["own2026_neighbourhood_safety_nl"]
           },
-          "preceding": ["own2026_q13_nl", "own2026_q14a_nl", "own2026_q14b_nl", "own2026_q14c_nl", "own2026_q14d_nl"],
+          "preceding": ["own2026_home_satisfaction_nl", "own2026_neighbourhood_get_along_nl", "own2026_neighbourhood_at_home_nl", "own2026_neighbourhood_strangers_nl", "own2026_neighbourhood_unsafe_evening_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -964,8 +1107,8 @@
         }
       },
       {
-        "source_id": "own2026_q15_nl",
-        "target_id": "own2026_q15_en",
+        "source_id": "own2026_neighbourhood_safety_nl",
+        "target_id": "own2026_neighbourhood_safety_en",
         "kind": "question",
         "block": "own2026_housing",
         "block_title": "Housing and neighbourhood",
@@ -988,10 +1131,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q11_nl", "own2026_q11_nl", "own2026_q12_nl", "own2026_q13_nl", "own2026_q14a_nl", "own2026_q14b_nl", "own2026_q14c_nl", "own2026_q14d_nl", "own2026_q14e_nl"],
+            "before": ["own2026_intro_housing_nl", "own2026_tenure_nl", "own2026_housing_association_satisfaction_nl", "own2026_maintenance_complaint_nl", "own2026_housing_benefit_nl", "own2026_rent_affordability_nl", "own2026_home_satisfaction_nl", "own2026_neighbourhood_get_along_nl", "own2026_neighbourhood_at_home_nl", "own2026_neighbourhood_strangers_nl", "own2026_neighbourhood_unsafe_evening_nl", "own2026_neighbourhood_nuisance_nl"],
             "after": []
           },
-          "preceding": ["own2026_q14a_nl", "own2026_q14b_nl", "own2026_q14c_nl", "own2026_q14d_nl", "own2026_q14e_nl"],
+          "preceding": ["own2026_neighbourhood_get_along_nl", "own2026_neighbourhood_at_home_nl", "own2026_neighbourhood_strangers_nl", "own2026_neighbourhood_unsafe_evening_nl", "own2026_neighbourhood_nuisance_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1003,8 +1146,8 @@
         }
       },
       {
-        "source_id": "own2026_intro_q16_nl",
-        "target_id": "own2026_intro_q16_en",
+        "source_id": "own2026_intro_education_nl",
+        "target_id": "own2026_intro_education_en",
         "kind": "intro",
         "block": "own2026_education",
         "block_title": "Education",
@@ -1024,9 +1167,9 @@
         "context": {
           "block": {
             "before": [],
-            "after": ["own2026_q16_nl", "own2026_q17_nl", "own2026_q18_nl"]
+            "after": ["own2026_education_nl", "own2026_education_diploma_nl", "own2026_education_father_nl", "own2026_education_mother_nl", "own2026_current_education_nl"]
           },
-          "preceding": ["own2026_q14b_nl", "own2026_q14c_nl", "own2026_q14d_nl", "own2026_q14e_nl", "own2026_q15_nl"],
+          "preceding": ["own2026_neighbourhood_at_home_nl", "own2026_neighbourhood_strangers_nl", "own2026_neighbourhood_unsafe_evening_nl", "own2026_neighbourhood_nuisance_nl", "own2026_neighbourhood_safety_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1038,8 +1181,8 @@
         }
       },
       {
-        "source_id": "own2026_q16_nl",
-        "target_id": "own2026_q16_en",
+        "source_id": "own2026_education_nl",
+        "target_id": "own2026_education_en",
         "kind": "question",
         "block": "own2026_education",
         "block_title": "Education",
@@ -1049,23 +1192,23 @@
         "source": {
           "stem": "",
           "question": "Wat is het hoogste opleidingsniveau dat u heeft gevolgd?",
-          "options": ["Basisonderwijs (lagere school)", "Vmbo, mavo of lbo", "Havo of vwo", "Mbo", "Hbo", "Wo (universiteit)", "Anders"],
+          "options": ["Geen onderwijs gevolgd", "Basisonderwijs (lagere school)", "Vmbo, mavo of lbo", "Havo of vwo", "Mbo", "Hbo", "Wo (universiteit)", "Anders"],
           "instructions": "Ook als u dit niveau niet heeft afgerond.",
           "page": ""
         },
         "target": {
           "stem": "",
           "question": "What is the highest level of education you have attended?",
-          "options": ["Primary school (basisonderwijs)", "Pre-vocational secondary education (vmbo, mavo, lbo)", "Senior general secondary or pre-university education (havo, vwo)", "Secondary vocational education (mbo)", "University of applied sciences (hbo)", "Research university (wo)", "Other"],
+          "options": ["Did not attend school", "Primary education (basisonderwijs)", "Pre-vocational secondary education (VMBO, MAVO or LBO)", "Senior general secondary or pre-university education (HAVO or VWO)", "Secondary vocational education (MBO)", "Higher vocational education (HBO)", "University education (WO)", "Other"],
           "instructions": "Include it even if you did not complete it.",
           "page": ""
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q16_nl"],
-            "after": ["own2026_q17_nl", "own2026_q18_nl"]
+            "before": ["own2026_intro_education_nl"],
+            "after": ["own2026_education_diploma_nl", "own2026_education_father_nl", "own2026_education_mother_nl", "own2026_current_education_nl"]
           },
-          "preceding": ["own2026_q14c_nl", "own2026_q14d_nl", "own2026_q14e_nl", "own2026_q15_nl", "own2026_intro_q16_nl"],
+          "preceding": ["own2026_neighbourhood_strangers_nl", "own2026_neighbourhood_unsafe_evening_nl", "own2026_neighbourhood_nuisance_nl", "own2026_neighbourhood_safety_nl", "own2026_intro_education_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1077,8 +1220,8 @@
         }
       },
       {
-        "source_id": "own2026_q17_nl",
-        "target_id": "own2026_q17_en",
+        "source_id": "own2026_education_diploma_nl",
+        "target_id": "own2026_education_diploma_en",
         "kind": "question",
         "block": "own2026_education",
         "block_title": "Education",
@@ -1101,10 +1244,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q16_nl", "own2026_q16_nl"],
-            "after": ["own2026_q18_nl"]
+            "before": ["own2026_intro_education_nl", "own2026_education_nl"],
+            "after": ["own2026_education_father_nl", "own2026_education_mother_nl", "own2026_current_education_nl"]
           },
-          "preceding": ["own2026_q14d_nl", "own2026_q14e_nl", "own2026_q15_nl", "own2026_intro_q16_nl", "own2026_q16_nl"],
+          "preceding": ["own2026_neighbourhood_unsafe_evening_nl", "own2026_neighbourhood_nuisance_nl", "own2026_neighbourhood_safety_nl", "own2026_intro_education_nl", "own2026_education_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1116,8 +1259,86 @@
         }
       },
       {
-        "source_id": "own2026_q18_nl",
-        "target_id": "own2026_q18_en",
+        "source_id": "own2026_education_father_nl",
+        "target_id": "own2026_education_father_en",
+        "kind": "question",
+        "block": "own2026_education",
+        "block_title": "Education",
+        "topic": "Education",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Wat is het hoogste opleidingsniveau dat uw vader heeft gevolgd?",
+          "options": ["Geen onderwijs gevolgd", "Basisonderwijs (lagere school)", "Vmbo, mavo of lbo", "Havo of vwo", "Mbo", "Hbo", "Wo (universiteit)", "Anders", "Weet ik niet"],
+          "instructions": "Ook als hij dit niveau niet heeft afgerond.",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "What is the highest level of education your father attended?",
+          "options": ["Did not attend school", "Primary education (basisonderwijs)", "Pre-vocational secondary education (VMBO, MAVO or LBO)", "Senior general secondary or pre-university education (HAVO or VWO)", "Secondary vocational education (MBO)", "Higher vocational education (HBO)", "University education (WO)", "Other", "I don't know"],
+          "instructions": "Include it even if he did not complete it.",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_education_nl", "own2026_education_nl", "own2026_education_diploma_nl"],
+            "after": ["own2026_education_mother_nl", "own2026_current_education_nl"]
+          },
+          "preceding": ["own2026_neighbourhood_nuisance_nl", "own2026_neighbourhood_safety_nl", "own2026_intro_education_nl", "own2026_education_nl", "own2026_education_diploma_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_education_mother_nl",
+        "target_id": "own2026_education_mother_en",
+        "kind": "question",
+        "block": "own2026_education",
+        "block_title": "Education",
+        "topic": "Education",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Wat is het hoogste opleidingsniveau dat uw moeder heeft gevolgd?",
+          "options": ["Geen onderwijs gevolgd", "Basisonderwijs (lagere school)", "Vmbo, mavo of lbo", "Havo of vwo", "Mbo", "Hbo", "Wo (universiteit)", "Anders", "Weet ik niet"],
+          "instructions": "Ook als zij dit niveau niet heeft afgerond.",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "What is the highest level of education your mother attended?",
+          "options": ["Did not attend school", "Primary education (basisonderwijs)", "Pre-vocational secondary education (VMBO, MAVO or LBO)", "Senior general secondary or pre-university education (HAVO or VWO)", "Secondary vocational education (MBO)", "Higher vocational education (HBO)", "University education (WO)", "Other", "I don't know"],
+          "instructions": "Include it even if she did not complete it.",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_education_nl", "own2026_education_nl", "own2026_education_diploma_nl", "own2026_education_father_nl"],
+            "after": ["own2026_current_education_nl"]
+          },
+          "preceding": ["own2026_neighbourhood_safety_nl", "own2026_intro_education_nl", "own2026_education_nl", "own2026_education_diploma_nl", "own2026_education_father_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_current_education_nl",
+        "target_id": "own2026_current_education_en",
         "kind": "question",
         "block": "own2026_education",
         "block_title": "Education",
@@ -1140,10 +1361,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q16_nl", "own2026_q16_nl", "own2026_q17_nl"],
+            "before": ["own2026_intro_education_nl", "own2026_education_nl", "own2026_education_diploma_nl", "own2026_education_father_nl", "own2026_education_mother_nl"],
             "after": []
           },
-          "preceding": ["own2026_q14e_nl", "own2026_q15_nl", "own2026_intro_q16_nl", "own2026_q16_nl", "own2026_q17_nl"],
+          "preceding": ["own2026_intro_education_nl", "own2026_education_nl", "own2026_education_diploma_nl", "own2026_education_father_nl", "own2026_education_mother_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1155,8 +1376,8 @@
         }
       },
       {
-        "source_id": "own2026_q19_nl",
-        "target_id": "own2026_q19_en",
+        "source_id": "own2026_work_status_nl",
+        "target_id": "own2026_work_status_en",
         "kind": "question",
         "block": "own2026_work_income",
         "block_title": "Work and income",
@@ -1166,23 +1387,23 @@
         "source": {
           "stem": "",
           "question": "Welke omschrijving past op dit moment het best bij u?",
-          "options": ["In loondienst", "Zelfstandig ondernemer of zzp’er", "Scholier of student", "Werkloos of werkzoekend", "Arbeidsongeschikt", "Gepensioneerd", "Huisvrouw of huisman", "Anders"],
+          "options": ["In loondienst", "Zelfstandig ondernemer of zzp'er", "Scholier of student", "Werkloos of werkzoekend", "Arbeidsongeschikt", "Gepensioneerd", "Huisvrouw of huisman", "Anders"],
           "instructions": "",
           "page": ""
         },
         "target": {
           "stem": "",
           "question": "Which of these best describes your current situation?",
-          "options": ["In paid employment", "Self-employed or freelancer (zzp’er)", "Pupil or student", "Unemployed or looking for work", "Unable to work due to illness or disability", "Retired", "Homemaker", "Other"],
+          "options": ["In paid employment", "Self-employed or freelancer (zzp'er)", "Pupil or student", "Unemployed or looking for work", "Unable to work due to illness or disability", "Retired", "Homemaker", "Other"],
           "instructions": "",
           "page": ""
         },
         "context": {
           "block": {
             "before": [],
-            "after": ["own2026_q20_nl", "own2026_q21_nl", "own2026_q22_nl", "own2026_q23_nl", "own2026_q24_nl"]
+            "after": ["own2026_self_employed_side_nl", "own2026_self_employed_years_nl", "own2026_contract_hours_nl", "own2026_benefits_nl", "own2026_unemployment_benefit_duration_nl", "own2026_social_assistance_application_nl", "own2026_disability_benefit_work_nl", "own2026_disability_benefit_reassessment_nl", "own2026_other_pension_nl", "own2026_state_pension_age_nl", "own2026_benefit_repayment_nl", "own2026_make_ends_meet_nl", "own2026_cut_back_groceries_nl", "own2026_household_income_nl", "own2026_holiday_allowance_payment_nl", "own2026_holiday_allowance_use_nl", "own2026_tax_return_nl"]
           },
-          "preceding": ["own2026_q15_nl", "own2026_intro_q16_nl", "own2026_q16_nl", "own2026_q17_nl", "own2026_q18_nl"],
+          "preceding": ["own2026_education_nl", "own2026_education_diploma_nl", "own2026_education_father_nl", "own2026_education_mother_nl", "own2026_current_education_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1194,8 +1415,86 @@
         }
       },
       {
-        "source_id": "own2026_q20_nl",
-        "target_id": "own2026_q20_en",
+        "source_id": "own2026_self_employed_side_nl",
+        "target_id": "own2026_self_employed_side_en",
+        "kind": "question",
+        "block": "own2026_work_income",
+        "block_title": "Work and income",
+        "topic": "Work and income",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Werkt u naast uw baan in loondienst ook als zelfstandig ondernemer of zzp'er?",
+          "options": ["Ja", "Nee"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "Besides your job as an employee, do you also work as a self-employed person or freelancer (zzp'er)?",
+          "options": ["Yes", "No"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_work_status_nl"],
+            "after": ["own2026_self_employed_years_nl", "own2026_contract_hours_nl", "own2026_benefits_nl", "own2026_unemployment_benefit_duration_nl", "own2026_social_assistance_application_nl", "own2026_disability_benefit_work_nl", "own2026_disability_benefit_reassessment_nl", "own2026_other_pension_nl", "own2026_state_pension_age_nl", "own2026_benefit_repayment_nl", "own2026_make_ends_meet_nl", "own2026_cut_back_groceries_nl", "own2026_household_income_nl", "own2026_holiday_allowance_payment_nl", "own2026_holiday_allowance_use_nl", "own2026_tax_return_nl"]
+          },
+          "preceding": ["own2026_education_diploma_nl", "own2026_education_father_nl", "own2026_education_mother_nl", "own2026_current_education_nl", "own2026_work_status_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_self_employed_years_nl",
+        "target_id": "own2026_self_employed_years_en",
+        "kind": "question",
+        "block": "own2026_work_income",
+        "block_title": "Work and income",
+        "topic": "Work and income",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Hoeveel jaar werkt u al als zelfstandig ondernemer of zzp'er?",
+          "options": ["jaar"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "How many years have you been working as a self-employed person or freelancer (zzp'er)?",
+          "options": ["years"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_work_status_nl", "own2026_self_employed_side_nl"],
+            "after": ["own2026_contract_hours_nl", "own2026_benefits_nl", "own2026_unemployment_benefit_duration_nl", "own2026_social_assistance_application_nl", "own2026_disability_benefit_work_nl", "own2026_disability_benefit_reassessment_nl", "own2026_other_pension_nl", "own2026_state_pension_age_nl", "own2026_benefit_repayment_nl", "own2026_make_ends_meet_nl", "own2026_cut_back_groceries_nl", "own2026_household_income_nl", "own2026_holiday_allowance_payment_nl", "own2026_holiday_allowance_use_nl", "own2026_tax_return_nl"]
+          },
+          "preceding": ["own2026_education_father_nl", "own2026_education_mother_nl", "own2026_current_education_nl", "own2026_work_status_nl", "own2026_self_employed_side_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_contract_hours_nl",
+        "target_id": "own2026_contract_hours_en",
         "kind": "question",
         "block": "own2026_work_income",
         "block_title": "Work and income",
@@ -1218,10 +1517,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_q19_nl"],
-            "after": ["own2026_q21_nl", "own2026_q22_nl", "own2026_q23_nl", "own2026_q24_nl"]
+            "before": ["own2026_work_status_nl", "own2026_self_employed_side_nl", "own2026_self_employed_years_nl"],
+            "after": ["own2026_benefits_nl", "own2026_unemployment_benefit_duration_nl", "own2026_social_assistance_application_nl", "own2026_disability_benefit_work_nl", "own2026_disability_benefit_reassessment_nl", "own2026_other_pension_nl", "own2026_state_pension_age_nl", "own2026_benefit_repayment_nl", "own2026_make_ends_meet_nl", "own2026_cut_back_groceries_nl", "own2026_household_income_nl", "own2026_holiday_allowance_payment_nl", "own2026_holiday_allowance_use_nl", "own2026_tax_return_nl"]
           },
-          "preceding": ["own2026_intro_q16_nl", "own2026_q16_nl", "own2026_q17_nl", "own2026_q18_nl", "own2026_q19_nl"],
+          "preceding": ["own2026_education_mother_nl", "own2026_current_education_nl", "own2026_work_status_nl", "own2026_self_employed_side_nl", "own2026_self_employed_years_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1233,8 +1532,8 @@
         }
       },
       {
-        "source_id": "own2026_q21_nl",
-        "target_id": "own2026_q21_en",
+        "source_id": "own2026_benefits_nl",
+        "target_id": "own2026_benefits_en",
         "kind": "question",
         "block": "own2026_work_income",
         "block_title": "Work and income",
@@ -1257,10 +1556,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_q19_nl", "own2026_q20_nl"],
-            "after": ["own2026_q22_nl", "own2026_q23_nl", "own2026_q24_nl"]
+            "before": ["own2026_work_status_nl", "own2026_self_employed_side_nl", "own2026_self_employed_years_nl", "own2026_contract_hours_nl"],
+            "after": ["own2026_unemployment_benefit_duration_nl", "own2026_social_assistance_application_nl", "own2026_disability_benefit_work_nl", "own2026_disability_benefit_reassessment_nl", "own2026_other_pension_nl", "own2026_state_pension_age_nl", "own2026_benefit_repayment_nl", "own2026_make_ends_meet_nl", "own2026_cut_back_groceries_nl", "own2026_household_income_nl", "own2026_holiday_allowance_payment_nl", "own2026_holiday_allowance_use_nl", "own2026_tax_return_nl"]
           },
-          "preceding": ["own2026_q16_nl", "own2026_q17_nl", "own2026_q18_nl", "own2026_q19_nl", "own2026_q20_nl"],
+          "preceding": ["own2026_current_education_nl", "own2026_work_status_nl", "own2026_self_employed_side_nl", "own2026_self_employed_years_nl", "own2026_contract_hours_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1272,8 +1571,281 @@
         }
       },
       {
-        "source_id": "own2026_q22_nl",
-        "target_id": "own2026_q22_en",
+        "source_id": "own2026_unemployment_benefit_duration_nl",
+        "target_id": "own2026_unemployment_benefit_duration_en",
+        "kind": "question",
+        "block": "own2026_work_income",
+        "block_title": "Work and income",
+        "topic": "Work and income",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Hoe lang ontvangt u al een WW-uitkering?",
+          "options": ["Korter dan 3 maanden", "3 tot 12 maanden", "1 jaar of langer"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "How long have you been receiving unemployment benefit (WW)?",
+          "options": ["Less than 3 months", "3 to 12 months", "1 year or more"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_work_status_nl", "own2026_self_employed_side_nl", "own2026_self_employed_years_nl", "own2026_contract_hours_nl", "own2026_benefits_nl"],
+            "after": ["own2026_social_assistance_application_nl", "own2026_disability_benefit_work_nl", "own2026_disability_benefit_reassessment_nl", "own2026_other_pension_nl", "own2026_state_pension_age_nl", "own2026_benefit_repayment_nl", "own2026_make_ends_meet_nl", "own2026_cut_back_groceries_nl", "own2026_household_income_nl", "own2026_holiday_allowance_payment_nl", "own2026_holiday_allowance_use_nl", "own2026_tax_return_nl"]
+          },
+          "preceding": ["own2026_work_status_nl", "own2026_self_employed_side_nl", "own2026_self_employed_years_nl", "own2026_contract_hours_nl", "own2026_benefits_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_social_assistance_application_nl",
+        "target_id": "own2026_social_assistance_application_en",
+        "kind": "question",
+        "block": "own2026_work_income",
+        "block_title": "Work and income",
+        "topic": "Work and income",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Heeft u in de afgelopen 12 maanden bij uw gemeente een bijstandsuitkering aangevraagd?",
+          "options": ["Ja", "Nee"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "In the past 12 months, have you applied to your municipality for social assistance benefit (bijstand)?",
+          "options": ["Yes", "No"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_work_status_nl", "own2026_self_employed_side_nl", "own2026_self_employed_years_nl", "own2026_contract_hours_nl", "own2026_benefits_nl", "own2026_unemployment_benefit_duration_nl"],
+            "after": ["own2026_disability_benefit_work_nl", "own2026_disability_benefit_reassessment_nl", "own2026_other_pension_nl", "own2026_state_pension_age_nl", "own2026_benefit_repayment_nl", "own2026_make_ends_meet_nl", "own2026_cut_back_groceries_nl", "own2026_household_income_nl", "own2026_holiday_allowance_payment_nl", "own2026_holiday_allowance_use_nl", "own2026_tax_return_nl"]
+          },
+          "preceding": ["own2026_self_employed_side_nl", "own2026_self_employed_years_nl", "own2026_contract_hours_nl", "own2026_benefits_nl", "own2026_unemployment_benefit_duration_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_disability_benefit_work_nl",
+        "target_id": "own2026_disability_benefit_work_en",
+        "kind": "question",
+        "block": "own2026_work_income",
+        "block_title": "Work and income",
+        "topic": "Work and income",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Werkt u naast uw WIA- of WAO-uitkering?",
+          "options": ["Ja, in loondienst", "Ja, als zelfstandige", "Nee"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "Do you work in addition to receiving your disability benefit (WIA or WAO)?",
+          "options": ["Yes, as an employee", "Yes, as a self-employed person", "No"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_work_status_nl", "own2026_self_employed_side_nl", "own2026_self_employed_years_nl", "own2026_contract_hours_nl", "own2026_benefits_nl", "own2026_unemployment_benefit_duration_nl", "own2026_social_assistance_application_nl"],
+            "after": ["own2026_disability_benefit_reassessment_nl", "own2026_other_pension_nl", "own2026_state_pension_age_nl", "own2026_benefit_repayment_nl", "own2026_make_ends_meet_nl", "own2026_cut_back_groceries_nl", "own2026_household_income_nl", "own2026_holiday_allowance_payment_nl", "own2026_holiday_allowance_use_nl", "own2026_tax_return_nl"]
+          },
+          "preceding": ["own2026_self_employed_years_nl", "own2026_contract_hours_nl", "own2026_benefits_nl", "own2026_unemployment_benefit_duration_nl", "own2026_social_assistance_application_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_disability_benefit_reassessment_nl",
+        "target_id": "own2026_disability_benefit_reassessment_en",
+        "kind": "question",
+        "block": "own2026_work_income",
+        "block_title": "Work and income",
+        "topic": "Work and income",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Bent u in de afgelopen 12 maanden opnieuw gekeurd voor uw WIA- of WAO-uitkering?",
+          "options": ["Ja", "Nee"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "In the past 12 months, have you been reassessed for your disability benefit (WIA or WAO)?",
+          "options": ["Yes", "No"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_work_status_nl", "own2026_self_employed_side_nl", "own2026_self_employed_years_nl", "own2026_contract_hours_nl", "own2026_benefits_nl", "own2026_unemployment_benefit_duration_nl", "own2026_social_assistance_application_nl", "own2026_disability_benefit_work_nl"],
+            "after": ["own2026_other_pension_nl", "own2026_state_pension_age_nl", "own2026_benefit_repayment_nl", "own2026_make_ends_meet_nl", "own2026_cut_back_groceries_nl", "own2026_household_income_nl", "own2026_holiday_allowance_payment_nl", "own2026_holiday_allowance_use_nl", "own2026_tax_return_nl"]
+          },
+          "preceding": ["own2026_contract_hours_nl", "own2026_benefits_nl", "own2026_unemployment_benefit_duration_nl", "own2026_social_assistance_application_nl", "own2026_disability_benefit_work_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_other_pension_nl",
+        "target_id": "own2026_other_pension_en",
+        "kind": "question",
+        "block": "own2026_work_income",
+        "block_title": "Work and income",
+        "topic": "Work and income",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Krijgt u naast uw AOW-pensioen ook pensioen van een pensioenfonds of verzekeraar?",
+          "options": ["Ja", "Nee", "Weet ik niet"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "Besides your state pension (AOW), do you also receive a pension from a pension fund or insurer?",
+          "options": ["Yes", "No", "I don't know"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_work_status_nl", "own2026_self_employed_side_nl", "own2026_self_employed_years_nl", "own2026_contract_hours_nl", "own2026_benefits_nl", "own2026_unemployment_benefit_duration_nl", "own2026_social_assistance_application_nl", "own2026_disability_benefit_work_nl", "own2026_disability_benefit_reassessment_nl"],
+            "after": ["own2026_state_pension_age_nl", "own2026_benefit_repayment_nl", "own2026_make_ends_meet_nl", "own2026_cut_back_groceries_nl", "own2026_household_income_nl", "own2026_holiday_allowance_payment_nl", "own2026_holiday_allowance_use_nl", "own2026_tax_return_nl"]
+          },
+          "preceding": ["own2026_benefits_nl", "own2026_unemployment_benefit_duration_nl", "own2026_social_assistance_application_nl", "own2026_disability_benefit_work_nl", "own2026_disability_benefit_reassessment_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_state_pension_age_nl",
+        "target_id": "own2026_state_pension_age_en",
+        "kind": "question",
+        "block": "own2026_work_income",
+        "block_title": "Work and income",
+        "topic": "Work and income",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Op welke leeftijd verwacht u AOW-pensioen te gaan ontvangen?",
+          "options": ["jaar"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "At what age do you expect to start receiving your state pension (AOW)?",
+          "options": ["years"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_work_status_nl", "own2026_self_employed_side_nl", "own2026_self_employed_years_nl", "own2026_contract_hours_nl", "own2026_benefits_nl", "own2026_unemployment_benefit_duration_nl", "own2026_social_assistance_application_nl", "own2026_disability_benefit_work_nl", "own2026_disability_benefit_reassessment_nl", "own2026_other_pension_nl"],
+            "after": ["own2026_benefit_repayment_nl", "own2026_make_ends_meet_nl", "own2026_cut_back_groceries_nl", "own2026_household_income_nl", "own2026_holiday_allowance_payment_nl", "own2026_holiday_allowance_use_nl", "own2026_tax_return_nl"]
+          },
+          "preceding": ["own2026_unemployment_benefit_duration_nl", "own2026_social_assistance_application_nl", "own2026_disability_benefit_work_nl", "own2026_disability_benefit_reassessment_nl", "own2026_other_pension_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_benefit_repayment_nl",
+        "target_id": "own2026_benefit_repayment_en",
+        "kind": "question",
+        "block": "own2026_work_income",
+        "block_title": "Work and income",
+        "topic": "Work and income",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Heeft u in de afgelopen 12 maanden huurtoeslag, zorgtoeslag of kinderopvangtoeslag moeten terugbetalen?",
+          "options": ["Ja", "Nee", "Weet ik niet"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "In the past 12 months, have you had to pay back any housing benefit (huurtoeslag), healthcare benefit (zorgtoeslag) or childcare benefit (kinderopvangtoeslag)?",
+          "options": ["Yes", "No", "I don't know"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_work_status_nl", "own2026_self_employed_side_nl", "own2026_self_employed_years_nl", "own2026_contract_hours_nl", "own2026_benefits_nl", "own2026_unemployment_benefit_duration_nl", "own2026_social_assistance_application_nl", "own2026_disability_benefit_work_nl", "own2026_disability_benefit_reassessment_nl", "own2026_other_pension_nl", "own2026_state_pension_age_nl"],
+            "after": ["own2026_make_ends_meet_nl", "own2026_cut_back_groceries_nl", "own2026_household_income_nl", "own2026_holiday_allowance_payment_nl", "own2026_holiday_allowance_use_nl", "own2026_tax_return_nl"]
+          },
+          "preceding": ["own2026_social_assistance_application_nl", "own2026_disability_benefit_work_nl", "own2026_disability_benefit_reassessment_nl", "own2026_other_pension_nl", "own2026_state_pension_age_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_make_ends_meet_nl",
+        "target_id": "own2026_make_ends_meet_en",
         "kind": "question",
         "block": "own2026_work_income",
         "block_title": "Work and income",
@@ -1289,17 +1861,17 @@
         },
         "target": {
           "stem": "",
-          "question": "How easy or difficult is it to make ends meet on your household’s income?",
+          "question": "How easy or difficult is it to make ends meet on your household's income?",
           "options": ["Very difficult", "Difficult", "Neither difficult nor easy", "Easy", "Very easy"],
           "instructions": "",
           "page": ""
         },
         "context": {
           "block": {
-            "before": ["own2026_q19_nl", "own2026_q20_nl", "own2026_q21_nl"],
-            "after": ["own2026_q23_nl", "own2026_q24_nl"]
+            "before": ["own2026_work_status_nl", "own2026_self_employed_side_nl", "own2026_self_employed_years_nl", "own2026_contract_hours_nl", "own2026_benefits_nl", "own2026_unemployment_benefit_duration_nl", "own2026_social_assistance_application_nl", "own2026_disability_benefit_work_nl", "own2026_disability_benefit_reassessment_nl", "own2026_other_pension_nl", "own2026_state_pension_age_nl", "own2026_benefit_repayment_nl"],
+            "after": ["own2026_cut_back_groceries_nl", "own2026_household_income_nl", "own2026_holiday_allowance_payment_nl", "own2026_holiday_allowance_use_nl", "own2026_tax_return_nl"]
           },
-          "preceding": ["own2026_q17_nl", "own2026_q18_nl", "own2026_q19_nl", "own2026_q20_nl", "own2026_q21_nl"],
+          "preceding": ["own2026_disability_benefit_work_nl", "own2026_disability_benefit_reassessment_nl", "own2026_other_pension_nl", "own2026_state_pension_age_nl", "own2026_benefit_repayment_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1311,8 +1883,8 @@
         }
       },
       {
-        "source_id": "own2026_q23_nl",
-        "target_id": "own2026_q23_en",
+        "source_id": "own2026_cut_back_groceries_nl",
+        "target_id": "own2026_cut_back_groceries_en",
         "kind": "question",
         "block": "own2026_work_income",
         "block_title": "Work and income",
@@ -1335,10 +1907,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_q19_nl", "own2026_q20_nl", "own2026_q21_nl", "own2026_q22_nl"],
-            "after": ["own2026_q24_nl"]
+            "before": ["own2026_work_status_nl", "own2026_self_employed_side_nl", "own2026_self_employed_years_nl", "own2026_contract_hours_nl", "own2026_benefits_nl", "own2026_unemployment_benefit_duration_nl", "own2026_social_assistance_application_nl", "own2026_disability_benefit_work_nl", "own2026_disability_benefit_reassessment_nl", "own2026_other_pension_nl", "own2026_state_pension_age_nl", "own2026_benefit_repayment_nl", "own2026_make_ends_meet_nl"],
+            "after": ["own2026_household_income_nl", "own2026_holiday_allowance_payment_nl", "own2026_holiday_allowance_use_nl", "own2026_tax_return_nl"]
           },
-          "preceding": ["own2026_q18_nl", "own2026_q19_nl", "own2026_q20_nl", "own2026_q21_nl", "own2026_q22_nl"],
+          "preceding": ["own2026_disability_benefit_reassessment_nl", "own2026_other_pension_nl", "own2026_state_pension_age_nl", "own2026_benefit_repayment_nl", "own2026_make_ends_meet_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1350,8 +1922,8 @@
         }
       },
       {
-        "source_id": "own2026_q24_nl",
-        "target_id": "own2026_q24_en",
+        "source_id": "own2026_household_income_nl",
+        "target_id": "own2026_household_income_en",
         "kind": "question",
         "block": "own2026_work_income",
         "block_title": "Work and income",
@@ -1367,17 +1939,17 @@
         },
         "target": {
           "stem": "",
-          "question": "Roughly what is your household’s net monthly income?",
-          "options": ["Less than €1,500", "€1,500 to €2,500", "€2,500 to €3,500", "€3,500 to €5,000", "€5,000 or more", "I’d rather not say"],
+          "question": "Roughly what is your household's net monthly income?",
+          "options": ["Less than €1,500", "€1,500 to €2,500", "€2,500 to €3,500", "€3,500 to €5,000", "€5,000 or more", "I'd rather not say"],
           "instructions": "Net income is what is paid into your account after tax and contributions. Do not include holiday allowance.",
           "page": ""
         },
         "context": {
           "block": {
-            "before": ["own2026_q19_nl", "own2026_q20_nl", "own2026_q21_nl", "own2026_q22_nl", "own2026_q23_nl"],
-            "after": []
+            "before": ["own2026_work_status_nl", "own2026_self_employed_side_nl", "own2026_self_employed_years_nl", "own2026_contract_hours_nl", "own2026_benefits_nl", "own2026_unemployment_benefit_duration_nl", "own2026_social_assistance_application_nl", "own2026_disability_benefit_work_nl", "own2026_disability_benefit_reassessment_nl", "own2026_other_pension_nl", "own2026_state_pension_age_nl", "own2026_benefit_repayment_nl", "own2026_make_ends_meet_nl", "own2026_cut_back_groceries_nl"],
+            "after": ["own2026_holiday_allowance_payment_nl", "own2026_holiday_allowance_use_nl", "own2026_tax_return_nl"]
           },
-          "preceding": ["own2026_q19_nl", "own2026_q20_nl", "own2026_q21_nl", "own2026_q22_nl", "own2026_q23_nl"],
+          "preceding": ["own2026_other_pension_nl", "own2026_state_pension_age_nl", "own2026_benefit_repayment_nl", "own2026_make_ends_meet_nl", "own2026_cut_back_groceries_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1389,8 +1961,125 @@
         }
       },
       {
-        "source_id": "own2026_q25_nl",
-        "target_id": "own2026_q25_en",
+        "source_id": "own2026_holiday_allowance_payment_nl",
+        "target_id": "own2026_holiday_allowance_payment_en",
+        "kind": "question",
+        "block": "own2026_work_income",
+        "block_title": "Work and income",
+        "topic": "Work and income",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Hoe krijgt u uw vakantiegeld uitbetaald?",
+          "options": ["In één keer, meestal in mei of juni", "Elke maand, samen met mijn salaris", "Ik krijg geen vakantiegeld"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "How is your holiday allowance paid?",
+          "options": ["All at once, usually in May or June", "Every month, with my salary", "I do not receive holiday allowance"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_work_status_nl", "own2026_self_employed_side_nl", "own2026_self_employed_years_nl", "own2026_contract_hours_nl", "own2026_benefits_nl", "own2026_unemployment_benefit_duration_nl", "own2026_social_assistance_application_nl", "own2026_disability_benefit_work_nl", "own2026_disability_benefit_reassessment_nl", "own2026_other_pension_nl", "own2026_state_pension_age_nl", "own2026_benefit_repayment_nl", "own2026_make_ends_meet_nl", "own2026_cut_back_groceries_nl", "own2026_household_income_nl"],
+            "after": ["own2026_holiday_allowance_use_nl", "own2026_tax_return_nl"]
+          },
+          "preceding": ["own2026_state_pension_age_nl", "own2026_benefit_repayment_nl", "own2026_make_ends_meet_nl", "own2026_cut_back_groceries_nl", "own2026_household_income_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_holiday_allowance_use_nl",
+        "target_id": "own2026_holiday_allowance_use_en",
+        "kind": "question",
+        "block": "own2026_work_income",
+        "block_title": "Work and income",
+        "topic": "Work and income",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Waar gebruikt u uw vakantiegeld vooral voor?",
+          "options": ["Vakantie", "Sparen", "Vaste lasten of rekeningen", "Schulden aflossen", "Iets anders"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "What do you mainly use your holiday allowance for?",
+          "options": ["Holidays", "Savings", "Fixed monthly costs or bills", "Paying off debts", "Something else"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_work_status_nl", "own2026_self_employed_side_nl", "own2026_self_employed_years_nl", "own2026_contract_hours_nl", "own2026_benefits_nl", "own2026_unemployment_benefit_duration_nl", "own2026_social_assistance_application_nl", "own2026_disability_benefit_work_nl", "own2026_disability_benefit_reassessment_nl", "own2026_other_pension_nl", "own2026_state_pension_age_nl", "own2026_benefit_repayment_nl", "own2026_make_ends_meet_nl", "own2026_cut_back_groceries_nl", "own2026_household_income_nl", "own2026_holiday_allowance_payment_nl"],
+            "after": ["own2026_tax_return_nl"]
+          },
+          "preceding": ["own2026_benefit_repayment_nl", "own2026_make_ends_meet_nl", "own2026_cut_back_groceries_nl", "own2026_household_income_nl", "own2026_holiday_allowance_payment_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_tax_return_nl",
+        "target_id": "own2026_tax_return_en",
+        "kind": "question",
+        "block": "own2026_work_income",
+        "block_title": "Work and income",
+        "topic": "Work and income",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Wie doet uw aangifte inkomstenbelasting bij de Belastingdienst?",
+          "options": ["Ik doe het zelf", "Mijn partner", "Iemand anders, bijvoorbeeld een familielid of belastingadviseur", "Ik hoef geen aangifte te doen", "Weet ik niet"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "Who files your income tax return with the Tax Administration (Belastingdienst)?",
+          "options": ["I do it myself", "My partner", "Someone else, for example a relative or tax adviser", "I do not have to file a tax return", "I don't know"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_work_status_nl", "own2026_self_employed_side_nl", "own2026_self_employed_years_nl", "own2026_contract_hours_nl", "own2026_benefits_nl", "own2026_unemployment_benefit_duration_nl", "own2026_social_assistance_application_nl", "own2026_disability_benefit_work_nl", "own2026_disability_benefit_reassessment_nl", "own2026_other_pension_nl", "own2026_state_pension_age_nl", "own2026_benefit_repayment_nl", "own2026_make_ends_meet_nl", "own2026_cut_back_groceries_nl", "own2026_household_income_nl", "own2026_holiday_allowance_payment_nl", "own2026_holiday_allowance_use_nl"],
+            "after": []
+          },
+          "preceding": ["own2026_make_ends_meet_nl", "own2026_cut_back_groceries_nl", "own2026_household_income_nl", "own2026_holiday_allowance_payment_nl", "own2026_holiday_allowance_use_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_health_nl",
+        "target_id": "own2026_health_en",
         "kind": "question",
         "block": "own2026_health",
         "block_title": "Health and healthcare",
@@ -1414,9 +2103,9 @@
         "context": {
           "block": {
             "before": [],
-            "after": ["own2026_q26_nl", "own2026_q27_nl", "own2026_q28_nl", "own2026_q29a_nl", "own2026_q29b_nl", "own2026_q29c_nl"]
+            "after": ["own2026_gp_visit_nl", "own2026_care_postponed_excess_nl", "own2026_voluntary_excess_nl", "own2026_premium_affordability_nl", "own2026_supplementary_insurance_nl", "own2026_health_insurer_nl", "own2026_supplementary_insurance_care_nl", "own2026_supplementary_insurance_cancelled_nl", "own2026_hard_to_get_going_nl", "own2026_worked_up_nl", "own2026_no_motivation_nl"]
           },
-          "preceding": ["own2026_q20_nl", "own2026_q21_nl", "own2026_q22_nl", "own2026_q23_nl", "own2026_q24_nl"],
+          "preceding": ["own2026_cut_back_groceries_nl", "own2026_household_income_nl", "own2026_holiday_allowance_payment_nl", "own2026_holiday_allowance_use_nl", "own2026_tax_return_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1428,8 +2117,8 @@
         }
       },
       {
-        "source_id": "own2026_q26_nl",
-        "target_id": "own2026_q26_en",
+        "source_id": "own2026_gp_visit_nl",
+        "target_id": "own2026_gp_visit_en",
         "kind": "question",
         "block": "own2026_health",
         "block_title": "Health and healthcare",
@@ -1452,10 +2141,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_q25_nl"],
-            "after": ["own2026_q27_nl", "own2026_q28_nl", "own2026_q29a_nl", "own2026_q29b_nl", "own2026_q29c_nl"]
+            "before": ["own2026_health_nl"],
+            "after": ["own2026_care_postponed_excess_nl", "own2026_voluntary_excess_nl", "own2026_premium_affordability_nl", "own2026_supplementary_insurance_nl", "own2026_health_insurer_nl", "own2026_supplementary_insurance_care_nl", "own2026_supplementary_insurance_cancelled_nl", "own2026_hard_to_get_going_nl", "own2026_worked_up_nl", "own2026_no_motivation_nl"]
           },
-          "preceding": ["own2026_q21_nl", "own2026_q22_nl", "own2026_q23_nl", "own2026_q24_nl", "own2026_q25_nl"],
+          "preceding": ["own2026_household_income_nl", "own2026_holiday_allowance_payment_nl", "own2026_holiday_allowance_use_nl", "own2026_tax_return_nl", "own2026_health_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1467,8 +2156,8 @@
         }
       },
       {
-        "source_id": "own2026_q27_nl",
-        "target_id": "own2026_q27_en",
+        "source_id": "own2026_care_postponed_excess_nl",
+        "target_id": "own2026_care_postponed_excess_en",
         "kind": "question",
         "block": "own2026_health",
         "block_title": "Health and healthcare",
@@ -1491,10 +2180,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_q25_nl", "own2026_q26_nl"],
-            "after": ["own2026_q28_nl", "own2026_q29a_nl", "own2026_q29b_nl", "own2026_q29c_nl"]
+            "before": ["own2026_health_nl", "own2026_gp_visit_nl"],
+            "after": ["own2026_voluntary_excess_nl", "own2026_premium_affordability_nl", "own2026_supplementary_insurance_nl", "own2026_health_insurer_nl", "own2026_supplementary_insurance_care_nl", "own2026_supplementary_insurance_cancelled_nl", "own2026_hard_to_get_going_nl", "own2026_worked_up_nl", "own2026_no_motivation_nl"]
           },
-          "preceding": ["own2026_q22_nl", "own2026_q23_nl", "own2026_q24_nl", "own2026_q25_nl", "own2026_q26_nl"],
+          "preceding": ["own2026_holiday_allowance_payment_nl", "own2026_holiday_allowance_use_nl", "own2026_tax_return_nl", "own2026_health_nl", "own2026_gp_visit_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1506,8 +2195,86 @@
         }
       },
       {
-        "source_id": "own2026_q28_nl",
-        "target_id": "own2026_q28_en",
+        "source_id": "own2026_voluntary_excess_nl",
+        "target_id": "own2026_voluntary_excess_en",
+        "kind": "question",
+        "block": "own2026_health",
+        "block_title": "Health and healthcare",
+        "topic": "Health and healthcare",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Heeft u uw eigen risico vrijwillig verhoogd?",
+          "options": ["Ja", "Nee", "Weet ik niet"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "Have you voluntarily increased your health insurance excess (eigen risico)?",
+          "options": ["Yes", "No", "I don't know"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_health_nl", "own2026_gp_visit_nl", "own2026_care_postponed_excess_nl"],
+            "after": ["own2026_premium_affordability_nl", "own2026_supplementary_insurance_nl", "own2026_health_insurer_nl", "own2026_supplementary_insurance_care_nl", "own2026_supplementary_insurance_cancelled_nl", "own2026_hard_to_get_going_nl", "own2026_worked_up_nl", "own2026_no_motivation_nl"]
+          },
+          "preceding": ["own2026_holiday_allowance_use_nl", "own2026_tax_return_nl", "own2026_health_nl", "own2026_gp_visit_nl", "own2026_care_postponed_excess_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_premium_affordability_nl",
+        "target_id": "own2026_premium_affordability_en",
+        "kind": "question",
+        "block": "own2026_health",
+        "block_title": "Health and healthcare",
+        "topic": "Health and healthcare",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Hoe makkelijk of moeilijk kunt u de premie van uw zorgverzekering betalen, na aftrek van de zorgtoeslag?",
+          "options": ["Zeer moeilijk", "Moeilijk", "Niet moeilijk, niet makkelijk", "Makkelijk", "Zeer makkelijk"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "How easy or difficult is it for you to pay your health insurance premium, once your healthcare benefit (zorgtoeslag) has been taken into account?",
+          "options": ["Very difficult", "Difficult", "Neither difficult nor easy", "Easy", "Very easy"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_health_nl", "own2026_gp_visit_nl", "own2026_care_postponed_excess_nl", "own2026_voluntary_excess_nl"],
+            "after": ["own2026_supplementary_insurance_nl", "own2026_health_insurer_nl", "own2026_supplementary_insurance_care_nl", "own2026_supplementary_insurance_cancelled_nl", "own2026_hard_to_get_going_nl", "own2026_worked_up_nl", "own2026_no_motivation_nl"]
+          },
+          "preceding": ["own2026_tax_return_nl", "own2026_health_nl", "own2026_gp_visit_nl", "own2026_care_postponed_excess_nl", "own2026_voluntary_excess_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_supplementary_insurance_nl",
+        "target_id": "own2026_supplementary_insurance_en",
         "kind": "question",
         "block": "own2026_health",
         "block_title": "Health and healthcare",
@@ -1523,17 +2290,17 @@
         },
         "target": {
           "stem": "",
-          "question": "Do you have supplementary health insurance in addition to your basic insurance?",
-          "options": ["Yes", "No", "I don’t know"],
+          "question": "Do you have supplementary health insurance in addition to your basic health insurance?",
+          "options": ["Yes", "No", "I don't know"],
           "instructions": "",
           "page": ""
         },
         "context": {
           "block": {
-            "before": ["own2026_q25_nl", "own2026_q26_nl", "own2026_q27_nl"],
-            "after": ["own2026_q29a_nl", "own2026_q29b_nl", "own2026_q29c_nl"]
+            "before": ["own2026_health_nl", "own2026_gp_visit_nl", "own2026_care_postponed_excess_nl", "own2026_voluntary_excess_nl", "own2026_premium_affordability_nl"],
+            "after": ["own2026_health_insurer_nl", "own2026_supplementary_insurance_care_nl", "own2026_supplementary_insurance_cancelled_nl", "own2026_hard_to_get_going_nl", "own2026_worked_up_nl", "own2026_no_motivation_nl"]
           },
-          "preceding": ["own2026_q23_nl", "own2026_q24_nl", "own2026_q25_nl", "own2026_q26_nl", "own2026_q27_nl"],
+          "preceding": ["own2026_health_nl", "own2026_gp_visit_nl", "own2026_care_postponed_excess_nl", "own2026_voluntary_excess_nl", "own2026_premium_affordability_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1545,8 +2312,125 @@
         }
       },
       {
-        "source_id": "own2026_q29a_nl",
-        "target_id": "own2026_q29a_en",
+        "source_id": "own2026_health_insurer_nl",
+        "target_id": "own2026_health_insurer_en",
+        "kind": "question",
+        "block": "own2026_health",
+        "block_title": "Health and healthcare",
+        "topic": "Health and healthcare",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Bij welke zorgverzekeraar heeft u uw basisverzekering?",
+          "options": [],
+          "instructions": "Typ de naam van uw zorgverzekeraar.",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "With which health insurer do you have your basic health insurance?",
+          "options": [],
+          "instructions": "Type the name of your health insurer.",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_health_nl", "own2026_gp_visit_nl", "own2026_care_postponed_excess_nl", "own2026_voluntary_excess_nl", "own2026_premium_affordability_nl", "own2026_supplementary_insurance_nl"],
+            "after": ["own2026_supplementary_insurance_care_nl", "own2026_supplementary_insurance_cancelled_nl", "own2026_hard_to_get_going_nl", "own2026_worked_up_nl", "own2026_no_motivation_nl"]
+          },
+          "preceding": ["own2026_gp_visit_nl", "own2026_care_postponed_excess_nl", "own2026_voluntary_excess_nl", "own2026_premium_affordability_nl", "own2026_supplementary_insurance_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_supplementary_insurance_care_nl",
+        "target_id": "own2026_supplementary_insurance_care_en",
+        "kind": "question",
+        "block": "own2026_health",
+        "block_title": "Health and healthcare",
+        "topic": "Health and healthcare",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Voor welke zorg heeft u een aanvullende zorgverzekering afgesloten?",
+          "options": ["Tandarts", "Fysiotherapie", "Bril of contactlenzen", "Zorg in het buitenland", "Iets anders"],
+          "instructions": "U kunt meer dan één antwoord geven.",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "What care did you take out supplementary health insurance for?",
+          "options": ["Dentist", "Physiotherapy", "Glasses or contact lenses", "Care abroad", "Something else"],
+          "instructions": "You may give more than one answer.",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_health_nl", "own2026_gp_visit_nl", "own2026_care_postponed_excess_nl", "own2026_voluntary_excess_nl", "own2026_premium_affordability_nl", "own2026_supplementary_insurance_nl", "own2026_health_insurer_nl"],
+            "after": ["own2026_supplementary_insurance_cancelled_nl", "own2026_hard_to_get_going_nl", "own2026_worked_up_nl", "own2026_no_motivation_nl"]
+          },
+          "preceding": ["own2026_care_postponed_excess_nl", "own2026_voluntary_excess_nl", "own2026_premium_affordability_nl", "own2026_supplementary_insurance_nl", "own2026_health_insurer_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_supplementary_insurance_cancelled_nl",
+        "target_id": "own2026_supplementary_insurance_cancelled_en",
+        "kind": "question",
+        "block": "own2026_health",
+        "block_title": "Health and healthcare",
+        "topic": "Health and healthcare",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Heeft u in de afgelopen 12 maanden uw aanvullende zorgverzekering opgezegd of verlaagd omdat die te duur werd?",
+          "options": ["Ja", "Nee"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "In the past 12 months, have you cancelled or reduced your supplementary health insurance because it became too expensive?",
+          "options": ["Yes", "No"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_health_nl", "own2026_gp_visit_nl", "own2026_care_postponed_excess_nl", "own2026_voluntary_excess_nl", "own2026_premium_affordability_nl", "own2026_supplementary_insurance_nl", "own2026_health_insurer_nl", "own2026_supplementary_insurance_care_nl"],
+            "after": ["own2026_hard_to_get_going_nl", "own2026_worked_up_nl", "own2026_no_motivation_nl"]
+          },
+          "preceding": ["own2026_voluntary_excess_nl", "own2026_premium_affordability_nl", "own2026_supplementary_insurance_nl", "own2026_health_insurer_nl", "own2026_supplementary_insurance_care_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_hard_to_get_going_nl",
+        "target_id": "own2026_hard_to_get_going_en",
         "kind": "question",
         "block": "own2026_health",
         "block_title": "Health and healthcare",
@@ -1555,7 +2439,7 @@
         "guidance": "",
         "source": {
           "stem": "Hoe vaak komt het de laatste tijd voor dat u …",
-          "question": "… ’s ochtends moeilijk op gang komt?",
+          "question": "… 's ochtends moeilijk op gang komt?",
           "options": ["Nooit", "Soms", "Vaak", "Altijd"],
           "instructions": "",
           "page": ""
@@ -1569,10 +2453,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_q25_nl", "own2026_q26_nl", "own2026_q27_nl", "own2026_q28_nl"],
-            "after": ["own2026_q29b_nl", "own2026_q29c_nl"]
+            "before": ["own2026_health_nl", "own2026_gp_visit_nl", "own2026_care_postponed_excess_nl", "own2026_voluntary_excess_nl", "own2026_premium_affordability_nl", "own2026_supplementary_insurance_nl", "own2026_health_insurer_nl", "own2026_supplementary_insurance_care_nl", "own2026_supplementary_insurance_cancelled_nl"],
+            "after": ["own2026_worked_up_nl", "own2026_no_motivation_nl"]
           },
-          "preceding": ["own2026_q24_nl", "own2026_q25_nl", "own2026_q26_nl", "own2026_q27_nl", "own2026_q28_nl"],
+          "preceding": ["own2026_premium_affordability_nl", "own2026_supplementary_insurance_nl", "own2026_health_insurer_nl", "own2026_supplementary_insurance_care_nl", "own2026_supplementary_insurance_cancelled_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1584,8 +2468,8 @@
         }
       },
       {
-        "source_id": "own2026_q29b_nl",
-        "target_id": "own2026_q29b_en",
+        "source_id": "own2026_worked_up_nl",
+        "target_id": "own2026_worked_up_en",
         "kind": "question",
         "block": "own2026_health",
         "block_title": "Health and healthcare",
@@ -1608,10 +2492,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_q25_nl", "own2026_q26_nl", "own2026_q27_nl", "own2026_q28_nl", "own2026_q29a_nl"],
-            "after": ["own2026_q29c_nl"]
+            "before": ["own2026_health_nl", "own2026_gp_visit_nl", "own2026_care_postponed_excess_nl", "own2026_voluntary_excess_nl", "own2026_premium_affordability_nl", "own2026_supplementary_insurance_nl", "own2026_health_insurer_nl", "own2026_supplementary_insurance_care_nl", "own2026_supplementary_insurance_cancelled_nl", "own2026_hard_to_get_going_nl"],
+            "after": ["own2026_no_motivation_nl"]
           },
-          "preceding": ["own2026_q25_nl", "own2026_q26_nl", "own2026_q27_nl", "own2026_q28_nl", "own2026_q29a_nl"],
+          "preceding": ["own2026_supplementary_insurance_nl", "own2026_health_insurer_nl", "own2026_supplementary_insurance_care_nl", "own2026_supplementary_insurance_cancelled_nl", "own2026_hard_to_get_going_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1623,8 +2507,8 @@
         }
       },
       {
-        "source_id": "own2026_q29c_nl",
-        "target_id": "own2026_q29c_en",
+        "source_id": "own2026_no_motivation_nl",
+        "target_id": "own2026_no_motivation_en",
         "kind": "question",
         "block": "own2026_health",
         "block_title": "Health and healthcare",
@@ -1647,10 +2531,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_q25_nl", "own2026_q26_nl", "own2026_q27_nl", "own2026_q28_nl", "own2026_q29a_nl", "own2026_q29b_nl"],
+            "before": ["own2026_health_nl", "own2026_gp_visit_nl", "own2026_care_postponed_excess_nl", "own2026_voluntary_excess_nl", "own2026_premium_affordability_nl", "own2026_supplementary_insurance_nl", "own2026_health_insurer_nl", "own2026_supplementary_insurance_care_nl", "own2026_supplementary_insurance_cancelled_nl", "own2026_hard_to_get_going_nl", "own2026_worked_up_nl"],
             "after": []
           },
-          "preceding": ["own2026_q26_nl", "own2026_q27_nl", "own2026_q28_nl", "own2026_q29a_nl", "own2026_q29b_nl"],
+          "preceding": ["own2026_health_insurer_nl", "own2026_supplementary_insurance_care_nl", "own2026_supplementary_insurance_cancelled_nl", "own2026_hard_to_get_going_nl", "own2026_worked_up_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1662,8 +2546,8 @@
         }
       },
       {
-        "source_id": "own2026_intro_q30_nl",
-        "target_id": "own2026_intro_q30_en",
+        "source_id": "own2026_intro_society_nl",
+        "target_id": "own2026_intro_society_en",
         "kind": "intro",
         "block": "own2026_society",
         "block_title": "Society and politics",
@@ -1683,9 +2567,9 @@
         "context": {
           "block": {
             "before": [],
-            "after": ["own2026_q30_nl", "own2026_q31a_nl", "own2026_q31b_nl", "own2026_q31c_nl", "own2026_q31d_nl", "own2026_q31e_nl", "own2026_q32a_nl", "own2026_q32b_nl", "own2026_q32c_nl", "own2026_q32d_nl", "own2026_q32e_nl"]
+            "after": ["own2026_political_interest_nl", "own2026_voted_nl", "own2026_trust_parliament_nl", "own2026_trust_courts_nl", "own2026_trust_police_nl", "own2026_trust_municipality_nl", "own2026_trust_tax_authority_nl", "own2026_tax_letter_nl", "own2026_voting_important_nl", "own2026_politicians_promises_nl", "own2026_government_interference_nl", "own2026_no_say_nl", "own2026_free_speech_nl", "own2026_benefit_rules_nl", "own2026_unemployed_take_any_job_nl", "own2026_social_assistance_in_return_nl", "own2026_lower_excess_nl", "own2026_physio_basic_insurance_nl", "own2026_parliament_listens_nl", "own2026_carers_support_nl"]
           },
-          "preceding": ["own2026_q27_nl", "own2026_q28_nl", "own2026_q29a_nl", "own2026_q29b_nl", "own2026_q29c_nl"],
+          "preceding": ["own2026_supplementary_insurance_care_nl", "own2026_supplementary_insurance_cancelled_nl", "own2026_hard_to_get_going_nl", "own2026_worked_up_nl", "own2026_no_motivation_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1697,8 +2581,8 @@
         }
       },
       {
-        "source_id": "own2026_q30_nl",
-        "target_id": "own2026_q30_en",
+        "source_id": "own2026_political_interest_nl",
+        "target_id": "own2026_political_interest_en",
         "kind": "question",
         "block": "own2026_society",
         "block_title": "Society and politics",
@@ -1721,10 +2605,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q30_nl"],
-            "after": ["own2026_q31a_nl", "own2026_q31b_nl", "own2026_q31c_nl", "own2026_q31d_nl", "own2026_q31e_nl", "own2026_q32a_nl", "own2026_q32b_nl", "own2026_q32c_nl", "own2026_q32d_nl", "own2026_q32e_nl"]
+            "before": ["own2026_intro_society_nl"],
+            "after": ["own2026_voted_nl", "own2026_trust_parliament_nl", "own2026_trust_courts_nl", "own2026_trust_police_nl", "own2026_trust_municipality_nl", "own2026_trust_tax_authority_nl", "own2026_tax_letter_nl", "own2026_voting_important_nl", "own2026_politicians_promises_nl", "own2026_government_interference_nl", "own2026_no_say_nl", "own2026_free_speech_nl", "own2026_benefit_rules_nl", "own2026_unemployed_take_any_job_nl", "own2026_social_assistance_in_return_nl", "own2026_lower_excess_nl", "own2026_physio_basic_insurance_nl", "own2026_parliament_listens_nl", "own2026_carers_support_nl"]
           },
-          "preceding": ["own2026_q28_nl", "own2026_q29a_nl", "own2026_q29b_nl", "own2026_q29c_nl", "own2026_intro_q30_nl"],
+          "preceding": ["own2026_supplementary_insurance_cancelled_nl", "own2026_hard_to_get_going_nl", "own2026_worked_up_nl", "own2026_no_motivation_nl", "own2026_intro_society_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1736,8 +2620,47 @@
         }
       },
       {
-        "source_id": "own2026_q31a_nl",
-        "target_id": "own2026_q31a_en",
+        "source_id": "own2026_voted_nl",
+        "target_id": "own2026_voted_en",
+        "kind": "question",
+        "block": "own2026_society",
+        "block_title": "Society and politics",
+        "topic": "Society and politics",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Heeft u gestemd bij de laatste Tweede Kamerverkiezingen?",
+          "options": ["Ja", "Nee", "Ik mocht niet stemmen", "Dat zeg ik liever niet"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "Did you vote in the last election for the House of Representatives?",
+          "options": ["Yes", "No", "I was not eligible to vote", "I'd rather not say"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_society_nl", "own2026_political_interest_nl"],
+            "after": ["own2026_trust_parliament_nl", "own2026_trust_courts_nl", "own2026_trust_police_nl", "own2026_trust_municipality_nl", "own2026_trust_tax_authority_nl", "own2026_tax_letter_nl", "own2026_voting_important_nl", "own2026_politicians_promises_nl", "own2026_government_interference_nl", "own2026_no_say_nl", "own2026_free_speech_nl", "own2026_benefit_rules_nl", "own2026_unemployed_take_any_job_nl", "own2026_social_assistance_in_return_nl", "own2026_lower_excess_nl", "own2026_physio_basic_insurance_nl", "own2026_parliament_listens_nl", "own2026_carers_support_nl"]
+          },
+          "preceding": ["own2026_hard_to_get_going_nl", "own2026_worked_up_nl", "own2026_no_motivation_nl", "own2026_intro_society_nl", "own2026_political_interest_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_trust_parliament_nl",
+        "target_id": "own2026_trust_parliament_en",
         "kind": "question",
         "block": "own2026_society",
         "block_title": "Society and politics",
@@ -1760,10 +2683,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q30_nl", "own2026_q30_nl"],
-            "after": ["own2026_q31b_nl", "own2026_q31c_nl", "own2026_q31d_nl", "own2026_q31e_nl", "own2026_q32a_nl", "own2026_q32b_nl", "own2026_q32c_nl", "own2026_q32d_nl", "own2026_q32e_nl"]
+            "before": ["own2026_intro_society_nl", "own2026_political_interest_nl", "own2026_voted_nl"],
+            "after": ["own2026_trust_courts_nl", "own2026_trust_police_nl", "own2026_trust_municipality_nl", "own2026_trust_tax_authority_nl", "own2026_tax_letter_nl", "own2026_voting_important_nl", "own2026_politicians_promises_nl", "own2026_government_interference_nl", "own2026_no_say_nl", "own2026_free_speech_nl", "own2026_benefit_rules_nl", "own2026_unemployed_take_any_job_nl", "own2026_social_assistance_in_return_nl", "own2026_lower_excess_nl", "own2026_physio_basic_insurance_nl", "own2026_parliament_listens_nl", "own2026_carers_support_nl"]
           },
-          "preceding": ["own2026_q29a_nl", "own2026_q29b_nl", "own2026_q29c_nl", "own2026_intro_q30_nl", "own2026_q30_nl"],
+          "preceding": ["own2026_worked_up_nl", "own2026_no_motivation_nl", "own2026_intro_society_nl", "own2026_political_interest_nl", "own2026_voted_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1775,8 +2698,8 @@
         }
       },
       {
-        "source_id": "own2026_q31b_nl",
-        "target_id": "own2026_q31b_en",
+        "source_id": "own2026_trust_courts_nl",
+        "target_id": "own2026_trust_courts_en",
         "kind": "question",
         "block": "own2026_society",
         "block_title": "Society and politics",
@@ -1799,10 +2722,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q30_nl", "own2026_q30_nl", "own2026_q31a_nl"],
-            "after": ["own2026_q31c_nl", "own2026_q31d_nl", "own2026_q31e_nl", "own2026_q32a_nl", "own2026_q32b_nl", "own2026_q32c_nl", "own2026_q32d_nl", "own2026_q32e_nl"]
+            "before": ["own2026_intro_society_nl", "own2026_political_interest_nl", "own2026_voted_nl", "own2026_trust_parliament_nl"],
+            "after": ["own2026_trust_police_nl", "own2026_trust_municipality_nl", "own2026_trust_tax_authority_nl", "own2026_tax_letter_nl", "own2026_voting_important_nl", "own2026_politicians_promises_nl", "own2026_government_interference_nl", "own2026_no_say_nl", "own2026_free_speech_nl", "own2026_benefit_rules_nl", "own2026_unemployed_take_any_job_nl", "own2026_social_assistance_in_return_nl", "own2026_lower_excess_nl", "own2026_physio_basic_insurance_nl", "own2026_parliament_listens_nl", "own2026_carers_support_nl"]
           },
-          "preceding": ["own2026_q29b_nl", "own2026_q29c_nl", "own2026_intro_q30_nl", "own2026_q30_nl", "own2026_q31a_nl"],
+          "preceding": ["own2026_no_motivation_nl", "own2026_intro_society_nl", "own2026_political_interest_nl", "own2026_voted_nl", "own2026_trust_parliament_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1814,8 +2737,8 @@
         }
       },
       {
-        "source_id": "own2026_q31c_nl",
-        "target_id": "own2026_q31c_en",
+        "source_id": "own2026_trust_police_nl",
+        "target_id": "own2026_trust_police_en",
         "kind": "question",
         "block": "own2026_society",
         "block_title": "Society and politics",
@@ -1838,10 +2761,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q30_nl", "own2026_q30_nl", "own2026_q31a_nl", "own2026_q31b_nl"],
-            "after": ["own2026_q31d_nl", "own2026_q31e_nl", "own2026_q32a_nl", "own2026_q32b_nl", "own2026_q32c_nl", "own2026_q32d_nl", "own2026_q32e_nl"]
+            "before": ["own2026_intro_society_nl", "own2026_political_interest_nl", "own2026_voted_nl", "own2026_trust_parliament_nl", "own2026_trust_courts_nl"],
+            "after": ["own2026_trust_municipality_nl", "own2026_trust_tax_authority_nl", "own2026_tax_letter_nl", "own2026_voting_important_nl", "own2026_politicians_promises_nl", "own2026_government_interference_nl", "own2026_no_say_nl", "own2026_free_speech_nl", "own2026_benefit_rules_nl", "own2026_unemployed_take_any_job_nl", "own2026_social_assistance_in_return_nl", "own2026_lower_excess_nl", "own2026_physio_basic_insurance_nl", "own2026_parliament_listens_nl", "own2026_carers_support_nl"]
           },
-          "preceding": ["own2026_q29c_nl", "own2026_intro_q30_nl", "own2026_q30_nl", "own2026_q31a_nl", "own2026_q31b_nl"],
+          "preceding": ["own2026_intro_society_nl", "own2026_political_interest_nl", "own2026_voted_nl", "own2026_trust_parliament_nl", "own2026_trust_courts_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1853,8 +2776,8 @@
         }
       },
       {
-        "source_id": "own2026_q31d_nl",
-        "target_id": "own2026_q31d_en",
+        "source_id": "own2026_trust_municipality_nl",
+        "target_id": "own2026_trust_municipality_en",
         "kind": "question",
         "block": "own2026_society",
         "block_title": "Society and politics",
@@ -1877,10 +2800,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q30_nl", "own2026_q30_nl", "own2026_q31a_nl", "own2026_q31b_nl", "own2026_q31c_nl"],
-            "after": ["own2026_q31e_nl", "own2026_q32a_nl", "own2026_q32b_nl", "own2026_q32c_nl", "own2026_q32d_nl", "own2026_q32e_nl"]
+            "before": ["own2026_intro_society_nl", "own2026_political_interest_nl", "own2026_voted_nl", "own2026_trust_parliament_nl", "own2026_trust_courts_nl", "own2026_trust_police_nl"],
+            "after": ["own2026_trust_tax_authority_nl", "own2026_tax_letter_nl", "own2026_voting_important_nl", "own2026_politicians_promises_nl", "own2026_government_interference_nl", "own2026_no_say_nl", "own2026_free_speech_nl", "own2026_benefit_rules_nl", "own2026_unemployed_take_any_job_nl", "own2026_social_assistance_in_return_nl", "own2026_lower_excess_nl", "own2026_physio_basic_insurance_nl", "own2026_parliament_listens_nl", "own2026_carers_support_nl"]
           },
-          "preceding": ["own2026_intro_q30_nl", "own2026_q30_nl", "own2026_q31a_nl", "own2026_q31b_nl", "own2026_q31c_nl"],
+          "preceding": ["own2026_political_interest_nl", "own2026_voted_nl", "own2026_trust_parliament_nl", "own2026_trust_courts_nl", "own2026_trust_police_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1892,8 +2815,8 @@
         }
       },
       {
-        "source_id": "own2026_q31e_nl",
-        "target_id": "own2026_q31e_en",
+        "source_id": "own2026_trust_tax_authority_nl",
+        "target_id": "own2026_trust_tax_authority_en",
         "kind": "question",
         "block": "own2026_society",
         "block_title": "Society and politics",
@@ -1909,17 +2832,17 @@
         },
         "target": {
           "stem": "How much trust do you have in …",
-          "question": "… the Tax and Customs Administration (Belastingdienst)?",
+          "question": "… the Tax Administration (Belastingdienst)?",
           "options": ["A great deal of trust", "Quite a lot of trust", "Neither a lot nor a little trust", "Little trust", "Very little trust"],
           "instructions": "",
           "page": ""
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q30_nl", "own2026_q30_nl", "own2026_q31a_nl", "own2026_q31b_nl", "own2026_q31c_nl", "own2026_q31d_nl"],
-            "after": ["own2026_q32a_nl", "own2026_q32b_nl", "own2026_q32c_nl", "own2026_q32d_nl", "own2026_q32e_nl"]
+            "before": ["own2026_intro_society_nl", "own2026_political_interest_nl", "own2026_voted_nl", "own2026_trust_parliament_nl", "own2026_trust_courts_nl", "own2026_trust_police_nl", "own2026_trust_municipality_nl"],
+            "after": ["own2026_tax_letter_nl", "own2026_voting_important_nl", "own2026_politicians_promises_nl", "own2026_government_interference_nl", "own2026_no_say_nl", "own2026_free_speech_nl", "own2026_benefit_rules_nl", "own2026_unemployed_take_any_job_nl", "own2026_social_assistance_in_return_nl", "own2026_lower_excess_nl", "own2026_physio_basic_insurance_nl", "own2026_parliament_listens_nl", "own2026_carers_support_nl"]
           },
-          "preceding": ["own2026_q30_nl", "own2026_q31a_nl", "own2026_q31b_nl", "own2026_q31c_nl", "own2026_q31d_nl"],
+          "preceding": ["own2026_voted_nl", "own2026_trust_parliament_nl", "own2026_trust_courts_nl", "own2026_trust_police_nl", "own2026_trust_municipality_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1931,8 +2854,47 @@
         }
       },
       {
-        "source_id": "own2026_q32a_nl",
-        "target_id": "own2026_q32a_en",
+        "source_id": "own2026_tax_letter_nl",
+        "target_id": "own2026_tax_letter_en",
+        "kind": "question",
+        "block": "own2026_society",
+        "block_title": "Society and politics",
+        "topic": "Society and politics",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Heeft u in de afgelopen 12 maanden een brief van de Belastingdienst gekregen die u moeilijk te begrijpen vond?",
+          "options": ["Ja", "Nee", "Weet ik niet"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "In the past 12 months, have you received a letter from the Tax Administration (Belastingdienst) that you found hard to understand?",
+          "options": ["Yes", "No", "I don't know"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_society_nl", "own2026_political_interest_nl", "own2026_voted_nl", "own2026_trust_parliament_nl", "own2026_trust_courts_nl", "own2026_trust_police_nl", "own2026_trust_municipality_nl", "own2026_trust_tax_authority_nl"],
+            "after": ["own2026_voting_important_nl", "own2026_politicians_promises_nl", "own2026_government_interference_nl", "own2026_no_say_nl", "own2026_free_speech_nl", "own2026_benefit_rules_nl", "own2026_unemployed_take_any_job_nl", "own2026_social_assistance_in_return_nl", "own2026_lower_excess_nl", "own2026_physio_basic_insurance_nl", "own2026_parliament_listens_nl", "own2026_carers_support_nl"]
+          },
+          "preceding": ["own2026_trust_parliament_nl", "own2026_trust_courts_nl", "own2026_trust_police_nl", "own2026_trust_municipality_nl", "own2026_trust_tax_authority_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_voting_important_nl",
+        "target_id": "own2026_voting_important_en",
         "kind": "question",
         "block": "own2026_society",
         "block_title": "Society and politics",
@@ -1955,10 +2917,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q30_nl", "own2026_q30_nl", "own2026_q31a_nl", "own2026_q31b_nl", "own2026_q31c_nl", "own2026_q31d_nl", "own2026_q31e_nl"],
-            "after": ["own2026_q32b_nl", "own2026_q32c_nl", "own2026_q32d_nl", "own2026_q32e_nl"]
+            "before": ["own2026_intro_society_nl", "own2026_political_interest_nl", "own2026_voted_nl", "own2026_trust_parliament_nl", "own2026_trust_courts_nl", "own2026_trust_police_nl", "own2026_trust_municipality_nl", "own2026_trust_tax_authority_nl", "own2026_tax_letter_nl"],
+            "after": ["own2026_politicians_promises_nl", "own2026_government_interference_nl", "own2026_no_say_nl", "own2026_free_speech_nl", "own2026_benefit_rules_nl", "own2026_unemployed_take_any_job_nl", "own2026_social_assistance_in_return_nl", "own2026_lower_excess_nl", "own2026_physio_basic_insurance_nl", "own2026_parliament_listens_nl", "own2026_carers_support_nl"]
           },
-          "preceding": ["own2026_q31a_nl", "own2026_q31b_nl", "own2026_q31c_nl", "own2026_q31d_nl", "own2026_q31e_nl"],
+          "preceding": ["own2026_trust_courts_nl", "own2026_trust_police_nl", "own2026_trust_municipality_nl", "own2026_trust_tax_authority_nl", "own2026_tax_letter_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -1970,8 +2932,8 @@
         }
       },
       {
-        "source_id": "own2026_q32b_nl",
-        "target_id": "own2026_q32b_en",
+        "source_id": "own2026_politicians_promises_nl",
+        "target_id": "own2026_politicians_promises_en",
         "kind": "question",
         "block": "own2026_society",
         "block_title": "Society and politics",
@@ -1994,10 +2956,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q30_nl", "own2026_q30_nl", "own2026_q31a_nl", "own2026_q31b_nl", "own2026_q31c_nl", "own2026_q31d_nl", "own2026_q31e_nl", "own2026_q32a_nl"],
-            "after": ["own2026_q32c_nl", "own2026_q32d_nl", "own2026_q32e_nl"]
+            "before": ["own2026_intro_society_nl", "own2026_political_interest_nl", "own2026_voted_nl", "own2026_trust_parliament_nl", "own2026_trust_courts_nl", "own2026_trust_police_nl", "own2026_trust_municipality_nl", "own2026_trust_tax_authority_nl", "own2026_tax_letter_nl", "own2026_voting_important_nl"],
+            "after": ["own2026_government_interference_nl", "own2026_no_say_nl", "own2026_free_speech_nl", "own2026_benefit_rules_nl", "own2026_unemployed_take_any_job_nl", "own2026_social_assistance_in_return_nl", "own2026_lower_excess_nl", "own2026_physio_basic_insurance_nl", "own2026_parliament_listens_nl", "own2026_carers_support_nl"]
           },
-          "preceding": ["own2026_q31b_nl", "own2026_q31c_nl", "own2026_q31d_nl", "own2026_q31e_nl", "own2026_q32a_nl"],
+          "preceding": ["own2026_trust_police_nl", "own2026_trust_municipality_nl", "own2026_trust_tax_authority_nl", "own2026_tax_letter_nl", "own2026_voting_important_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -2009,8 +2971,8 @@
         }
       },
       {
-        "source_id": "own2026_q32c_nl",
-        "target_id": "own2026_q32c_en",
+        "source_id": "own2026_government_interference_nl",
+        "target_id": "own2026_government_interference_en",
         "kind": "question",
         "block": "own2026_society",
         "block_title": "Society and politics",
@@ -2033,10 +2995,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q30_nl", "own2026_q30_nl", "own2026_q31a_nl", "own2026_q31b_nl", "own2026_q31c_nl", "own2026_q31d_nl", "own2026_q31e_nl", "own2026_q32a_nl", "own2026_q32b_nl"],
-            "after": ["own2026_q32d_nl", "own2026_q32e_nl"]
+            "before": ["own2026_intro_society_nl", "own2026_political_interest_nl", "own2026_voted_nl", "own2026_trust_parliament_nl", "own2026_trust_courts_nl", "own2026_trust_police_nl", "own2026_trust_municipality_nl", "own2026_trust_tax_authority_nl", "own2026_tax_letter_nl", "own2026_voting_important_nl", "own2026_politicians_promises_nl"],
+            "after": ["own2026_no_say_nl", "own2026_free_speech_nl", "own2026_benefit_rules_nl", "own2026_unemployed_take_any_job_nl", "own2026_social_assistance_in_return_nl", "own2026_lower_excess_nl", "own2026_physio_basic_insurance_nl", "own2026_parliament_listens_nl", "own2026_carers_support_nl"]
           },
-          "preceding": ["own2026_q31c_nl", "own2026_q31d_nl", "own2026_q31e_nl", "own2026_q32a_nl", "own2026_q32b_nl"],
+          "preceding": ["own2026_trust_municipality_nl", "own2026_trust_tax_authority_nl", "own2026_tax_letter_nl", "own2026_voting_important_nl", "own2026_politicians_promises_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -2048,14 +3010,14 @@
         }
       },
       {
-        "source_id": "own2026_q32d_nl",
-        "target_id": "own2026_q32d_en",
+        "source_id": "own2026_no_say_nl",
+        "target_id": "own2026_no_say_en",
         "kind": "question",
         "block": "own2026_society",
         "block_title": "Society and politics",
         "topic": "Society and politics",
         "adapted": false,
-        "guidance": "‘De overheid’ (22c) is government in general, at every level; ‘de regering’ is the national cabinet.",
+        "guidance": "'De overheid' (22c) is government in general, at every level; 'de regering' is the national cabinet.",
         "source": {
           "stem": "In hoeverre bent u het eens of oneens met de volgende uitspraken?",
           "question": "Mensen zoals ik hebben geen invloed op wat de regering doet.",
@@ -2072,10 +3034,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q30_nl", "own2026_q30_nl", "own2026_q31a_nl", "own2026_q31b_nl", "own2026_q31c_nl", "own2026_q31d_nl", "own2026_q31e_nl", "own2026_q32a_nl", "own2026_q32b_nl", "own2026_q32c_nl"],
-            "after": ["own2026_q32e_nl"]
+            "before": ["own2026_intro_society_nl", "own2026_political_interest_nl", "own2026_voted_nl", "own2026_trust_parliament_nl", "own2026_trust_courts_nl", "own2026_trust_police_nl", "own2026_trust_municipality_nl", "own2026_trust_tax_authority_nl", "own2026_tax_letter_nl", "own2026_voting_important_nl", "own2026_politicians_promises_nl", "own2026_government_interference_nl"],
+            "after": ["own2026_free_speech_nl", "own2026_benefit_rules_nl", "own2026_unemployed_take_any_job_nl", "own2026_social_assistance_in_return_nl", "own2026_lower_excess_nl", "own2026_physio_basic_insurance_nl", "own2026_parliament_listens_nl", "own2026_carers_support_nl"]
           },
-          "preceding": ["own2026_q31d_nl", "own2026_q31e_nl", "own2026_q32a_nl", "own2026_q32b_nl", "own2026_q32c_nl"],
+          "preceding": ["own2026_trust_tax_authority_nl", "own2026_tax_letter_nl", "own2026_voting_important_nl", "own2026_politicians_promises_nl", "own2026_government_interference_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -2087,14 +3049,14 @@
         }
       },
       {
-        "source_id": "own2026_q32e_nl",
-        "target_id": "own2026_q32e_en",
+        "source_id": "own2026_free_speech_nl",
+        "target_id": "own2026_free_speech_en",
         "kind": "question",
         "block": "own2026_society",
         "block_title": "Society and politics",
         "topic": "Society and politics",
         "adapted": false,
-        "guidance": "‘Je’ is the generic you, people in general, not the respondent.",
+        "guidance": "'Je' is the generic you, people in general, not the respondent.",
         "source": {
           "stem": "In hoeverre bent u het eens of oneens met de volgende uitspraken?",
           "question": "Je kunt tegenwoordig niet meer zeggen wat je denkt.",
@@ -2111,10 +3073,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_intro_q30_nl", "own2026_q30_nl", "own2026_q31a_nl", "own2026_q31b_nl", "own2026_q31c_nl", "own2026_q31d_nl", "own2026_q31e_nl", "own2026_q32a_nl", "own2026_q32b_nl", "own2026_q32c_nl", "own2026_q32d_nl"],
-            "after": []
+            "before": ["own2026_intro_society_nl", "own2026_political_interest_nl", "own2026_voted_nl", "own2026_trust_parliament_nl", "own2026_trust_courts_nl", "own2026_trust_police_nl", "own2026_trust_municipality_nl", "own2026_trust_tax_authority_nl", "own2026_tax_letter_nl", "own2026_voting_important_nl", "own2026_politicians_promises_nl", "own2026_government_interference_nl", "own2026_no_say_nl"],
+            "after": ["own2026_benefit_rules_nl", "own2026_unemployed_take_any_job_nl", "own2026_social_assistance_in_return_nl", "own2026_lower_excess_nl", "own2026_physio_basic_insurance_nl", "own2026_parliament_listens_nl", "own2026_carers_support_nl"]
           },
-          "preceding": ["own2026_q31e_nl", "own2026_q32a_nl", "own2026_q32b_nl", "own2026_q32c_nl", "own2026_q32d_nl"],
+          "preceding": ["own2026_tax_letter_nl", "own2026_voting_important_nl", "own2026_politicians_promises_nl", "own2026_government_interference_nl", "own2026_no_say_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -2126,8 +3088,281 @@
         }
       },
       {
-        "source_id": "own2026_q33_nl",
-        "target_id": "own2026_q33_en",
+        "source_id": "own2026_benefit_rules_nl",
+        "target_id": "own2026_benefit_rules_en",
+        "kind": "question",
+        "block": "own2026_society",
+        "block_title": "Society and politics",
+        "topic": "Society and politics",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "In hoeverre bent u het eens of oneens met de volgende uitspraken?",
+          "question": "De regels voor huurtoeslag, zorgtoeslag en kinderopvangtoeslag zijn te ingewikkeld.",
+          "options": ["Helemaal mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Helemaal mee oneens"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "To what extent do you agree or disagree with the following statements?",
+          "question": "The rules for housing benefit (huurtoeslag), healthcare benefit (zorgtoeslag) and childcare benefit (kinderopvangtoeslag) are too complicated.",
+          "options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_society_nl", "own2026_political_interest_nl", "own2026_voted_nl", "own2026_trust_parliament_nl", "own2026_trust_courts_nl", "own2026_trust_police_nl", "own2026_trust_municipality_nl", "own2026_trust_tax_authority_nl", "own2026_tax_letter_nl", "own2026_voting_important_nl", "own2026_politicians_promises_nl", "own2026_government_interference_nl", "own2026_no_say_nl", "own2026_free_speech_nl"],
+            "after": ["own2026_unemployed_take_any_job_nl", "own2026_social_assistance_in_return_nl", "own2026_lower_excess_nl", "own2026_physio_basic_insurance_nl", "own2026_parliament_listens_nl", "own2026_carers_support_nl"]
+          },
+          "preceding": ["own2026_voting_important_nl", "own2026_politicians_promises_nl", "own2026_government_interference_nl", "own2026_no_say_nl", "own2026_free_speech_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_unemployed_take_any_job_nl",
+        "target_id": "own2026_unemployed_take_any_job_en",
+        "kind": "question",
+        "block": "own2026_society",
+        "block_title": "Society and politics",
+        "topic": "Society and politics",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "In hoeverre bent u het eens of oneens met de volgende uitspraken?",
+          "question": "Wie een WW-uitkering krijgt, moet elk werk aannemen dat er is.",
+          "options": ["Helemaal mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Helemaal mee oneens"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "To what extent do you agree or disagree with the following statements?",
+          "question": "People on unemployment benefit (WW) should take any job that is available.",
+          "options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_society_nl", "own2026_political_interest_nl", "own2026_voted_nl", "own2026_trust_parliament_nl", "own2026_trust_courts_nl", "own2026_trust_police_nl", "own2026_trust_municipality_nl", "own2026_trust_tax_authority_nl", "own2026_tax_letter_nl", "own2026_voting_important_nl", "own2026_politicians_promises_nl", "own2026_government_interference_nl", "own2026_no_say_nl", "own2026_free_speech_nl", "own2026_benefit_rules_nl"],
+            "after": ["own2026_social_assistance_in_return_nl", "own2026_lower_excess_nl", "own2026_physio_basic_insurance_nl", "own2026_parliament_listens_nl", "own2026_carers_support_nl"]
+          },
+          "preceding": ["own2026_politicians_promises_nl", "own2026_government_interference_nl", "own2026_no_say_nl", "own2026_free_speech_nl", "own2026_benefit_rules_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_social_assistance_in_return_nl",
+        "target_id": "own2026_social_assistance_in_return_en",
+        "kind": "question",
+        "block": "own2026_society",
+        "block_title": "Society and politics",
+        "topic": "Society and politics",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "In hoeverre bent u het eens of oneens met de volgende uitspraken?",
+          "question": "Mensen met een bijstandsuitkering moeten iets terugdoen voor hun uitkering.",
+          "options": ["Helemaal mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Helemaal mee oneens"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "To what extent do you agree or disagree with the following statements?",
+          "question": "People on social assistance benefit (bijstand) should do something in return for their benefit.",
+          "options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_society_nl", "own2026_political_interest_nl", "own2026_voted_nl", "own2026_trust_parliament_nl", "own2026_trust_courts_nl", "own2026_trust_police_nl", "own2026_trust_municipality_nl", "own2026_trust_tax_authority_nl", "own2026_tax_letter_nl", "own2026_voting_important_nl", "own2026_politicians_promises_nl", "own2026_government_interference_nl", "own2026_no_say_nl", "own2026_free_speech_nl", "own2026_benefit_rules_nl", "own2026_unemployed_take_any_job_nl"],
+            "after": ["own2026_lower_excess_nl", "own2026_physio_basic_insurance_nl", "own2026_parliament_listens_nl", "own2026_carers_support_nl"]
+          },
+          "preceding": ["own2026_government_interference_nl", "own2026_no_say_nl", "own2026_free_speech_nl", "own2026_benefit_rules_nl", "own2026_unemployed_take_any_job_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_lower_excess_nl",
+        "target_id": "own2026_lower_excess_en",
+        "kind": "question",
+        "block": "own2026_society",
+        "block_title": "Society and politics",
+        "topic": "Society and politics",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "In hoeverre bent u het eens of oneens met de volgende uitspraken?",
+          "question": "Het eigen risico in de zorg moet omlaag.",
+          "options": ["Helemaal mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Helemaal mee oneens"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "To what extent do you agree or disagree with the following statements?",
+          "question": "The health insurance excess (eigen risico) should be lowered.",
+          "options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_society_nl", "own2026_political_interest_nl", "own2026_voted_nl", "own2026_trust_parliament_nl", "own2026_trust_courts_nl", "own2026_trust_police_nl", "own2026_trust_municipality_nl", "own2026_trust_tax_authority_nl", "own2026_tax_letter_nl", "own2026_voting_important_nl", "own2026_politicians_promises_nl", "own2026_government_interference_nl", "own2026_no_say_nl", "own2026_free_speech_nl", "own2026_benefit_rules_nl", "own2026_unemployed_take_any_job_nl", "own2026_social_assistance_in_return_nl"],
+            "after": ["own2026_physio_basic_insurance_nl", "own2026_parliament_listens_nl", "own2026_carers_support_nl"]
+          },
+          "preceding": ["own2026_no_say_nl", "own2026_free_speech_nl", "own2026_benefit_rules_nl", "own2026_unemployed_take_any_job_nl", "own2026_social_assistance_in_return_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_physio_basic_insurance_nl",
+        "target_id": "own2026_physio_basic_insurance_en",
+        "kind": "question",
+        "block": "own2026_society",
+        "block_title": "Society and politics",
+        "topic": "Society and politics",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "In hoeverre bent u het eens of oneens met de volgende uitspraken?",
+          "question": "Fysiotherapie hoort in de basisverzekering.",
+          "options": ["Helemaal mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Helemaal mee oneens"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "To what extent do you agree or disagree with the following statements?",
+          "question": "Physiotherapy should be covered by basic health insurance.",
+          "options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_society_nl", "own2026_political_interest_nl", "own2026_voted_nl", "own2026_trust_parliament_nl", "own2026_trust_courts_nl", "own2026_trust_police_nl", "own2026_trust_municipality_nl", "own2026_trust_tax_authority_nl", "own2026_tax_letter_nl", "own2026_voting_important_nl", "own2026_politicians_promises_nl", "own2026_government_interference_nl", "own2026_no_say_nl", "own2026_free_speech_nl", "own2026_benefit_rules_nl", "own2026_unemployed_take_any_job_nl", "own2026_social_assistance_in_return_nl", "own2026_lower_excess_nl"],
+            "after": ["own2026_parliament_listens_nl", "own2026_carers_support_nl"]
+          },
+          "preceding": ["own2026_free_speech_nl", "own2026_benefit_rules_nl", "own2026_unemployed_take_any_job_nl", "own2026_social_assistance_in_return_nl", "own2026_lower_excess_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_parliament_listens_nl",
+        "target_id": "own2026_parliament_listens_en",
+        "kind": "question",
+        "block": "own2026_society",
+        "block_title": "Society and politics",
+        "topic": "Society and politics",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "In hoeverre bent u het eens of oneens met de volgende uitspraken?",
+          "question": "De Tweede Kamer luistert te weinig naar gewone mensen.",
+          "options": ["Helemaal mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Helemaal mee oneens"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "To what extent do you agree or disagree with the following statements?",
+          "question": "The House of Representatives does not listen enough to ordinary people.",
+          "options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_society_nl", "own2026_political_interest_nl", "own2026_voted_nl", "own2026_trust_parliament_nl", "own2026_trust_courts_nl", "own2026_trust_police_nl", "own2026_trust_municipality_nl", "own2026_trust_tax_authority_nl", "own2026_tax_letter_nl", "own2026_voting_important_nl", "own2026_politicians_promises_nl", "own2026_government_interference_nl", "own2026_no_say_nl", "own2026_free_speech_nl", "own2026_benefit_rules_nl", "own2026_unemployed_take_any_job_nl", "own2026_social_assistance_in_return_nl", "own2026_lower_excess_nl", "own2026_physio_basic_insurance_nl"],
+            "after": ["own2026_carers_support_nl"]
+          },
+          "preceding": ["own2026_benefit_rules_nl", "own2026_unemployed_take_any_job_nl", "own2026_social_assistance_in_return_nl", "own2026_lower_excess_nl", "own2026_physio_basic_insurance_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_carers_support_nl",
+        "target_id": "own2026_carers_support_en",
+        "kind": "question",
+        "block": "own2026_society",
+        "block_title": "Society and politics",
+        "topic": "Society and politics",
+        "adapted": false,
+        "guidance": "",
+        "source": {
+          "stem": "In hoeverre bent u het eens of oneens met de volgende uitspraken?",
+          "question": "Mantelzorgers krijgen te weinig steun van hun gemeente.",
+          "options": ["Helemaal mee eens", "Mee eens", "Niet mee eens, niet mee oneens", "Mee oneens", "Helemaal mee oneens"],
+          "instructions": "",
+          "page": ""
+        },
+        "target": {
+          "stem": "To what extent do you agree or disagree with the following statements?",
+          "question": "Informal carers get too little support from their municipality.",
+          "options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
+          "instructions": "",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_intro_society_nl", "own2026_political_interest_nl", "own2026_voted_nl", "own2026_trust_parliament_nl", "own2026_trust_courts_nl", "own2026_trust_police_nl", "own2026_trust_municipality_nl", "own2026_trust_tax_authority_nl", "own2026_tax_letter_nl", "own2026_voting_important_nl", "own2026_politicians_promises_nl", "own2026_government_interference_nl", "own2026_no_say_nl", "own2026_free_speech_nl", "own2026_benefit_rules_nl", "own2026_unemployed_take_any_job_nl", "own2026_social_assistance_in_return_nl", "own2026_lower_excess_nl", "own2026_physio_basic_insurance_nl", "own2026_parliament_listens_nl"],
+            "after": []
+          },
+          "preceding": ["own2026_unemployed_take_any_job_nl", "own2026_social_assistance_in_return_nl", "own2026_lower_excess_nl", "own2026_physio_basic_insurance_nl", "own2026_parliament_listens_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_commute_mode_nl",
+        "target_id": "own2026_commute_mode_en",
         "kind": "question",
         "block": "own2026_daily_life",
         "block_title": "Daily life and leisure",
@@ -2151,9 +3386,9 @@
         "context": {
           "block": {
             "before": [],
-            "after": ["own2026_q34_nl", "own2026_q35_nl", "own2026_q36_nl", "own2026_q37_nl"]
+            "after": ["own2026_commute_time_nl", "own2026_volunteering_nl", "own2026_informal_care_nl", "own2026_meet_friends_nl", "own2026_leisure_nl"]
           },
-          "preceding": ["own2026_q32a_nl", "own2026_q32b_nl", "own2026_q32c_nl", "own2026_q32d_nl", "own2026_q32e_nl"],
+          "preceding": ["own2026_social_assistance_in_return_nl", "own2026_lower_excess_nl", "own2026_physio_basic_insurance_nl", "own2026_parliament_listens_nl", "own2026_carers_support_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -2165,8 +3400,8 @@
         }
       },
       {
-        "source_id": "own2026_q34_nl",
-        "target_id": "own2026_q34_en",
+        "source_id": "own2026_commute_time_nl",
+        "target_id": "own2026_commute_time_en",
         "kind": "question",
         "block": "own2026_daily_life",
         "block_title": "Daily life and leisure",
@@ -2189,10 +3424,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_q33_nl"],
-            "after": ["own2026_q35_nl", "own2026_q36_nl", "own2026_q37_nl"]
+            "before": ["own2026_commute_mode_nl"],
+            "after": ["own2026_volunteering_nl", "own2026_informal_care_nl", "own2026_meet_friends_nl", "own2026_leisure_nl"]
           },
-          "preceding": ["own2026_q32b_nl", "own2026_q32c_nl", "own2026_q32d_nl", "own2026_q32e_nl", "own2026_q33_nl"],
+          "preceding": ["own2026_lower_excess_nl", "own2026_physio_basic_insurance_nl", "own2026_parliament_listens_nl", "own2026_carers_support_nl", "own2026_commute_mode_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -2204,8 +3439,8 @@
         }
       },
       {
-        "source_id": "own2026_q35_nl",
-        "target_id": "own2026_q35_en",
+        "source_id": "own2026_volunteering_nl",
+        "target_id": "own2026_volunteering_en",
         "kind": "question",
         "block": "own2026_daily_life",
         "block_title": "Daily life and leisure",
@@ -2228,10 +3463,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_q33_nl", "own2026_q34_nl"],
-            "after": ["own2026_q36_nl", "own2026_q37_nl"]
+            "before": ["own2026_commute_mode_nl", "own2026_commute_time_nl"],
+            "after": ["own2026_informal_care_nl", "own2026_meet_friends_nl", "own2026_leisure_nl"]
           },
-          "preceding": ["own2026_q32c_nl", "own2026_q32d_nl", "own2026_q32e_nl", "own2026_q33_nl", "own2026_q34_nl"],
+          "preceding": ["own2026_physio_basic_insurance_nl", "own2026_parliament_listens_nl", "own2026_carers_support_nl", "own2026_commute_mode_nl", "own2026_commute_time_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -2243,14 +3478,53 @@
         }
       },
       {
-        "source_id": "own2026_q36_nl",
-        "target_id": "own2026_q36_en",
+        "source_id": "own2026_informal_care_nl",
+        "target_id": "own2026_informal_care_en",
         "kind": "question",
         "block": "own2026_daily_life",
         "block_title": "Daily life and leisure",
         "topic": "Daily life and leisure",
         "adapted": false,
-        "guidance": "‘Gezellig’ has no exact English equivalent: sociable, cosy, pleasant in company.",
+        "guidance": "",
+        "source": {
+          "stem": "",
+          "question": "Geeft u op dit moment mantelzorg?",
+          "options": ["Ja", "Nee"],
+          "instructions": "Mantelzorg is langdurige, onbetaalde zorg voor iemand uit uw omgeving die ziek is of hulp nodig heeft, bijvoorbeeld uw partner, een ouder of een kind. Zorg die u als beroep of als vrijwilliger geeft, telt niet mee.",
+          "page": ""
+        },
+        "target": {
+          "stem": "",
+          "question": "Are you currently providing informal care?",
+          "options": ["Yes", "No"],
+          "instructions": "Informal care is long-term, unpaid care for someone close to you who is ill or needs help, for example your partner, a parent or a child. Care you give as part of your job or as a volunteer does not count.",
+          "page": ""
+        },
+        "context": {
+          "block": {
+            "before": ["own2026_commute_mode_nl", "own2026_commute_time_nl", "own2026_volunteering_nl"],
+            "after": ["own2026_meet_friends_nl", "own2026_leisure_nl"]
+          },
+          "preceding": ["own2026_parliament_listens_nl", "own2026_carers_support_nl", "own2026_commute_mode_nl", "own2026_commute_time_nl", "own2026_volunteering_nl"],
+          "source_page": {
+            "before": [],
+            "after": []
+          },
+          "target_page": {
+            "before": [],
+            "after": []
+          }
+        }
+      },
+      {
+        "source_id": "own2026_meet_friends_nl",
+        "target_id": "own2026_meet_friends_en",
+        "kind": "question",
+        "block": "own2026_daily_life",
+        "block_title": "Daily life and leisure",
+        "topic": "Daily life and leisure",
+        "adapted": false,
+        "guidance": "'Gezellig' has no exact English equivalent: sociable, cosy, pleasant in company.",
         "source": {
           "stem": "",
           "question": "Hoe vaak spreekt u af met vrienden of kennissen om samen iets gezelligs te doen?",
@@ -2267,10 +3541,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_q33_nl", "own2026_q34_nl", "own2026_q35_nl"],
-            "after": ["own2026_q37_nl"]
+            "before": ["own2026_commute_mode_nl", "own2026_commute_time_nl", "own2026_volunteering_nl", "own2026_informal_care_nl"],
+            "after": ["own2026_leisure_nl"]
           },
-          "preceding": ["own2026_q32d_nl", "own2026_q32e_nl", "own2026_q33_nl", "own2026_q34_nl", "own2026_q35_nl"],
+          "preceding": ["own2026_carers_support_nl", "own2026_commute_mode_nl", "own2026_commute_time_nl", "own2026_volunteering_nl", "own2026_informal_care_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -2282,8 +3556,8 @@
         }
       },
       {
-        "source_id": "own2026_q37_nl",
-        "target_id": "own2026_q37_en",
+        "source_id": "own2026_leisure_nl",
+        "target_id": "own2026_leisure_en",
         "kind": "question",
         "block": "own2026_daily_life",
         "block_title": "Daily life and leisure",
@@ -2306,10 +3580,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_q33_nl", "own2026_q34_nl", "own2026_q35_nl", "own2026_q36_nl"],
+            "before": ["own2026_commute_mode_nl", "own2026_commute_time_nl", "own2026_volunteering_nl", "own2026_informal_care_nl", "own2026_meet_friends_nl"],
             "after": []
           },
-          "preceding": ["own2026_q32e_nl", "own2026_q33_nl", "own2026_q34_nl", "own2026_q35_nl", "own2026_q36_nl"],
+          "preceding": ["own2026_commute_mode_nl", "own2026_commute_time_nl", "own2026_volunteering_nl", "own2026_informal_care_nl", "own2026_meet_friends_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -2321,8 +3595,8 @@
         }
       },
       {
-        "source_id": "own2026_q38_nl",
-        "target_id": "own2026_q38_en",
+        "source_id": "own2026_survey_experience_nl",
+        "target_id": "own2026_survey_experience_en",
         "kind": "question",
         "block": "own2026_closing",
         "block_title": "Closing questions",
@@ -2346,9 +3620,9 @@
         "context": {
           "block": {
             "before": [],
-            "after": ["own2026_q39_nl", "own2026_intro_end_nl"]
+            "after": ["own2026_survey_comments_nl", "own2026_intro_end_nl"]
           },
-          "preceding": ["own2026_q33_nl", "own2026_q34_nl", "own2026_q35_nl", "own2026_q36_nl", "own2026_q37_nl"],
+          "preceding": ["own2026_commute_time_nl", "own2026_volunteering_nl", "own2026_informal_care_nl", "own2026_meet_friends_nl", "own2026_leisure_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -2360,8 +3634,8 @@
         }
       },
       {
-        "source_id": "own2026_q39_nl",
-        "target_id": "own2026_q39_en",
+        "source_id": "own2026_survey_comments_nl",
+        "target_id": "own2026_survey_comments_en",
         "kind": "question",
         "block": "own2026_closing",
         "block_title": "Closing questions",
@@ -2384,10 +3658,10 @@
         },
         "context": {
           "block": {
-            "before": ["own2026_q38_nl"],
+            "before": ["own2026_survey_experience_nl"],
             "after": ["own2026_intro_end_nl"]
           },
-          "preceding": ["own2026_q34_nl", "own2026_q35_nl", "own2026_q36_nl", "own2026_q37_nl", "own2026_q38_nl"],
+          "preceding": ["own2026_volunteering_nl", "own2026_informal_care_nl", "own2026_meet_friends_nl", "own2026_leisure_nl", "own2026_survey_experience_nl"],
           "source_page": {
             "before": [],
             "after": []
@@ -2408,21 +3682,21 @@
         "adapted": false,
         "guidance": "",
         "source": {
-          "text": "Dit was de laatste vraag. Hartelijk dank voor uw deelname! Klik op ‘Versturen’ om uw antwoorden te verzenden.",
+          "text": "Dit was de laatste vraag. Hartelijk dank voor uw deelname! Klik op 'Versturen' om uw antwoorden te verzenden.",
           "instructions": "",
           "page": ""
         },
         "target": {
-          "text": "That was the last question. Thank you very much for taking part! Click ‘Submit’ to send your answers.",
+          "text": "That was the last question. Thank you very much for taking part! Click 'Submit' to send your answers.",
           "instructions": "",
           "page": ""
         },
         "context": {
           "block": {
-            "before": ["own2026_q38_nl", "own2026_q39_nl"],
+            "before": ["own2026_survey_experience_nl", "own2026_survey_comments_nl"],
             "after": []
           },
-          "preceding": ["own2026_q35_nl", "own2026_q36_nl", "own2026_q37_nl", "own2026_q38_nl", "own2026_q39_nl"],
+          "preceding": ["own2026_informal_care_nl", "own2026_meet_friends_nl", "own2026_leisure_nl", "own2026_survey_experience_nl", "own2026_survey_comments_nl"],
           "source_page": {
             "before": [],
             "after": []

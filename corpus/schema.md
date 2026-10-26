@@ -26,11 +26,12 @@ This schema doc applies to every program folder's files alike.
 | `country`    | no       | ISO 3166-1 alpha-2: the country the fielding is for, when the language alone doesn't say (e.g. `nl-BE` vs `nl-NL`, or English for residents of the Netherlands). A translation prompt names it. |
 | `mode`       | yes      | How the fielding is administered: `interviewer` (CAPI/PAPI, read out), `web` (CAWI), `paper` (self-completion), or `mixed` (a source written for several modes). |
 | `fielded`    | no       | `false` when the fielding was never administered, e.g. a questionnaire and reference translation written for the corpus. The dashboard then calls the translation the reference. Absent means fielded. |
+| `numbering`  | no       | `generated` on a source fielding whose questionnaire we write and change, such as the own survey: `corpus.py --format` numbers its questions, and its IDs come from variable names, so adding or moving an element changes no other element's ID (see `item_id`). Absent means the numbers are printed in the questionnaire. |
 | `register`   | no       | The form of address a translation into this fielding uses, as the prompt's register sentence fills it in, e.g. `formal (u)`. Leave it out where the language has no choice of register. |
 | `reading_level` | no    | The reading level a translation into this fielding is written at, as a CEFR level, e.g. `B1`. |
-| `glossary`   | no       | Terms specific to the country, in the other language of the pair, with the translation a translation into this fielding has to use, as `{"term", "translation"}`, e.g. `{"term": "huurtoeslag", "translation": "housing benefit (huurtoeslag)"}`. The translation keeps the original in parentheses where respondents know the term by its original name. A term can also be a phrase exactly as the questionnaire has it, e.g. `{"term": "WIA- of WAO-uitkering", "translation": "disability benefit (WIA or WAO)"}`, for terms combined or a concept whose obvious translation is wrong. The translation prompt's system prompt lists the entries whose term occurs in the item, leaving out a term found only within a longer one. |
+| `glossary`   | no       | Terms specific to the country, in the other language of the pair, with the translation a translation into this fielding has to use, as `{"term", "translation"}`, e.g. `{"term": "huurtoeslag", "translation": "housing benefit (huurtoeslag)"}`. The translation keeps the original in parentheses where respondents know the term by its original name. A term can also be a phrase exactly as the questionnaire has it, e.g. `{"term": "WIA- of WAO-uitkering", "translation": "Disability benefit (WIA or WAO)"}`, for terms combined. How one item's wording should be read (e.g. "gevolgd" meaning attended, not completed) is not a term: it goes in the item's `translator_guidance`. Write a term and its translation with the capitals they have in the questionnaire: terms are matched regardless of case, but models copy a translation's case, so a lowercase entry for a response option gives a lowercase option. The translation prompt's system prompt lists the entries whose term occurs in the item, leaving out a term found only within a longer one. |
 | `placeholders` | no     | Fills for the source's placeholders, **written in the source language**, for comparing the source against this fielding, e.g. `{"[country]": "the Netherlands", "[nationality]": "Dutch"}`. Absent on source fieldings. See below. |
-| `source_url` | yes      | URL to the questionnaire document this fielding was taken from. |
+| `source_url` | yes      | URL to the questionnaire document this fielding was taken from; `null` for a fielding written for the corpus (`fielded: false`), which has none. |
 | `license`    | yes      | Short license/terms string covering reuse of this fielding's text, e.g. `CC BY-SA 4.0`. See `sources/programs.md` for what each program allows. |
 | `blocks`     | source only | The questionnaire's blocks, in order, as `{"block_id", "title"}`. Required on a source fielding, absent on a translation's. See Blocks below. |
 
@@ -53,13 +54,13 @@ applies to intros only.
 
 | Field              | Required | Description |
 |--------------------|----------|-------------|
-| `item_id`          | yes      | Unique across the whole corpus. Convention: `<program>_<round>_<question_number>_<language>`, lowercased, e.g. `ess10_a4_en`. Uses the position label printed in the questionnaire, so an item can be found in the PDF. An intro, which has no number, takes `intro_` plus the number of the question it precedes: `ess10_intro_b1_en`; a second intro before the same question adds `_2`. |
+| `item_id`          | yes      | Unique across the whole corpus. Convention: `<program>_<round>_<question_number>_<language>`, lowercased, e.g. `ess10_a4_en`. Uses the position label printed in the questionnaire, so an item can be found in the PDF. An intro, which has no number, takes `intro_` plus the number of the question it precedes: `ess10_intro_b1_en`; a second intro before the same question adds `_2`. In a fielding with `numbering: generated`, a question's ID is built from its `variable` instead, `own2026_voluntary_excess_nl`, and an intro's from a name of its own after `intro_`, `own2026_intro_housing_nl`; translations take the same name, `own2026_voluntary_excess_en`. |
 | `survey_id`        | yes      | `survey_id` of the fielding this item belongs to (see `surveys.json`). |
 | `kind`             | yes      | `question` or `intro`. Applies to every translation too. |
 | `block`            | yes      | `block_id` of the block the element is in (see Blocks). Applies to every translation too. |
 | `page`             | no       | The page the element is on in this fielding, as printed (`"3"`), when the document shows layout. See Pages. |
-| `question_number`  | question | Position label as printed in the questionnaire, e.g. `A4`. |
-| `variable`         | no (question) | The program's variable name for this item in its data release, e.g. `ppltrst` (ESS: from the round's codebook, not the questionnaire). Stable across rounds, so it links the same question over time. |
+| `question_number`  | question | Position label as printed in the questionnaire, e.g. `A4`. In a fielding with `numbering: generated`, written by `corpus.py --format` and not by hand: questions are numbered in order, and consecutive questions with the same `stem` are one battery, one number with a letter per item (`58a`). A new question can leave it out. |
+| `variable`         | no (question) | The program's variable name for this item in its data release, e.g. `ppltrst` (ESS: from the round's codebook, not the questionnaire). Stable across rounds, so it links the same question over time. Required in a fielding with `numbering: generated`, where it makes the `item_id`: lowercase letters, digits and underscores, e.g. `voluntary_excess`. |
 | `stem`             | no (question) | For an item in a battery: the shared introduction read before the battery's items, e.g. `Using this card, please tell me … how much you personally trust each of the institutions I read out. …`. Repeated on every item of the battery, so each item stands alone. |
 | `question_text`    | question | The question as fielded; for a battery item, only the item itself (`…the police?`). |
 | `text`             | intro    | The intro as fielded. |
@@ -258,7 +259,7 @@ quotes, `…`), with these exceptions:
   element and every translation object; `question_text` and `response_options` on every
   question and its translations, `text` on every intro and its translations; `kind` and
   `block` on every source element, and `question_number` and `answer_type` on every source
-  question.
+  question (`question_number` is generated in a fielding with `numbering: generated`).
 - `instructions` is parallel across languages and may be compared.
   `translator_guidance` is not, and must not be.
 - There is no `issue`/gold-label concept here. If a downstream eval needs labels, it
