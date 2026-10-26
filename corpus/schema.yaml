@@ -8,7 +8,7 @@
 #             (strings to strings)
 #   values    the values allowed
 #   kinds     the kinds of element it is allowed on (absent: any)
-#   nonempty  "" not allowed
+#   nonempty  "" not allowed: a field with nothing to say is left out
 
 files:
   survey.json: survey
@@ -116,8 +116,8 @@ records:
         type: string
         nonempty: true
         description: >-
-          e.g. `ess10_a4_en`; in the own survey from the variable,
-          `own2026_voluntary_excess_nl`.
+          Unique, and never changed once given, e.g. `ess10_a4_en`; so is a
+          translation's.
       kind:
         required: true
         type: string
@@ -136,12 +136,11 @@ records:
         kinds: [question]
         type: string
         nonempty: true
-        description: >-
-          The variable name in the program's data, e.g. `ppltrst`; required in
-          the own survey.
+        description: The variable name in the program's data, e.g. `ppltrst`.
       stem:
         kinds: [question]
         type: string
+        nonempty: true
         description: A battery's shared introduction, on each of its items.
       question_text:
         required: question
@@ -166,22 +165,22 @@ records:
         type: string
         values: [choice, numeric, open]
       instructions:
-        required: true
         type: string
-        description: >-
-          For the interviewer or respondent, as printed; one per line, `""`
-          when there are none.
+        nonempty: true
+        description: For the interviewer or respondent, as printed; one per line.
       translator_guidance:
         type: string
+        nonempty: true
         description: >-
           How the item should be read when translated; source only, never
           compared.
       topic:
         type: string
+        nonempty: true
       notes:
-        required: true
         type: string
-        description: Remarks on this element only; `""` when there are none.
+        nonempty: true
+        description: Remarks on this element only.
       translations:
         type: list
         of: translation
@@ -208,6 +207,7 @@ records:
       stem:
         kinds: [question]
         type: string
+        nonempty: true
       question_text:
         required: question
         kinds: [question]
@@ -222,11 +222,11 @@ records:
         type: list
         of: string
       instructions:
-        required: true
         type: string
+        nonempty: true
       notes:
-        required: true
         type: string
+        nonempty: true
       adapted:
         type: boolean
         description: >-
@@ -241,7 +241,7 @@ records:
   faithful:
     description: >-
       The fields that differ from the adapted translation; the rest is as
-      fielded.
+      fielded. `instructions: ""` means the adaptation added them.
     fields:
       stem:
         kinds: [question]

@@ -45,8 +45,7 @@ export type Translation = Texts & {
   // Added on load, from the survey_id and language
   version_id: string
   page?: string
-  instructions: string
-  notes: string
+  notes?: string
   adapted?: boolean
   // Corpus-authored version with the adaptation undone; see corpus/schema.yaml.
   faithful?: Texts
@@ -59,10 +58,9 @@ type SourceItem = Texts & {
   question_number?: string
   variable?: string
   answer_type?: 'choice' | 'numeric' | 'open'
-  instructions: string
   translator_guidance?: string
   topic?: string
-  notes: string
+  notes?: string
   translations?: Omit<Translation, 'version_id'>[]
 }
 

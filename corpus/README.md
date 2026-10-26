@@ -33,13 +33,12 @@ needs PyYAML.
 The own survey (`own/`) is the one program we write ourselves; `OWN` in
 `scripts/corpus.py` lists it. Its English was never fielded but written for the
 corpus, so the dashboard calls it the reference, and it has no source document.
-We add and move its elements, so its IDs come from names instead of numbers and
-adding an element changes no other element's ID: a question's from its
-`variable` (`own2026_voluntary_excess_nl`), an intro's from a name of its own
-(`own2026_intro_housing_nl`), and a translation takes the same name with its
-language. `corpus.py --format` numbers its questions in order; consecutive
-questions with the same stem are one battery, with one number and a letter per
-item (`58a`). A new question can leave out its `question_number`.
+We add and move its elements, so its IDs are names rather than numbers
+(`own2026_voluntary_excess_nl`, `own2026_intro_housing_nl`): a new element gets
+a new ID, and no other element's ID changes. `corpus.py --format` numbers its
+questions in order; consecutive questions with the same stem are one battery,
+with one number and a letter per item (`58a`). A new question can leave out its
+`question_number`.
 
 ## Glossary
 

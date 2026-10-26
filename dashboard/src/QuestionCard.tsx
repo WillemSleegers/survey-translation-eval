@@ -168,7 +168,7 @@ export default function QuestionCard({
   const marker: Marker =
     first.item.answer_type === 'numeric'
       ? 'box'
-      : /Up to \d+ answers/i.test(first.item.notes)
+      : /Up to \d+ answers/i.test(first.item.notes ?? '')
         ? 'check'
         : 'radio'
 

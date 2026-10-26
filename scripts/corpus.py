@@ -19,11 +19,9 @@ SCHEMA = yaml.safe_load((ROOT / 'schema.yaml').read_text())
 PLACEHOLDER = re.compile(r'\[[^\]]+\]')
 KINDS = set(SCHEMA['records']['element']['fields']['kind']['values'])
 # Programs whose questionnaire we write ourselves, the own survey. We add and move their
-# elements, so --format numbers their questions and their IDs come from names; they have
-# no source document; and their translations are references written for the corpus.
+# elements, so --format numbers their questions; they have no source document; and their
+# translations are references written for the corpus.
 OWN = {'own'}
-# A variable name, and an intro's name, in a program of OWN
-NAME = re.compile(r'[a-z][a-z0-9_]*')
 # How many earlier elements a pair's context.preceding lists
 PRECEDING = 5
 
@@ -114,8 +112,7 @@ def validate(program):
     blocks = survey.get('blocks', [])
     items = [item for block in blocks for item in block.get('items', [])]
     briefs = load_briefs(program)
-    own = program.name in OWN
-    if own:
+    if program.name in OWN:
         number_questions(items)
     check_record(survey, 'survey', err, sid)
 
@@ -144,8 +141,6 @@ def validate(program):
             if r.get('item_id', '?') in seen:
                 err(r.get('item_id', '?'), 'duplicate item_id')
             seen.add(r.get('item_id', '?'))
-        if own:
-            check_stable_ids(item, survey, err)
         used = set(PLACEHOLDER.findall(' '.join(
             [item.get(f) or '' for f in ('stem', 'question_text', 'text', 'instructions')]
             + item.get('response_options', []))))
@@ -187,38 +182,6 @@ def validate(program):
     return survey, briefs, errors
 
 
-def stable_id(survey_id, name, language):
-    """An element's ID in a program of OWN: the survey, the name and the language
-    (`own2026_age_nl`)."""
-    return f'{survey_id}_{name}_{language}'
-
-
-def check_stable_ids(item, survey, err):
-    """In a program of OWN, a question's ID comes from its variable and an intro's from a
-    name of its own after `intro_`, in the source and every translation, so that adding
-    or moving an element changes no other element's ID."""
-    iid = item.get('item_id', '?')
-    sid, source_language = survey['survey_id'], survey.get('source_language')
-    if item.get('kind') == 'question':
-        name = item.get('variable', '')
-        if not NAME.fullmatch(name):
-            err(iid, 'a question in the own survey needs a variable '
-                     'of lowercase letters, digits and underscores')
-            return
-    else:
-        name = iid.removeprefix(sid + '_').removesuffix('_' + source_language)
-        if not (name.startswith('intro_') and NAME.fullmatch(name)):
-            err(iid, 'an intro in the own survey needs an ID '
-                     f'{stable_id(sid, "intro_<name>", source_language)}')
-            return
-    if iid != stable_id(sid, name, source_language):
-        err(iid, f'item_id must be {stable_id(sid, name, source_language)}')
-    for t in item.get('translations', []):
-        language = t.get('language')
-        if language and t.get('item_id') != stable_id(sid, name, language):
-            err(t.get('item_id', '?'), f'item_id must be {stable_id(sid, name, language)}')
-
-
 def number_questions(items):
     """Number the questions of a program of OWN in questionnaire order. Consecutive
     questions with the same stem are one battery: one number, with a letter for each item
@@ -258,7 +221,7 @@ def texts(record, kind, fills=None):
     else:
         side = {'stem': f(record.get('stem') or ''), 'question': f(record['question_text']),
                 'options': [f(o) for o in record['response_options']]}
-    return {**side, 'instructions': f(record['instructions']), 'page': record.get('page', '')}
+    return {**side, 'instructions': f(record.get('instructions', '')), 'page': record.get('page', '')}
 
 
 def before_after(ids, i, within):

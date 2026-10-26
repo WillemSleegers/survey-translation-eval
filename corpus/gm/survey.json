@@ -20,8 +20,7 @@
               "item_id": "gmjv2024_intro_q1_en",
               "language": "en",
               "text": "Welcome!\nThe GGD is interested to know how you are feeling. Your answers will give us a good idea of the health, well-being, and lifestyle of young adults in the Netherlands, so that, together with local municipalities and the Dutch government, we can improve these!\nAre you aged between 16 and 25 and do you live in the Netherlands? If so, please complete our questionnaire!\nThere are no wrong answers: we want you to tell us about your opinions and experiences.\nParticipation in the questionnaire is voluntary, you may skip a question if you would rather not answer it.\nThe questionnaire will take about 10 to 15 minutes to complete.\nIf you fill in the questionnaire, you have a chance of winning a gift voucher worth €25 or €400. After completing the questionnaire, you will immediately see whether you have won.\nYour answers are saved immediately, even if you stop completing the questionnaire before the end. Do you want to change or remove your answer to a question? Just go back to the question by clicking ←, change or remove the answer and then click → again.\nEverything that you enter remains confidential. Information about your privacy and rights and how we handle your data can be found in the privacy statement.",
-              "instructions": "The questions about age and gender are exceptions to this.",
-              "notes": ""
+              "instructions": "The questions about age and gender are exceptions to this."
             }
           ]
         },
@@ -29,16 +28,13 @@
           "item_id": "gmjv2024_intro_q1_2_nl",
           "kind": "intro",
           "text": "Door op → te klikken begrijp ik dat ik met het beantwoorden van deze vragenlijst gegevens over mijn gezondheid invul, die op groepsniveau worden geanalyseerd door het RIVM en de GGD uit mijn regio.",
-          "instructions": "",
           "topic": "Introduction",
           "notes": "→ is the next button, drawn as an icon in the PDF.",
           "translations": [
             {
               "item_id": "gmjv2024_intro_q1_2_en",
               "language": "en",
-              "text": "By clicking → I understand that by filling in this questionnaire I am providing data about my health, which will be analyzed at group level by the RIVM and the GGD of my region.",
-              "instructions": "",
-              "notes": ""
+              "text": "By clicking → I understand that by filling in this questionnaire I am providing data about my health, which will be analyzed at group level by the RIVM and the GGD of my region."
             }
           ]
         }
@@ -55,17 +51,13 @@
           "question_text": "Hoe oud ben je?",
           "response_options": ["Jonger dan 16 jaar", "16 jaar", "17 jaar", "18 jaar", "19 jaar", "20 jaar", "21 jaar", "22 jaar", "23 jaar", "24 jaar", "25 jaar", "Ouder dan 25 jaar"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Background characteristics",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q1_en",
               "language": "en",
               "question_text": "How old are you?",
-              "response_options": ["Younger than 16 years", "16 years", "17 years", "18 years", "19 years", "20 years", "21 years", "22 years", "23 years", "24 years", "25 years", "Older than 25 years"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Younger than 16 years", "16 years", "17 years", "18 years", "19 years", "20 years", "21 years", "22 years", "23 years", "24 years", "25 years", "Older than 25 years"]
             }
           ]
         }
@@ -82,17 +74,13 @@
           "question_text": "Ben je … ?",
           "response_options": ["Een man", "Een vrouw", "Non-binair", "Anders dan bovenstaande"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Background characteristics",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q2_en",
               "language": "en",
               "question_text": "Are you …?",
-              "response_options": ["Male", "Female", "Non-binary", "Other"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Male", "Female", "Non-binary", "Other"]
             }
           ]
         }
@@ -118,8 +106,7 @@
               "language": "en",
               "question_text": "What are the 4 numbers of your zip code?",
               "response_options": ["I do not live in the Netherlands"],
-              "instructions": "This is the zip code of the address at which you live for most of the time.",
-              "notes": ""
+              "instructions": "This is the zip code of the address at which you live for most of the time."
             }
           ]
         },
@@ -139,8 +126,7 @@
               "language": "en",
               "question_text": "What are the 2 letters of your zip code?",
               "response_options": [],
-              "instructions": "Fill in the letters of the zip code that you entered in answer to Question 3.",
-              "notes": ""
+              "instructions": "Fill in the letters of the zip code that you entered in answer to Question 3."
             }
           ]
         },
@@ -160,8 +146,7 @@
               "language": "en",
               "question_text": "Which province do you live in?",
               "response_options": [],
-              "instructions": "This is the province in which you live for most of the time.",
-              "notes": ""
+              "instructions": "This is the province in which you live for most of the time."
             }
           ]
         },
@@ -181,8 +166,7 @@
               "language": "en",
               "question_text": "Which village/town/city do you live in?",
               "response_options": [],
-              "instructions": "This is the village/town/city in which you live for most of the time.",
-              "notes": ""
+              "instructions": "This is the village/town/city in which you live for most of the time."
             }
           ]
         }
@@ -199,17 +183,13 @@
           "question_text": "Ben je in Nederland geboren?",
           "response_options": ["Ja", "Nee"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Background characteristics",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q5_en",
               "language": "en",
               "question_text": "Were you born in the Netherlands?",
-              "response_options": ["Yes", "No"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Yes", "No"]
             }
           ]
         },
@@ -220,17 +200,13 @@
           "question_text": "Zijn allebei jouw ouders in Nederland geboren?",
           "response_options": ["Ja", "Nee"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Background characteristics",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q6_en",
               "language": "en",
               "question_text": "Were both your parents born in the Netherlands?",
-              "response_options": ["Yes", "No"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Yes", "No"]
             }
           ]
         }
@@ -249,15 +225,13 @@
           "answer_type": "choice",
           "instructions": "Doe je dit jaar eindexamen? Vul dan ja in.",
           "topic": "Background characteristics",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q7_en",
               "language": "en",
               "question_text": "Are you attending school/college/university?",
               "response_options": ["Yes", "No"],
-              "instructions": "If you take exams this school year, enter ‘yes’.",
-              "notes": ""
+              "instructions": "If you take exams this school year, enter ‘yes’."
             }
           ]
         },
@@ -270,7 +244,6 @@
           "answer_type": "choice",
           "instructions": "Doe je dit jaar eindexamen? Vul dan in op welk niveau je examen doet.",
           "topic": "Background characteristics",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q8a_en",
@@ -289,16 +262,13 @@
           "question_text": "Wat is de hoogste opleiding die je hebt afgemaakt?",
           "response_options": ["Voortgezet speciaal onderwijs (vso)", "Praktijkonderwijs", "Vmbo-b/vmbo-k", "Vmbo-g/vmbo-t/mavo", "Havo", "Vwo", "Mbo niveau 1", "Mbo niveau 2", "Mbo niveau 3", "Mbo niveau 4", "Hbo", "Universiteit", "Ik heb geen opleiding afgemaakt"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Background characteristics",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q8b_en",
               "language": "en",
               "question_text": "What is the highest level of education that you have completed?",
               "response_options": ["Special secondary education (vso)", "Practical education (praktijkonderwijs)", "Vmbo-b/vmbo-k (pre-vocational education)", "Vmbo-g/vmbo-t/mavo (pre-vocational education)", "Havo (senior general secondary education)", "Vwo (pre-university education)", "MBO level 1 (post-secondary vocational education level 1)", "MBO level 2 (post-secondary vocational education level 2)", "MBO level 3 (post-secondary vocational education level 3)", "MBO level 4 (post-secondary vocational education level 4)", "Hbo (university of applied sciences)", "University", "None"],
-              "instructions": "",
               "notes": "The English options add a gloss to the Dutch school types."
             }
           ]
@@ -318,15 +288,13 @@
           "answer_type": "choice",
           "instructions": "Een bijbaan en betaalde stage zijn ook betaald werk.",
           "topic": "Background characteristics",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q9_en",
               "language": "en",
               "question_text": "Are you in paid employment?",
               "response_options": ["Yes", "No"],
-              "instructions": "A part-time job or a paid internship also counts as paid employment.",
-              "notes": ""
+              "instructions": "A part-time job or a paid internship also counts as paid employment."
             }
           ]
         },
@@ -337,17 +305,13 @@
           "question_text": "Hoeveel uur werk je meestal per week?",
           "response_options": ["1-11 uur per week", "12-19 uur per week", "20-31 uur per week", "32-35 uur per week", "36 uur of meer per week"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Background characteristics",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q10_en",
               "language": "en",
               "question_text": "How many hours do you work on average per week?",
-              "response_options": ["1–11 hours per week", "12–19 hours per week", "20–31 hours per week", "32–35 hours per week", "36 hours or more per week"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["1–11 hours per week", "12–19 hours per week", "20–31 hours per week", "32–35 hours per week", "36 hours or more per week"]
             }
           ]
         },
@@ -360,15 +324,13 @@
           "answer_type": "choice",
           "instructions": "Je mag meer dan 1 antwoord geven.",
           "topic": "Background characteristics",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q11_en",
               "language": "en",
               "question_text": "Which of the following applies to you?",
               "response_options": ["I am unemployed/looking for work", "I am unable to work or have a long-term health condition (WIA, Wajong, WLZ)", "I receive social welfare", "None of the above"],
-              "instructions": "You may give more than one answer.",
-              "notes": ""
+              "instructions": "You may give more than one answer."
             }
           ]
         }
@@ -385,17 +347,13 @@
           "question_text": "Woon je bij je ouder(s)/verzorger(s)?",
           "response_options": ["Ja", "Nee"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Background characteristics",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q12_en",
               "language": "en",
               "question_text": "Do you live with your parent(s)/carer(s)?",
-              "response_options": ["Yes", "No"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Yes", "No"]
             }
           ]
         },
@@ -406,17 +364,13 @@
           "question_text": "Wat past het beste bij jouw woonsituatie?",
           "response_options": ["Ik woon alleen", "Ik woon in een huis samen met anderen (bijvoorbeeld een studentenhuis)", "Ik woon samen met mijn partner", "Ik woon samen met mijn partner en kind(eren)", "Ik woon alleen met mijn kind(eren)", "Ik heb geen vaste woon-/verblijfplek", "Anders"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Background characteristics",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q13_en",
               "language": "en",
               "question_text": "Which of the following best reflects your living arrangements?",
-              "response_options": ["I live on my own", "I live in a house with others (e.g. a student house)", "I live with my partner", "I live with my partner and child(ren)", "I live alone with my child(ren)", "I do not have a permanent address", "Other"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["I live on my own", "I live in a house with others (e.g. a student house)", "I live with my partner", "I live with my partner and child(ren)", "I live alone with my child(ren)", "I do not have a permanent address", "Other"]
             }
           ]
         }
@@ -434,18 +388,14 @@
           "question_text": "Ik heb moeite om alles te betalen wat moet",
           "response_options": ["Helemaal oneens", "Oneens", "Niet eens, niet oneens", "Eens", "Helemaal eens"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Financial situation",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q14_en",
               "language": "en",
               "stem": "What do you think of the following statement?",
               "question_text": "I find it difficult to pay for everything that is necessary",
-              "response_options": ["Completely disagree", "Disagree", "Neither agree nor disagree", "Agree", "Completely agree"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Completely disagree", "Disagree", "Neither agree nor disagree", "Agree", "Completely agree"]
             }
           ]
         },
@@ -457,18 +407,14 @@
           "question_text": "Ik heb het gevoel dat ik weinig controle heb over mijn geldzaken",
           "response_options": ["Helemaal oneens", "Oneens", "Niet eens, niet oneens", "Eens", "Helemaal eens"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Financial situation",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q15_en",
               "language": "en",
               "stem": "What do you think of the following statement?",
               "question_text": "I feel like I have little control over my financial situation",
-              "response_options": ["Completely disagree", "Disagree", "Neither agree nor disagree", "Agree", "Completely agree"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Completely disagree", "Disagree", "Neither agree nor disagree", "Agree", "Completely agree"]
             }
           ]
         },
@@ -481,15 +427,13 @@
           "answer_type": "choice",
           "instructions": "Een schuld is een achterstand in betaling, bijvoorbeeld voor huur, online aankopen of een telefoonrekening.",
           "topic": "Financial situation",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q16_en",
               "language": "en",
               "question_text": "Do you have any debts (not including student loan or mortgage)?",
               "response_options": ["Yes", "No"],
-              "instructions": "A debt means that you have failed to make a payment on time, for example for rent, an online purchase or a mobile phone subscription.",
-              "notes": ""
+              "instructions": "A debt means that you have failed to make a payment on time, for example for rent, an online purchase or a mobile phone subscription."
             }
           ]
         },
@@ -502,15 +446,13 @@
           "answer_type": "choice",
           "instructions": "Een studieschuld is een lening bij DUO die je na je opleiding moet terugbetalen.",
           "topic": "Financial situation",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q17_en",
               "language": "en",
               "question_text": "Do you have a student loan?",
               "response_options": ["Yes", "No"],
-              "instructions": "This is a loan from DUO that you have to repay after you have completed your study.",
-              "notes": ""
+              "instructions": "This is a loan from DUO that you have to repay after you have completed your study."
             }
           ]
         },
@@ -521,17 +463,13 @@
           "question_text": "Maak je je zorgen over je studieschuld?",
           "response_options": ["Ja", "Nee"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Financial situation",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q18_en",
               "language": "en",
               "question_text": "Do you worry about your student loan?",
-              "response_options": ["Yes", "No"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Yes", "No"]
             }
           ]
         }
@@ -548,17 +486,13 @@
           "question_text": "Hoe is over het algemeen je gezondheid?",
           "response_options": ["Zeer goed", "Goed", "Gaat wel", "Slecht", "Zeer slecht"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Health",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q19_en",
               "language": "en",
               "question_text": "How is your health in general?",
-              "response_options": ["Very good", "Good", "Not too bad", "Bad", "Very bad"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Very good", "Good", "Not too bad", "Bad", "Very bad"]
             }
           ]
         }
@@ -575,17 +509,13 @@
           "question_text": "Hoe goed slaap je meestal?",
           "response_options": ["Zeer goed", "Goed", "Gaat wel", "Slecht", "Zeer slecht"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Health",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q20_en",
               "language": "en",
               "question_text": "How well do you sleep in general?",
-              "response_options": ["Very well", "Well", "Not too bad", "Poorly", "Very poorly"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Very well", "Well", "Not too bad", "Poorly", "Very poorly"]
             }
           ]
         },
@@ -596,17 +526,13 @@
           "question_text": "Hoe vaak voel je je overdag slaperig of moe doordat je niet goed slaapt?",
           "response_options": ["(Bijna) nooit", "Een paar keer per maand", "Een paar keer per week", "(Bijna) elke dag"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Health",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q21_en",
               "language": "en",
               "question_text": "How often do you feel sleepy or tired during the day due to not sleeping well?",
-              "response_options": ["(Almost) never", "A few times a month", "A few times a week", "(Almost) every day"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["(Almost) never", "A few times a month", "A few times a week", "(Almost) every day"]
             }
           ]
         }
@@ -625,15 +551,13 @@
           "answer_type": "choice",
           "instructions": "Geef een cijfer van 1 tot en met 10, waarbij 1 heel ontevreden en 10 heel tevreden is.",
           "topic": "State of mind",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q22_en",
               "language": "en",
               "question_text": "How satisfied are you with yourself?",
               "response_options": ["1 – Very dissatisfied", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Very satisfied"],
-              "instructions": "Give a number from 1 to 10, where 1 is very dissatisfied and 10 is very satisfied.",
-              "notes": ""
+              "instructions": "Give a number from 1 to 10, where 1 is very dissatisfied and 10 is very satisfied."
             }
           ]
         },
@@ -646,15 +570,13 @@
           "answer_type": "choice",
           "instructions": "Geef een cijfer van 1 tot en met 10, waarbij 1 heel ontevreden en 10 heel tevreden is.",
           "topic": "State of mind",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q23_en",
               "language": "en",
               "question_text": "How satisfied are you with your body?",
               "response_options": ["1 – Very dissatisfied", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Very satisfied"],
-              "instructions": "Give a number from 1 to 10, where 1 is very dissatisfied and 10 is very satisfied.",
-              "notes": ""
+              "instructions": "Give a number from 1 to 10, where 1 is very dissatisfied and 10 is very satisfied."
             }
           ]
         },
@@ -667,15 +589,13 @@
           "answer_type": "choice",
           "instructions": "Geef een cijfer van 1 tot en met 10, waarbij 1 heel ontevreden en 10 heel tevreden is.",
           "topic": "State of mind",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q24_en",
               "language": "en",
               "question_text": "How satisfied are you with your life?",
               "response_options": ["1 – Very dissatisfied", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Very satisfied"],
-              "instructions": "Give a number from 1 to 10, where 1 is very dissatisfied and 10 is very satisfied.",
-              "notes": ""
+              "instructions": "Give a number from 1 to 10, where 1 is very dissatisfied and 10 is very satisfied."
             }
           ]
         }
@@ -692,17 +612,13 @@
           "question_text": "Hoe is meestal je mentale (psychische) gezondheid?",
           "response_options": ["Zeer goed", "Goed", "Gaat wel", "Slecht", "Zeer slecht"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "State of mind",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q25_en",
               "language": "en",
               "question_text": "How is your mental health in general?",
-              "response_options": ["Very good", "Good", "Not too bad", "Bad", "Very bad"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Very good", "Good", "Not too bad", "Bad", "Very bad"]
             }
           ]
         },
@@ -714,7 +630,6 @@
           "question_text": "Voelde je je erg zenuwachtig?",
           "response_options": ["Voortdurend", "Meestal", "Vaak", "Soms", "Zelden", "Nooit"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "State of mind",
           "notes": "From the MHI-5 (SF-36). The English is the scale’s original English wording and the Dutch a translation of it, so for this item English is in effect the source language.",
           "translations": [
@@ -723,9 +638,7 @@
               "language": "en",
               "stem": "The next question concerns how you have felt in the last 4 weeks. Please give the answer that best reflects how you have felt.",
               "question_text": "How much of the time have you been a very nervous person?",
-              "response_options": ["All of the time", "Most of the time", "A good bit of the time", "Some of the time", "A little of the time", "None of the time"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["All of the time", "Most of the time", "A good bit of the time", "Some of the time", "A little of the time", "None of the time"]
             }
           ]
         },
@@ -737,7 +650,6 @@
           "question_text": "Voelde je je kalm en rustig?",
           "response_options": ["Voortdurend", "Meestal", "Vaak", "Soms", "Zelden", "Nooit"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "State of mind",
           "notes": "From the MHI-5 (SF-36). The English is the scale’s original English wording and the Dutch a translation of it, so for this item English is in effect the source language.",
           "translations": [
@@ -746,9 +658,7 @@
               "language": "en",
               "stem": "The next question concerns how you have felt in the last 4 weeks. Please give the answer that best reflects how you have felt.",
               "question_text": "How much of the time have you felt calm and peaceful?",
-              "response_options": ["All of the time", "Most of the time", "A good bit of the time", "Some of the time", "A little of the time", "None of the time"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["All of the time", "Most of the time", "A good bit of the time", "Some of the time", "A little of the time", "None of the time"]
             }
           ]
         },
@@ -760,7 +670,6 @@
           "question_text": "Voelde je je neerslachtig en somber?",
           "response_options": ["Voortdurend", "Meestal", "Vaak", "Soms", "Zelden", "Nooit"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "State of mind",
           "notes": "From the MHI-5 (SF-36). The English is the scale’s original English wording and the Dutch a translation of it, so for this item English is in effect the source language.",
           "translations": [
@@ -769,9 +678,7 @@
               "language": "en",
               "stem": "The next question concerns how you have felt in the last 4 weeks. Please give the answer that best reflects how you have felt.",
               "question_text": "How much of the time have you felt downhearted and blue?",
-              "response_options": ["All of the time", "Most of the time", "A good bit of the time", "Some of the time", "A little of the time", "None of the time"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["All of the time", "Most of the time", "A good bit of the time", "Some of the time", "A little of the time", "None of the time"]
             }
           ]
         },
@@ -783,7 +690,6 @@
           "question_text": "Voelde je je gelukkig?",
           "response_options": ["Voortdurend", "Meestal", "Vaak", "Soms", "Zelden", "Nooit"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "State of mind",
           "notes": "From the MHI-5 (SF-36). The English is the scale’s original English wording and the Dutch a translation of it, so for this item English is in effect the source language.",
           "translations": [
@@ -792,9 +698,7 @@
               "language": "en",
               "stem": "The next question concerns how you have felt in the last 4 weeks. Please give the answer that best reflects how you have felt.",
               "question_text": "How much of the time were you a happy person?",
-              "response_options": ["All of the time", "Most of the time", "A good bit of the time", "Some of the time", "A little of the time", "None of the time"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["All of the time", "Most of the time", "A good bit of the time", "Some of the time", "A little of the time", "None of the time"]
             }
           ]
         },
@@ -806,7 +710,6 @@
           "question_text": "Zat je zo erg in de put dat niets je kon opvrolijken?",
           "response_options": ["Voortdurend", "Meestal", "Vaak", "Soms", "Zelden", "Nooit"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "State of mind",
           "notes": "From the MHI-5 (SF-36). The English is the scale’s original English wording and the Dutch a translation of it, so for this item English is in effect the source language.",
           "translations": [
@@ -815,9 +718,7 @@
               "language": "en",
               "stem": "The next question concerns how you have felt in the last 4 weeks. Please give the answer that best reflects how you have felt.",
               "question_text": "How much of the time have you felt so down in the dumps that nothing could cheer you up?",
-              "response_options": ["All of the time", "Most of the time", "A good bit of the time", "Some of the time", "A little of the time", "None of the time"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["All of the time", "Most of the time", "A good bit of the time", "Some of the time", "A little of the time", "None of the time"]
             }
           ]
         },
@@ -830,15 +731,13 @@
           "answer_type": "choice",
           "instructions": "Denk hierbij aan school/studie, werk en vrije tijd.",
           "topic": "State of mind",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q31_en",
               "language": "en",
               "question_text": "Do you feel limited in your daily life because of mental health complaints?",
               "response_options": ["All of the time", "Most of the time", "A good bit of the time", "Some of the time", "A little of the time", "None of the time", "I have no mental health problems"],
-              "instructions": "Think of school/study, work, and leisure.",
-              "notes": ""
+              "instructions": "Think of school/study, work, and leisure."
             }
           ]
         }
@@ -855,17 +754,13 @@
           "question_text": "Hoe vaak voel je je gestrest?",
           "response_options": ["Heel vaak", "Vaak", "Soms", "Bijna nooit", "Nooit"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "State of mind",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q32_en",
               "language": "en",
               "question_text": "How often do you feel stressed?",
-              "response_options": ["Very often", "Often", "Sometimes", "Almost never", "Never"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Very often", "Often", "Sometimes", "Almost never", "Never"]
             }
           ]
         },
@@ -878,15 +773,13 @@
           "answer_type": "choice",
           "instructions": "Je mag meer dan 1 antwoord geven.",
           "topic": "State of mind",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q33_en",
               "language": "en",
               "question_text": "What is your stress related to?",
               "response_options": ["Study or school", "Work or part-time job", "My family, friends or relationship", "What other people think of me", "What other people expect of me", "The demands I put on myself", "FOMO (fear of missing out on something fun or important)", "Social media", "The combination of everything I have to do", "My living arrangements", "My financial situation or debts", "My health", "My identity, sexuality or gender", "Other"],
-              "instructions": "You may give more than one answer.",
-              "notes": ""
+              "instructions": "You may give more than one answer."
             }
           ]
         }
@@ -900,16 +793,12 @@
           "item_id": "gmjv2024_intro_q34_nl",
           "kind": "intro",
           "text": "Sommige jongvolwassenen voelen druk om aan verwachtingen te voldoen. Ze hebben vaak het gevoel dat ze iets goed of beter moeten doen. Bijvoorbeeld hoge cijfers halen, een goede baan hebben of voldoen aan het perfecte plaatje.",
-          "instructions": "",
           "topic": "State of mind",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_intro_q34_en",
               "language": "en",
-              "text": "Some young adults feel pressure to meet expectations. They often feel that they have to do something right or better, such as get high grades, have a good job or seem to have a perfect life.",
-              "instructions": "",
-              "notes": ""
+              "text": "Some young adults feel pressure to meet expectations. They often feel that they have to do something right or better, such as get high grades, have a good job or seem to have a perfect life."
             }
           ]
         },
@@ -920,17 +809,13 @@
           "question_text": "Voel je druk om aan je eigen verwachtingen te voldoen?",
           "response_options": ["Nee, nooit", "Ja, soms", "Ja, regelmatig", "Ja, vaak"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "State of mind",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q34_en",
               "language": "en",
               "question_text": "Do you feel pressure to meet your own expectations?",
-              "response_options": ["No, never", "Yes, sometimes", "Yes, regularly", "Yes, often"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["No, never", "Yes, sometimes", "Yes, regularly", "Yes, often"]
             }
           ]
         },
@@ -941,17 +826,13 @@
           "question_text": "Voel je druk om aan de verwachtingen van iemand anders te voldoen?",
           "response_options": ["Nee, nooit", "Ja, soms", "Ja, regelmatig", "Ja, vaak"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "State of mind",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q35_en",
               "language": "en",
               "question_text": "Do you feel pressure to meet someone else’s expectations?",
-              "response_options": ["No, never", "Yes, sometimes", "Yes, regularly", "Yes, often"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["No, never", "Yes, sometimes", "Yes, regularly", "Yes, often"]
             }
           ]
         },
@@ -964,15 +845,13 @@
           "answer_type": "choice",
           "instructions": "Je mag meer dan 1 antwoord geven.",
           "topic": "State of mind",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q36_en",
               "language": "en",
               "question_text": "You indicate that you feel pressure to meet someone else’s expectations. Who or what causes you to feel this pressure?",
               "response_options": ["Parent(s) or carer(s)", "Other family members", "My partner/relationship", "Friends", "Teachers or classmates at school/college/university", "Trainer or teacher from sports, music or other club", "Supervisor or colleagues at work", "Social media", "Society", "Something or someone else"],
-              "instructions": "You may give more than one answer.",
-              "notes": ""
+              "instructions": "You may give more than one answer."
             }
           ]
         }
@@ -990,7 +869,6 @@
           "question_text": "Na een moeilijke periode herstel ik meestal weer snel",
           "response_options": ["Helemaal oneens", "Oneens", "Niet eens, niet oneens", "Eens", "Helemaal eens"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "State of mind",
           "notes": "Appears to be adapted from the Brief Resilience Scale, whose original is English; this English is not the scale’s wording, so it reads as a translation of the Dutch.",
           "translations": [
@@ -999,9 +877,7 @@
               "language": "en",
               "stem": "What do you think of the following statement?",
               "question_text": "I usually recover quickly after a difficult period",
-              "response_options": ["Completely disagree", "Disagree", "Neither agree nor disagree", "Agree", "Completely agree"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Completely disagree", "Disagree", "Neither agree nor disagree", "Agree", "Completely agree"]
             }
           ]
         },
@@ -1013,7 +889,6 @@
           "question_text": "Ik vind het moeilijk om me door stressvolle gebeurtenissen heen te slaan",
           "response_options": ["Helemaal oneens", "Oneens", "Niet eens, niet oneens", "Eens", "Helemaal eens"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "State of mind",
           "notes": "Appears to be adapted from the Brief Resilience Scale, whose original is English; this English is not the scale’s wording, so it reads as a translation of the Dutch.",
           "translations": [
@@ -1022,9 +897,7 @@
               "language": "en",
               "stem": "What do you think of the following statement?",
               "question_text": "I find it difficult to cope with stressful events",
-              "response_options": ["Completely disagree", "Disagree", "Neither agree nor disagree", "Agree", "Completely agree"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Completely disagree", "Disagree", "Neither agree nor disagree", "Agree", "Completely agree"]
             }
           ]
         }
@@ -1043,15 +916,13 @@
           "answer_type": "choice",
           "instructions": "Geef een cijfer van 1 tot en met 10, waarbij 1 geen vertrouwen en 10 heel veel vertrouwen is.",
           "topic": "State of mind",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q39_en",
               "language": "en",
               "question_text": "How much trust do you have in your own future?",
               "response_options": ["1 – No trust", "2", "3", "4", "5", "6", "7", "8", "9", "10 – A lot of trust"],
-              "instructions": "Give a number from 1 to 10, where 1 is no trust and 10 is a lot of trust.",
-              "notes": ""
+              "instructions": "Give a number from 1 to 10, where 1 is no trust and 10 is a lot of trust."
             }
           ]
         },
@@ -1065,7 +936,6 @@
           "answer_type": "choice",
           "instructions": "Geef een cijfer van 1 tot en met 5, waarbij 1 geen zorgen en 5 heel veel zorgen is.",
           "topic": "State of mind",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q40_en",
@@ -1073,8 +943,7 @@
               "stem": "The next question is about an issue that you might be worried about.",
               "question_text": "To what extent do you worry about employment opportunities?",
               "response_options": ["1 – Not at all", "2", "3", "4", "5 – A lot"],
-              "instructions": "Give a number from 1 to 5, where 1 is not at all and 5 is a lot.",
-              "notes": ""
+              "instructions": "Give a number from 1 to 5, where 1 is not at all and 5 is a lot."
             }
           ]
         },
@@ -1088,7 +957,6 @@
           "answer_type": "choice",
           "instructions": "Geef een cijfer van 1 tot en met 5, waarbij 1 geen zorgen en 5 heel veel zorgen is.",
           "topic": "State of mind",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q41_en",
@@ -1096,8 +964,7 @@
               "stem": "The next question is about an issue that you might be worried about.",
               "question_text": "To what extent do you worry about the housing market?",
               "response_options": ["1 – Not at all", "2", "3", "4", "5 – A lot"],
-              "instructions": "Give a number from 1 to 5, where 1 is not at all and 5 is a lot.",
-              "notes": ""
+              "instructions": "Give a number from 1 to 5, where 1 is not at all and 5 is a lot."
             }
           ]
         },
@@ -1111,7 +978,6 @@
           "answer_type": "choice",
           "instructions": "Geef een cijfer van 1 tot en met 5, waarbij 1 geen zorgen en 5 heel veel zorgen is.",
           "topic": "State of mind",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q42_en",
@@ -1119,8 +985,7 @@
               "stem": "The next question is about an issue that you might be worried about.",
               "question_text": "To what extent do you worry about the climate?",
               "response_options": ["1 – Not at all", "2", "3", "4", "5 – A lot"],
-              "instructions": "Give a number from 1 to 5, where 1 is not at all and 5 is a lot.",
-              "notes": ""
+              "instructions": "Give a number from 1 to 5, where 1 is not at all and 5 is a lot."
             }
           ]
         },
@@ -1134,7 +999,6 @@
           "answer_type": "choice",
           "instructions": "Geef een cijfer van 1 tot en met 5, waarbij 1 geen zorgen en 5 heel veel zorgen is.",
           "topic": "State of mind",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q43_en",
@@ -1142,8 +1006,7 @@
               "stem": "The next question is about an issue that you might be worried about.",
               "question_text": "To what extent do you worry about discrimination?",
               "response_options": ["1 – Not at all", "2", "3", "4", "5 – A lot"],
-              "instructions": "Give a number from 1 to 5, where 1 is not at all and 5 is a lot.",
-              "notes": ""
+              "instructions": "Give a number from 1 to 5, where 1 is not at all and 5 is a lot."
             }
           ]
         },
@@ -1157,7 +1020,6 @@
           "answer_type": "choice",
           "instructions": "Geef een cijfer van 1 tot en met 5, waarbij 1 geen zorgen en 5 heel veel zorgen is.",
           "topic": "State of mind",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q44_en",
@@ -1165,8 +1027,7 @@
               "stem": "The next question is about an issue that you might be worried about.",
               "question_text": "To what extent do you worry about wars?",
               "response_options": ["1 – Not at all", "2", "3", "4", "5 – A lot"],
-              "instructions": "Give a number from 1 to 5, where 1 is not at all and 5 is a lot.",
-              "notes": ""
+              "instructions": "Give a number from 1 to 5, where 1 is not at all and 5 is a lot."
             }
           ]
         },
@@ -1180,7 +1041,6 @@
           "answer_type": "choice",
           "instructions": "Geef een cijfer van 1 tot en met 5, waarbij 1 geen zorgen en 5 heel veel zorgen is.",
           "topic": "State of mind",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q45_en",
@@ -1188,8 +1048,7 @@
               "stem": "The next question is about an issue that you might be worried about.",
               "question_text": "To what extent do you worry about the increasing costs of living?",
               "response_options": ["1 – Not at all", "2", "3", "4", "5 – A lot"],
-              "instructions": "Give a number from 1 to 5, where 1 is not at all and 5 is a lot.",
-              "notes": ""
+              "instructions": "Give a number from 1 to 5, where 1 is not at all and 5 is a lot."
             }
           ]
         },
@@ -1203,7 +1062,6 @@
           "answer_type": "choice",
           "instructions": "Geef een cijfer van 1 tot en met 5, waarbij 1 geen zorgen en 5 heel veel zorgen is.",
           "topic": "State of mind",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q46_en",
@@ -1211,8 +1069,7 @@
               "stem": "The next question is about an issue that you might be worried about.",
               "question_text": "To what extent do you worry about differences between groups in society?",
               "response_options": ["1 – Not at all", "2", "3", "4", "5 – A lot"],
-              "instructions": "Give a number from 1 to 5, where 1 is not at all and 5 is a lot.",
-              "notes": ""
+              "instructions": "Give a number from 1 to 5, where 1 is not at all and 5 is a lot."
             }
           ]
         }
@@ -1230,7 +1087,6 @@
           "question_text": "Ik ervaar een leegte om me heen.",
           "response_options": ["Ja", "Min of meer", "Nee"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "State of mind",
           "notes": "From the De Jong Gierveld loneliness scale (short version), which was developed in Dutch.",
           "translations": [
@@ -1239,9 +1095,7 @@
               "language": "en",
               "stem": "Does the following statement apply to you, based on how you have felt recently?",
               "question_text": "I experience a general sense of emptiness.",
-              "response_options": ["Yes", "More or less", "No"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Yes", "More or less", "No"]
             }
           ]
         },
@@ -1253,7 +1107,6 @@
           "question_text": "Er zijn genoeg mensen op wie ik in geval van narigheid kan terugvallen.",
           "response_options": ["Ja", "Min of meer", "Nee"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "State of mind",
           "notes": "From the De Jong Gierveld loneliness scale (short version), which was developed in Dutch.",
           "translations": [
@@ -1262,9 +1115,7 @@
               "language": "en",
               "stem": "Does the following statement apply to you, based on how you have felt recently?",
               "question_text": "There are plenty of people I can lean on when I have problems.",
-              "response_options": ["Yes", "More or less", "No"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Yes", "More or less", "No"]
             }
           ]
         },
@@ -1276,7 +1127,6 @@
           "question_text": "Ik heb veel mensen op wie ik volledig kan vertrouwen.",
           "response_options": ["Ja", "Min of meer", "Nee"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "State of mind",
           "notes": "From the De Jong Gierveld loneliness scale (short version), which was developed in Dutch.",
           "translations": [
@@ -1285,9 +1135,7 @@
               "language": "en",
               "stem": "Does the following statement apply to you, based on how you have felt recently?",
               "question_text": "There are many people I can trust completely.",
-              "response_options": ["Yes", "More or less", "No"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Yes", "More or less", "No"]
             }
           ]
         },
@@ -1299,7 +1147,6 @@
           "question_text": "Ik mis mensen om me heen.",
           "response_options": ["Ja", "Min of meer", "Nee"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "State of mind",
           "notes": "From the De Jong Gierveld loneliness scale (short version), which was developed in Dutch.",
           "translations": [
@@ -1308,9 +1155,7 @@
               "language": "en",
               "stem": "Does the following statement apply to you, based on how you have felt recently?",
               "question_text": "I miss having people around me.",
-              "response_options": ["Yes", "More or less", "No"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Yes", "More or less", "No"]
             }
           ]
         },
@@ -1322,7 +1167,6 @@
           "question_text": "Er zijn voldoende mensen met wie ik me nauw verbonden voel.",
           "response_options": ["Ja", "Min of meer", "Nee"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "State of mind",
           "notes": "From the De Jong Gierveld loneliness scale (short version), which was developed in Dutch.",
           "translations": [
@@ -1331,9 +1175,7 @@
               "language": "en",
               "stem": "Does the following statement apply to you, based on how you have felt recently?",
               "question_text": "There are enough people I feel close to.",
-              "response_options": ["Yes", "More or less", "No"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Yes", "More or less", "No"]
             }
           ]
         },
@@ -1345,7 +1187,6 @@
           "question_text": "Vaak voel ik me in de steek gelaten.",
           "response_options": ["Ja", "Min of meer", "Nee"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "State of mind",
           "notes": "From the De Jong Gierveld loneliness scale (short version), which was developed in Dutch.",
           "translations": [
@@ -1354,9 +1195,7 @@
               "language": "en",
               "stem": "Does the following statement apply to you, based on how you have felt recently?",
               "question_text": "I often feel rejected.",
-              "response_options": ["Yes", "More or less", "No"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Yes", "More or less", "No"]
             }
           ]
         }
@@ -1373,17 +1212,13 @@
           "question_text": "Hoe lang ben je? (zonder schoenen)",
           "response_options": ["centimeter"],
           "answer_type": "numeric",
-          "instructions": "",
           "topic": "Lifestyle",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q53_en",
               "language": "en",
               "question_text": "How tall are you? (without shoes)",
-              "response_options": ["centimetres"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["centimetres"]
             }
           ]
         },
@@ -1396,15 +1231,13 @@
           "answer_type": "numeric",
           "instructions": "Ben je zwanger? Vul dan het gewicht van vóór je zwangerschap in.",
           "topic": "Lifestyle",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q54_en",
               "language": "en",
               "question_text": "How much do you weigh without clothes? (round off to whole kilograms)",
               "response_options": ["kilograms"],
-              "instructions": "If you are pregnant, please fill in your weight before your pregnancy.",
-              "notes": ""
+              "instructions": "If you are pregnant, please fill in your weight before your pregnancy."
             }
           ]
         }
@@ -1423,15 +1256,13 @@
           "answer_type": "choice",
           "instructions": "Bijvoorbeeld sporten, lopen/fietsen naar school/werk of (zwaar) lichamelijk werk",
           "topic": "Lifestyle",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q55_en",
               "language": "en",
               "question_text": "How many days a week do you exercise for at least half an hour (in total)?",
               "response_options": ["Less than 1 day per week", "1 day", "2 days", "3 days", "4 days", "5 days", "6 days", "Every day"],
-              "instructions": "For example: work out, walking/cycling to school/work or physical work",
-              "notes": ""
+              "instructions": "For example: work out, walking/cycling to school/work or physical work"
             }
           ]
         },
@@ -1444,15 +1275,13 @@
           "answer_type": "choice",
           "instructions": "We bedoelen hiermee zowel sporten bij een club of sportschool als andere sportactiviteiten zoals hardlopen of wielrennen.",
           "topic": "Lifestyle",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q56_en",
               "language": "en",
               "question_text": "How many days a week do you work out or play sports?",
               "response_options": ["Less than 1 day per week", "1 day", "2 days", "3 days", "4 days", "5 days", "6 days", "Every day"],
-              "instructions": "For example: work out at a club or gym and other sport activities such as running or cycling.",
-              "notes": ""
+              "instructions": "For example: work out at a club or gym and other sport activities such as running or cycling."
             }
           ]
         },
@@ -1463,17 +1292,13 @@
           "question_text": "Ben je lid van een sportclub, sportschool of heb je een (online) sportabonnement?",
           "response_options": ["Ja", "Nee"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Lifestyle",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q57_en",
               "language": "en",
               "question_text": "Are you a member of a sport club or gym or have you got some form of (online) fitness membership?",
-              "response_options": ["Yes", "No"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Yes", "No"]
             }
           ]
         }
@@ -1490,17 +1315,13 @@
           "question_text": "Heb je in de laatste 12 maanden alcohol gedronken?",
           "response_options": ["Ja", "Nee"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Lifestyle",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q58_en",
               "language": "en",
               "question_text": "Did you drink alcohol in the last 12 months?",
-              "response_options": ["Yes", "No"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Yes", "No"]
             }
           ]
         },
@@ -1511,17 +1332,13 @@
           "question_text": "Heb je in de laatste 4 weken alcohol gedronken?",
           "response_options": ["Ja", "Nee"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Lifestyle",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q59_en",
               "language": "en",
               "question_text": "Did you drink alcohol in the last 4 weeks?",
-              "response_options": ["Yes", "No"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Yes", "No"]
             }
           ]
         },
@@ -1532,17 +1349,13 @@
           "question_text": "Hoeveel glazen alcohol drink je meestal op maandag?",
           "response_options": ["0 glazen", "1 glas", "2, 3 of 4 glazen", "5 of 6 glazen", "7 glazen of meer"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Lifestyle",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q60_en",
               "language": "en",
               "question_text": "How many glasses of alcohol do you usually drink on a Monday?",
-              "response_options": ["0", "1", "2, 3 or 4", "5 or 6", "7 or more"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["0", "1", "2, 3 or 4", "5 or 6", "7 or more"]
             }
           ]
         },
@@ -1553,17 +1366,13 @@
           "question_text": "Hoeveel glazen alcohol drink je meestal op dinsdag?",
           "response_options": ["0 glazen", "1 glas", "2, 3 of 4 glazen", "5 of 6 glazen", "7 glazen of meer"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Lifestyle",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q61_en",
               "language": "en",
               "question_text": "How many glasses of alcohol do you usually drink on a Tuesday?",
-              "response_options": ["0", "1", "2, 3 or 4", "5 or 6", "7 or more"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["0", "1", "2, 3 or 4", "5 or 6", "7 or more"]
             }
           ]
         },
@@ -1574,17 +1383,13 @@
           "question_text": "Hoeveel glazen alcohol drink je meestal op woensdag?",
           "response_options": ["0 glazen", "1 glas", "2, 3 of 4 glazen", "5 of 6 glazen", "7 glazen of meer"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Lifestyle",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q62_en",
               "language": "en",
               "question_text": "How many glasses of alcohol do you usually drink on a Wednesday?",
-              "response_options": ["0", "1", "2, 3 or 4", "5 or 6", "7 or more"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["0", "1", "2, 3 or 4", "5 or 6", "7 or more"]
             }
           ]
         },
@@ -1595,17 +1400,13 @@
           "question_text": "Hoeveel glazen alcohol drink je meestal op donderdag?",
           "response_options": ["0 glazen", "1 glas", "2, 3 of 4 glazen", "5 of 6 glazen", "7 glazen of meer"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Lifestyle",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q63_en",
               "language": "en",
               "question_text": "How many glasses of alcohol do you usually drink on a Thursday?",
-              "response_options": ["0", "1", "2, 3 or 4", "5 or 6", "7 or more"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["0", "1", "2, 3 or 4", "5 or 6", "7 or more"]
             }
           ]
         },
@@ -1616,17 +1417,13 @@
           "question_text": "Hoeveel glazen alcohol drink je meestal op vrijdag?",
           "response_options": ["0 glazen", "1 glas", "2, 3 of 4 glazen", "5 of 6 glazen", "7 glazen of meer"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Lifestyle",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q64_en",
               "language": "en",
               "question_text": "How many glasses of alcohol do you usually drink on a Friday?",
-              "response_options": ["0", "1", "2, 3 or 4", "5 or 6", "7 or more"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["0", "1", "2, 3 or 4", "5 or 6", "7 or more"]
             }
           ]
         },
@@ -1637,17 +1434,13 @@
           "question_text": "Hoeveel glazen alcohol drink je meestal op zaterdag?",
           "response_options": ["0 glazen", "1 glas", "2, 3 of 4 glazen", "5 of 6 glazen", "7 glazen of meer"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Lifestyle",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q65_en",
               "language": "en",
               "question_text": "How many glasses of alcohol do you usually drink on a Saturday?",
-              "response_options": ["0", "1", "2, 3 or 4", "5 or 6", "7 or more"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["0", "1", "2, 3 or 4", "5 or 6", "7 or more"]
             }
           ]
         },
@@ -1658,17 +1451,13 @@
           "question_text": "Hoeveel glazen alcohol drink je meestal op zondag?",
           "response_options": ["0 glazen", "1 glas", "2, 3 of 4 glazen", "5 of 6 glazen", "7 glazen of meer"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Lifestyle",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q66_en",
               "language": "en",
               "question_text": "How many glasses of alcohol do you usually drink on a Sunday?",
-              "response_options": ["0", "1", "2, 3 or 4", "5 or 6", "7 or more"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["0", "1", "2, 3 or 4", "5 or 6", "7 or more"]
             }
           ]
         },
@@ -1679,7 +1468,6 @@
           "question_text": "Denk aan de laatste 6 maanden: hoe vaak heb je 4 of meer glazen alcohol gedronken op 1 dag?",
           "response_options": ["Minstens 1 keer per week", "Minstens 1 keer per maand, maar niet elke week", "Minder dan 1 keer per maand", "Nooit"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Lifestyle",
           "notes": "Asked of women, non-binary and other respondents.",
           "translations": [
@@ -1687,9 +1475,7 @@
               "item_id": "gmjv2024_q67_en",
               "language": "en",
               "question_text": "Think about the last 6 months: how often did you drink 4 or more glasses of alcohol in a single day?",
-              "response_options": ["At least once a week", "At least once a month, but not every week", "Less than once a month", "Never"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["At least once a week", "At least once a month, but not every week", "Less than once a month", "Never"]
             }
           ]
         },
@@ -1700,7 +1486,6 @@
           "question_text": "Denk aan de laatste 6 maanden: hoe vaak heb je 6 of meer glazen alcohol gedronken op 1 dag?",
           "response_options": ["Minstens 1 keer per week", "Minstens 1 keer per maand, maar niet elke week", "Minder dan 1 keer per maand", "Nooit"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Lifestyle",
           "notes": "Asked of men, non-binary and other respondents.",
           "translations": [
@@ -1708,9 +1493,7 @@
               "item_id": "gmjv2024_q68_en",
               "language": "en",
               "question_text": "Think about the last 6 months: how often did you drink 6 or more glasses of alcohol in a single day?",
-              "response_options": ["At least once a week", "At least once a month, but not every week", "Less than once a month", "Never"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["At least once a week", "At least once a month, but not every week", "Less than once a month", "Never"]
             }
           ]
         },
@@ -1721,17 +1504,13 @@
           "question_text": "Hoe vaak drink je alcohol als je alleen bent?",
           "response_options": ["Nooit", "Zelden", "Soms", "Vaak", "Altijd"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Lifestyle",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q69_en",
               "language": "en",
               "question_text": "How often do you drink alcohol when you are on your own?",
-              "response_options": ["Never", "Rarely", "Sometimes", "Often", "Always"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Never", "Rarely", "Sometimes", "Often", "Always"]
             }
           ]
         },
@@ -1743,18 +1522,14 @@
           "question_text": "Mijn vrienden vinden het normaal om 10 of meer glazen alcohol op 1 dag of avond te drinken.",
           "response_options": ["Helemaal oneens", "Oneens", "Niet eens, niet oneens", "Eens", "Helemaal eens"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Lifestyle",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q70_en",
               "language": "en",
               "stem": "What do you think of the following statement?",
               "question_text": "My friends find it normal to drink ten or more glasses of alcohol in one day or evening.",
-              "response_options": ["Completely disagree", "Disagree", "Neither agree nor disagree", "Agree", "Completely agree"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Completely disagree", "Disagree", "Neither agree nor disagree", "Agree", "Completely agree"]
             }
           ]
         }
@@ -1773,15 +1548,13 @@
           "answer_type": "choice",
           "instructions": "We bedoelen hier het roken van tabak, niet vapen (e-sigaret).",
           "topic": "Lifestyle",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q71_en",
               "language": "en",
               "question_text": "Do you ever smoke cigarettes/tobacco?",
               "response_options": ["Yes", "No, but I used to smoke", "No"],
-              "instructions": "We mean tobacco, not vaping (e-cigarettes).",
-              "notes": ""
+              "instructions": "We mean tobacco, not vaping (e-cigarettes)."
             }
           ]
         },
@@ -1792,17 +1565,13 @@
           "question_text": "Hoe vaak rook je sigaretten of shag?",
           "response_options": ["Elke dag", "Minstens 1 keer per week, maar niet elke dag", "Minder dan 1 keer per week"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Lifestyle",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q72_en",
               "language": "en",
               "question_text": "How often do you smoke cigarettes/tobacco?",
-              "response_options": ["Every day", "At least once a week, but not every day", "Less than once a week"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Every day", "At least once a week, but not every day", "Less than once a week"]
             }
           ]
         },
@@ -1813,17 +1582,13 @@
           "question_text": "Vape je wel eens (e-sigaret)?",
           "response_options": ["Ja", "Nee, maar ik heb vroeger wel gevapet", "Nee"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Lifestyle",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q73_en",
               "language": "en",
               "question_text": "Do you vape (e-cigarette)?",
-              "response_options": ["Yes", "No, but I used to vape", "No"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Yes", "No, but I used to vape", "No"]
             }
           ]
         },
@@ -1834,17 +1599,13 @@
           "question_text": "Hoe vaak vape je?",
           "response_options": ["Elke dag", "Minstens 1 keer per week, maar niet elke dag", "Minder dan 1 keer per week"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Lifestyle",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q74_en",
               "language": "en",
               "question_text": "How often do you vape?",
-              "response_options": ["Every day", "At least once a week, but not every day", "Less than once a week"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Every day", "At least once a week, but not every day", "Less than once a week"]
             }
           ]
         },
@@ -1855,17 +1616,13 @@
           "question_text": "Gebruik je wel eens snus of nicotinezakjes?",
           "response_options": ["Ja", "Nee, maar ik heb deze vroeger wel gebruikt", "Nee"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Lifestyle",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q75_en",
               "language": "en",
               "question_text": "Do you use snus or nicotine pouches?",
-              "response_options": ["Yes", "No, but I used to", "No"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Yes", "No, but I used to", "No"]
             }
           ]
         },
@@ -1876,17 +1633,13 @@
           "question_text": "Hoe vaak gebruik je snus of nicotinezakjes?",
           "response_options": ["Elke dag", "Minstens 1 keer per week, maar niet elke dag", "Minder dan 1 keer per week"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Lifestyle",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q76_en",
               "language": "en",
               "question_text": "How often do you use snus or nicotine pouches?",
-              "response_options": ["Every day", "At least once a week, but not every day", "Less than once a week"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Every day", "At least once a week, but not every day", "Less than once a week"]
             }
           ]
         }
@@ -1905,15 +1658,13 @@
           "answer_type": "choice",
           "instructions": "Je mag meer dan 1 antwoord geven.",
           "topic": "Lifestyle",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q77_en",
               "language": "en",
               "question_text": "Which of the following drugs/substances have you ever used?",
               "response_options": ["Weed (cannabis, hash)", "Laughing gas", "XTC (ecstasy, MDMA, E)", "ADHD medication without a prescription (such as Ritalin or Concerta)", "Amphetamines (whizz or speed)", "Cocaine (coke/Charlie/Snow/China White)", "GHB", "Ketamine (ket)", "Magic mushrooms", "2C-B", "3-MMC or 4-MMC (Mephedrone/Meow Meow)", "Other drugs/substances", "I have never used drugs/substances"],
-              "instructions": "You may give more than one answer.",
-              "notes": ""
+              "instructions": "You may give more than one answer."
             }
           ]
         },
@@ -1933,8 +1684,7 @@
               "language": "en",
               "question_text": "Which of the following drugs/substances have you used in the last 12 months?",
               "response_options": ["Weed (cannabis, hash)", "Laughing gas", "XTC (ecstasy, MDMA, E)", "ADHD medication without a prescription (such as Ritalin or Concerta)", "Amphetamines (whizz or speed)", "Cocaine (coke/Charlie/Snow/China White)", "GHB", "Ketamine (ket)", "Magic mushrooms", "2C-B", "3-MMC or 4-MMC (Mephedrone/Meow Meow)", "Other drugs/substances", "I have not used any drugs/substances in the last 12 months"],
-              "instructions": "You may give more than one answer.",
-              "notes": ""
+              "instructions": "You may give more than one answer."
             }
           ]
         },
@@ -1954,8 +1704,7 @@
               "language": "en",
               "question_text": "Which of the following drugs/substances have you used in the last 4 weeks?",
               "response_options": ["Weed (cannabis, hash)", "Laughing gas", "XTC (ecstasy, MDMA, E)", "ADHD medication without a prescription (such as Ritalin or Concerta)", "Amphetamines (whizz or speed)", "Cocaine (coke/Charlie/Snow/China White)", "GHB", "Ketamine (ket)", "Magic mushrooms", "2C-B", "3-MMC or 4-MMC (Mephedrone/Meow Meow)", "Other drugs/substances", "I have not used any drugs/substances in the last 4 weeks"],
-              "instructions": "You may give more than one answer.",
-              "notes": ""
+              "instructions": "You may give more than one answer."
             }
           ]
         }
@@ -1972,17 +1721,13 @@
           "question_text": "Zie je jezelf als LHBTQIA+?",
           "response_options": ["Ja", "Nee", "Weet ik niet"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Diversity in gender, sex and sexual orientation",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q80_en",
               "language": "en",
               "question_text": "Do you consider yourself to be LGBTQIA+?",
-              "response_options": ["Yes", "No", "I don’t know"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Yes", "No", "I don’t know"]
             }
           ]
         },
@@ -1993,17 +1738,13 @@
           "question_text": "Heb je het gevoel dat je bij anderen jezelf mag zijn als LHBTQIA+er?",
           "response_options": ["Nooit", "Soms", "Meestal", "Altijd"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Diversity in gender, sex and sexual orientation",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q81_en",
               "language": "en",
               "question_text": "Do you feel that you can be yourself as an LGBTQIA+ person when you are with other people?",
-              "response_options": ["Never", "Sometimes", "Most of the time", "Always"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Never", "Sometimes", "Most of the time", "Always"]
             }
           ]
         }
@@ -2022,15 +1763,13 @@
           "answer_type": "choice",
           "instructions": "Met seks bedoelen we vaginale, orale of anale seks.",
           "topic": "Sexuality",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q82_en",
               "language": "en",
               "question_text": "Have you ever had sex?",
               "response_options": ["No", "Yes, but not in the last 6 months", "Yes, in the last 6 months"],
-              "instructions": "By sex we mean vaginal, oral or anal sex.",
-              "notes": ""
+              "instructions": "By sex we mean vaginal, oral or anal sex."
             }
           ]
         },
@@ -2041,17 +1780,13 @@
           "question_text": "Met hoeveel verschillende personen had je in de laatste 6 maanden seks?",
           "response_options": ["1", "2", "3", "4 of meer"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Sexuality",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q83_en",
               "language": "en",
               "question_text": "How many different people have you had sex with in the last 6 months?",
-              "response_options": ["1", "2", "3", "4 or more"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["1", "2", "3", "4 or more"]
             }
           ]
         },
@@ -2062,17 +1797,13 @@
           "question_text": "Gebruikte jij of je sekspartner(s) een condoom of beflapje in de laatste 6 maanden als jullie seks hadden?",
           "response_options": ["Nooit", "Soms", "Meestal", "Altijd"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Sexuality",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q84_en",
               "language": "en",
               "question_text": "Did you or your sex partner(s) use a condom or dental dam in the last 6 months when you had sex?",
-              "response_options": ["Never", "Sometimes", "Most of the time", "Always"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Never", "Sometimes", "Most of the time", "Always"]
             }
           ]
         },
@@ -2085,15 +1816,13 @@
           "answer_type": "choice",
           "instructions": "Anticonceptie is iets wat je gebruikt om niet zwanger te worden.\nJe mag meer dan 1 antwoord geven.",
           "topic": "Sexuality",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q85_en",
               "language": "en",
               "question_text": "Which contraceptive method did you or your sex partner use the last time that you had vaginal sex?",
               "response_options": ["Condom", "The pill", "IUD", "Contraceptive injection or patch", "Vaginal ring or NuvaRing", "Contraceptive implant", "Withdrawing the penis before ejaculation", "Period tracking (e.g. via an app or by taking temperature)", "Other type of contraception", "We did not use contraception", "I did not have vaginal sex", "I don’t know"],
-              "instructions": "Contraception is something you use to avoid getting pregnant.\nYou may give more than one answer.",
-              "notes": ""
+              "instructions": "Contraception is something you use to avoid getting pregnant.\nYou may give more than one answer."
             }
           ]
         }
@@ -2112,15 +1841,13 @@
           "answer_type": "choice",
           "instructions": "Bijvoorbeeld een langere tijd regelmatig gepest, vernederd, bedreigd of uitgescholden.\nHeb je hulp nodig? Dan kun je anoniem contact opnemen met Veilig Thuis via 0800-2000 (24/7 bereikbaar) en veiligthuis.nl.",
           "topic": "Maltreatment",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q86_en",
               "language": "en",
               "question_text": "Are you a victim of mental abuse?",
               "response_options": ["Yes", "No, in the past but not any more", "No, never"],
-              "instructions": "For example: have you been frequently bullied, humiliated, threatened or insulted over a longer period of time\nDo you need help? If so, you can contact Veilig Thuis anonymously on 0800-2000 (available 24/7) or at veiligthuis.nl.",
-              "notes": ""
+              "instructions": "For example: have you been frequently bullied, humiliated, threatened or insulted over a longer period of time\nDo you need help? If so, you can contact Veilig Thuis anonymously on 0800-2000 (available 24/7) or at veiligthuis.nl."
             }
           ]
         },
@@ -2133,15 +1860,13 @@
           "answer_type": "choice",
           "instructions": "Heb je hulp nodig? Dan kun je anoniem contact opnemen met Veilig Thuis via 0800-2000 (24/7 bereikbaar) en veiligthuis.nl.",
           "topic": "Maltreatment",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q87_en",
               "language": "en",
               "question_text": "Where does/did this mental abuse take place?",
               "response_options": ["At home", "Somewhere else", "Both at home and elsewhere"],
-              "instructions": "Do you need help? If so, you can contact Veilig Thuis anonymously on 0800-2000 (available 24/7) or at veiligthuis.nl.",
-              "notes": ""
+              "instructions": "Do you need help? If so, you can contact Veilig Thuis anonymously on 0800-2000 (available 24/7) or at veiligthuis.nl."
             }
           ]
         },
@@ -2154,15 +1879,13 @@
           "answer_type": "choice",
           "instructions": "Bijvoorbeeld geschopt, geslagen of vastgebonden.\nHeb je hulp nodig? Dan kun je anoniem contact opnemen met Veilig Thuis via 0800-2000 (24/7 bereikbaar) en veiligthuis.nl.",
           "topic": "Maltreatment",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q88_en",
               "language": "en",
               "question_text": "Are you a victim of physical abuse?",
               "response_options": ["Yes", "No, in the past but not any more", "No, never"],
-              "instructions": "For example: have you been kicked, beaten or tied up.\nDo you need help? If so, you can contact Veilig Thuis anonymously on 0800-2000 (available 24/7) or at veiligthuis.nl.",
-              "notes": ""
+              "instructions": "For example: have you been kicked, beaten or tied up.\nDo you need help? If so, you can contact Veilig Thuis anonymously on 0800-2000 (available 24/7) or at veiligthuis.nl."
             }
           ]
         },
@@ -2175,15 +1898,13 @@
           "answer_type": "choice",
           "instructions": "Heb je hulp nodig? Dan kun je anoniem contact opnemen met Veilig Thuis via 0800-2000 (24/7 bereikbaar) en veiligthuis.nl.",
           "topic": "Maltreatment",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q89_en",
               "language": "en",
               "question_text": "Where does/did this physical abuse take place?",
               "response_options": ["At home", "Somewhere else", "Both at home and elsewhere"],
-              "instructions": "Do you need help? If so, you can contact Veilig Thuis anonymously on 0800-2000 (available 24/7) or at veiligthuis.nl.",
-              "notes": ""
+              "instructions": "Do you need help? If so, you can contact Veilig Thuis anonymously on 0800-2000 (available 24/7) or at veiligthuis.nl."
             }
           ]
         },
@@ -2196,15 +1917,13 @@
           "answer_type": "choice",
           "instructions": "Met seksuele ervaring bedoelen we alles van zoenen, intiem aanraken, tot seks.\nHeb je hulp nodig? Dan kun je anoniem contact opnemen met Veilig Thuis via 0800-2000 (24/7 bereikbaar) en veiligthuis.nl.",
           "topic": "Maltreatment",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q90_en",
               "language": "en",
               "question_text": "Have you ever had a sexual experience with someone without wanting to?",
               "response_options": ["Yes", "No"],
-              "instructions": "By sexual experience, we mean anything from kissing to touching intimately to sex.\nDo you need help? If so, you can contact Veilig Thuis anonymously on 0800-2000 (available 24/7) or at veiligthuis.nl.",
-              "notes": ""
+              "instructions": "By sexual experience, we mean anything from kissing to touching intimately to sex.\nDo you need help? If so, you can contact Veilig Thuis anonymously on 0800-2000 (available 24/7) or at veiligthuis.nl."
             }
           ]
         },
@@ -2217,15 +1936,13 @@
           "answer_type": "choice",
           "instructions": "Heb je hulp nodig? Dan kun je anoniem contact opnemen met Veilig Thuis via 0800-2000 (24/7 bereikbaar) en veiligthuis.nl.",
           "topic": "Maltreatment",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q91_en",
               "language": "en",
               "question_text": "Where do(es) or did this/these unwanted sexual experience(s) take place?",
               "response_options": ["At home", "Somewhere else", "Both at home and elsewhere"],
-              "instructions": "Do you need help? If so, you can contact Veilig Thuis anonymously on 0800-2000 (available 24/7) or at veiligthuis.nl.",
-              "notes": ""
+              "instructions": "Do you need help? If so, you can contact Veilig Thuis anonymously on 0800-2000 (available 24/7) or at veiligthuis.nl."
             }
           ]
         }
@@ -2244,15 +1961,13 @@
           "answer_type": "choice",
           "instructions": "Met mantelzorg bedoelen we dat je iemand regelmatig helpt die vanwege een ziekte of andere problemen hulp nodig heeft, zonder dat je hiervoor betaald krijgt.",
           "topic": "Care and support",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q92_en",
               "language": "en",
               "question_text": "Have you provided informal care in the last 12 months?",
               "response_options": ["Yes, and I still do", "Yes, but no longer", "No"],
-              "instructions": "By informal care, we mean that you regularly help someone who is ill or has other problems without being paid for your help.",
-              "notes": ""
+              "instructions": "By informal care, we mean that you regularly help someone who is ill or has other problems without being paid for your help."
             }
           ]
         },
@@ -2263,17 +1978,13 @@
           "question_text": "Vind je het geven van deze mantelzorg zwaar?",
           "response_options": ["Nee", "Soms wel, soms niet", "Ja, vaak wel"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Care and support",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q93_en",
               "language": "en",
               "question_text": "Do you find it difficult to provide informal care?",
-              "response_options": ["No", "Sometimes", "Yes, often"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["No", "Sometimes", "Yes, often"]
             }
           ]
         },
@@ -2284,17 +1995,13 @@
           "question_text": "Voel je je beperkt in het doen van andere dingen omdat je mantelzorg geeft?",
           "response_options": ["Nee", "Soms wel, soms niet", "Ja, vaak wel"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Care and support",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q94_en",
               "language": "en",
               "question_text": "Do you feel limited in doing other things because you provide informal care?",
-              "response_options": ["No", "Sometimes", "Yes, often"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["No", "Sometimes", "Yes, often"]
             }
           ]
         }
@@ -2311,17 +2018,13 @@
           "question_text": "Soms heb je een probleem of zit je ergens mee. Heb je dan iemand bij wie je terecht kan?",
           "response_options": ["Ja", "Nee"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Care and support",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q95_en",
               "language": "en",
               "question_text": "If you have a problem or are worried about something, do you have someone who you can turn to?",
-              "response_options": ["Yes", "No"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Yes", "No"]
             }
           ]
         },
@@ -2334,15 +2037,13 @@
           "answer_type": "choice",
           "instructions": "Je mag meer dan 1 antwoord geven.",
           "topic": "Care and support",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q96_en",
               "language": "en",
               "question_text": "Who can you turn to if you have a problem or are worried about something?",
               "response_options": ["My parent(s)/carer(s)", "Other family members", "My partner/relationship", "My friend(s)", "Someone at school/college/university (such as teacher, tutor, student counsellor)", "Someone at my work (such as colleague, supervisor)", "A health care professional (such as GP, psychologist, paediatric nurse)", "Someone else (such as youth worker, trainer, neighbour)"],
-              "instructions": "You may give more than one answer.",
-              "notes": ""
+              "instructions": "You may give more than one answer."
             }
           ]
         }
@@ -2360,18 +2061,14 @@
           "question_text": "Ik weet wat ik wel en niet wil",
           "response_options": ["Helemaal oneens", "Oneens", "Niet eens, niet oneens", "Eens", "Helemaal eens"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Standing up for yourself",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q97_en",
               "language": "en",
               "stem": "What do you think of the following statement?",
               "question_text": "I know what I want and what I don’t want",
-              "response_options": ["Completely disagree", "Disagree", "Neither agree nor disagree", "Agree", "Completely agree"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Completely disagree", "Disagree", "Neither agree nor disagree", "Agree", "Completely agree"]
             }
           ]
         },
@@ -2383,18 +2080,14 @@
           "question_text": "Ik zeg het als iemand iets doet wat ik vervelend vind",
           "response_options": ["Helemaal oneens", "Oneens", "Niet eens, niet oneens", "Eens", "Helemaal eens"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Standing up for yourself",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q98_en",
               "language": "en",
               "stem": "What do you think of the following statement?",
               "question_text": "I will say something if someone is annoying me",
-              "response_options": ["Completely disagree", "Disagree", "Neither agree nor disagree", "Agree", "Completely agree"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Completely disagree", "Disagree", "Neither agree nor disagree", "Agree", "Completely agree"]
             }
           ]
         },
@@ -2406,18 +2099,14 @@
           "question_text": "Ik laat mij makkelijk overhalen om dingen te doen die ik niet wil",
           "response_options": ["Helemaal oneens", "Oneens", "Niet eens, niet oneens", "Eens", "Helemaal eens"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Standing up for yourself",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q99_en",
               "language": "en",
               "stem": "What do you think of the following statement?",
               "question_text": "I can be easily persuaded to do things I don’t want to do",
-              "response_options": ["Completely disagree", "Disagree", "Neither agree nor disagree", "Agree", "Completely agree"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Completely disagree", "Disagree", "Neither agree nor disagree", "Agree", "Completely agree"]
             }
           ]
         },
@@ -2429,18 +2118,14 @@
           "question_text": "Ik kan heel goed nee zeggen tegen mijn vrienden",
           "response_options": ["Helemaal oneens", "Oneens", "Niet eens, niet oneens", "Eens", "Helemaal eens"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Standing up for yourself",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q100_en",
               "language": "en",
               "stem": "What do you think of the following statement?",
               "question_text": "I don’t have any problem saying no to friends",
-              "response_options": ["Completely disagree", "Disagree", "Neither agree nor disagree", "Agree", "Completely agree"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Completely disagree", "Disagree", "Neither agree nor disagree", "Agree", "Completely agree"]
             }
           ]
         },
@@ -2452,18 +2137,14 @@
           "question_text": "Ik vind het moeilijk om hulp te vragen als iemand mij lastigvalt",
           "response_options": ["Helemaal oneens", "Oneens", "Niet eens, niet oneens", "Eens", "Helemaal eens"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Standing up for yourself",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q101_en",
               "language": "en",
               "stem": "What do you think of the following statement?",
               "question_text": "I find it difficult to ask for help if someone is harassing me",
-              "response_options": ["Completely disagree", "Disagree", "Neither agree nor disagree", "Agree", "Completely agree"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Completely disagree", "Disagree", "Neither agree nor disagree", "Agree", "Completely agree"]
             }
           ]
         },
@@ -2475,18 +2156,14 @@
           "question_text": "Ik doe alleen maar dingen die ik zelf echt wil",
           "response_options": ["Helemaal oneens", "Oneens", "Niet eens, niet oneens", "Eens", "Helemaal eens"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Standing up for yourself",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q102_en",
               "language": "en",
               "stem": "What do you think of the following statement?",
               "question_text": "I only do things I really want to",
-              "response_options": ["Completely disagree", "Disagree", "Neither agree nor disagree", "Agree", "Completely agree"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Completely disagree", "Disagree", "Neither agree nor disagree", "Agree", "Completely agree"]
             }
           ]
         },
@@ -2498,18 +2175,14 @@
           "question_text": "Ik kom voor mezelf op als iemand mij uitscheldt, beledigt of bedreigt",
           "response_options": ["Helemaal oneens", "Oneens", "Niet eens, niet oneens", "Eens", "Helemaal eens"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Standing up for yourself",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q103_en",
               "language": "en",
               "stem": "What do you think of the following statement?",
               "question_text": "I stand up for myself if someone insults, offends or threatens me",
-              "response_options": ["Completely disagree", "Disagree", "Neither agree nor disagree", "Agree", "Completely agree"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Completely disagree", "Disagree", "Neither agree nor disagree", "Agree", "Completely agree"]
             }
           ]
         },
@@ -2521,18 +2194,14 @@
           "question_text": "Als mijn vrienden iets doen wat ik eigenlijk niet wil, dan doe ik toch maar mee",
           "response_options": ["Helemaal oneens", "Oneens", "Niet eens, niet oneens", "Eens", "Helemaal eens"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Standing up for yourself",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q104_en",
               "language": "en",
               "stem": "What do you think of the following statement?",
               "question_text": "If my friends do something that I don’t really want to do, I join them anyway",
-              "response_options": ["Completely disagree", "Disagree", "Neither agree nor disagree", "Agree", "Completely agree"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Completely disagree", "Disagree", "Neither agree nor disagree", "Agree", "Completely agree"]
             }
           ]
         }
@@ -2551,15 +2220,13 @@
           "answer_type": "choice",
           "instructions": "Heb je hulp nodig? Neem dan 24/7 gratis en anoniem contact op met 0800-0113 of chat op 113.nl.",
           "topic": "Negative thoughts",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q105_en",
               "language": "en",
               "question_text": "In the last 12 months, have you ever thought seriously about ending your life?",
               "response_options": ["Never", "Once", "Occasionally", "Often", "Very often"],
-              "instructions": "Do you need help? If so, you can call 0800-0113 or chat on 113.nl (free of charge and anonymous), 24/7.",
-              "notes": ""
+              "instructions": "Do you need help? If so, you can call 0800-0113 or chat on 113.nl (free of charge and anonymous), 24/7."
             }
           ]
         },
@@ -2572,15 +2239,13 @@
           "answer_type": "choice",
           "instructions": "Heb je hulp nodig? Neem dan 24/7 gratis en anoniem contact op met 0800-0113 of chat op 113.nl.",
           "topic": "Negative thoughts",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q106_en",
               "language": "en",
               "question_text": "Have you talked to anyone about your thoughts of ending your life?",
               "response_options": ["Yes", "No"],
-              "instructions": "Do you need help? If so, you can call 0800-0113 or chat on 113.nl (free of charge and anonymous), 24/7.",
-              "notes": ""
+              "instructions": "Do you need help? If so, you can call 0800-0113 or chat on 113.nl (free of charge and anonymous), 24/7."
             }
           ]
         },
@@ -2593,15 +2258,13 @@
           "answer_type": "choice",
           "instructions": "Heb je hulp nodig? Neem dan 24/7 gratis en anoniem contact op met 0800-0113 of chat op 113.nl.",
           "topic": "Negative thoughts",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q107_en",
               "language": "en",
               "question_text": "In the last 12 months, have you made an attempt to end your life?",
               "response_options": ["Yes", "No"],
-              "instructions": "Do you need help? If so, you can call 0800-0113 or chat on 113.nl (free of charge and anonymous), 24/7.",
-              "notes": ""
+              "instructions": "Do you need help? If so, you can call 0800-0113 or chat on 113.nl (free of charge and anonymous), 24/7."
             }
           ]
         }
@@ -2620,15 +2283,13 @@
           "answer_type": "choice",
           "instructions": "Met gamen bedoelen we alle spelletjes op je telefoon, tablet, laptop, computer of spelcomputer (zoals Playstation, Xbox, Nintendo).",
           "topic": "Digital environment",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q108_en",
               "language": "en",
               "question_text": "Do you ever play video games?",
               "response_options": ["Yes", "No"],
-              "instructions": "By video games, we mean all the games on your phone, tablet, laptop, computer or game console (such as PlayStation, Xbox, Nintendo).",
-              "notes": ""
+              "instructions": "By video games, we mean all the games on your phone, tablet, laptop, computer or game console (such as PlayStation, Xbox, Nintendo)."
             }
           ]
         },
@@ -2639,17 +2300,13 @@
           "question_text": "Hoe vaak vind je het moeilijk om met gamen te stoppen?",
           "response_options": ["Nooit", "Bijna nooit", "Soms", "Vaak", "Zeer vaak"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Digital environment",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q109_en",
               "language": "en",
               "question_text": "How often do you find it difficult to stop playing video games?",
-              "response_options": ["Never", "Almost never", "Sometimes", "Often", "Very often"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Never", "Almost never", "Sometimes", "Often", "Very often"]
             }
           ]
         },
@@ -2661,18 +2318,14 @@
           "question_text": "Ik blijf gamen terwijl dit problemen oplevert",
           "response_options": ["Helemaal oneens", "Oneens", "Niet eens, niet oneens", "Eens", "Helemaal eens"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Digital environment",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q110_en",
               "language": "en",
               "stem": "What do you think of the following statement?",
               "question_text": "I keep playing video games, even if it is causing problems",
-              "response_options": ["Completely disagree", "Disagree", "Neither agree nor disagree", "Agree", "Completely agree"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Completely disagree", "Disagree", "Neither agree nor disagree", "Agree", "Completely agree"]
             }
           ]
         },
@@ -2684,18 +2337,14 @@
           "question_text": "Gamen levert al langer dan een jaar problemen op voor mij",
           "response_options": ["Helemaal oneens", "Oneens", "Niet eens, niet oneens", "Eens", "Helemaal eens"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Digital environment",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q111_en",
               "language": "en",
               "stem": "What do you think of the following statement?",
               "question_text": "Playing video games has been causing problems for me for more than a year",
-              "response_options": ["Completely disagree", "Disagree", "Neither agree nor disagree", "Agree", "Completely agree"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Completely disagree", "Disagree", "Neither agree nor disagree", "Agree", "Completely agree"]
             }
           ]
         }
@@ -2709,16 +2358,12 @@
           "item_id": "gmjv2024_intro_q112_nl",
           "kind": "intro",
           "text": "De volgende vragen gaan over het gebruik van sociale media zoals Whatsapp, Instagram, TikTok, Snapchat en YouTube.",
-          "instructions": "",
           "topic": "Digital environment",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_intro_q112_en",
               "language": "en",
-              "text": "The following questions are about the use of social media such as WhatsApp, Instagram, TikTok, Snapchat and YouTube.",
-              "instructions": "",
-              "notes": ""
+              "text": "The following questions are about the use of social media such as WhatsApp, Instagram, TikTok, Snapchat and YouTube."
             }
           ]
         },
@@ -2729,17 +2374,13 @@
           "question_text": "Hoe vaak vind je het moeilijk om met sociale media te stoppen?",
           "response_options": ["Nooit", "Bijna nooit", "Soms", "Vaak", "Zeer vaak"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Digital environment",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q112_en",
               "language": "en",
               "question_text": "How often do you find it difficult to stop using social media?",
-              "response_options": ["Never", "Almost never", "Sometimes", "Often", "Very often"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Never", "Almost never", "Sometimes", "Often", "Very often"]
             }
           ]
         },
@@ -2751,18 +2392,14 @@
           "question_text": "Ik ga door met het gebruiken van sociale media terwijl dit problemen oplevert",
           "response_options": ["Helemaal oneens", "Oneens", "Niet eens, niet oneens", "Eens", "Helemaal eens"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Digital environment",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q113_en",
               "language": "en",
               "stem": "What do you think of the following statement?",
               "question_text": "I keep using social media, even if it is causing problems",
-              "response_options": ["Completely disagree", "Disagree", "Neither agree nor disagree", "Agree", "Completely agree"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Completely disagree", "Disagree", "Neither agree nor disagree", "Agree", "Completely agree"]
             }
           ]
         },
@@ -2774,18 +2411,14 @@
           "question_text": "Mijn sociale mediagebruik levert al langer dan een jaar problemen op voor mij",
           "response_options": ["Helemaal mee oneens", "Oneens", "Niet eens, niet oneens", "Eens", "Helemaal mee eens"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Digital environment",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q114_en",
               "language": "en",
               "stem": "What do you think of the following statement?",
               "question_text": "My social media use has been causing problems for me for more than a year",
-              "response_options": ["Strongly disagree", "Disagree", "Neither agree nor disagree", "Agree", "Strongly agree"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Strongly disagree", "Disagree", "Neither agree nor disagree", "Agree", "Strongly agree"]
             }
           ]
         }
@@ -2803,18 +2436,14 @@
           "question_text": "Hoe vaak heb je in de laatste 12 maanden online gegokt voor geld?",
           "response_options": ["Nooit", "Minder dan 1 keer per maand", "Elke maand", "Elke week", "Elke dag"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Digital environment",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q115_en",
               "language": "en",
               "stem": "The next question is about playing online gambling games (e.g. slot machine, sports betting such as Toto or casino games such as roulette, card games or Wheel of Fortune).",
               "question_text": "How many times in the last 12 months have you gambled online for money?",
-              "response_options": ["Never", "Less than once a month", "Every month", "Every week", "Every day"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Never", "Less than once a month", "Every month", "Every week", "Every day"]
             }
           ]
         },
@@ -2826,18 +2455,14 @@
           "question_text": "Heb je in de laatste 12 maanden geldproblemen gekregen door online gokken?",
           "response_options": ["Nee, nooit", "Ja, 1 keer", "Ja, meerdere keren"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Digital environment",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q116_en",
               "language": "en",
               "stem": "The next question is about playing online gambling games (e.g. slot machine, sports betting such as Toto or casino games such as roulette, card games or Wheel of Fortune).",
               "question_text": "In the last 12 months, have you experienced money problems due to online gambling?",
-              "response_options": ["No, never", "Yes, once", "Yes, more than once"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["No, never", "Yes, once", "Yes, more than once"]
             }
           ]
         },
@@ -2850,15 +2475,13 @@
           "answer_type": "choice",
           "instructions": "Je mag meer dan 1 antwoord geven.",
           "topic": "Digital environment",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q117_en",
               "language": "en",
               "question_text": "Do you do any investing?",
               "response_options": ["Yes, in shares, bonds, funds and/or index trackers", "Yes, in crypto currencies (such as Bitcoin, Ethereum, Cardano, Polkadot)", "Yes, in something else (such as options, real estate, art, gold)", "No"],
-              "instructions": "You may give more than one answer.",
-              "notes": ""
+              "instructions": "You may give more than one answer."
             }
           ]
         }
@@ -2878,7 +2501,6 @@
           "answer_type": "choice",
           "instructions": "Je mag meer dan 1 antwoord geven.",
           "topic": "COVID-19",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q118_en",
@@ -2886,8 +2508,7 @@
               "stem": "The corona period is now behind us, but you may still notice its effects.",
               "question_text": "In which of the following areas do you currently still experience negative effects of the corona period?",
               "response_options": ["My financial situation", "My study progress", "My physical health", "My mental health", "My ability to establish and maintain contact with people", "The balance between my work/study and leisure", "My personal development (development through discovering, trying and learning new things)", "Something else", "I am not currently experiencing any negative effects"],
-              "instructions": "You may give more than one answer.",
-              "notes": ""
+              "instructions": "You may give more than one answer."
             }
           ]
         },
@@ -2901,7 +2522,6 @@
           "answer_type": "choice",
           "instructions": "Je mag meer dan 1 antwoord geven.",
           "topic": "COVID-19",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q119_en",
@@ -2909,8 +2529,7 @@
               "stem": "The corona period is now behind us, but you may still notice its effects.",
               "question_text": "In which of the following areas do you currently still experience positive effects of the corona period?",
               "response_options": ["My financial situation", "My study progress", "My physical health", "My mental health", "My ability to establish and maintain contact with people", "The balance between my work/study and leisure", "My personal development (development through discovering, trying and learning new things)", "Something else", "I am not currently experiencing any positive effects"],
-              "instructions": "You may give more than one answer.",
-              "notes": ""
+              "instructions": "You may give more than one answer."
             }
           ]
         }
@@ -2927,17 +2546,13 @@
           "question_text": "Heb je op dit moment gezondheidsklachten die (mogelijk) door het coronavirus komen?",
           "response_options": ["Ja", "Nee"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "COVID-19",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q120_en",
               "language": "en",
               "question_text": "Do you currently have health complaints that are (possibly) due to the coronavirus?",
-              "response_options": ["Yes", "No"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Yes", "No"]
             }
           ]
         },
@@ -2948,17 +2563,13 @@
           "question_text": "Hoelang heb je deze klachten door het coronavirus al?",
           "response_options": ["Korter dan 3 maanden", "3 tot 12 maanden", "1 tot 3 jaar", "3 jaar of langer"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "COVID-19",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q121_en",
               "language": "en",
               "question_text": "How long have you had these health complaints due to the coronavirus?",
-              "response_options": ["Less than three months", "3 to 12 months", "1 to 3 years", "3 years or more"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Less than three months", "3 to 12 months", "1 to 3 years", "3 years or more"]
             }
           ]
         },
@@ -2969,17 +2580,13 @@
           "question_text": "Ben je vanwege deze klachten door het coronavirus beperkt in je dagelijks leven?",
           "response_options": ["Ja, ernstig beperkt", "Ja, wel beperkt maar niet ernstig", "Nee, helemaal niet beperkt"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "COVID-19",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q122_en",
               "language": "en",
               "question_text": "Do you feel limited in your daily life because of these health complaints due to the coronavirus?",
-              "response_options": ["Yes, severely", "Yes, but not severely", "No, not at all"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Yes, severely", "Yes, but not severely", "No, not at all"]
             }
           ]
         },
@@ -2990,17 +2597,13 @@
           "question_text": "Heeft een arts vastgesteld dat je long COVID/post-COVID hebt?",
           "response_options": ["Ja", "Nee"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "COVID-19",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_q123_en",
               "language": "en",
               "question_text": "Has a doctor determined that you have long COVID/post-COVID syndrome?",
-              "response_options": ["Yes", "No"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Yes", "No"]
             }
           ]
         }
@@ -3014,16 +2617,12 @@
           "item_id": "gmjv2024_intro_s1_nl",
           "kind": "intro",
           "text": "De vragenlijst is nu afgerond, maar we willen nog enkele aanvullende vragen stellen.",
-          "instructions": "",
           "topic": "Supplementary questions",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_intro_s1_en",
               "language": "en",
-              "text": "You have finished the questionnaire, but we would like to ask you a few additional questions.",
-              "instructions": "",
-              "notes": ""
+              "text": "You have finished the questionnaire, but we would like to ask you a few additional questions."
             }
           ]
         },
@@ -3034,7 +2633,6 @@
           "question_text": "Hoe ben je bij deze vragenlijst terechtgekomen? Via ...",
           "response_options": ["Instagram", "Facebook", "Snapchat", "Een andere route"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Supplementary questions",
           "notes": "Unnumbered in the questionnaire; the label is the corpus’s own.",
           "translations": [
@@ -3042,9 +2640,7 @@
               "item_id": "gmjv2024_qs1_en",
               "language": "en",
               "question_text": "How did you come upon this questionnaire? Via ...",
-              "response_options": ["Instagram", "Facebook", "Snapchat", "Other"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Instagram", "Facebook", "Snapchat", "Other"]
             }
           ]
         },
@@ -3064,8 +2660,7 @@
               "language": "en",
               "question_text": "As a follow-up to this questionnaire, we would like to talk to young people about how they experience their health. Would you be interested in taking part and may we use your details to contact you about this?",
               "response_options": ["Yes", "No"],
-              "instructions": "Email address:\nDue to privacy legislation, your email address is stored in a separate database. It is important that we can specifically invite young adults to these conversations in order to get a good picture. For this purpose, your answers to the following questions from the questionnaire will be copied to this separate data file where your email address is also stored; gender, age, migration background, zip code, education level and work situation.",
-              "notes": ""
+              "instructions": "Email address:\nDue to privacy legislation, your email address is stored in a separate database. It is important that we can specifically invite young adults to these conversations in order to get a good picture. For this purpose, your answers to the following questions from the questionnaire will be copied to this separate data file where your email address is also stored; gender, age, migration background, zip code, education level and work situation."
             }
           ]
         }
@@ -3082,7 +2677,6 @@
           "question_text": "Aan het begin van de vragenlijst hebben we aangegeven dat je een cadeaubon van €25,- of €400,- kunt winnen. Wil je kans maken op één van deze cadeaubonnen?",
           "response_options": ["Ja", "Nee"],
           "answer_type": "choice",
-          "instructions": "",
           "topic": "Prize",
           "notes": "Unnumbered in the questionnaire; the label is the corpus’s own.",
           "translations": [
@@ -3090,9 +2684,7 @@
               "item_id": "gmjv2024_qp1_en",
               "language": "en",
               "question_text": "At the start of the questionnaire, we indicated that you could win a gift voucher worth €25 or €400. Would you like a chance to win one of these gift vouchers?",
-              "response_options": ["Yes", "No"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Yes", "No"]
             }
           ]
         },
@@ -3112,8 +2704,7 @@
               "language": "en",
               "question_text": "Congratulations! You have won a gift voucher worth €xxx. Please enter your email address and/or telephone number so that we can contact you about your prize.",
               "response_options": [],
-              "instructions": "Email address:\nTelephone number:\nDue to privacy legislation, your email address is stored in a separate database.",
-              "notes": ""
+              "instructions": "Email address:\nTelephone number:\nDue to privacy legislation, your email address is stored in a separate database."
             }
           ]
         },
@@ -3121,16 +2712,13 @@
           "item_id": "gmjv2024_intro_end_nl",
           "kind": "intro",
           "text": "Je hebt helaas geen cadeaubon gewonnen, maar door jouw hulp krijgen we een beter beeld van de gezondheid en het welzijn van jongvolwassenen in Nederland. Heel erg bedankt voor het invullen van de vragenlijst!",
-          "instructions": "",
           "topic": "Prize",
           "notes": "Shown to those who did not win. Follows the last question, so its label is the corpus’s own.",
           "translations": [
             {
               "item_id": "gmjv2024_intro_end_en",
               "language": "en",
-              "text": "Sorry, unfortunately you have not won a prize. However, thanks to your help we will get better insight into the health and wellbeing of young adults in the Netherlands. Thank you very much for filling in the questionnaire!",
-              "instructions": "",
-              "notes": ""
+              "text": "Sorry, unfortunately you have not won a prize. However, thanks to your help we will get better insight into the health and wellbeing of young adults in the Netherlands. Thank you very much for filling in the questionnaire!"
             }
           ]
         },
@@ -3138,16 +2726,12 @@
           "item_id": "gmjv2024_intro_end_2_nl",
           "kind": "intro",
           "text": "Klik nog éénmaal door op → om je antwoorden definitief op te slaan en de vragenlijst af te ronden.",
-          "instructions": "",
           "topic": "Prize",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_intro_end_2_en",
               "language": "en",
-              "text": "Click → once more to permanently save your answers and to complete the questionnaire.",
-              "instructions": "",
-              "notes": ""
+              "text": "Click → once more to permanently save your answers and to complete the questionnaire."
             }
           ]
         }
@@ -3161,16 +2745,12 @@
           "item_id": "gmjv2024_intro_end_3_nl",
           "kind": "intro",
           "text": "Je bent nu klaar met het invullen van de vragenlijst. Heel erg bedankt voor het meedoen!\nWe hebben je vragen gesteld over heel veel onderwerpen.\nWil je daar wat meer over weten? Kijk dan op de sites hieronder:",
-          "instructions": "",
           "topic": "End of questionnaire",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_intro_end_3_en",
               "language": "en",
-              "text": "You have now finished filling in the questionnaire. Thank you!\nWe have asked you questions about a lot of different subjects.\nWould you like to know more? If so, take a look at the following websites:",
-              "instructions": "",
-              "notes": ""
+              "text": "You have now finished filling in the questionnaire. Thank you!\nWe have asked you questions about a lot of different subjects.\nWould you like to know more? If so, take a look at the following websites:"
             }
           ]
         },
@@ -3178,16 +2758,13 @@
           "item_id": "gmjv2024_intro_end_4_nl",
           "kind": "intro",
           "text": "JouwGGD.nl\nMet filmpjes en tips voor jongeren over allerlei onderwerpen, zoals gezondheid, relaties, je lichaam en meer. Je kunt hier anoniem chatten, elke werkdag tussen 14:00-22:00 uur en in het weekend tussen 18:00-20:00 uur.",
-          "instructions": "",
           "topic": "End of questionnaire",
           "notes": "A website name and its description, one line each.",
           "translations": [
             {
               "item_id": "gmjv2024_intro_end_4_en",
               "language": "en",
-              "text": "JouwGGD.nl\nWith films and tips for young people on all kinds of subjects, such as health, relationships, your body and more. You can also chat anonymously, between 14:00–22:00 on work days and between 18:00–20:00 at the weekend.",
-              "instructions": "",
-              "notes": ""
+              "text": "JouwGGD.nl\nWith films and tips for young people on all kinds of subjects, such as health, relationships, your body and more. You can also chat anonymously, between 14:00–22:00 on work days and between 18:00–20:00 at the weekend."
             }
           ]
         },
@@ -3195,16 +2772,12 @@
           "item_id": "gmjv2024_intro_end_5_nl",
           "kind": "intro",
           "text": "MIND\nVoor hulp bij psychische problemen. Bereikbaar via telefoon, chat, WhatsApp en mail. Als je aanhoudend somber bent kun je contact opnemen met je huisarts.",
-          "instructions": "",
           "topic": "End of questionnaire",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_intro_end_5_en",
               "language": "en",
-              "text": "MIND\nFor help with mental problems. Available by phone, chat, WhatsApp and email. If you have been feeling down for a while, you can also talk to your GP.",
-              "instructions": "",
-              "notes": ""
+              "text": "MIND\nFor help with mental problems. Available by phone, chat, WhatsApp and email. If you have been feeling down for a while, you can also talk to your GP."
             }
           ]
         },
@@ -3212,16 +2785,12 @@
           "item_id": "gmjv2024_intro_end_6_nl",
           "kind": "intro",
           "text": "113 Zelfmoordpreventie\nDenk je aan de dood en heb je hulp nodig? Neem dan 24/7 gratis en anoniem contact op met 0800-0113 of chat op 113.nl.",
-          "instructions": "",
           "topic": "End of questionnaire",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_intro_end_6_en",
               "language": "en",
-              "text": "113 Suicide Prevention\nDo you have suicidal thoughts and need help? If so, you can call 0800-0113 or chat on 113.nl (free of charge and anonymous), 24/7.",
-              "instructions": "",
-              "notes": ""
+              "text": "113 Suicide Prevention\nDo you have suicidal thoughts and need help? If so, you can call 0800-0113 or chat on 113.nl (free of charge and anonymous), 24/7."
             }
           ]
         },
@@ -3229,16 +2798,12 @@
           "item_id": "gmjv2024_intro_end_7_nl",
           "kind": "intro",
           "text": "Sense\nVoor al je vragen over seksualiteit.",
-          "instructions": "",
           "topic": "End of questionnaire",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_intro_end_7_en",
               "language": "en",
-              "text": "Sense\nFor all your questions about sexuality.",
-              "instructions": "",
-              "notes": ""
+              "text": "Sense\nFor all your questions about sexuality."
             }
           ]
         },
@@ -3246,16 +2811,12 @@
           "item_id": "gmjv2024_intro_end_8_nl",
           "kind": "intro",
           "text": "Genderpraatjes\nOp deze site kun je chatten, bellen en mailen over jouw vragen rondom gender en genderidentiteit.",
-          "instructions": "",
           "topic": "End of questionnaire",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_intro_end_8_en",
               "language": "en",
-              "text": "Genderpraatjes\nChat, call and email about your questions concerning gender and gender identity.",
-              "instructions": "",
-              "notes": ""
+              "text": "Genderpraatjes\nChat, call and email about your questions concerning gender and gender identity."
             }
           ]
         },
@@ -3263,16 +2824,12 @@
           "item_id": "gmjv2024_intro_end_9_nl",
           "kind": "intro",
           "text": "Mentaal vitaal\nVoor allerlei tips voor het verbeteren van je veerkracht. Je vindt hier manieren van zelfhulp en online ondersteuning, zoals ontspanningsoefeningen of anti-piekeroefeningen.",
-          "instructions": "",
           "topic": "End of questionnaire",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_intro_end_9_en",
               "language": "en",
-              "text": "Mentaal vitaal\nFor all kinds of tips to improve your resilience. You will also find self-help methods and online support, including relaxation exercises and exercises to help stop you worrying.",
-              "instructions": "",
-              "notes": ""
+              "text": "Mentaal vitaal\nFor all kinds of tips to improve your resilience. You will also find self-help methods and online support, including relaxation exercises and exercises to help stop you worrying."
             }
           ]
         },
@@ -3280,16 +2837,12 @@
           "item_id": "gmjv2024_intro_end_10_nl",
           "kind": "intro",
           "text": "Thuisarts\nVoor informatie over (mentale) gezondheid en tips om klachten te verminderen.",
-          "instructions": "",
           "topic": "End of questionnaire",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_intro_end_10_en",
               "language": "en",
-              "text": "Thuisarts\nFor information on health and mental health and tips to deal with health problems.",
-              "instructions": "",
-              "notes": ""
+              "text": "Thuisarts\nFor information on health and mental health and tips to deal with health problems."
             }
           ]
         },
@@ -3297,16 +2850,12 @@
           "item_id": "gmjv2024_intro_end_11_nl",
           "kind": "intro",
           "text": "Geldfit\nHier vind je gratis informatie over geld in jouw situatie.",
-          "instructions": "",
           "topic": "End of questionnaire",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_intro_end_11_en",
               "language": "en",
-              "text": "Geldfit\nFor free information on your financial situation.",
-              "instructions": "",
-              "notes": ""
+              "text": "Geldfit\nFor free information on your financial situation."
             }
           ]
         },
@@ -3314,16 +2863,12 @@
           "item_id": "gmjv2024_intro_end_12_nl",
           "kind": "intro",
           "text": "Alcoholinfo en drugsinfo\nVoor informatie over het gebruik van alcohol en drugs. Als je je zorgen maakt om je eigen gebruik of dat van een ander, of als je vragen hebt over het gebruik van alcohol en drugs, dan kan je anoniem online chatten en mailen of bellen met de alcohol- en drugsinfolijn: 0900-1995 (€0.10 p/m).",
-          "instructions": "",
           "topic": "End of questionnaire",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_intro_end_12_en",
               "language": "en",
-              "text": "Alcoholinfo and drugsinfo\nFor information on alcohol and drugs. If you are worried about your own use of alcohol or drugs, or that of someone else, or if you have any questions about alcohol and drugs, you can chat anonymously online, email or call the alcohol and drugs information line on 0900-1995 (€0.10 per minute).",
-              "instructions": "",
-              "notes": ""
+              "text": "Alcoholinfo and drugsinfo\nFor information on alcohol and drugs. If you are worried about your own use of alcohol or drugs, or that of someone else, or if you have any questions about alcohol and drugs, you can chat anonymously online, email or call the alcohol and drugs information line on 0900-1995 (€0.10 per minute)."
             }
           ]
         },
@@ -3331,16 +2876,12 @@
           "item_id": "gmjv2024_intro_end_13_nl",
           "kind": "intro",
           "text": "Ikstopnu\nVoor informatie over de gevolgen van roken.",
-          "instructions": "",
           "topic": "End of questionnaire",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_intro_end_13_en",
               "language": "en",
-              "text": "Ikstopnu\nFor information on the effects of smoking.",
-              "instructions": "",
-              "notes": ""
+              "text": "Ikstopnu\nFor information on the effects of smoking."
             }
           ]
         },
@@ -3348,16 +2889,12 @@
           "item_id": "gmjv2024_intro_end_14_nl",
           "kind": "intro",
           "text": "Veilig Thuis\nVoor advies en ondersteuning en het melden van huiselijk geweld en kindermishandeling. Je kunt 24/7 gratis en anoniem contact opnemen met 0800-2000 of chat op veiligthuis.nl.",
-          "instructions": "",
           "topic": "End of questionnaire",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_intro_end_14_en",
               "language": "en",
-              "text": "Veilig Thuis\nFor advice and support and to report domestic violence and child abuse. You can call 0800-2000 or chat on veiligthuis.nl (free of charge and anonymous), 24/7.",
-              "instructions": "",
-              "notes": ""
+              "text": "Veilig Thuis\nFor advice and support and to report domestic violence and child abuse. You can call 0800-2000 or chat on veiligthuis.nl (free of charge and anonymous), 24/7."
             }
           ]
         },
@@ -3365,16 +2902,12 @@
           "item_id": "gmjv2024_intro_end_15_nl",
           "kind": "intro",
           "text": "RIVM\nVoor vragen over het coronavirus, ook kun je bellen naar 0800-1351.",
-          "instructions": "",
           "topic": "End of questionnaire",
-          "notes": "",
           "translations": [
             {
               "item_id": "gmjv2024_intro_end_15_en",
               "language": "en",
-              "text": "RIVM\nFor questions about COVID-19, you can also call 0800-1351.",
-              "instructions": "",
-              "notes": ""
+              "text": "RIVM\nFor questions about COVID-19, you can also call 0800-1351."
             }
           ]
         }

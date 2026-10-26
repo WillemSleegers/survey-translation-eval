@@ -19,15 +19,13 @@
           "instructions": "INTERVIEWER: If no time spent, enter 00 00.\nTYPE IN DURATION:",
           "translator_guidance": "‘About politics and current affairs’: about issues to do with governance and public policy, and with the people connected with these affairs.",
           "topic": "Media and internet use",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_a1_nl",
               "language": "nl",
               "question_text": "Hoeveel tijd besteedt u op een doorsnee dag ongeveer aan het bekijken, lezen of beluisteren van nieuws over politiek en actualiteiten? Geef uw antwoord in uren en minuten.",
               "response_options": ["uren", "minuten"],
-              "instructions": "INTERVIEWER: Als er geen tijd aan besteed wordt, vul dan 00 00 in.\nNOTEER DE DUUR:",
-              "notes": ""
+              "instructions": "INTERVIEWER: Als er geen tijd aan besteed wordt, vul dan 00 00 in.\nNOTEER DE DUUR:"
             }
           ]
         },
@@ -41,15 +39,13 @@
           "answer_type": "choice",
           "instructions": "CARD 1",
           "topic": "Media and internet use",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_a2_nl",
               "language": "nl",
               "question_text": "Mensen kunnen het internet gebruiken op verschillende apparaten, zoals computers, tablets en smartphones. Hoe vaak gebruikt u het internet op deze of op andere apparaten, voor werk of persoonlijk gebruik?",
               "response_options": ["Nooit", "Slechts af en toe", "Een paar keer per week", "Bijna elke dag", "Elke dag"],
-              "instructions": "TOON KAART 1",
-              "notes": ""
+              "instructions": "TOON KAART 1"
             }
           ]
         },
@@ -63,15 +59,13 @@
           "answer_type": "numeric",
           "instructions": "TYPE IN DURATION:",
           "topic": "Media and internet use",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_a3_nl",
               "language": "nl",
               "question_text": "Hoeveel tijd besteedt u op een doorsnee dag aan het gebruik van het internet op een computer, tablet, smartphone of ander apparaat voor werk of persoonlijk gebruik? Geef uw antwoord in uren en minuten.",
               "response_options": ["uren", "minuten"],
-              "instructions": "NOTEER DE DUUR:",
-              "notes": ""
+              "instructions": "NOTEER DE DUUR:"
             }
           ]
         }
@@ -92,7 +86,6 @@
           "instructions": "CARD 2",
           "translator_guidance": "‘Can’t be too careful’: need to be wary or always somewhat suspicious.",
           "topic": "Social trust",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_a4_nl",
@@ -120,7 +113,6 @@
           "instructions": "CARD 3",
           "translator_guidance": "‘Take advantage’: exploit or cheat.\n‘Fair’: in the sense of treat appropriately and straightforwardly.",
           "topic": "Social trust",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_a5_nl",
@@ -148,7 +140,6 @@
           "instructions": "CARD 4",
           "translator_guidance": "The intended contrast is between self-interest and altruistic helpfulness.",
           "topic": "Social trust",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_a6_nl",
@@ -181,15 +172,13 @@
           "answer_type": "choice",
           "instructions": "READ OUT…",
           "topic": "Political interest",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b1_nl",
               "language": "nl",
               "question_text": "Hoe geïnteresseerd bent u in de politiek? Bent u...",
               "response_options": ["heel erg geïnteresseerd,", "tamelijk geïnteresseerd,", "nauwelijks geïnteresseerd,", "of, helemaal niet geïnteresseerd"],
-              "instructions": "LEES VOOR...",
-              "notes": ""
+              "instructions": "LEES VOOR..."
             }
           ]
         }
@@ -209,15 +198,13 @@
           "answer_type": "choice",
           "instructions": "CARD 5",
           "topic": "Political efficacy",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b2_nl",
               "language": "nl",
               "question_text": "In hoeverre zou u zeggen dat het politieke systeem in Nederland mensen zoals u in staat stelt om inspraak te hebben in wat de overheid doet?",
               "response_options": ["Helemaal niet", "Nauwelijks", "Een beetje", "Veel", "Heel veel"],
-              "instructions": "TOON KAART 5",
-              "notes": ""
+              "instructions": "TOON KAART 5"
             }
           ]
         },
@@ -231,15 +218,13 @@
           "answer_type": "choice",
           "instructions": "CARD 6",
           "topic": "Political efficacy",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b3_nl",
               "language": "nl",
               "question_text": "In hoeverre denkt u dat u geschikt bent om een actieve rol te spelen in een groep die zich bezighoudt met politieke kwesties?",
               "response_options": ["Helemaal niet geschikt", "Een beetje geschikt", "Redelijk geschikt", "Erg geschikt", "Volledig geschikt"],
-              "instructions": "TOON KAART 6",
-              "notes": ""
+              "instructions": "TOON KAART 6"
             }
           ]
         },
@@ -253,15 +238,13 @@
           "answer_type": "choice",
           "instructions": "CARD 7",
           "topic": "Political efficacy",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b4_nl",
               "language": "nl",
               "question_text": "En in hoeverre zou u zeggen dat het politieke systeem in Nederland mensen zoals u in staat stelt om invloed te hebben op de politiek?",
               "response_options": ["Helemaal niet", "Nauwelijks", "Een beetje", "Veel", "Heel veel"],
-              "instructions": "TOON KAART 7",
-              "notes": ""
+              "instructions": "TOON KAART 7"
             }
           ]
         },
@@ -276,15 +259,13 @@
           "instructions": "CARD 8",
           "translator_guidance": "‘Not at all confident’ in the sense of ‘having no confidence at all in your own ability’.",
           "topic": "Political efficacy",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b5_nl",
               "language": "nl",
               "question_text": "En hoe overtuigd bent u van uw eigen geschiktheid om deel te nemen aan de politiek?",
               "response_options": ["Helemaal niet overtuigd", "Een beetje overtuigd", "Redelijk overtuigd", "Erg overtuigd", "Volledig overtuigd"],
-              "instructions": "TOON KAART 8",
-              "notes": ""
+              "instructions": "TOON KAART 8"
             }
           ]
         }
@@ -313,8 +294,7 @@
               "stem": "Gebruik deze kaart. Kunt u op een schaal van 0 tot 10 aangeven hoeveel vertrouwen u persoonlijk heeft in elk van de instellingen die ik oplees? 0 betekent dat u helemaal geen vertrouwen heeft in een instelling en 10 dat u volledig vertrouwen heeft. Ten eerste...",
               "question_text": "...het Nederlands parlement?",
               "response_options": ["0 – Helemaal geen vertrouwen", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Volledig vertrouwen"],
-              "instructions": "TOON KAART 9\nLEES VOOR...",
-              "notes": ""
+              "instructions": "TOON KAART 9\nLEES VOOR..."
             }
           ]
         },
@@ -329,7 +309,6 @@
           "answer_type": "choice",
           "instructions": "STILL CARD 9 (IF NECESSARY: How much do you trust…) READ OUT…",
           "topic": "Trust in institutions",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b7_nl",
@@ -337,8 +316,7 @@
               "stem": "Gebruik deze kaart. Kunt u op een schaal van 0 tot 10 aangeven hoeveel vertrouwen u persoonlijk heeft in elk van de instellingen die ik oplees? 0 betekent dat u helemaal geen vertrouwen heeft in een instelling en 10 dat u volledig vertrouwen heeft. Ten eerste...",
               "question_text": "...het rechtsstelsel?",
               "response_options": ["0 – Helemaal geen vertrouwen", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Volledig vertrouwen"],
-              "instructions": "TOON NOG STEEDS KAART 9 (INDIEN NODIG: Hoeveel vertrouwen heeft u in...)\nLEES VOOR",
-              "notes": ""
+              "instructions": "TOON NOG STEEDS KAART 9 (INDIEN NODIG: Hoeveel vertrouwen heeft u in...)\nLEES VOOR"
             }
           ]
         },
@@ -353,7 +331,6 @@
           "answer_type": "choice",
           "instructions": "STILL CARD 9 (IF NECESSARY: How much do you trust…) READ OUT…",
           "topic": "Trust in institutions",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b8_nl",
@@ -361,8 +338,7 @@
               "stem": "Gebruik deze kaart. Kunt u op een schaal van 0 tot 10 aangeven hoeveel vertrouwen u persoonlijk heeft in elk van de instellingen die ik oplees? 0 betekent dat u helemaal geen vertrouwen heeft in een instelling en 10 dat u volledig vertrouwen heeft. Ten eerste...",
               "question_text": "...de politie?",
               "response_options": ["0 – Helemaal geen vertrouwen", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Volledig vertrouwen"],
-              "instructions": "TOON NOG STEEDS KAART 9 (INDIEN NODIG: Hoeveel vertrouwen heeft u in...)\nLEES VOOR",
-              "notes": ""
+              "instructions": "TOON NOG STEEDS KAART 9 (INDIEN NODIG: Hoeveel vertrouwen heeft u in...)\nLEES VOOR"
             }
           ]
         },
@@ -377,7 +353,6 @@
           "answer_type": "choice",
           "instructions": "STILL CARD 9 (IF NECESSARY: How much do you trust…) READ OUT…",
           "topic": "Trust in institutions",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b9_nl",
@@ -385,8 +360,7 @@
               "stem": "Gebruik deze kaart. Kunt u op een schaal van 0 tot 10 aangeven hoeveel vertrouwen u persoonlijk heeft in elk van de instellingen die ik oplees? 0 betekent dat u helemaal geen vertrouwen heeft in een instelling en 10 dat u volledig vertrouwen heeft. Ten eerste...",
               "question_text": "...politici?",
               "response_options": ["0 – Helemaal geen vertrouwen", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Volledig vertrouwen"],
-              "instructions": "TOON NOG STEEDS KAART 9 (INDIEN NODIG: Hoeveel vertrouwen heeft u in...)\nLEES VOOR",
-              "notes": ""
+              "instructions": "TOON NOG STEEDS KAART 9 (INDIEN NODIG: Hoeveel vertrouwen heeft u in...)\nLEES VOOR"
             }
           ]
         },
@@ -401,7 +375,6 @@
           "answer_type": "choice",
           "instructions": "STILL CARD 9 (IF NECESSARY: How much do you trust…) READ OUT…",
           "topic": "Trust in institutions",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b10_nl",
@@ -409,8 +382,7 @@
               "stem": "Gebruik deze kaart. Kunt u op een schaal van 0 tot 10 aangeven hoeveel vertrouwen u persoonlijk heeft in elk van de instellingen die ik oplees? 0 betekent dat u helemaal geen vertrouwen heeft in een instelling en 10 dat u volledig vertrouwen heeft. Ten eerste...",
               "question_text": "...politieke partijen?",
               "response_options": ["0 – Helemaal geen vertrouwen", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Volledig vertrouwen"],
-              "instructions": "TOON NOG STEEDS KAART 9 (INDIEN NODIG: Hoeveel vertrouwen heeft u in...)\nLEES VOOR",
-              "notes": ""
+              "instructions": "TOON NOG STEEDS KAART 9 (INDIEN NODIG: Hoeveel vertrouwen heeft u in...)\nLEES VOOR"
             }
           ]
         },
@@ -425,7 +397,6 @@
           "answer_type": "choice",
           "instructions": "STILL CARD 9 (IF NECESSARY: How much do you trust…) READ OUT…",
           "topic": "Trust in institutions",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b11_nl",
@@ -433,8 +404,7 @@
               "stem": "Gebruik deze kaart. Kunt u op een schaal van 0 tot 10 aangeven hoeveel vertrouwen u persoonlijk heeft in elk van de instellingen die ik oplees? 0 betekent dat u helemaal geen vertrouwen heeft in een instelling en 10 dat u volledig vertrouwen heeft. Ten eerste...",
               "question_text": "...het Europees Parlement?",
               "response_options": ["0 – Helemaal geen vertrouwen", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Volledig vertrouwen"],
-              "instructions": "TOON NOG STEEDS KAART 9 (INDIEN NODIG: Hoeveel vertrouwen heeft u in...)\nLEES VOOR",
-              "notes": ""
+              "instructions": "TOON NOG STEEDS KAART 9 (INDIEN NODIG: Hoeveel vertrouwen heeft u in...)\nLEES VOOR"
             }
           ]
         },
@@ -449,7 +419,6 @@
           "answer_type": "choice",
           "instructions": "STILL CARD 9 (IF NECESSARY: How much do you trust…) READ OUT…",
           "topic": "Trust in institutions",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b12_nl",
@@ -457,8 +426,7 @@
               "stem": "Gebruik deze kaart. Kunt u op een schaal van 0 tot 10 aangeven hoeveel vertrouwen u persoonlijk heeft in elk van de instellingen die ik oplees? 0 betekent dat u helemaal geen vertrouwen heeft in een instelling en 10 dat u volledig vertrouwen heeft. Ten eerste...",
               "question_text": "...de Verenigde Naties?",
               "response_options": ["0 – Helemaal geen vertrouwen", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Volledig vertrouwen"],
-              "instructions": "TOON NOG STEEDS KAART 9 (INDIEN NODIG: Hoeveel vertrouwen heeft u in...)\nLEES VOOR",
-              "notes": ""
+              "instructions": "TOON NOG STEEDS KAART 9 (INDIEN NODIG: Hoeveel vertrouwen heeft u in...)\nLEES VOOR"
             }
           ]
         },
@@ -481,8 +449,7 @@
               "stem": "Gebruik deze kaart. Kunt u op een schaal van 0 tot 10 aangeven hoeveel vertrouwen u persoonlijk heeft in elk van de instellingen die ik oplees? 0 betekent dat u helemaal geen vertrouwen heeft in een instelling en 10 dat u volledig vertrouwen heeft. Ten eerste...",
               "question_text": "...wetenschappers?",
               "response_options": ["0 – Helemaal geen vertrouwen", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Volledig vertrouwen"],
-              "instructions": "TOON NOG STEEDS KAART 9 (INDIEN NODIG: Hoeveel vertrouwen heeft u in...)\nLEES VOOR",
-              "notes": ""
+              "instructions": "TOON NOG STEEDS KAART 9 (INDIEN NODIG: Hoeveel vertrouwen heeft u in...)\nLEES VOOR"
             }
           ]
         }
@@ -500,7 +467,6 @@
           "question_text": "Some people don’t vote nowadays for one reason or another. Did you vote in the last [nationality] national election in [month/year]?",
           "response_options": ["Yes", "No", "Not eligible to vote"],
           "answer_type": "choice",
-          "instructions": "",
           "translator_guidance": "This refers to the last election of a country’s primary legislative assembly.",
           "topic": "Political participation",
           "notes": "Printed as ‘the last [country] national election’; reworded to [nationality] so the placeholder reads grammatically once filled.",
@@ -509,9 +475,7 @@
               "item_id": "ess10_b13_nl",
               "language": "nl",
               "question_text": "Sommige mensen stemmen tegenwoordig om de één of andere reden niet. Heeft u tijdens de laatste Tweede Kamer verkiezingen in maart 2021 gestemd?",
-              "response_options": ["Ja", "Nee", "Niet stemgerechtigd"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Ja", "Nee", "Niet stemgerechtigd"]
             }
           ]
         },
@@ -527,7 +491,6 @@
           "instructions": "READ OUT…",
           "translator_guidance": "‘Help prevent things from going wrong’ in the sense of help prevent serious problems arising.",
           "topic": "Political participation",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b15_nl",
@@ -535,8 +498,7 @@
               "stem": "Er zijn verschillende manieren om te proberen in Nederland dingen te verbeteren of om te helpen voorkomen dat dingen verkeerd gaan. Heeft u in de afgelopen 12 maanden één van de volgende dingen gedaan?",
               "question_text": "Heeft u contact opgenomen met een politicus, een landelijke of gemeentelijke ambtenaar?",
               "response_options": ["Ja", "Nee"],
-              "instructions": "LEES VOOR...",
-              "notes": ""
+              "instructions": "LEES VOOR..."
             }
           ]
         },
@@ -552,7 +514,6 @@
           "instructions": "(IF NECESSARY: During the last 12 months, have you…) READ OUT…",
           "translator_guidance": "‘Help prevent things from going wrong’ in the sense of help prevent serious problems arising.\n‘Pressure group’: a group of people who work together to try to influence what other people or the government think about a particular subject, in order to achieve the things they want. The same translation as for ‘action group’ in ESS1-ESS9 should be used, if this reflects the definition of pressure group given here.",
           "topic": "Political participation",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b16_nl",
@@ -560,8 +521,7 @@
               "stem": "Er zijn verschillende manieren om te proberen in Nederland dingen te verbeteren of om te helpen voorkomen dat dingen verkeerd gaan. Heeft u in de afgelopen 12 maanden één van de volgende dingen gedaan?",
               "question_text": "Heeft u geld gedoneerd aan of bent u actief geweest in een politieke partij of actiegroep?",
               "response_options": ["Ja", "Nee"],
-              "instructions": "(INDIEN NODIG: In de afgelopen 12 maanden, ...) LEES VOOR",
-              "notes": ""
+              "instructions": "(INDIEN NODIG: In de afgelopen 12 maanden, ...) LEES VOOR"
             }
           ]
         },
@@ -577,7 +537,6 @@
           "instructions": "(IF NECESSARY: During the last 12 months, have you…) READ OUT…",
           "translator_guidance": "‘Help prevent things from going wrong’ in the sense of help prevent serious problems arising.",
           "topic": "Political participation",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b17_nl",
@@ -585,8 +544,7 @@
               "stem": "Er zijn verschillende manieren om te proberen in Nederland dingen te verbeteren of om te helpen voorkomen dat dingen verkeerd gaan. Heeft u in de afgelopen 12 maanden één van de volgende dingen gedaan?",
               "question_text": "Heeft u een sticker of badge gedragen voor een campagne?",
               "response_options": ["Ja", "Nee"],
-              "instructions": "(INDIEN NODIG: In de afgelopen 12 maanden, ...) LEES VOOR",
-              "notes": ""
+              "instructions": "(INDIEN NODIG: In de afgelopen 12 maanden, ...) LEES VOOR"
             }
           ]
         },
@@ -602,7 +560,6 @@
           "instructions": "(IF NECESSARY: During the last 12 months, have you…) READ OUT…",
           "translator_guidance": "‘Help prevent things from going wrong’ in the sense of help prevent serious problems arising.",
           "topic": "Political participation",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b18_nl",
@@ -610,8 +567,7 @@
               "stem": "Er zijn verschillende manieren om te proberen in Nederland dingen te verbeteren of om te helpen voorkomen dat dingen verkeerd gaan. Heeft u in de afgelopen 12 maanden één van de volgende dingen gedaan?",
               "question_text": "Heeft u deelgenomen aan een handtekeningenactie?",
               "response_options": ["Ja", "Nee"],
-              "instructions": "(INDIEN NODIG: In de afgelopen 12 maanden, ...) LEES VOOR",
-              "notes": ""
+              "instructions": "(INDIEN NODIG: In de afgelopen 12 maanden, ...) LEES VOOR"
             }
           ]
         },
@@ -627,7 +583,6 @@
           "instructions": "READ OUT…",
           "translator_guidance": "‘Help prevent things from going wrong’ in the sense of help prevent serious problems arising.\nNEW QUESTION STEM added in ESS10. Variation of the question stem before item B15. Please refer to this question stem for translation.\nNEW CORE QUESTION added in ESS10. Variation of item B20 in ESS9. Please refer to this item for translation.",
           "topic": "Political participation",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b19_nl",
@@ -652,7 +607,6 @@
           "instructions": "(IF NECESSARY: During the last 12 months, have you…) READ OUT…",
           "translator_guidance": "‘Help prevent things from going wrong’ in the sense of help prevent serious problems arising.\nNEW QUESTION STEM added in ESS10. Variation of the question stem before item B15. Please refer to this question stem for translation.",
           "topic": "Political participation",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b20_nl",
@@ -660,8 +614,7 @@
               "stem": "En nog steeds denkend aan de verschillende manieren om te proberen dingen in Nederland te verbeteren of om te helpen voorkomen dat dingen verkeerd gaan. Heeft u in de afgelopen 12 maanden één van volgende dingen gedaan?",
               "question_text": "Heeft u bepaalde producten geboycot?",
               "response_options": ["Ja", "Nee"],
-              "instructions": "(INDIEN NODIG: In de afgelopen 12 maanden, ...) LEES VOOR",
-              "notes": ""
+              "instructions": "(INDIEN NODIG: In de afgelopen 12 maanden, ...) LEES VOOR"
             }
           ]
         },
@@ -677,7 +630,6 @@
           "instructions": "(IF NECESSARY: During the last 12 months, have you…) READ OUT…",
           "translator_guidance": "‘Help prevent things from going wrong’ in the sense of help prevent serious problems arising.\nNEW QUESTION STEM added in ESS10. Variation of the question stem before item B15. Please refer to this question stem for translation.\nThe examples given in the source question should be used where possible. However, if in [country] there are other social media platforms which would be more appropriate to include instead of or as well as Facebook and Twitter, please discuss with the Translation team ess_translate@gesis.org.",
           "topic": "Political participation",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b21_nl",
@@ -685,8 +637,7 @@
               "stem": "En nog steeds denkend aan de verschillende manieren om te proberen dingen in Nederland te verbeteren of om te helpen voorkomen dat dingen verkeerd gaan. Heeft u in de afgelopen 12 maanden één van volgende dingen gedaan?",
               "question_text": "Heeft u online iets geplaatst of gedeeld over politiek, bijvoorbeeld op blogs, via e-mail of op sociale media zoals Facebook of Twitter?",
               "response_options": ["Ja", "Nee"],
-              "instructions": "(INDIEN NODIG: In de afgelopen 12 maanden, ...) LEES VOOR",
-              "notes": ""
+              "instructions": "(INDIEN NODIG: In de afgelopen 12 maanden, ...) LEES VOOR"
             }
           ]
         },
@@ -702,7 +653,6 @@
           "instructions": "(IF NECESSARY: During the last 12 months, have you…) READ OUT…",
           "translator_guidance": "‘Help prevent things from going wrong’ in the sense of help prevent serious problems arising.\nNEW QUESTION STEM added in ESS10. Variation of the question stem before item B15. Please refer to this question stem for translation.",
           "topic": "Political participation",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b22_nl",
@@ -710,8 +660,7 @@
               "stem": "En nog steeds denkend aan de verschillende manieren om te proberen dingen in Nederland te verbeteren of om te helpen voorkomen dat dingen verkeerd gaan. Heeft u in de afgelopen 12 maanden één van volgende dingen gedaan?",
               "question_text": "Heeft u vrijwilligerswerk gedaan voor een non-profit- of goededoelenorganisatie?",
               "response_options": ["Ja", "Nee"],
-              "instructions": "(INDIEN NODIG: In de afgelopen 12 maanden, ...) LEES VOOR",
-              "notes": ""
+              "instructions": "(INDIEN NODIG: In de afgelopen 12 maanden, ...) LEES VOOR"
             }
           ]
         }
@@ -729,18 +678,14 @@
           "question_text": "Is there a particular political party you feel closer to than all the other parties?",
           "response_options": ["Yes", "No"],
           "answer_type": "choice",
-          "instructions": "",
           "translator_guidance": "‘Feel closer to’: in the sense of the party one most identifies or sympathises with or is most attached to, regardless of how one votes.",
           "topic": "Party identification",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b23_nl",
               "language": "nl",
               "question_text": "Is er een bepaalde politieke partij waarmee u zich meer verbonden voelt dan met al de andere?",
-              "response_options": ["Ja", "Nee"],
-              "instructions": "",
-              "notes": ""
+              "response_options": ["Ja", "Nee"]
             }
           ]
         },
@@ -754,15 +699,13 @@
           "answer_type": "choice",
           "instructions": "READ OUT…",
           "topic": "Party identification",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b25_nl",
               "language": "nl",
               "question_text": "Hoezeer voelt u zich verbonden met deze partij? Voelt u zich...",
               "response_options": ["nauw verbonden,", "tamelijk verbonden,", "niet verbonden,", "of, helemaal niet verbonden?"],
-              "instructions": "LEES VOOR...",
-              "notes": ""
+              "instructions": "LEES VOOR..."
             }
           ]
         }
@@ -783,15 +726,13 @@
           "instructions": "CARD 10",
           "translator_guidance": "REPEAT QUESTION from the ESS6 module on Democracy. Please refer to item B18d in ESS6 for translation.\n‘Extremely’ in the sense of ‘an end point on the scale where nothing can go beyond it. This might also be represented by ‘completely’, ‘fully’, ‘absolutely’, ‘totally’, etc.",
           "topic": "Democracy",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b25a_nl",
               "language": "nl",
               "question_text": "Hoe belangrijk is het voor u om te wonen in een land dat democratisch bestuurd wordt? Kies een antwoord op deze kaart waarbij 0 helemaal niet belangrijk betekent en 10 uiterst belangrijk.",
               "response_options": ["0 – Helemaal niet belangrijk", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Uiterst belangrijk"],
-              "instructions": "TOON KAART 10",
-              "notes": ""
+              "instructions": "TOON KAART 10"
             }
           ]
         }
@@ -811,15 +752,13 @@
           "answer_type": "choice",
           "instructions": "CARD 11",
           "topic": "Political orientation",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b26_nl",
               "language": "nl",
               "question_text": "In de politiek wordt soms gesproken over ”links” en “rechts”. Als u deze kaart gebruikt, waar zou u zich op deze schaal plaatsen, waarbij 0 links betekent en 10 rechts?",
               "response_options": ["0 – Links", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Rechts"],
-              "instructions": "TOON KAART 11",
-              "notes": ""
+              "instructions": "TOON KAART 11"
             }
           ]
         }
@@ -840,15 +779,13 @@
           "instructions": "CARD 12",
           "translator_guidance": "Please note that for CORE items using ‘extremely’ or ‘completely’, the same translation should be used as in previous rounds. This applies throughout sections B, C, F and I. If translators are unsure, contact ess_translate@gesis.org.",
           "topic": "Life satisfaction",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b27_nl",
               "language": "nl",
               "question_text": "Alles bij elkaar genomen, hoe tevreden bent u vandaag de dag met uw leven in het algemeen? Gebruik deze kaart om te antwoorden, waarbij 0 zeer ontevreden betekent en 10 zeer tevreden.",
               "response_options": ["0 – Zeer ontevreden", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Zeer tevreden"],
-              "instructions": "TOON KAART 12",
-              "notes": ""
+              "instructions": "TOON KAART 12"
             }
           ]
         }
@@ -868,15 +805,13 @@
           "answer_type": "choice",
           "instructions": "STILL CARD 12",
           "topic": "Political satisfaction",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b28_nl",
               "language": "nl",
               "question_text": "Hoe tevreden bent u in het algemeen met de huidige toestand van de economie in Nederland? Gebruik nog steeds deze kaart.",
               "response_options": ["0 – Zeer ontevreden", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Zeer tevreden"],
-              "instructions": "TOON NOG STEEDS KAART 12",
-              "notes": ""
+              "instructions": "TOON NOG STEEDS KAART 12"
             }
           ]
         },
@@ -898,8 +833,7 @@
               "language": "nl",
               "question_text": "Als u nu denkt aan de Nederlandse regering, hoe tevreden bent u over de manier waarop zij haar werk doet? Gebruik nog steeds deze kaart.",
               "response_options": ["0 – Zeer ontevreden", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Zeer tevreden"],
-              "instructions": "TOON NOG STEEDS KAART 12",
-              "notes": ""
+              "instructions": "TOON NOG STEEDS KAART 12"
             }
           ]
         },
@@ -914,15 +848,13 @@
           "instructions": "STILL CARD 12",
           "translator_guidance": "The democratic system ‘in practice’ is meant, as opposed to how democracy ‘ought’ to work.",
           "topic": "Political satisfaction",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b30_nl",
               "language": "nl",
               "question_text": "Hoe tevreden bent u in het algemeen met de manier waarop de democratie werkt in Nederland? Gebruik nog steeds deze kaart.",
               "response_options": ["0 – Zeer ontevreden", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Zeer tevreden"],
-              "instructions": "TOON NOG STEEDS KAART 12",
-              "notes": ""
+              "instructions": "TOON NOG STEEDS KAART 12"
             }
           ]
         }
@@ -943,15 +875,13 @@
           "instructions": "CARD 13",
           "translator_guidance": "The ‘state of education’ (see ‘state of health services’ in B32, too) covers issues of quality, access and effectiveness/efficiency.",
           "topic": "Public services",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b31_nl",
               "language": "nl",
               "question_text": "Wilt u nu via deze kaart zeggen wat u in het algemeen vindt van de huidige staat van het onderwijs in Nederland?",
               "response_options": ["0 – Zeer slecht", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Zeer goed"],
-              "instructions": "TOON KAART 13",
-              "notes": ""
+              "instructions": "TOON KAART 13"
             }
           ]
         },
@@ -965,15 +895,13 @@
           "answer_type": "choice",
           "instructions": "STILL CARD 13",
           "topic": "Public services",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b32_nl",
               "language": "nl",
               "question_text": "Nog steeds gebruikmakend van deze kaart, kunt u zeggen wat u in het algemeen vindt van de huidige staat van de gezondheidszorg in Nederland?",
               "response_options": ["0 – Zeer slecht", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Zeer goed"],
-              "instructions": "TOON NOG STEEDS KAART 13",
-              "notes": ""
+              "instructions": "TOON NOG STEEDS KAART 13"
             }
           ]
         }
@@ -994,7 +922,6 @@
           "answer_type": "choice",
           "instructions": "CARD 14\nREAD OUT EACH STATEMENT",
           "topic": "Income inequality",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b33_nl",
@@ -1002,8 +929,7 @@
               "stem": "Gebruik nu deze kaart. In hoeverre bent u het eens of oneens met elk van de volgende uitspraken?",
               "question_text": "De overheid zou maatregelen moeten nemen om inkomensverschillen te verminderen.",
               "response_options": ["Helemaal eens", "Eens", "Niet eens, niet oneens", "Oneens", "Helemaal oneens"],
-              "instructions": "TOON KAART 14\nLEES ELKE UITSPRAAK VOOR",
-              "notes": ""
+              "instructions": "TOON KAART 14\nLEES ELKE UITSPRAAK VOOR"
             }
           ]
         },
@@ -1019,7 +945,6 @@
           "instructions": "STILL CARD 14 (IF NECESSARY: To what extent do you agree or disagree that…) READ OUT…",
           "translator_guidance": "Freedom of lifestyle is meant, ‘free/entitled to live as gays and lesbians’.",
           "topic": "Attitudes to gays and lesbians",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b34_nl",
@@ -1027,8 +952,7 @@
               "stem": "Gebruik nu deze kaart. In hoeverre bent u het eens of oneens met elk van de volgende uitspraken?",
               "question_text": "Homoseksuele mannen en lesbische vrouwen moeten vrij zijn om hun leven te leiden zoals zij dat willen.",
               "response_options": ["Helemaal eens", "Eens", "Niet eens, niet oneens", "Oneens", "Helemaal oneens"],
-              "instructions": "TOON NOG STEEDS KAART 14 (INDIEN NODIG: In hoeverre bent u het eens of oneens met de volgende uitspraak?) LEES VOOR",
-              "notes": ""
+              "instructions": "TOON NOG STEEDS KAART 14 (INDIEN NODIG: In hoeverre bent u het eens of oneens met de volgende uitspraak?) LEES VOOR"
             }
           ]
         },
@@ -1043,7 +967,6 @@
           "answer_type": "choice",
           "instructions": "STILL CARD 14 (IF NECESSARY: To what extent do you agree or disagree that…) READ OUT…",
           "topic": "Attitudes to gays and lesbians",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b35_nl",
@@ -1051,8 +974,7 @@
               "stem": "Gebruik nu deze kaart. In hoeverre bent u het eens of oneens met elk van de volgende uitspraken?",
               "question_text": "Als een naast familielid homoseksueel of lesbisch zou zijn, zou ik me schamen.",
               "response_options": ["Helemaal eens", "Eens", "Niet eens, niet oneens", "Oneens", "Helemaal oneens"],
-              "instructions": "TOON NOG STEEDS KAART 14 (INDIEN NODIG: In hoeverre bent u het eens of oneens met de volgende uitspraak?) LEES VOOR",
-              "notes": ""
+              "instructions": "TOON NOG STEEDS KAART 14 (INDIEN NODIG: In hoeverre bent u het eens of oneens met de volgende uitspraak?) LEES VOOR"
             }
           ]
         },
@@ -1068,7 +990,6 @@
           "instructions": "STILL CARD 14 (IF NECESSARY: To what extent do you agree or disagree that…) READ OUT…",
           "translator_guidance": "‘Straight couples’: ‘straight’ is a colloquial term for ‘heterosexual’ in British English. Some suggestions that can be used are ‘heterosexual couples’ or ‘couples consisting of a man and a woman’. However, ‘normal couples’ or ‘other couples’ should not be used.",
           "topic": "Attitudes to gays and lesbians",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b36_nl",
@@ -1076,8 +997,7 @@
               "stem": "Gebruik nu deze kaart. In hoeverre bent u het eens of oneens met elk van de volgende uitspraken?",
               "question_text": "Homoseksuele en lesbische stellen zouden dezelfde rechten moeten hebben om kinderen te adopteren als heteroseksuele stellen.",
               "response_options": ["Helemaal eens", "Eens", "Niet eens, niet oneens", "Oneens", "Helemaal oneens"],
-              "instructions": "TOON NOG STEEDS KAART 14 (INDIEN NODIG: In hoeverre bent u het eens of oneens met de volgende uitspraak?) LEES VOOR",
-              "notes": ""
+              "instructions": "TOON NOG STEEDS KAART 14 (INDIEN NODIG: In hoeverre bent u het eens of oneens met de volgende uitspraak?) LEES VOOR"
             }
           ]
         }
@@ -1098,7 +1018,6 @@
           "instructions": "CARD 15",
           "translator_guidance": "‘Unification’ refers to further integration rather than further enlargement.",
           "topic": "European Union",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b37_nl",
@@ -1127,15 +1046,13 @@
           "instructions": "CARD 16",
           "translator_guidance": "‘Strong leader’ here refers to a strong leader in government.",
           "topic": "Democracy",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b37a_nl",
               "language": "nl",
               "question_text": "Hoe aanvaardbaar zou u het vinden als Nederland een sterke leider zou hebben die boven de wet staat? Kies een antwoord op deze kaart, waarbij 0 helemaal niet aanvaardbaar betekent en 10 volledig aanvaardbaar.",
               "response_options": ["0 – Helemaal niet aanvaardbaar", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Volledig aanvaardbaar"],
-              "instructions": "TOON KAART 16",
-              "notes": ""
+              "instructions": "TOON KAART 16"
             }
           ]
         }
@@ -1156,7 +1073,6 @@
           "answer_type": "choice",
           "instructions": "CARD 17\nREAD OUT EACH STATEMENT",
           "topic": "Authoritarian values",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b38_nl",
@@ -1164,8 +1080,7 @@
               "stem": "Gebruik nu deze kaart. In hoeverre bent u het eens of oneens met elk van de volgende uitspraken?",
               "question_text": "Gehoorzaamheid en respect voor gezag zijn de belangrijkste waarden die kinderen moeten leren.",
               "response_options": ["Helemaal eens", "Eens", "Niet eens, niet oneens", "Oneens", "Helemaal oneens"],
-              "instructions": "TOON KAART 17\nLEES ELKE UITSPRAAK VOOR",
-              "notes": ""
+              "instructions": "TOON KAART 17\nLEES ELKE UITSPRAAK VOOR"
             }
           ]
         },
@@ -1181,7 +1096,6 @@
           "instructions": "STILL CARD 17 (IF NECESSARY: To what extent do you agree or disagree that…) READ OUT…",
           "translator_guidance": "‘Leaders’ refers to political leaders in government, but not necessarily to the current government.",
           "topic": "Authoritarian values",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b39_nl",
@@ -1189,8 +1103,7 @@
               "stem": "Gebruik nu deze kaart. In hoeverre bent u het eens of oneens met elk van de volgende uitspraken?",
               "question_text": "Wat Nederland het meest nodig heeft, is trouw aan zijn leiders.",
               "response_options": ["Helemaal eens", "Eens", "Niet eens, niet oneens", "Oneens", "Helemaal oneens"],
-              "instructions": "TOON NOG STEEDS KAART 17\n(INDIEN NODIG: In hoeverre bent u het eens of oneens met de volgende uitspraak?)\nLEES VOOR",
-              "notes": ""
+              "instructions": "TOON NOG STEEDS KAART 17\n(INDIEN NODIG: In hoeverre bent u het eens of oneens met de volgende uitspraak?)\nLEES VOOR"
             }
           ]
         }
@@ -1218,8 +1131,7 @@
               "language": "nl",
               "question_text": "Gebruik deze kaart. In welke mate vindt u dat Nederland mensen van dezelfde huidskleur of dezelfde etnische groep als de meeste Nederlanders zou moeten toelaten om hier te komen wonen en leven? Het Nederlands beleid moet...?",
               "response_options": ["Velen toelaten om hier te komen wonen en leven", "Een aantal toelaten", "Enkelen toelaten", "Niemand toelaten"],
-              "instructions": "TOON KAART 18",
-              "notes": ""
+              "instructions": "TOON KAART 18"
             }
           ]
         },
@@ -1240,8 +1152,7 @@
               "language": "nl",
               "question_text": "En wat is uw mening met betrekking tot mensen van een andere huidskleur of etnische groep dan de meeste Nederlanders? Het Nederlands beleid moet... Gebruik nog steeds deze kaart.",
               "response_options": ["Velen toelaten om hier te komen wonen en leven", "Een aantal toelaten", "Enkelen toelaten", "Niemand toelaten"],
-              "instructions": "TOON NOG STEEDS KAART 18",
-              "notes": ""
+              "instructions": "TOON NOG STEEDS KAART 18"
             }
           ]
         },
@@ -1255,15 +1166,13 @@
           "answer_type": "choice",
           "instructions": "STILL CARD 18",
           "topic": "Migration",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b42_nl",
               "language": "nl",
               "question_text": "En wat is uw mening met betrekking tot mensen uit de armere landen buiten Europa? Gebruik dezelfde kaart.",
               "response_options": ["Velen toelaten om hier te komen wonen en leven", "Een aantal toelaten", "Enkelen toelaten", "Niemand toelaten"],
-              "instructions": "TOON NOG STEEDS KAART 18",
-              "notes": ""
+              "instructions": "TOON NOG STEEDS KAART 18"
             }
           ]
         },
@@ -1284,8 +1193,7 @@
               "language": "nl",
               "question_text": "Is het volgens u over het algemeen slecht of goed voor de Nederlandse economie dat mensen uit andere landen hier komen wonen? Gebruik deze kaart.",
               "response_options": ["0 – Slecht voor de economie", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Goed voor de economie"],
-              "instructions": "TOON KAART 19",
-              "notes": ""
+              "instructions": "TOON KAART 19"
             }
           ]
         },
@@ -1306,8 +1214,7 @@
               "language": "nl",
               "question_text": "Vindt u dat het culturele leven in Nederland over het algemeen ondermijnd of verrijkt is door mensen uit andere landen die hier zijn komen wonen? Gebruik deze kaart.",
               "response_options": ["0 – Culturele leven is ondermijnd", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Culturele leven is verrijkt"],
-              "instructions": "TOON KAART 20",
-              "notes": ""
+              "instructions": "TOON KAART 20"
             }
           ]
         },
@@ -1321,15 +1228,13 @@
           "answer_type": "choice",
           "instructions": "CARD 21",
           "topic": "Migration",
-          "notes": "",
           "translations": [
             {
               "item_id": "ess10_b45_nl",
               "language": "nl",
               "question_text": "Is Nederland, door mensen uit andere landen die hier zijn komen wonen, een slechtere of een betere plek geworden om te wonen? Gebruik deze kaart.",
               "response_options": ["0 – Slechtere plek om te wonen", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Betere plek om te wonen"],
-              "instructions": "TOON KAART 21",
-              "notes": ""
+              "instructions": "TOON KAART 21"
             }
           ]
         }
