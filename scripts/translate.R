@@ -96,7 +96,8 @@ default_system_prompt <- str_c(
 )
 
 # The sentence each fact about the fielding translated into gets in {fielding}, by field
-# of surveys.json; a fact the fielding doesn't have is left out, sentence and all.
+# of surveys.json, and the glossary of the direction's brief (briefs.json); a fact the
+# fielding doesn't have is left out, sentence and all.
 # {glossary} is the entries of the glossary whose term occurs in the item, one per line:
 # "term: translation" (see item_glossary()).
 default_fielding_sentences <- list(

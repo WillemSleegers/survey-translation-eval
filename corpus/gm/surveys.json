@@ -1,8 +1,7 @@
 [
   {
     "survey_id": "gmjv2024_nl",
-    "program": "gm",
-    "round": "GMJV2024",
+    "title": "GM Jongvolwassenen 2024",
     "language": "nl",
     "mode": "web",
     "source_url": "https://www.rivm.nl/sites/default/files/2025-02/Vragenlijst%20Gezondheidsmonitor%20Jongvolwassenen%202024.pdf",
@@ -164,8 +163,7 @@
   },
   {
     "survey_id": "gmjv2024_en",
-    "program": "gm",
-    "round": "GMJV2024",
+    "title": "GM Jongvolwassenen 2024",
     "language": "en",
     "mode": "web",
     "source_url": "https://www.rivm.nl/sites/default/files/2025-02/Questionnaire%20Public%20Health%20Monitor%20Young%20Adults%202024.pdf",

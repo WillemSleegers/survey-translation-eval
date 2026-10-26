@@ -26,7 +26,7 @@ Checked 2026-09-24 via web search — verify current terms before importing at s
   - Dutch (NL) fielded: https://stessrelpubprodwe.blob.core.windows.net/data/round10/fieldwork/netherlands/ESS10_questionnaires_NL.pdf
 - **Extended (2026-09-26)**: all of ESS10 core sections A and B, 52 source items with a
   Dutch translation each. Text re-checked against the PDFs and made verbatim (see
-  `corpus/schema.md` for transcription conventions). Variable names from the ESS10
+  "Transcription" in `corpus/README.md`). Variable names from the ESS10
   codebook: https://stessrelpubprodwe.blob.core.windows.net/data/round10/survey/ESS10_appendix_a7_e03_2.pdf
   Left out: B14/B24 (party lists are country-specific, not translations).
 

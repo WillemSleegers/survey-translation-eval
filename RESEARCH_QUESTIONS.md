@@ -172,8 +172,8 @@ compares well with a reference?
   "course".
 - **What changed.** The system prompt now asks for meaning over form (restructured
   sentences, false friends), and ends with what the fielding translated into says about
-  itself in `surveys.json`: country, register, reading level (own: B1) and the
-  glossary entries whose term occurs in the item. The item's notes on meaning (`guidance`)
+  itself in `surveys.json` (country, register, reading level; own: B1) and the
+  glossary entries whose term occurs in the item (now in `briefs.json`). The item's notes on meaning (`guidance`)
   and its surrounding items each get their own tags in the prompt, instead of one
   `<context>`, and the instruction comes after the item. `memory` gives the block's
   earlier items with the run's own translations. Mode was left out: the text shows it,

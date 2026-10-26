@@ -125,4 +125,4 @@ model.
 - [ ] Look at the dashboard: it only passed a typecheck after the blocks and intros
       change, and again after it started showing runs.
 - [ ] README Status section: say where the project stands instead of only pointing to
-      `programs.md` and `schema.md`.
+      `programs.md` and `schema.yaml`.

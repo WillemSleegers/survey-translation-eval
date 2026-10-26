@@ -1,8 +1,7 @@
 [
   {
     "survey_id": "ess10_en",
-    "program": "ess",
-    "round": "ESS10",
+    "title": "ESS10",
     "language": "en",
     "mode": "interviewer",
     "source_url": "https://www.europeansocialsurvey.org/sites/default/files/2023-06/ESS-Round-10-Source-Questionnaire_FINAL_A.pdf",
@@ -80,16 +79,10 @@
   },
   {
     "survey_id": "ess10_nl",
-    "program": "ess",
-    "round": "ESS10",
+    "title": "ESS10",
     "language": "nl",
     "country": "NL",
     "mode": "interviewer",
-    "placeholders": {
-      "[country]": "the Netherlands",
-      "[nationality]": "Dutch",
-      "[month/year]": "March 2021"
-    },
     "source_url": "https://stessrelpubprodwe.blob.core.windows.net/data/round10/fieldwork/netherlands/ESS10_questionnaires_NL.pdf",
     "license": "CC BY-SA 4.0 (ESS documentation)"
   }

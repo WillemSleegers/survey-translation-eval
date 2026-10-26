@@ -1,0 +1,10 @@
+[
+  {
+    "source_survey_id": "eb1002_en",
+    "target_survey_id": "eb1002_nl",
+    "placeholders": {
+      "[country]": "the Netherlands",
+      "[nationality]": "Dutch"
+    }
+  }
+]

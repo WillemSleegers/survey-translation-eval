@@ -1,8 +1,7 @@
 [
   {
     "survey_id": "eb1002_en",
-    "program": "eb",
-    "round": "EB100.2",
+    "title": "EB100.2",
     "language": "en",
     "mode": "mixed",
     "source_url": "https://access.gesis.org/dbk/77803",
@@ -48,15 +47,10 @@
   },
   {
     "survey_id": "eb1002_nl",
-    "program": "eb",
-    "round": "EB100.2",
+    "title": "EB100.2",
     "language": "nl",
     "country": "NL",
     "mode": "web",
-    "placeholders": {
-      "[country]": "the Netherlands",
-      "[nationality]": "Dutch"
-    },
     "source_url": "https://access.gesis.org/dbk/77847",
     "license": "CC BY 4.0 (European Commission reuse policy, Decision 2011/833/EU)"
   }

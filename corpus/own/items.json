@@ -899,7 +899,7 @@
         "item_id": "own2026_benefits_en",
         "survey_id": "own2026_en",
         "question_text": "Do you currently receive any of the following benefits?",
-        "response_options": ["Unemployment benefit (WW)", "Social assistance benefit (bijstand)", "Disability benefit (WIA or WAO)", "State pension (AOW)", "Healthcare benefit (zorgtoeslag)", "Childcare benefit (kinderopvangtoeslag)", "None of these"],
+        "response_options": ["Unemployment benefit (WW-uitkering)", "Social assistance benefit (bijstand)", "Disability benefit (WIA or WAO)", "State pension (AOW)", "Healthcare benefit (zorgtoeslag)", "Childcare benefit (kinderopvangtoeslag)", "None of these"],
         "instructions": "You may give more than one answer.",
         "notes": ""
       }
@@ -922,7 +922,7 @@
       {
         "item_id": "own2026_unemployment_benefit_duration_en",
         "survey_id": "own2026_en",
-        "question_text": "How long have you been receiving unemployment benefit (WW)?",
+        "question_text": "How long have you been receiving unemployment benefit (WW-uitkering)?",
         "response_options": ["Less than 3 months", "3 to 12 months", "1 year or more"],
         "instructions": "",
         "notes": ""
@@ -1909,7 +1909,7 @@
         "item_id": "own2026_unemployed_take_any_job_en",
         "survey_id": "own2026_en",
         "stem": "To what extent do you agree or disagree with the following statements?",
-        "question_text": "People on unemployment benefit (WW) should take any job that is available.",
+        "question_text": "People on unemployment benefit (WW-uitkering) should take any job that is available.",
         "response_options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
         "instructions": "",
         "notes": ""

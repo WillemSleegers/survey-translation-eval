@@ -1,14 +1,11 @@
 [
   {
     "survey_id": "own2026_nl",
-    "program": "own",
-    "round": "OWN2026",
+    "title": "Own survey 2026",
     "language": "nl",
     "mode": "web",
-    "fielded": false,
-    "numbering": "generated",
     "source_url": null,
-    "license": "CC BY 4.0 (written for this corpus, 2026)",
+    "license": "CC BY 4.0",
     "blocks": [
       {
         "block_id": "own2026_introduction",
@@ -54,108 +51,12 @@
   },
   {
     "survey_id": "own2026_en",
-    "program": "own",
-    "round": "OWN2026",
+    "title": "Own survey 2026",
     "language": "en",
     "country": "NL",
     "mode": "web",
     "reading_level": "B1",
-    "fielded": false,
-    "glossary": [
-      {
-        "term": "Geregistreerd partner",
-        "translation": "Registered partner"
-      },
-      {
-        "term": "woningcorporatie",
-        "translation": "housing association"
-      },
-      {
-        "term": "huurtoeslag",
-        "translation": "housing benefit (huurtoeslag)"
-      },
-      {
-        "term": "Mbo",
-        "translation": "Secondary vocational education (MBO)"
-      },
-      {
-        "term": "Hbo",
-        "translation": "Higher vocational education (HBO)"
-      },
-      {
-        "term": "WW-uitkering",
-        "translation": "Unemployment benefit (WW-uitkering)"
-      },
-      {
-        "term": "Zorgtoeslag",
-        "translation": "Healthcare benefit (zorgtoeslag)"
-      },
-      {
-        "term": "Kinderopvangtoeslag",
-        "translation": "Childcare benefit (kinderopvangtoeslag)"
-      },
-      {
-        "term": "vakantiegeld",
-        "translation": "holiday allowance"
-      },
-      {
-        "term": "eigen risico",
-        "translation": "health insurance excess (eigen risico)"
-      },
-      {
-        "term": "Tweede Kamer",
-        "translation": "House of Representatives"
-      },
-      {
-        "term": "mantelzorg",
-        "translation": "informal care"
-      },
-      {
-        "term": "Belastingdienst",
-        "translation": "Tax Administration (Belastingdienst)"
-      },
-      {
-        "term": "basisverzekering",
-        "translation": "basic health insurance"
-      },
-      {
-        "term": "aanvullende zorgverzekering",
-        "translation": "supplementary health insurance"
-      },
-      {
-        "term": "Basisonderwijs (lagere school)",
-        "translation": "Primary education (basisonderwijs)"
-      },
-      {
-        "term": "Vmbo, mavo of lbo",
-        "translation": "Pre-vocational secondary education (VMBO, MAVO or LBO)"
-      },
-      {
-        "term": "Havo of vwo",
-        "translation": "Senior general secondary or pre-university education (HAVO or VWO)"
-      },
-      {
-        "term": "Wo (universiteit)",
-        "translation": "University education (WO)"
-      },
-      {
-        "term": "Zelfstandig ondernemer of zzp'er",
-        "translation": "Self-employed or freelancer (zzp'er)"
-      },
-      {
-        "term": "Bijstandsuitkering",
-        "translation": "Social assistance benefit (bijstand)"
-      },
-      {
-        "term": "WIA- of WAO-uitkering",
-        "translation": "Disability benefit (WIA or WAO)"
-      },
-      {
-        "term": "AOW-pensioen",
-        "translation": "State pension (AOW)"
-      }
-    ],
     "source_url": null,
-    "license": "CC BY 4.0 (written for this corpus, 2026)"
+    "license": "CC BY 4.0"
   }
 ]

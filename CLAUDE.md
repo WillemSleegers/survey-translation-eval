@@ -3,6 +3,10 @@
 Where the work stands: "Next" at the top of TODO.md, and RESEARCH_QUESTIONS.md for the
 open design choices and the results of the runs so far.
 
+Before adding to or changing the corpus, read `corpus/README.md` (what the files are for,
+and the conventions) and `corpus/schema.yaml` (the fields); run `python3 scripts/corpus.py
+--format` afterwards.
+
 Before changing the translation scripts (`scripts/translate.R`, `run_translation.R`,
 `test_string.R`) or starting a run, read "Translation runs" in README.md. In short:
 

@@ -3,6 +3,8 @@ import { ChevronLeft, ChevronRight, Info, ScrollText, SearchX } from 'lucide-rea
 import {
   items,
   surveys,
+  briefFor,
+  isOwn,
   runs,
   languageName,
   runLanguage,
@@ -61,7 +63,7 @@ const collectSourceSurveys = () =>
   [...new Set(items.map((i) => i.survey_id))]
     .map((id) => surveys[id])
     .filter((s): s is Survey => Boolean(s))
-    .sort((a, b) => a.round.localeCompare(b.round))
+    .sort((a, b) => a.title.localeCompare(b.title))
 
 // Languages that appear as a translation target — these drive the filter.
 const collectTargetLanguages = () => {
@@ -173,9 +175,9 @@ function useView() {
   return view
 }
 
-// A translation written for the corpus was never fielded: it is the reference.
+// The own survey's translation was never fielded: it is the reference.
 const translationName = (version: VersionId, target?: Survey) =>
-  version === 'fielded' && target?.fielded === false ? 'reference' : version
+  version === 'fielded' && isOwn(target) ? 'reference' : version
 
 const versionLabel = (version: VersionId, { source, target }: Group) =>
   isRunVersion(version)
@@ -285,7 +287,7 @@ function Sources({ group: { source, target } }: { group: Group }) {
   )
 }
 
-// The page title: the survey round above the block title, with the sources and the
+// The page title: the survey's title above the block title, with the sources and the
 // previous and next block on the right.
 function BlockHeader({
   page: { group, block },
@@ -302,7 +304,7 @@ function BlockHeader({
   return (
     <div className="flex items-end justify-between gap-4">
       <div className="flex min-w-0 flex-col gap-1">
-        <p className="text-sm font-medium text-primary">{source?.round}</p>
+        <p className="text-sm font-medium text-primary">{source?.title}</p>
         <h2 className="text-2xl font-semibold tracking-tight text-balance">
           {source?.blocks?.find((b) => b.block_id === block)?.title ?? block}
         </h2>
@@ -554,7 +556,7 @@ function BlockPage({
             key={unit[0].translation.item_id}
             pairs={unit}
             columns={[column(choice.left), column(choice.right)]}
-            target={group.target}
+            placeholders={briefFor(group.source, group.target)?.placeholders}
             query={query}
           />
         ))}
@@ -636,7 +638,7 @@ export default function App() {
                     <SelectItem value="all">All surveys</SelectItem>
                     {sourceSurveys.map((s) => (
                       <SelectItem key={s.survey_id} value={s.survey_id}>
-                        {s.round}
+                        {s.title}
                       </SelectItem>
                     ))}
                   </SelectGroup>

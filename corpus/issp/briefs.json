@@ -1,0 +1,10 @@
+[
+  {
+    "source_survey_id": "issp2014_en",
+    "target_survey_id": "issp2014_nl",
+    "placeholders": {
+      "[country]": "the Netherlands",
+      "[national parliament]": "parliament"
+    }
+  }
+]

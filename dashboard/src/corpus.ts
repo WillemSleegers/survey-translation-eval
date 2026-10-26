@@ -1,21 +1,16 @@
-// Shapes follow corpus/schema.md.
+// Shapes follow corpus/schema.yaml.
 export type Survey = {
   survey_id: string
-  program: string
-  round: string
+  // The questionnaire edition, for display, e.g. 'ESS10'
+  title: string
   language: string
   country?: string
   mode: 'interviewer' | 'web' | 'paper' | 'mixed'
-  // false when it was never administered, e.g. written for the corpus
-  fielded?: boolean
-  // Source-language fills for the source's placeholders, e.g. { "[country]": "the Netherlands" }.
-  placeholders?: Record<string, string>
-  // What a translation into this fielding is told about it: its form of address, its
-  // reading level (CEFR), and the fixed translations of terms specific to the country.
+  // What a translation into this fielding is told about it: its form of address and its
+  // reading level (CEFR).
   register?: string
   reading_level?: string
-  glossary?: { term: string; translation: string }[]
-  // null for a fielding written for the corpus, which has no source document
+  // null in the own survey, which has no source document
   source_url: string | null
   license: string
   // On a source fielding: its blocks, in questionnaire order.
@@ -23,6 +18,16 @@ export type Survey = {
 }
 
 export type Block = { block_id: string; title: string }
+
+// What a translation in one direction is given beyond the fieldings (briefs.json): the
+// fixed translations of terms, and source-language fills for the source's placeholders,
+// e.g. { "[country]": "the Netherlands" }.
+export type Brief = {
+  source_survey_id: string
+  target_survey_id: string
+  glossary?: { term: string; translation: string }[]
+  placeholders?: Record<string, string>
+}
 
 // The text fields of an element: question_text and response_options (and optionally stem)
 // for a question, text for an intro; instructions for either.
@@ -41,7 +46,7 @@ export type Translation = Texts & {
   instructions: string
   notes: string
   adapted?: boolean
-  // Corpus-authored version with the adaptation undone; see corpus/schema.md.
+  // Corpus-authored version with the adaptation undone; see corpus/schema.yaml.
   faithful?: Texts
 }
 
@@ -75,6 +80,11 @@ const surveyFiles = import.meta.glob<Survey[]>('../../corpus/*/surveys.json', {
   import: 'default',
 })
 
+const briefFiles = import.meta.glob<Brief[]>('../../corpus/*/briefs.json', {
+  eager: true,
+  import: 'default',
+})
+
 const programFromPath = (path: string) => path.split('/').at(-2) ?? ''
 
 export const surveys: Record<string, Survey> = Object.fromEntries(
@@ -82,6 +92,23 @@ export const surveys: Record<string, Survey> = Object.fromEntries(
     .flat()
     .map((s) => [s.survey_id, s]),
 )
+
+// The own survey, which we wrote: its translation was never fielded but written for the
+// corpus, as the reference.
+const ownSurveys = new Set(
+  Object.entries(surveyFiles)
+    .filter(([path]) => programFromPath(path) === 'own')
+    .flatMap(([, rows]) => rows.map((s) => s.survey_id)),
+)
+export const isOwn = (survey?: Survey) => ownSurveys.has(survey?.survey_id ?? '')
+
+const briefs = Object.values(briefFiles).flat()
+
+// The brief for translating from one fielding into another, if it has one
+export const briefFor = (source?: Survey, target?: Survey) =>
+  briefs.find(
+    (b) => b.source_survey_id === source?.survey_id && b.target_survey_id === target?.survey_id,
+  )
 
 export const items: Item[] = Object.entries(itemFiles).flatMap(([path, rows]) =>
   rows.map((item) => ({

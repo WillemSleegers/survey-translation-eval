@@ -1550,7 +1550,7 @@
         "target": {
           "stem": "",
           "question": "Do you currently receive any of the following benefits?",
-          "options": ["Unemployment benefit (WW)", "Social assistance benefit (bijstand)", "Disability benefit (WIA or WAO)", "State pension (AOW)", "Healthcare benefit (zorgtoeslag)", "Childcare benefit (kinderopvangtoeslag)", "None of these"],
+          "options": ["Unemployment benefit (WW-uitkering)", "Social assistance benefit (bijstand)", "Disability benefit (WIA or WAO)", "State pension (AOW)", "Healthcare benefit (zorgtoeslag)", "Childcare benefit (kinderopvangtoeslag)", "None of these"],
           "instructions": "You may give more than one answer.",
           "page": ""
         },
@@ -1588,7 +1588,7 @@
         },
         "target": {
           "stem": "",
-          "question": "How long have you been receiving unemployment benefit (WW)?",
+          "question": "How long have you been receiving unemployment benefit (WW-uitkering)?",
           "options": ["Less than 3 months", "3 to 12 months", "1 year or more"],
           "instructions": "",
           "page": ""
@@ -3144,7 +3144,7 @@
         },
         "target": {
           "stem": "To what extent do you agree or disagree with the following statements?",
-          "question": "People on unemployment benefit (WW) should take any job that is available.",
+          "question": "People on unemployment benefit (WW-uitkering) should take any job that is available.",
           "options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"],
           "instructions": "",
           "page": ""

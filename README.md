@@ -16,20 +16,22 @@ is to make that pair available and comparable.
 
 ```
 corpus/
-  schema.md        Field-by-field description of items.json / surveys.json / pairs.json
+  README.md        What the files are for, and the conventions for adding to them
+  schema.yaml      The fields of each file's records; corpus.py checks the files against it
   ess/             European Social Survey
     items.json     One record per question or intro, translation(s) nested inside
     surveys.json   One record per fielding (program/round/language), with its blocks
+    briefs.json    Per translation direction: placeholder fills (and for own, the glossary)
     pairs.json     Generated for benchmarking: source–translation pairs per fielding pair,
                    with context
-  eb/              Eurobarometer (same three files)
-  issp/            International Social Survey Programme (same three files)
+  eb/              Eurobarometer (same files)
+  issp/            International Social Survey Programme (same files)
 sources/
   programs.md      Survey programs used, what's available, and their licensing terms
 dashboard/         Vite + React app for browsing the corpus and the runs
 scripts/
   corpus.py        Validate and format the corpus JSON, and generate pairs.json
-                   (python3 scripts/corpus.py [--format])
+                   (python3 scripts/corpus.py [--format]; needs PyYAML)
   translate.R      Functions for a translation run: translate pairs with any ellmer model
   run_translation.R  Settings for a run; source it from the repo root
   test_string.R    Translate a few items with the same prompts, to try a model or prompt
@@ -44,7 +46,7 @@ runs/
 A browse-and-compare view, grouped by source → target fielding and block: source and translation
 side by side, response options aligned by position so a shifted or missing option is visible
 at a glance. Filter by topic and language and search across question text and IDs; matches
-are highlighted. `[country]` placeholders are filled in from the target fielding and marked.
+are highlighted. `[country]` placeholders are filled in from the direction's brief and marked.
 
 ```sh
 cd dashboard
@@ -93,14 +95,14 @@ How an item is translated:
   `test_string.R` takes item IDs from the corpus, so a context can be tried on a few
   items first.
 - **The system prompt says how to translate**, for meaning rather than word for word,
-  and ends with what the fielding translated into says about itself in `surveys.json`:
-  its country, register, reading level and glossary, each in its sentence from
-  `fielding_sentences`. The glossary gives the fixed translation of terms specific to
+  and ends with what the fielding translated into says about itself in `surveys.json`
+  (country, register, reading level) and the glossary of the direction's brief in
+  `briefs.json`, each in its sentence from `fielding_sentences`. The glossary gives the fixed translation of terms specific to
   the country, such as benefits and levels of education, often with the original in
   parentheses ("housing benefit (huurtoeslag)") because respondents know them by that
   name. For a questionnaire we write ourselves, an entry can also be a phrase as the
-  questionnaire has it: terms combined ("WIA- of WAO-uitkering") or a concept whose
-  obvious translation is wrong. Each item gets only the entries whose term occurs in
+  questionnaire has it, for terms combined ("WIA- of WAO-uitkering"); how one item's
+  wording should be read goes in its `translator_guidance`, not the glossary. Each item gets only the entries whose term occurs in
   it, a term found only within a longer one left out, and the system prompt it got is
   saved with its translation.
 - **Reuse, optionally.** With `reuse = TRUE`, a stem, question or list of response options
@@ -119,7 +121,7 @@ How an item is translated:
   public, so a model told which survey an item is from may recall a published version
   instead of translating. The prompt gives only what the fielding says about itself.
 - **Adapted items** are translated (or compared) in their faithful version; see
-  `corpus/schema.md`.
+  `corpus/README.md` (Adaptations).
 
 Before a run:
 
@@ -186,5 +188,5 @@ written for this corpus, is CC BY 4.0.
 
 ## Status
 
-See `sources/programs.md` for candidate sources and `corpus/schema.md` for the item
-format.
+See `sources/programs.md` for candidate sources and `corpus/README.md` for the
+files and their conventions.

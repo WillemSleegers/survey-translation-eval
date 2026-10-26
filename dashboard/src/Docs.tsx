@@ -63,7 +63,7 @@ const settings: Row[] = [
   {
     name: 'fielding_sentences',
     values: 'a sentence per fact',
-    text: 'The sentence each fact about the fielding translated into gets in {fielding}: country, register, reading_level ({country}, {register}, {reading_level}) and glossary ({glossary}: the entries whose term occurs in the item, one per line; a term found only within a longer one, as WIA in “WIA- of WAO-uitkering”, is left out). A fact the fielding doesn’t have is left out, sentence and all. The facts come from corpus/<program>/surveys.json.',
+    text: 'The sentence each fact about the fielding translated into gets in {fielding}: country, register, reading_level ({country}, {register}, {reading_level}) and glossary ({glossary}: the entries whose term occurs in the item, one per line; a term found only within a longer one, as WIA in “WIA- of WAO-uitkering”, is left out). A fact the fielding doesn’t have is left out, sentence and all. Country, register and reading level come from corpus/<program>/surveys.json, the glossary from the direction’s brief in briefs.json.',
   },
   {
     name: 'part_prompt, options_prompt',
@@ -97,7 +97,7 @@ const contextKinds: Row[] = [
   },
   {
     name: 'guidance',
-    text: 'The item’s notes on meaning (translator_guidance), only when translating the source. A term with a fixed translation goes in the fielding’s glossary instead.',
+    text: 'The item’s notes on meaning (translator_guidance), only when translating the source. A term with a fixed translation goes in the glossary of the direction’s brief instead.',
   },
   { name: 'item', text: 'Unit part: the item’s other parts, untranslated.' },
   { name: 'translated', text: 'Unit part: the item’s parts translated so far.' },

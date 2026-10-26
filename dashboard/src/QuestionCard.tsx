@@ -4,7 +4,6 @@ import {
   PLACEHOLDER,
   versionTexts,
   type Pair,
-  type Survey,
   type Texts,
   type VersionId,
 } from '@/corpus'
@@ -56,13 +55,21 @@ function Highlight({ text, query }: { text: string; query: string }) {
 }
 
 // The source item is shared by every fielding, so placeholders like [country] are filled in
-// from the target fielding (in the source language) and marked, so they can't be mistaken
+// from the direction's brief (in the source language) and marked, so they can't be mistaken
 // for source wording. Odd indices of the capturing split are the placeholders.
-function SourceText({ text, target, query }: { text: string; target?: Survey; query: string }) {
+function SourceText({
+  text,
+  placeholders,
+  query,
+}: {
+  text: string
+  placeholders?: Record<string, string>
+  query: string
+}) {
   const parts = text.split(PLACEHOLDER)
   return parts.map((part, i) => {
     if (i % 2 === 0) return <Highlight key={i} text={part} query={query} />
-    const fill = target?.placeholders?.[part]
+    const fill = placeholders?.[part]
     if (!fill)
       return (
         <Badge key={i} variant="secondary">
@@ -124,12 +131,12 @@ type Row = [ReactNode, ReactNode]
 export default function QuestionCard({
   pairs,
   columns,
-  target,
+  placeholders,
   query,
 }: {
   pairs: Pair[]
   columns: [Column, Column]
-  target?: Survey
+  placeholders?: Record<string, string>
   query: string
 }) {
   const [first] = pairs
@@ -138,7 +145,7 @@ export default function QuestionCard({
   const texts = (pair: Pair, side: 0 | 1) => versionTexts(pair, columns[side].version)
   const render = (text: string | undefined, side: 0 | 1) =>
     columns[side].version === 'source' ? (
-      <SourceText text={text ?? ''} target={target} query={query} />
+      <SourceText text={text ?? ''} placeholders={placeholders} query={query} />
     ) : (
       <Highlight text={text ?? ''} query={query} />
     )
