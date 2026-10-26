@@ -126,3 +126,11 @@ model.
       change, and again after it started showing runs.
 - [ ] README Status section: say where the project stands instead of only pointing to
       `programs.md` and `schema.yaml`.
+- [ ] **Rename `{fielding}` and `fielding_sentences`** in `translate.R`, the
+      dashboard's Docs page and the README: they now mean what the version's
+      brief gives (country, register, reading level, glossary), a leftover of
+      the old structure. The runs record `fielding_sentences`, so the dashboard
+      has to read both names.
+- [ ] **Rewrap at 80 characters** the files still wrapped at about 88 (README,
+      TODO, RESEARCH_QUESTIONS, the scripts' comments), so they don't break in
+      an editor that wraps at 80.
