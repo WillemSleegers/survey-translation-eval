@@ -263,8 +263,8 @@ export const isRunVersion = (version: VersionId): version is RunVersion =>
 
 export const runOf = (version: RunVersion) => runs[version.slice('run:'.length)]
 
-// A run's translation of the element with this item_id
-export const runRowById = (runId: string, inputId: string) => runTranslations[runId]?.get(inputId)
+// A run's translations by input_id
+export const runRows = (runId: string) => runTranslations[runId] ?? new Map<string, RunTranslation>()
 
 // A run's translation of a pair, in either direction
 export const runRow = (runId: string, { item, translation }: Pair) => {

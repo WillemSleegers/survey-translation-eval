@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type MouseEvent as ReactMouseEvent } from 'react'
-import { ChevronLeft, ChevronRight, ScrollText, SearchX } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Download, ScrollText, SearchX } from 'lucide-react'
 import {
   items,
   surveys,
@@ -23,6 +23,7 @@ import {
   type VersionId,
 } from '@/corpus'
 import QuestionCard, { type Column } from '@/QuestionCard'
+import { pairGroups } from '@/pairs'
 import Docs from '@/Docs'
 import { ThemeToggle } from '@/theme'
 import { cn } from '@/lib/utils'
@@ -260,8 +261,20 @@ function VersionSelect({
   )
 }
 
-// The page title: the survey's title above the block title, with the previous and next
-// block on the right.
+// Save a version's pairs (see pairs.ts) as <version_id>_pairs.json
+const downloadPairs = (versionId: string) => {
+  const blob = new Blob([JSON.stringify(pairGroups.get(versionId), null, 2) + '\n'], {
+    type: 'application/json',
+  })
+  const link = document.createElement('a')
+  link.href = URL.createObjectURL(blob)
+  link.download = `${versionId}_pairs.json`
+  link.click()
+  URL.revokeObjectURL(link.href)
+}
+
+// The page title: the survey's title above the block title, with the download of the
+// version's pairs and the previous and next block on the right.
 function BlockHeader({
   page: { group, block },
   current,
@@ -283,6 +296,14 @@ function BlockHeader({
         </h2>
       </div>
       <div className="flex shrink-0 items-center gap-2">
+        <Button
+          variant="outline"
+          size="icon"
+          aria-label="Download pairs"
+          onClick={() => downloadPairs(group.key)}
+        >
+          <Download />
+        </Button>
         <ButtonGroup>
           <Button
             variant="outline"

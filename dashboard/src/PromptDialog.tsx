@@ -1,5 +1,5 @@
 import { ScrollText } from 'lucide-react'
-import { runs, type Pair } from '@/corpus'
+import { runRows, runs, type Pair } from '@/corpus'
 import { itemPrompts } from '@/prompts'
 import { Button } from '@/components/ui/button'
 import {
@@ -38,7 +38,7 @@ export default function PromptDialog({
 }) {
   const run = runs[runId]
   const items = pairs.flatMap((pair) => {
-    const prompts = itemPrompts(run, runId, pair)
+    const prompts = itemPrompts(run, runRows(runId), pair)
     return prompts ? [{ pair, ...prompts }] : []
   })
   if (!items.length) return null

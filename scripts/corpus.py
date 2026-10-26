@@ -1,11 +1,11 @@
-"""Load, write and validate the corpus JSON files, and build each program's pairs.json from them.
-Records are checked against corpus/schema.yaml (needs PyYAML).
+"""Load, write and validate the corpus JSON files. Records are checked against
+corpus/schema.yaml (needs PyYAML).
 
     python3 scripts/corpus.py            validate every program folder, and check that
-                                         formatting and pairs.json are up to date
+                                         its files are canonically formatted
     python3 scripts/corpus.py --format   also rewrite survey.json and briefs.json in
-                                         canonical formatting, number the own survey's
-                                         questions, and regenerate pairs.json
+                                         canonical formatting, and number the own
+                                         survey's questions
 """
 import json
 import re
@@ -22,8 +22,6 @@ KINDS = set(SCHEMA['records']['element']['fields']['kind']['values'])
 # elements, so --format numbers their questions; they have no source document; and their
 # translations are references written for the corpus.
 OWN = {'own'}
-# How many earlier elements a pair's context.preceding lists
-PRECEDING = 5
 
 
 def dumps(obj):
@@ -204,83 +202,6 @@ def number_questions(items):
         item['question_number'] = f'{number}{letter}'
 
 
-def fill(text, fills):
-    """Fill placeholders, capitalising a fill that starts a sentence."""
-    def sub(m):
-        value = fills.get(m.group(), m.group())
-        at_start = not text[:m.start()].strip() or re.search(r'[.?!…]\s+$', text[:m.start()])
-        return value[:1].upper() + value[1:] if at_start else value
-    return PLACEHOLDER.sub(sub, text)
-
-
-def texts(record, kind, fills=None):
-    """One side of a pair. Placeholders are filled in when fills are given."""
-    f = (lambda text: fill(text, fills)) if fills is not None else (lambda text: text)
-    if kind == 'intro':
-        side = {'text': f(record['text'])}
-    else:
-        side = {'stem': f(record.get('stem') or ''), 'question': f(record['question_text']),
-                'options': [f(o) for o in record['response_options']]}
-    return {**side, 'instructions': f(record.get('instructions', '')), 'page': record.get('page', '')}
-
-
-def before_after(ids, i, within):
-    """The ids around position i that share i's value of within, split at i."""
-    if not within[i]:
-        return {'before': [], 'after': []}
-    same = [j for j in range(len(ids)) if j != i and within[j] == within[i]]
-    return {'before': [ids[j] for j in same if j < i], 'after': [ids[j] for j in same if j > i]}
-
-
-def build_pairs(survey, briefs):
-    """The program's source–translation pairs, grouped by the language translated into.
-    The source's placeholders are filled in from that language's brief; the target is the
-    faithful version where there is one. Each pair's context names the other pairs of its
-    group that share its block or page, or precede it."""
-    brief_for = {b['language']: b for b in briefs}
-    groups = {}
-    for block, item in ((b, i) for b in survey['blocks'] for i in b['items']):
-        for t in item.get('translations', []):
-            key = t['language']
-            brief = brief_for.get(key, {})
-            if key not in groups:
-                groups[key] = {
-                    'survey_id': survey['survey_id'],
-                    'version_id': f'{survey["survey_id"]}_{key}',
-                    'source_language': survey['source_language'],
-                    'target_language': key,
-                    'country': brief.get('country', ''),
-                    'register': brief.get('register', ''),
-                    'reading_level': brief.get('reading_level', ''),
-                    'glossary': brief.get('glossary', []),
-                    'pairs': [],
-                }
-            fills = brief.get('placeholders', {})
-            groups[key]['pairs'].append({
-                'source_id': item['item_id'],
-                'target_id': t['item_id'],
-                'kind': item['kind'],
-                'block': block['block_id'],
-                'block_title': block['title'],
-                'topic': item.get('topic', ''),
-                'adapted': bool(t.get('adapted')),
-                'guidance': fill(item.get('translator_guidance', ''), fills),
-                'source': texts(item, item['kind'], fills),
-                'target': texts({**t, **t.get('faithful', {})}, item['kind']),
-            })
-    for group in groups.values():
-        pairs = group['pairs']
-        ids = [p['source_id'] for p in pairs]
-        for i, pair in enumerate(pairs):
-            pair['context'] = {
-                'block': before_after(ids, i, [p['block'] for p in pairs]),
-                'preceding': ids[max(0, i - PRECEDING):i],
-                'source_page': before_after(ids, i, [p['source']['page'] for p in pairs]),
-                'target_page': before_after(ids, i, [p['target']['page'] for p in pairs]),
-            }
-    return list(groups.values())
-
-
 def main():
     fix = '--format' in sys.argv
     errors = []
@@ -289,7 +210,7 @@ def main():
         errors += errs
         if errs:
             continue
-        files = [('survey.json', survey), ('pairs.json', build_pairs(survey, briefs))]
+        files = [('survey.json', survey)]
         if (program / 'briefs.json').exists():
             files.append(('briefs.json', briefs))
         for name, data in files:
@@ -298,8 +219,7 @@ def main():
                 if fix:
                     dump(data, path)
                 else:
-                    problem = 'out of date' if name == 'pairs.json' else 'not canonically formatted'
-                    errors.append(f'{program.name}/{name}: {problem} (run with --format)')
+                    errors.append(f'{program.name}/{name}: not canonically formatted (run with --format)')
     print('\n'.join(errors) or 'corpus OK')
     sys.exit(1 if errors else 0)
 

@@ -75,7 +75,7 @@ from corpus import dump
 ## 5. Validate and show
 
 ```sh
-python3 scripts/corpus.py --format   # also regenerates pairs.json
+python3 scripts/corpus.py --format
 git diff corpus/
 ```
 

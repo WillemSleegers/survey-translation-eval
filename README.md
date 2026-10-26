@@ -5,7 +5,8 @@ survey programs (and eventually contributed items), scripts that translate it wi
 language model, and a dashboard for inspecting both.
 
 No scoring logic lives here: a translation run saves the model's translations next to the
-reference, and comparing them is left to whoever reads the output. For benchmarking, each program's `pairs.json` has every source element and its
+reference, and comparing them is left to whoever reads the output. For benchmarking, the
+dashboard gives each version's pairs as a download: every source element and its
 translation as one record, ready to use, with the surrounding elements a translator could
 use as context. Other projects, including [survey-question-eval](https://github.com/)
 (LLM issue-detection benchmark), pull items from it as needed. The intended use is to compare a
@@ -23,17 +24,17 @@ corpus/
                    with one record per question or intro, translation(s) nested inside
     briefs.json    Per language: what a translation into it is given (country, glossary,
                    placeholder fills)
-    pairs.json     Generated for benchmarking: source–translation pairs per version, with
-                   context
   eb/              Eurobarometer (same files)
   issp/            International Social Survey Programme (same files)
 sources/
   programs.md      Survey programs used, what's available, and their licensing terms
 dashboard/         Vite + React app for browsing the corpus and the runs
 scripts/
-  corpus.py        Validate and format the corpus JSON, and generate pairs.json
+  corpus.py        Validate and format the corpus JSON
                    (python3 scripts/corpus.py [--format]; needs PyYAML)
   translate.R      Functions for a translation run: translate pairs with any ellmer model
+  check_prompts.R  Check that the dashboard rebuilds a run's prompts as translate.R sends
+                   them (Rscript scripts/check_prompts.R; sends nothing to a model)
   run_translation.R  Settings for a run; source it from the repo root
   test_string.R    Translate a few items with the same prompts, to try a model or prompt
                    on the items that go wrong
@@ -61,8 +62,16 @@ a column can show, for the versions it translated; the button next to it shows t
 model, settings and prompts. On each card, a button per run column shows the exact prompts
 that run sent for the item and the model's replies. Runs don't save the prompts: the
 dashboard rebuilds them from the run's settings and the corpus the way `scripts/translate.R` does
-(`dashboard/src/prompts.ts`; keep the two in step), so an item edited since the run shows
-its new text. The replies are saved, in runs since 2026-10-10.
+(`dashboard/src/prompts.ts`), so an item edited since the run shows its new text. The two
+build the pairs and the prompts each in their own language; `scripts/check_prompts.R`
+does dry runs of every unit, direction and context kind and fails where the dashboard's
+prompt differs from the one sent, so run it after changing either side. The replies are
+saved, in runs since 2026-10-10.
+
+The download button above the block saves the version's pairs (`<version_id>_pairs.json`):
+its languages and brief, and one pair per element, `source` and `target` in the same shape
+with the placeholders filled and the faithful version as the target, and `context`, the
+pairs a translator could use as context (see `group` and `pair` in `corpus/schema.yaml`).
 
 ## Translation runs
 

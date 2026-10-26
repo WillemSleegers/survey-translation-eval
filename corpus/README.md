@@ -2,10 +2,9 @@
 
 Survey questionnaires and their translations, one folder per program (`ess/`,
 `eb/`, `issp/`, `gm/`, `own/`). `schema.yaml` lists the fields of each file.
-`python3 scripts/corpus.py` checks every folder against it and checks that
-`pairs.json` is up to date; `--format` rewrites the files in their canonical
-formatting, numbers the own survey's questions and regenerates `pairs.json`. It
-needs PyYAML.
+`python3 scripts/corpus.py` checks every folder against it; `--format` rewrites
+the files in their canonical formatting and numbers the own survey's questions.
+It needs PyYAML.
 
 ## Files
 
@@ -19,14 +18,15 @@ needs PyYAML.
   translation into it is given: who it is for (country, register, reading
   level), the glossary, and the fills for placeholders. A program without briefs
   has no `briefs.json`.
-- `pairs.json`: generated from the others, never edited by hand. One group per
-  version, each with one pair per source element and translation, in
-  questionnaire order. This is the file to benchmark on: give a model `source`
-  and ask for that shape, and its answer compares with `target` field by field
-  and option by option. `context` names the pairs a translator could use as
-  context; which of it a model sees is up to the run, and only those before the
-  pair can be given as translations, since the rest includes text the model is
-  meant to produce.
+
+For benchmarking, the dashboard builds each version's pairs from these files and
+offers them as a download: one pair per source element and translation, in
+questionnaire order. Give a model `source` and ask for that shape, and its
+answer compares with `target` field by field and option by option. `context`
+names the pairs a translator could use as context; which of it a model sees is
+up to the run, and only those before the pair can be given as translations,
+since the rest includes text the model is meant to produce.
+`scripts/translate.R` builds the same pairs for a run.
 
 ## Own survey
 
@@ -87,7 +87,7 @@ second country is added. The fills are in the version's brief, written in the
 source language: for Dutch, `[country]` is `the Netherlands`, not `Nederland`.
 Filled in, the source reads as the English a faithful translation into that
 version would start from. A source has to be filled in before it is compared
-with a translation; `pairs.json` does this, capitalising a fill that starts a
+with a translation; the pairs do this, capitalising a fill that starts a
 sentence.
 
 | Placeholder | Fill for Dutch | Use |
@@ -112,7 +112,7 @@ don't "fix" them into literal parallels. A spotted adaptation gets `adapted:
 true`, notes starting with `Deliberate adaptation:` that say what changed, and,
 where useful, a `faithful` version: a minimal edit that only undoes the
 adaptation, written and reviewed by the corpus, so a faithful translation of the
-source can be scored against it. `pairs.json` uses the faithful version as the
+source can be scored against it. The pairs use the faithful version as the
 target. A benchmark scoring against the fielded text excludes or separately
 reports adapted pairs.
 

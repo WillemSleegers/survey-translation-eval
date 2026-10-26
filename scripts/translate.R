@@ -1,11 +1,11 @@
 # Functions for translating the corpus with a language model: a benchmark run. Every
-# pair in corpus/*/pairs.json gets a model translation, in one direction:
+# pair of the corpus (see read_pairs()) gets a model translation, in one direction:
 #
 #   en-nl  translate the English source into Dutch; the fielded Dutch is the reference
 #   nl-en  translate the Dutch back into English; the English source is the reference
 #
-# Where the Dutch is a deliberate adaptation, pairs.json already holds its faithful
-# version, so that is what is translated (nl-en) or compared against (en-nl).
+# Where the Dutch is a deliberate adaptation, its pair holds its faithful version, so
+# that is what is translated (nl-en) or compared against (en-nl).
 #
 # An item is translated part by part (unit "part"), each part in its own plain-text
 # request: a question's stem (if it has one), then its question, then its instructions
@@ -45,7 +45,8 @@
 #   "item"). With checks, retries: by part, the retry prompt and the reply to it, for the
 #   parts retried. The other prompts aren't saved: they follow from the run's settings
 #   and the corpus, and the dashboard rebuilds them (dashboard/src/prompts.ts), so a
-#   change to how a prompt is built here needs the same change there.
+#   change to how a prompt or a pair is built here needs the same change there;
+#   scripts/check_prompts.R checks that the two agree.
 #
 # Scoring is left to whoever reads the output. Report the two directions separately: the
 # English is the original, not a translation of the Dutch.
@@ -419,27 +420,123 @@ fielding_prompt <- function(prompt, from, to, fielding) {
     as.character()
 }
 
-# All pairs of the given programs, each with its group's languages
+# How many earlier elements a pair's context$preceding lists
+preceding_count <- 5
+
+# Fill the [placeholders] of a text from fills (a placeholder without a fill stays),
+# capitalising a fill that starts a sentence
+fill_placeholders <- function(text, fills) {
+  matches <- str_locate_all(text, "\\[[^\\]]+\\]")[[1]]
+  # From the last, so the positions of the earlier ones stay
+  for (i in rev(seq_len(nrow(matches)))) {
+    placeholder <- str_sub(text, matches[i, 1], matches[i, 2])
+    value <- fills[[placeholder]] %||% placeholder
+    before <- str_sub(text, 1, matches[i, 1] - 1)
+    if (str_trim(before) == "" || str_detect(before, "[.?!…]\\s+$")) {
+      value <- str_c(str_to_upper(str_sub(value, 1, 1)), str_sub(value, 2))
+    }
+    str_sub(text, matches[i, 1], matches[i, 2]) <- value
+  }
+  text
+}
+
+# One side of a pair: a question's stem, question and options, or an intro's text, then
+# instructions and page, from an element or translation of survey.json; placeholders
+# filled where fills are given
+pair_side <- function(record, kind, fills = NULL) {
+  f <- if (is.null(fills)) identity else \(text) fill_placeholders(text, fills)
+  side <- if (kind == "intro") {
+    list(text = f(record$text))
+  } else {
+    list(
+      stem = f(record$stem %||% ""),
+      question = f(record$question_text),
+      options = map(record$response_options, f)
+    )
+  }
+  c(side, list(instructions = f(record$instructions %||% ""), page = record$page %||% ""))
+}
+
+# The ids around position i that share i's value of within (none when it is ""), before
+# and after it
+before_after <- function(ids, i, within) {
+  if (within[[i]] == "") {
+    return(list(before = list(), after = list()))
+  }
+  same <- setdiff(which(within == within[[i]]), i)
+  list(before = as.list(ids[same[same < i]]), after = as.list(ids[same[same > i]]))
+}
+
+# All pairs of the given programs: for each element of corpus/<program>/survey.json and
+# each of its translations, the two side by side (see pair_side()), the source with its
+# placeholders filled from the brief of the translation's language (briefs.json), the
+# translation as its faithful version where it was adapted. Each pair has its version's
+# survey_id, version_id (survey and language), languages and brief, and its context: the
+# source_ids of the other pairs of its version in its block (block$before, block$after),
+# the preceding_count before it (preceding) and on its page (source_page, target_page).
 read_pairs <- function(programs) {
   map(programs, \(program) {
-    groups <- read_json(file.path("corpus", program, "pairs.json"))
-    map(groups, \(group) {
-      map(group$pairs, \(pair) {
-        c(
-          pair,
-          group[intersect(
-            c(
-              "survey_id", "version_id", "source_language", "target_language",
-              "country", "register", "reading_level", "glossary"
-            ),
-            names(group)
-          )],
-          program = program
-        )
-      })
-    }) |>
+    survey <- read_json(file.path("corpus", program, "survey.json"))
+    briefs_file <- file.path("corpus", program, "briefs.json")
+    briefs <- if (file.exists(briefs_file)) read_json(briefs_file) else list()
+    elements <- survey$blocks |>
+      map(\(block) map(block$items, \(item) list(block = block, item = item))) |>
       list_flatten()
+    languages <- elements |>
+      map(\(e) map_chr(e$item$translations, "language")) |>
+      unlist() |>
+      unique()
+
+    map(languages, \(language) {
+      brief <- detect(briefs, \(b) b$language == language) %||% list()
+      fills <- brief$placeholders %||% list()
+      pairs <- elements |>
+        map(\(e) {
+          item <- e$item
+          translation <- detect(item$translations, \(t) t$language == language)
+          if (is.null(translation)) {
+            return(NULL)
+          }
+          target <- translation
+          target[names(translation$faithful)] <- translation$faithful
+          list(
+            source_id = item$item_id,
+            target_id = translation$item_id,
+            kind = item$kind,
+            block = e$block$block_id,
+            block_title = e$block$title,
+            topic = item$topic %||% "",
+            adapted = isTRUE(translation$adapted),
+            guidance = fill_placeholders(item$translator_guidance %||% "", fills),
+            source = pair_side(item, item$kind, fills),
+            target = pair_side(target, item$kind)
+          )
+        }) |>
+        compact()
+      ids <- map_chr(pairs, "source_id")
+      within <- \(f) map_chr(pairs, f)
+      group <- list(
+        survey_id = survey$survey_id,
+        version_id = str_c(survey$survey_id, "_", language),
+        source_language = survey$source_language,
+        target_language = language,
+        country = brief$country %||% "",
+        register = brief$register %||% "",
+        reading_level = brief$reading_level %||% "",
+        glossary = brief$glossary %||% list()
+      )
+      imap(pairs, \(pair, i) {
+        pair$context <- list(
+          block = before_after(ids, i, within("block")),
+          preceding = as.list(tail(ids[seq_len(i - 1)], preceding_count)),
+          source_page = before_after(ids, i, within(\(p) p$source$page)),
+          target_page = before_after(ids, i, within(\(p) p$target$page))
+        )
+        c(pair, group, program = program)
+      })
+    })
   }) |>
+    list_flatten() |>
     list_flatten()
 }
 
@@ -1066,7 +1163,31 @@ translate_pairs <- function(
   results
 }
 
-# Write the run, its settings and translations, to runs/<run_id>.json. prompts is the
+# Stands in for an ellmer chat object, with the methods translate.R calls:
+# respond(prompt, system_prompt) gives the reply, and the run records the provider, the
+# model and no params
+stand_in_chat <- function(provider, model, respond) {
+  settings <- S7::new_class(
+    "stand_in_settings",
+    properties = list(
+      name = S7::class_character,
+      params = S7::class_list,
+      extra_args = S7::class_list
+    )
+  )(name = provider, params = list(), extra_args = list())
+  chat <- new.env()
+  chat$system_prompt <- ""
+  chat$clone <- function() chat
+  chat$set_system_prompt <- function(value) chat$system_prompt <- value
+  chat$set_turns <- function(value) invisible(chat)
+  chat$chat <- function(prompt, echo = "none") respond(prompt, chat$system_prompt)
+  chat$get_model <- function() model
+  chat$get_provider <- function() settings
+  chat$get_model_object <- function() settings
+  chat
+}
+
+# Write the run, its settings and translations, to <dir>/<run_id>.json. prompts is the
 # system prompt and the templates of the unit, as written and as each version got them
 # (see fill_system_prompt() and fielding_prompt()).
 save_run <- function(
@@ -1082,10 +1203,11 @@ save_run <- function(
   fielding_sentences,
   context_headings,
   run_id,
-  started
+  started,
+  dir
 ) {
-  run_file <- file.path("runs", str_c(run_id, ".json"))
-  dir.create("runs", showWarnings = FALSE)
+  run_file <- file.path(dir, str_c(run_id, ".json"))
+  dir.create(dir, showWarnings = FALSE)
 
   write_json(
     list(
@@ -1132,7 +1254,7 @@ save_run <- function(
 # check every translation and, when it has problems, ask once for a corrected one (see
 # translate_checked(); adds "_checks" to the run_id), with check_messages and
 # retry_prompt (see default_retry_prompt). n takes only the first n pairs, for a quick
-# try. Returns the translations.
+# try. dir: where the run is saved. Returns the translations.
 run_translation <- function(
   chat,
   direction,
@@ -1150,7 +1272,8 @@ run_translation <- function(
   check_messages = default_check_messages,
   retry_prompt = default_retry_prompt,
   run_id = NULL,
-  n = NULL
+  n = NULL,
+  dir = "runs"
 ) {
   unknown <- setdiff(context, context_kinds)
   if (length(unknown) > 0) {
@@ -1267,7 +1390,8 @@ run_translation <- function(
     fielding_sentences,
     context_headings,
     run_id,
-    started
+    started,
+    dir
   )
   message("Saved to ", run_file)
 

@@ -1,13 +1,14 @@
-// The prompts a run sent for an item, rebuilt from runs/<run_id>.json and
-// corpus/*/pairs.json the way scripts/translate.R builds them (pair_context(),
+// The prompts a run sent for an item, rebuilt from runs/<run_id>.json and the corpus
+// pairs (pairs.ts) the way scripts/translate.R builds them (pair_context(),
 // item_context(), build_prompt(), build_item_prompt()). Runs don't save them; keep this
-// in step with translate.R by hand.
+// in step with translate.R: scripts/check_prompts.R compares the two.
 // The corpus is read as it is now, so an item edited since the run shows its new text.
 // Runs with fielding_sentences give each kind of context between its own tags; earlier
 // runs had them all between <context> tags, and are rebuilt that way.
-import { runRow, runRowById, type Pair, type Run, type RunTranslation } from '@/corpus'
+import type { Pair, Run, RunTranslation } from '@/corpus'
+import { pairGroups, type CorpusPair } from '@/pairs'
 
-// An element as pairs.json gives it: a question's stem, question and options, or an
+// An element as a pair's side gives it: a question's stem, question and options, or an
 // intro's text; instructions for either.
 type Element = {
   stem?: string
@@ -17,37 +18,9 @@ type Element = {
   instructions?: string
 }
 
-type Around = { before: string[]; after: string[] }
-
-type CorpusPair = {
-  source_id: string
-  target_id: string
-  guidance: string
-  source: Element
-  target: Element
-  context: {
-    block: Around
-    preceding: string[]
-    source_page: Around
-    target_page: Around
-  }
-}
-
-type Group = {
-  survey_id: string
-  version_id: string
-  source_language: string
-  target_language: string
-  pairs: CorpusPair[]
-}
-
-const groups = Object.values(
-  import.meta.glob<Group[]>('../../corpus/*/pairs.json', { eager: true, import: 'default' }),
-).flat()
-
-// The groups by the version translated into
+// The groups by the version translated into, with their pairs by source_id
 const corpusGroups = new Map(
-  groups.map((g) => [
+  [...pairGroups.values()].map((g) => [
     g.version_id,
     { group: g, pairs: new Map(g.pairs.map((p) => [p.source_id, p])) },
   ]),
@@ -184,9 +157,14 @@ export type SentPrompt = { label: string; prompt?: string; reply?: string }
 export type ItemPrompts = { system: string; prompts: SentPrompt[] }
 
 // The system prompt and the prompts a run sent for a pair, each with the model's reply
-// where the run saved it; undefined when the run didn't translate the pair.
-export function itemPrompts(run: Run, runId: string, pair: Pair): ItemPrompts | undefined {
-  const row: RunTranslation | undefined = runRow(runId, pair)
+// where the run saved it; undefined when the run didn't translate the pair. rows: the
+// run's translations by input_id.
+export function itemPrompts(
+  run: Run,
+  rows: Map<string, RunTranslation>,
+  pair: Pair,
+): ItemPrompts | undefined {
+  const row = rows.get(pair.translation.item_id) ?? rows.get(pair.item.item_id)
   const corpus = corpusGroups.get(pair.translation.version_id)
   const corpusPair = corpus?.pairs.get(pair.item.item_id)
   if (!row || !corpus || !corpusPair) return undefined
@@ -216,7 +194,7 @@ export function itemPrompts(run: Run, runId: string, pair: Pair): ItemPrompts | 
   // memory: the run's own translations (tagged runs), or the fielded ones (earlier runs)
   const memoryElement = (p: CorpusPair): Element | undefined => {
     if (!tagged) return p[other]
-    const memoryRow = runRowById(runId, side === 'source' ? p.source_id : p.target_id)
+    const memoryRow = rows.get(side === 'source' ? p.source_id : p.target_id)
     return memoryRow && rowElement(memoryRow)
   }
   const memory = lookup(corpusPair.context.block.before).flatMap((p) => {

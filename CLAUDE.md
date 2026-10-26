@@ -25,5 +25,9 @@ Before changing the translation scripts (`scripts/translate.R`, `run_translation
   `to` etc. before the call, or a later argument sees the already-replaced name.
 - The dashboard's Docs page (`dashboard/src/Docs.tsx`) explains the run settings, context
   kinds and placeholders; update it when you add or change one.
+- The dashboard rebuilds a run's prompts and the pairs in TypeScript
+  (`dashboard/src/prompts.ts`, `pairs.ts`): after changing how `translate.R` builds
+  either, make the same change there and run `Rscript scripts/check_prompts.R` (dry
+  runs, no model).
 - Ask before running anything that sends requests to a local model; try prompt changes
   on the problem items with `test_string.R` before a full run.

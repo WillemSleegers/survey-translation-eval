@@ -30,28 +30,10 @@ replies_file <- file.path(dir, "replies.jsonl")
 
 # Functions ---------------------------------------------------------------------------
 
-# Stands in for an ellmer chat object, with the methods translate.R calls: respond(prompt,
-# system_prompt) gives the reply, and the run records provider "Claude Code", the model,
-# and no params.
+# Stands in for an ellmer chat object (see stand_in_chat() in translate.R): the run
+# records provider "Claude Code"
 claude_code_chat <- function(model, respond) {
-  settings <- S7::new_class(
-    "claude_code_settings",
-    properties = list(
-      name = S7::class_character,
-      params = S7::class_list,
-      extra_args = S7::class_list
-    )
-  )(name = "Claude Code", params = list(), extra_args = list())
-  chat <- new.env()
-  chat$system_prompt <- ""
-  chat$clone <- function() chat
-  chat$set_system_prompt <- function(value) chat$system_prompt <- value
-  chat$set_turns <- function(value) invisible(chat)
-  chat$chat <- function(prompt, echo = "none") respond(prompt, chat$system_prompt)
-  chat$get_model <- function() model
-  chat$get_provider <- function() settings
-  chat$get_model_object <- function() settings
-  chat
+  stand_in_chat("Claude Code", model, respond)
 }
 
 # The pairs a run translates and the lookup for their context, as run_translation() sets
