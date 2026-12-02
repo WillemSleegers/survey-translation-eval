@@ -564,7 +564,7 @@
               "item_id": "own2026_education_en",
               "language": "en",
               "question_text": "What is the highest level of education you have attended?",
-              "response_options": ["Did not attend school", "Primary education (basisonderwijs)", "Pre-vocational secondary education (VMBO, MAVO or LBO)", "Senior general secondary or pre-university education (HAVO or VWO)", "Secondary vocational education (MBO)", "Higher vocational education (HBO)", "University education (WO)", "Other"],
+              "response_options": ["Did not attend school", "Primary education (basisonderwijs)", "Pre-vocational secondary education (VMBO, MAVO or LBO)", "Senior general secondary or pre-university education (HAVO or VWO)", "Secondary vocational education (MBO)", "Higher professional education (HBO)", "University education (WO)", "Other"],
               "instructions": "Include it even if you did not complete it."
             }
           ]
@@ -603,7 +603,7 @@
               "item_id": "own2026_education_father_en",
               "language": "en",
               "question_text": "What is the highest level of education your father attended?",
-              "response_options": ["Did not attend school", "Primary education (basisonderwijs)", "Pre-vocational secondary education (VMBO, MAVO or LBO)", "Senior general secondary or pre-university education (HAVO or VWO)", "Secondary vocational education (MBO)", "Higher vocational education (HBO)", "University education (WO)", "Other", "I don't know"],
+              "response_options": ["Did not attend school", "Primary education (basisonderwijs)", "Pre-vocational secondary education (VMBO, MAVO or LBO)", "Senior general secondary or pre-university education (HAVO or VWO)", "Secondary vocational education (MBO)", "Higher professional education (HBO)", "University education (WO)", "Other", "I don't know"],
               "instructions": "Include it even if he did not complete it."
             }
           ]
@@ -624,7 +624,7 @@
               "item_id": "own2026_education_mother_en",
               "language": "en",
               "question_text": "What is the highest level of education your mother attended?",
-              "response_options": ["Did not attend school", "Primary education (basisonderwijs)", "Pre-vocational secondary education (VMBO, MAVO or LBO)", "Senior general secondary or pre-university education (HAVO or VWO)", "Secondary vocational education (MBO)", "Higher vocational education (HBO)", "University education (WO)", "Other", "I don't know"],
+              "response_options": ["Did not attend school", "Primary education (basisonderwijs)", "Pre-vocational secondary education (VMBO, MAVO or LBO)", "Senior general secondary or pre-university education (HAVO or VWO)", "Secondary vocational education (MBO)", "Higher professional education (HBO)", "University education (WO)", "Other", "I don't know"],
               "instructions": "Include it even if she did not complete it."
             }
           ]
@@ -1292,7 +1292,7 @@
             {
               "item_id": "own2026_voted_en",
               "language": "en",
-              "question_text": "Did you vote in the last election for the House of Representatives?",
+              "question_text": "Did you vote in the last election for the House of Representatives (Tweede Kamer)?",
               "response_options": ["Yes", "No", "I was not eligible to vote", "I'd rather not say"]
             }
           ]
@@ -1312,7 +1312,7 @@
               "item_id": "own2026_trust_parliament_en",
               "language": "en",
               "stem": "How much trust do you have in …",
-              "question_text": "… the House of Representatives?",
+              "question_text": "… the House of Representatives (Tweede Kamer)?",
               "response_options": ["A great deal of trust", "Quite a lot of trust", "Neither a lot nor a little trust", "Little trust", "Very little trust"]
             }
           ]
@@ -1641,7 +1641,7 @@
               "item_id": "own2026_parliament_listens_en",
               "language": "en",
               "stem": "To what extent do you agree or disagree with the following statements?",
-              "question_text": "The House of Representatives does not listen enough to ordinary people.",
+              "question_text": "The House of Representatives (Tweede Kamer) does not listen enough to ordinary people.",
               "response_options": ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"]
             }
           ]
