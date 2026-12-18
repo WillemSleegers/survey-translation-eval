@@ -314,7 +314,7 @@ export default function Docs() {
     <>
       <Reference
         title="Run settings"
-        description="Set in scripts/run_translation.R. Each run saves them to runs/<run_id>.json, and a run's Prompt popover shows them."
+        description="Set in scripts/run_translation.R. Each run saves them to runs/<run_id>.json, and a card's Prompt dialog shows the prompts they produced for its items."
         rows={settings}
         withValues
       />

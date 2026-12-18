@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type MouseEvent as ReactMouseEvent } from 'react'
-import { ChevronLeft, ChevronRight, Download, MessageSquareText, SearchX } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Download, SearchX, SlidersHorizontal } from 'lucide-react'
 import {
   items,
   surveys,
@@ -341,29 +341,15 @@ function BlockHeader({
   )
 }
 
-// What a run was given for a fielding: the model and its settings, and the prompts.
-function RunPrompt({ run, group }: { run: Run; group: Group }) {
+// How a run was set up: the model and its settings. The prompts it sent are in the cards'
+// prompt dialogs.
+function RunSettings({ run }: { run: Run }) {
   const params = Object.entries({ ...run.params, ...run.api_args }).map(([k, v]) => `${k} ${v}`)
-  const forGroup = (p: { version_id: string }) => p.version_id === group.target?.version_id
-  // Runs from before the item was translated part by part have one prompt per item.
-  const fielding = run.part_prompts?.find(forGroup)
-  const options = fielding?.options_prompt ?? run.options_prompt
-  const prompts = run.part_prompt
-    ? [
-        { label: 'Prompt per part', text: fielding?.part_prompt ?? run.part_prompt },
-        ...(options ? [{ label: 'Response options prompt', text: options }] : []),
-      ]
-    : [{ label: 'Item prompt', text: run.item_prompts?.find(forGroup)?.item_prompt ?? run.item_prompt ?? '' }]
-  // The headings of the kinds of context the run gave, as they appear in {context}
-  const kinds = [run.context ?? []].flat()
-  const headings = Object.entries(run.context_headings ?? {})
-    .filter(([kind]) => kinds.includes(kind.replace(/_(before|after)$/, '')))
-    .map(([, heading]) => heading)
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button variant="outline" size="icon" aria-label="Prompt">
-          <MessageSquareText />
+        <Button variant="outline" size="icon" aria-label="Run settings">
+          <SlidersHorizontal />
         </Button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-md max-w-[calc(100vw-2rem)]">
@@ -380,16 +366,6 @@ function RunPrompt({ run, group }: { run: Run; group: Group }) {
             ].join(', ')}
           </PopoverDescription>
         </PopoverHeader>
-        {[
-          { label: 'System prompt', text: run.system_prompt },
-          ...prompts,
-          ...(headings.length ? [{ label: 'Context headings', text: headings.join('\n') }] : []),
-        ].map(({ label, text }) => (
-          <div key={label} className="flex flex-col gap-1">
-            <p className="text-muted-foreground">{label}</p>
-            <p className="whitespace-pre-wrap">{text}</p>
-          </div>
-        ))}
       </PopoverContent>
     </Popover>
   )
@@ -412,7 +388,7 @@ function ColumnPickers({
       {/* Split like the cards' content; the selects meet at the divider. */}
       <CardContent className="grid grid-cols-2 max-md:flex max-md:flex-wrap max-md:gap-2">
         <div className="flex justify-end gap-2 pr-4 max-md:pr-0">
-          {isRunVersion(choice.left) && <RunPrompt run={runOf(choice.left)} group={group} />}
+          {isRunVersion(choice.left) && <RunSettings run={runOf(choice.left)} />}
           <VersionSelect
             label="Left column"
             value={choice.left}
@@ -432,7 +408,7 @@ function ColumnPickers({
           {/* At the right edge, above the cards' prompt buttons */}
           {isRunVersion(choice.right) && (
             <div className="ml-auto">
-              <RunPrompt run={runOf(choice.right)} group={group} />
+              <RunSettings run={runOf(choice.right)} />
             </div>
           )}
         </div>
