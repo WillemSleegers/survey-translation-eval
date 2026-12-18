@@ -67,8 +67,16 @@ import {
   PaginationPrevious,
 } from '@/components/ui/pagination'
 
-const collectTopics = () =>
-  [...new Set(items.map((i) => i.topic).filter((t): t is string => Boolean(t)))].sort()
+// The topics of one survey's items — these drive the filter.
+const collectTopics = (surveyId: string) =>
+  [
+    ...new Set(
+      items
+        .filter((i) => i.survey_id === surveyId)
+        .map((i) => i.topic)
+        .filter((t): t is string => Boolean(t)),
+    ),
+  ].sort()
 
 // Surveys that items are sourced from — these drive the filter and the grouping.
 const collectSourceSurveys = () =>
@@ -77,10 +85,10 @@ const collectSourceSurveys = () =>
     .filter((s): s is Survey => Boolean(s))
     .sort((a, b) => a.title.localeCompare(b.title))
 
-// Languages that appear as a translation target — these drive the filter.
-const collectTargetLanguages = () => {
+// Languages one survey's items are translated into — these drive the filter.
+const collectTargetLanguages = (surveyId: string) => {
   const codes = new Set<string>()
-  for (const item of items) {
+  for (const item of items.filter((i) => i.survey_id === surveyId)) {
     for (const t of item.translations) {
       const version = versions[t.version_id]
       if (version) codes.add(version.language)
@@ -628,16 +636,17 @@ export default function App() {
   const [query, setQuery] = useState('')
   const [topic, setTopic] = useState('all')
   const [language, setLanguage] = useState('all')
-  const [survey, setSurvey] = useState('all')
+  const sourceSurveys = useMemo(collectSourceSurveys, [])
+  // One survey at a time: each page shows one of its versions anyway
+  const [survey, setSurvey] = useState(() => sourceSurveys[0]?.survey_id ?? '')
   const [choices, setChoices] = useState<Record<string, Choice>>({})
   const [page, setPage] = useState(0)
   const [diff, setDiff] = useState(true)
   const view = useView()
   useLinkedHover()
 
-  const topics = useMemo(collectTopics, [])
-  const languages = useMemo(collectTargetLanguages, [])
-  const sourceSurveys = useMemo(collectSourceSurveys, [])
+  const topics = useMemo(() => collectTopics(survey), [survey])
+  const languages = useMemo(() => collectTargetLanguages(survey), [survey])
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -648,7 +657,7 @@ export default function App() {
           (t) => language === 'all' || versions[t.version_id]?.language === language,
         ),
       }))
-      .filter((item) => survey === 'all' || item.survey_id === survey)
+      .filter((item) => item.survey_id === survey)
       .filter((item) => topic === 'all' || item.topic === topic)
       .filter((item) => item.translations.length > 0)
       .filter((item) => !q || searchText(item).includes(q))
@@ -667,6 +676,12 @@ export default function App() {
       set(value)
       setPage(0)
     }
+  // Another survey has other topics and languages: show all of them again
+  const chooseSurvey = (value: string) => {
+    filter(setSurvey)(value)
+    setTopic('all')
+    setLanguage('all')
+  }
   const goToPage = (next: number) => {
     setPage(next)
     window.scrollTo({ top: 0 })
@@ -682,10 +697,10 @@ export default function App() {
       const left: VersionId =
         pair.source_id !== inputId ? 'source' : pair.adapted ? 'faithful' : 'fielded'
       setChoices((prev) => ({ ...prev, [group.version_id]: { left, right: `run:${runId}` } }))
+      setSurvey(group.survey_id)
       break
     }
     setQuery(inputId)
-    setSurvey('all')
     setTopic('all')
     setLanguage('all')
     setPage(0)
@@ -711,13 +726,12 @@ export default function App() {
                 value={query}
                 onChange={(e) => filter(setQuery)(e.target.value)}
               />
-              <Select value={survey} onValueChange={filter(setSurvey)}>
+              <Select value={survey} onValueChange={chooseSurvey}>
                 <SelectTrigger aria-label="Survey" className="bg-background">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
-                    <SelectItem value="all">All surveys</SelectItem>
                     {sourceSurveys.map((s) => (
                       <SelectItem key={s.survey_id} value={s.survey_id}>
                         {s.title}
