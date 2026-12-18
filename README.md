@@ -47,9 +47,10 @@ builds them, run `Rscript scripts/check_prompts.R`.
 
 `scripts/score.R` scores runs against the references, field by field and option
 by option: exact match, a normalized match, and the similarity scores of the
-[ditto](https://github.com/WillemSleegers/ditto) package (chrF, TER, BLEU and
-others, and with a local llama.cpp server, BERTScore). Report the two directions
-separately.
+[ditto](https://github.com/WillemSleegers/ditto) package (chrF, TER and BLEU,
+and with a local llama.cpp server, BERTScore). `save_scores()` saves them to
+`scores/<run_id>.json`, which the dashboard shows on its Runs page. Report the
+two directions separately.
 
 `scripts/claude_code_run.R` has Claude Code subagents translate instead of an
 API. Such a run isn't comparable with an API run, since each subagent works

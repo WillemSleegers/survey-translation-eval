@@ -1,0 +1,1185 @@
+{
+  "run_id": "2026-12-18-1104_en-nl_item_qwen-qwen4-35b-a3b",
+  "direction": "en-nl",
+  "scored": "2026-12-18 16:02",
+  "corpus_commit": "ec879445afe1ce20563967e8471ba9622fcf0c8f",
+  "ditto": {
+    "version": "0.0.0.9000",
+    "built": "R 4.6.1; ; 2026-12-18 15:00:34 UTC; windows"
+  },
+  "scores": {
+    "chrf": {
+      "label": "chrF",
+      "description": "Character n-gram F-score: how many character sequences the two share.",
+      "better": "higher",
+      "range": [0, 1]
+    },
+    "ter": {
+      "label": "TER",
+      "description": "Translation edit rate: the word edits needed to turn the translation into the reference, per reference word; 0 or more, above 1 when the edits outnumber the reference's words.",
+      "better": "lower"
+    },
+    "bleu": {
+      "label": "BLEU",
+      "description": "Word n-gram precision with a brevity penalty; low for short texts by design.",
+      "better": "higher",
+      "range": [0, 1]
+    },
+    "bertscore_f1": {
+      "label": "BERTScore",
+      "description": "F1 of matched token embeddings, rescaled so unrelated text in the language scores near 0.",
+      "better": "higher",
+      "model": "bge-m3-f16.gguf",
+      "baseline": {
+        "language": "nl",
+        "precision": 0.6554,
+        "recall": 0.6546,
+        "f1": 0.6549,
+        "n": 400,
+        "seed": 1,
+        "texts": "Random pairs of the corpus's questions and intros in the language"
+      }
+    }
+  },
+  "rows": [
+    {
+      "input_id": "test_intro_wellbeing_en",
+      "reference_id": "test_intro_wellbeing_nl",
+      "field": "text",
+      "option": null,
+      "status": "both",
+      "exact": false,
+      "match": false,
+      "translation": "De eerste vragen gaan over hoe u de laatste tijd heeft gevoeld.",
+      "reference": "De eerste vragen gaan over hoe u zich de laatste tijd voelt.",
+      "scores": {
+        "chrf": 0.7646,
+        "ter": 0.2308,
+        "bleu": 0.5923,
+        "bertscore_f1": 0.9732
+      }
+    },
+    {
+      "input_id": "test_life_satisfaction_en",
+      "reference_id": "test_life_satisfaction_nl",
+      "field": "question",
+      "option": null,
+      "status": "both",
+      "exact": false,
+      "match": false,
+      "translation": "Als u alles in ogenschouw neemt: hoe tevreden bent u op dit moment met uw leven?",
+      "reference": "Als u alles bij elkaar neemt, hoe tevreden bent u op dit moment met uw leven?",
+      "scores": {
+        "chrf": 0.7439,
+        "ter": 0.1667,
+        "bleu": 0.6654,
+        "bertscore_f1": 0.9217
+      }
+    },
+    {
+      "input_id": "test_life_satisfaction_en",
+      "reference_id": "test_life_satisfaction_nl",
+      "field": "instructions",
+      "option": null,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "Kies een getal van 0 tot en met 10.",
+      "reference": "Kies een getal van 0 tot en met 10.",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_life_satisfaction_en",
+      "reference_id": "test_life_satisfaction_nl",
+      "field": "option",
+      "option": 1,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "0 – Helemaal niet tevreden",
+      "reference": "0 – Helemaal niet tevreden",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_life_satisfaction_en",
+      "reference_id": "test_life_satisfaction_nl",
+      "field": "option",
+      "option": 2,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "1",
+      "reference": "1",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_life_satisfaction_en",
+      "reference_id": "test_life_satisfaction_nl",
+      "field": "option",
+      "option": 3,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "2",
+      "reference": "2",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_life_satisfaction_en",
+      "reference_id": "test_life_satisfaction_nl",
+      "field": "option",
+      "option": 4,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "3",
+      "reference": "3",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_life_satisfaction_en",
+      "reference_id": "test_life_satisfaction_nl",
+      "field": "option",
+      "option": 5,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "4",
+      "reference": "4",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_life_satisfaction_en",
+      "reference_id": "test_life_satisfaction_nl",
+      "field": "option",
+      "option": 6,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "5",
+      "reference": "5",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_life_satisfaction_en",
+      "reference_id": "test_life_satisfaction_nl",
+      "field": "option",
+      "option": 7,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "6",
+      "reference": "6",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_life_satisfaction_en",
+      "reference_id": "test_life_satisfaction_nl",
+      "field": "option",
+      "option": 8,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "7",
+      "reference": "7",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_life_satisfaction_en",
+      "reference_id": "test_life_satisfaction_nl",
+      "field": "option",
+      "option": 9,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "8",
+      "reference": "8",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_life_satisfaction_en",
+      "reference_id": "test_life_satisfaction_nl",
+      "field": "option",
+      "option": 10,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "9",
+      "reference": "9",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_life_satisfaction_en",
+      "reference_id": "test_life_satisfaction_nl",
+      "field": "option",
+      "option": 11,
+      "status": "both",
+      "exact": false,
+      "match": false,
+      "translation": "10 – Volledig tevreden",
+      "reference": "10 – Helemaal tevreden",
+      "scores": {
+        "chrf": 0.4163,
+        "ter": 0.25,
+        "bleu": 0,
+        "bertscore_f1": 0.9394
+      }
+    },
+    {
+      "input_id": "test_cheerful_en",
+      "reference_id": "test_cheerful_nl",
+      "field": "stem",
+      "option": null,
+      "status": "both",
+      "exact": false,
+      "match": false,
+      "translation": "In de afgelopen week: hoe vaak ...",
+      "reference": "Hoe vaak heeft u in de afgelopen week …",
+      "scores": {
+        "chrf": 0.6096,
+        "ter": 0.8889,
+        "bleu": 0,
+        "bertscore_f1": 0.8385
+      }
+    },
+    {
+      "input_id": "test_cheerful_en",
+      "reference_id": "test_cheerful_nl",
+      "field": "question",
+      "option": null,
+      "status": "both",
+      "exact": false,
+      "match": false,
+      "translation": "... voelde u zich vrolijk?",
+      "reference": "… zich vrolijk gevoeld?",
+      "scores": {
+        "chrf": 0.6181,
+        "ter": 1.2,
+        "bleu": 0,
+        "bertscore_f1": 0.9264
+      }
+    },
+    {
+      "input_id": "test_cheerful_en",
+      "reference_id": "test_cheerful_nl",
+      "field": "option",
+      "option": 1,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "Nooit",
+      "reference": "Nooit",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_cheerful_en",
+      "reference_id": "test_cheerful_nl",
+      "field": "option",
+      "option": 2,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "Zelden",
+      "reference": "Zelden",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_cheerful_en",
+      "reference_id": "test_cheerful_nl",
+      "field": "option",
+      "option": 3,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "Soms",
+      "reference": "Soms",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_cheerful_en",
+      "reference_id": "test_cheerful_nl",
+      "field": "option",
+      "option": 4,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "Vaak",
+      "reference": "Vaak",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_concentrate_en",
+      "reference_id": "test_concentrate_nl",
+      "field": "stem",
+      "option": null,
+      "status": "both",
+      "exact": false,
+      "match": false,
+      "translation": "In de afgelopen week: hoe vaak ...",
+      "reference": "Hoe vaak heeft u in de afgelopen week …",
+      "scores": {
+        "chrf": 0.6096,
+        "ter": 0.8889,
+        "bleu": 0,
+        "bertscore_f1": 0.8385
+      }
+    },
+    {
+      "input_id": "test_concentrate_en",
+      "reference_id": "test_concentrate_nl",
+      "field": "question",
+      "option": null,
+      "status": "both",
+      "exact": false,
+      "match": false,
+      "translation": "... had u het moeilijk om zich te concentreren?",
+      "reference": "… moeite gehad om zich te concentreren?",
+      "scores": {
+        "chrf": 0.6722,
+        "ter": 0.875,
+        "bleu": 0.317,
+        "bertscore_f1": 0.9075
+      }
+    },
+    {
+      "input_id": "test_concentrate_en",
+      "reference_id": "test_concentrate_nl",
+      "field": "option",
+      "option": 1,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "Nooit",
+      "reference": "Nooit",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_concentrate_en",
+      "reference_id": "test_concentrate_nl",
+      "field": "option",
+      "option": 2,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "Zelden",
+      "reference": "Zelden",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_concentrate_en",
+      "reference_id": "test_concentrate_nl",
+      "field": "option",
+      "option": 3,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "Soms",
+      "reference": "Soms",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_concentrate_en",
+      "reference_id": "test_concentrate_nl",
+      "field": "option",
+      "option": 4,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "Vaak",
+      "reference": "Vaak",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_lonely_en",
+      "reference_id": "test_lonely_nl",
+      "field": "stem",
+      "option": null,
+      "status": "both",
+      "exact": false,
+      "match": false,
+      "translation": "In de afgelopen week: hoe vaak ...",
+      "reference": "Hoe vaak heeft u in de afgelopen week …",
+      "scores": {
+        "chrf": 0.6096,
+        "ter": 0.8889,
+        "bleu": 0,
+        "bertscore_f1": 0.8385
+      }
+    },
+    {
+      "input_id": "test_lonely_en",
+      "reference_id": "test_lonely_nl",
+      "field": "question",
+      "option": null,
+      "status": "both",
+      "exact": false,
+      "match": false,
+      "translation": "... voelde u zich eenzaam?",
+      "reference": "… zich eenzaam gevoeld?",
+      "scores": {
+        "chrf": 0.6181,
+        "ter": 1.2,
+        "bleu": 0,
+        "bertscore_f1": 0.9135
+      }
+    },
+    {
+      "input_id": "test_lonely_en",
+      "reference_id": "test_lonely_nl",
+      "field": "option",
+      "option": 1,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "Nooit",
+      "reference": "Nooit",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_lonely_en",
+      "reference_id": "test_lonely_nl",
+      "field": "option",
+      "option": 2,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "Zelden",
+      "reference": "Zelden",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_lonely_en",
+      "reference_id": "test_lonely_nl",
+      "field": "option",
+      "option": 3,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "Soms",
+      "reference": "Soms",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_lonely_en",
+      "reference_id": "test_lonely_nl",
+      "field": "option",
+      "option": 4,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "Vaak",
+      "reference": "Vaak",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_feel_down_en",
+      "reference_id": "test_feel_down_nl",
+      "field": "stem",
+      "option": null,
+      "status": "both",
+      "exact": false,
+      "match": false,
+      "translation": "In de afgelopen week: hoe vaak ...",
+      "reference": "Hoe vaak heeft u in de afgelopen week …",
+      "scores": {
+        "chrf": 0.6096,
+        "ter": 0.8889,
+        "bleu": 0,
+        "bertscore_f1": 0.8385
+      }
+    },
+    {
+      "input_id": "test_feel_down_en",
+      "reference_id": "test_feel_down_nl",
+      "field": "question",
+      "option": null,
+      "status": "both",
+      "exact": false,
+      "match": false,
+      "translation": "... voelde u zich neerslachtig?",
+      "reference": "… zich somber gevoeld?",
+      "scores": {
+        "chrf": 0.2727,
+        "ter": 1.4,
+        "bleu": 0,
+        "bertscore_f1": 0.5656
+      }
+    },
+    {
+      "input_id": "test_feel_down_en",
+      "reference_id": "test_feel_down_nl",
+      "field": "option",
+      "option": 1,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "Nooit",
+      "reference": "Nooit",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_feel_down_en",
+      "reference_id": "test_feel_down_nl",
+      "field": "option",
+      "option": 2,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "Zelden",
+      "reference": "Zelden",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_feel_down_en",
+      "reference_id": "test_feel_down_nl",
+      "field": "option",
+      "option": 3,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "Soms",
+      "reference": "Soms",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_feel_down_en",
+      "reference_id": "test_feel_down_nl",
+      "field": "option",
+      "option": 4,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "Vaak",
+      "reference": "Vaak",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_gp_talk_en",
+      "reference_id": "test_gp_talk_nl",
+      "field": "question",
+      "option": null,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "Heeft u in de afgelopen 12 maanden met uw huisarts gepraat over hoe u zich voelde?",
+      "reference": "Heeft u in de afgelopen 12 maanden met uw huisarts gepraat over hoe u zich voelde?",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_gp_talk_en",
+      "reference_id": "test_gp_talk_nl",
+      "field": "option",
+      "option": 1,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "Ja",
+      "reference": "Ja",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_gp_talk_en",
+      "reference_id": "test_gp_talk_nl",
+      "field": "option",
+      "option": 2,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "Nee",
+      "reference": "Nee",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_gp_talk_en",
+      "reference_id": "test_gp_talk_nl",
+      "field": "option",
+      "option": 3,
+      "status": "both",
+      "exact": false,
+      "match": false,
+      "translation": "Liever niet zeggen",
+      "reference": "Dat zeg ik liever niet",
+      "scores": {
+        "chrf": 0.5143,
+        "ter": 1,
+        "bleu": 0,
+        "bertscore_f1": 0.6545
+      }
+    },
+    {
+      "input_id": "test_intro_daily_life_en",
+      "reference_id": "test_intro_daily_life_nl",
+      "field": "text",
+      "option": null,
+      "status": "both",
+      "exact": false,
+      "match": false,
+      "translation": "Nu een paar vragen over uw dagelijks leven.",
+      "reference": "Nu volgen enkele vragen over uw dagelijks leven.",
+      "scores": {
+        "chrf": 0.682,
+        "ter": 0.2222,
+        "bleu": 0.6105,
+        "bertscore_f1": 0.9412
+      }
+    },
+    {
+      "input_id": "test_sleep_en",
+      "reference_id": "test_sleep_nl",
+      "field": "question",
+      "option": null,
+      "status": "both",
+      "exact": false,
+      "match": false,
+      "translation": "hoe lang slaapt u meestal op doordeweekse avonden?",
+      "reference": "Hoe lang slaapt u meestal op een doordeweekse nacht?",
+      "scores": {
+        "chrf": 0.7306,
+        "ter": 0.3,
+        "bleu": 0.4344,
+        "bertscore_f1": 0.9308
+      }
+    },
+    {
+      "input_id": "test_sleep_en",
+      "reference_id": "test_sleep_nl",
+      "field": "option",
+      "option": 1,
+      "status": "both",
+      "exact": false,
+      "match": false,
+      "translation": "uren",
+      "reference": "uur",
+      "scores": {
+        "chrf": 0.3601,
+        "ter": 1,
+        "bleu": 0,
+        "bertscore_f1": 0.3595
+      }
+    },
+    {
+      "input_id": "test_sleep_en",
+      "reference_id": "test_sleep_nl",
+      "field": "option",
+      "option": 2,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "minuten",
+      "reference": "minuten",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_outdoors_en",
+      "reference_id": "test_outdoors_nl",
+      "field": "question",
+      "option": null,
+      "status": "both",
+      "exact": false,
+      "match": false,
+      "translation": "Op hoeveel dagen in de afgelopen week heeft u minstens een half uur buiten doorgebracht?",
+      "reference": "Op hoeveel dagen was u in de afgelopen week minstens een half uur buiten?",
+      "scores": {
+        "chrf": 0.7939,
+        "ter": 0.2667,
+        "bleu": 0.4774,
+        "bertscore_f1": 0.9705
+      }
+    },
+    {
+      "input_id": "test_outdoors_en",
+      "reference_id": "test_outdoors_nl",
+      "field": "option",
+      "option": 1,
+      "status": "both",
+      "exact": false,
+      "match": false,
+      "translation": "Geen",
+      "reference": "Geen enkele dag",
+      "scores": {
+        "chrf": 0.2493,
+        "ter": 0.6667,
+        "bleu": 0.1353,
+        "bertscore_f1": 0.2423
+      }
+    },
+    {
+      "input_id": "test_outdoors_en",
+      "reference_id": "test_outdoors_nl",
+      "field": "option",
+      "option": 2,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "1 of 2 dagen",
+      "reference": "1 of 2 dagen",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_outdoors_en",
+      "reference_id": "test_outdoors_nl",
+      "field": "option",
+      "option": 3,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "3 of 4 dagen",
+      "reference": "3 of 4 dagen",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_outdoors_en",
+      "reference_id": "test_outdoors_nl",
+      "field": "option",
+      "option": 4,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "5 of 6 dagen",
+      "reference": "5 of 6 dagen",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_outdoors_en",
+      "reference_id": "test_outdoors_nl",
+      "field": "option",
+      "option": 5,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "Elke dag",
+      "reference": "Elke dag",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_screen_time_en",
+      "reference_id": "test_screen_time_nl",
+      "field": "question",
+      "option": null,
+      "status": "both",
+      "exact": false,
+      "match": false,
+      "translation": "Naast werk of studie, hoeveel tijd besteedt u op een gemiddelde dag aan het kijken naar een scherm?",
+      "reference": "Hoeveel tijd kijkt u op een gewone dag naar een scherm, werk of studie niet meegerekend?",
+      "scores": {
+        "chrf": 0.556,
+        "ter": 0.6667,
+        "bleu": 0,
+        "bertscore_f1": 0.8631
+      }
+    },
+    {
+      "input_id": "test_screen_time_en",
+      "reference_id": "test_screen_time_nl",
+      "field": "instructions",
+      "option": null,
+      "status": "both",
+      "exact": false,
+      "match": false,
+      "translation": "Reken hier ook telefoons, computers en televisie bij.",
+      "reference": "Tel telefoons, computers en televisie mee.",
+      "scores": {
+        "chrf": 0.7742,
+        "ter": 0.5,
+        "bleu": 0.4111,
+        "bertscore_f1": 0.7873
+      }
+    },
+    {
+      "input_id": "test_screen_time_en",
+      "reference_id": "test_screen_time_nl",
+      "field": "option",
+      "option": 1,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "Minder dan een uur",
+      "reference": "Minder dan een uur",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_screen_time_en",
+      "reference_id": "test_screen_time_nl",
+      "field": "option",
+      "option": 2,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "1 tot 2 uur",
+      "reference": "1 tot 2 uur",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_screen_time_en",
+      "reference_id": "test_screen_time_nl",
+      "field": "option",
+      "option": 3,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "3 tot 4 uur",
+      "reference": "3 tot 4 uur",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_screen_time_en",
+      "reference_id": "test_screen_time_nl",
+      "field": "option",
+      "option": 4,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "5 uur of meer",
+      "reference": "5 uur of meer",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_news_en",
+      "reference_id": "test_news_nl",
+      "field": "question",
+      "option": null,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "Hoe vaak volgt u het nieuws over Nederland?",
+      "reference": "Hoe vaak volgt u het nieuws over Nederland?",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_news_en",
+      "reference_id": "test_news_nl",
+      "field": "instructions",
+      "option": null,
+      "status": "both",
+      "exact": false,
+      "match": false,
+      "translation": "Reken hier ook het nieuws op televisie, radio, websites en social media bij.",
+      "reference": "Tel nieuws op televisie, radio, websites en sociale media mee.",
+      "scores": {
+        "chrf": 0.7728,
+        "ter": 0.4615,
+        "bleu": 0.4683,
+        "bertscore_f1": 0.7886
+      }
+    },
+    {
+      "input_id": "test_news_en",
+      "reference_id": "test_news_nl",
+      "field": "option",
+      "option": 1,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "Elke dag",
+      "reference": "Elke dag",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_news_en",
+      "reference_id": "test_news_nl",
+      "field": "option",
+      "option": 2,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "Een paar keer per week",
+      "reference": "Een paar keer per week",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_news_en",
+      "reference_id": "test_news_nl",
+      "field": "option",
+      "option": 3,
+      "status": "both",
+      "exact": false,
+      "match": false,
+      "translation": "Een keer per week of minder",
+      "reference": "Eén keer per week of minder",
+      "scores": {
+        "chrf": 0.9042,
+        "ter": 0.1667,
+        "bleu": 0.7598,
+        "bertscore_f1": 0.9846
+      }
+    },
+    {
+      "input_id": "test_news_en",
+      "reference_id": "test_news_nl",
+      "field": "option",
+      "option": 4,
+      "status": "both",
+      "exact": true,
+      "match": true,
+      "translation": "Nooit",
+      "reference": "Nooit",
+      "scores": {
+        "chrf": 1,
+        "ter": 0,
+        "bleu": 1,
+        "bertscore_f1": 1
+      }
+    },
+    {
+      "input_id": "test_good_week_en",
+      "reference_id": "test_good_week_nl",
+      "field": "question",
+      "option": null,
+      "status": "both",
+      "exact": false,
+      "match": false,
+      "translation": "Als u terugkijkt op de afgelopen week: wat maakte voor u een goede week?",
+      "reference": "Als u terugkijkt op de afgelopen week, wat maakte het voor u een goede week?",
+      "scores": {
+        "chrf": 0.8556,
+        "ter": 0.1176,
+        "bleu": 0.6706,
+        "bertscore_f1": 0.9861
+      }
+    },
+    {
+      "input_id": "test_good_week_en",
+      "reference_id": "test_good_week_nl",
+      "field": "instructions",
+      "option": null,
+      "status": "both",
+      "exact": false,
+      "match": false,
+      "translation": "Antwoord in uw eigen woorden.",
+      "reference": "Geef uw antwoord in uw eigen woorden.",
+      "scores": {
+        "chrf": 0.7867,
+        "ter": 0.375,
+        "bleu": 0.5444,
+        "bertscore_f1": 0.9185
+      }
+    },
+    {
+      "input_id": "test_intro_end_en",
+      "reference_id": "test_intro_end_nl",
+      "field": "text",
+      "option": null,
+      "status": "both",
+      "exact": false,
+      "match": false,
+      "translation": "Dat was de laatste vraag. Bedankt voor uw deelname!",
+      "reference": "Dit was de laatste vraag. Bedankt voor uw deelname!",
+      "scores": {
+        "chrf": 0.9544,
+        "ter": 0.0909,
+        "bleu": 0.8932,
+        "bertscore_f1": 0.9768
+      }
+    }
+  ]
+}

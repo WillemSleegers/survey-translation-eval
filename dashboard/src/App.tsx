@@ -9,6 +9,7 @@ import {
   runs,
   languageName,
   runLanguage,
+  runLabel,
   isRunVersion,
   runOf,
   inRun,
@@ -25,6 +26,7 @@ import {
 import QuestionCard, { type Column } from '@/QuestionCard'
 import { pairGroups } from '@/pairs'
 import Docs from '@/Docs'
+import Runs from '@/Runs'
 import { ThemeToggle } from '@/theme'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
@@ -151,20 +153,11 @@ const splitByUnit = (pairs: Pair[], versions: VersionId[]) => {
 type Choice = { left: VersionId; right: VersionId }
 const DEFAULT_CHOICE: Choice = { left: 'source', right: 'fielded' }
 
-// A run is named by its model, whether it translated whole items, and its date when
-// another run used the same model.
-const runLabel = (run: Run) => {
-  const shared = Object.values(runs).filter((r) => r.model === run.model).length > 1
-  return [
-    languageName(runLanguage(run)),
-    run.model,
-    ...(run.unit === 'item' ? ['whole item'] : []),
-    ...(shared ? [run.date] : []),
-  ].join(' ')
-}
-
-// The docs view is at #docs, so it can be linked and survives a reload.
-const viewFromHash = () => (window.location.hash === '#docs' ? 'docs' : 'corpus')
+// The docs and runs views are at #docs and #runs, so they can be linked and survive a
+// reload.
+type View = 'corpus' | 'docs' | 'runs'
+const viewFromHash = (): View =>
+  window.location.hash === '#docs' ? 'docs' : window.location.hash === '#runs' ? 'runs' : 'corpus'
 
 function useView() {
   const [view, setView] = useState(viewFromHash)
@@ -601,12 +594,32 @@ export default function App() {
     window.scrollTo({ top: 0 })
   }
 
+  // From the runs page: the item a run translated as input_id, found by searching for it,
+  // with the run in the right column and its reference in the left
+  const openItem = (runId: string, inputId: string) => {
+    for (const group of pairGroups.values()) {
+      const pair = group.pairs.find((p) => p.source_id === inputId || p.target_id === inputId)
+      if (!pair) continue
+      // The reference: the fielded translation, its faithful version where adapted, or the source
+      const left: VersionId =
+        pair.source_id !== inputId ? 'source' : pair.adapted ? 'faithful' : 'fielded'
+      setChoices((prev) => ({ ...prev, [group.version_id]: { left, right: `run:${runId}` } }))
+      break
+    }
+    setQuery(inputId)
+    setSurvey('all')
+    setTopic('all')
+    setLanguage('all')
+    setPage(0)
+    window.location.hash = ''
+  }
+
   return (
     <>
       <header>
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3">
           <h1 className="mr-2 font-semibold tracking-tight">Survey Translation Corpus</h1>
-          {view === 'docs' ? (
+          {view !== 'corpus' ? (
             <Button variant="outline" className="ml-auto" asChild>
               <a href="#">Corpus</a>
             </Button>
@@ -666,6 +679,9 @@ export default function App() {
                 </SelectContent>
               </Select>
               <Button variant="outline" asChild>
+                <a href="#runs">Runs</a>
+              </Button>
+              <Button variant="outline" asChild>
                 <a href="#docs">Docs</a>
               </Button>
             </>
@@ -677,6 +693,8 @@ export default function App() {
       <main className="mx-auto flex max-w-6xl flex-col gap-6 px-4 pt-8 pb-12">
         {view === 'docs' ? (
           <Docs />
+        ) : view === 'runs' ? (
+          <Runs onOpen={openItem} />
         ) : visible.length === 0 ? (
           <Empty>
             <EmptyHeader>

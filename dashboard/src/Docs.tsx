@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { scoreFiles, type ScoreInfo } from '@/scores'
 import {
   Table,
   TableBody,
@@ -123,6 +124,113 @@ const placeholders: Row[] = [
   },
 ]
 
+// What the rail and the runs page show for each field: the comparisons score.R makes for
+// every field, then each score the score files describe, so a score added to score.R shows
+// here without a change.
+const comparisons: Row[] = [
+  {
+    name: 'exact',
+    values: '=',
+    text: 'The translation is identical to the reference.',
+  },
+  {
+    name: 'normalized',
+    values: '≈',
+    text: 'Identical after ignoring runs of whitespace, the case of the first letter, and typographic variants of quotes, apostrophes, dashes and ellipses.',
+  },
+  {
+    name: 'missing, added',
+    values: 'missing, added',
+    text: 'Only the reference has the field (missing) or only the translation (added): a dropped or extra response option, or a part left out. Response options are compared by position.',
+  },
+]
+
+const scoreInfos = (): [string, ScoreInfo][] => {
+  const infos = new Map<string, ScoreInfo>()
+  for (const file of Object.values(scoreFiles))
+    for (const [name, info] of Object.entries(file.scores)) if (!infos.has(name)) infos.set(name, info)
+  return [...infos]
+}
+
+const scoreRows = (): Row[] => [
+  ...comparisons,
+  ...scoreInfos().map(([name, info]) => ({
+    name,
+    values: `${info.label}, ${info.better} is better${info.range ? `, ${info.range[0]} to ${info.range[1]}` : ''}`,
+    text: info.description ?? '',
+  })),
+]
+
+function Scores() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Scores</CardTitle>
+        <CardDescription>
+          How a run's translations compare with the references, field by field: an intro's text,
+          a question's stem, question and instructions, and each response option.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-4">
+        <div className="flex flex-col gap-2 text-sm">
+          <p>
+            scripts/score.R compares each field of a run's translations with the same field of the
+            reference: the pair's other side, the source with its placeholders filled when the run
+            translated the translations back, the fielded translation (its faithful version where
+            adapted) when it translated the sources. It saves the scores to
+            scores/&lt;run_id&gt;.json with what produced them. They come from a file because the
+            dashboard can't compute them: BLEU, chrF and TER are from the R package ditto, and
+            BERTScore needs a llama.cpp server with an embedding model (bge-m3). Scoring a run
+            again replaces its file, so a run scored without the server has no BERTScore. A run
+            without a file shows no scores.
+          </p>
+          <p>
+            The Runs page sums the scores up per run and field type, and lists each run's fields
+            with their scores, by default those that differ from the reference, worst first by the
+            score chosen; a field opens its item, with the reference next to the run. A
+            struck-through score's reference has changed in the corpus since it was scored: score
+            the run again.
+          </p>
+          <p>
+            <span className="font-medium">The scores are aids to reading, not verdicts.</span> On
+            short fields they don't tell a synonym from an error: chrF and BERTScore rank “No
+            days” for “None” and “Geen” for “Geen enkele dag”, both fine, below “uren” for “uur”,
+            a real error. Whether a score catches a change of meaning hasn't been tested yet. Read
+            the fields; don't count them as passed or failed.
+          </p>
+          <p>
+            Never compare or average the two directions: the source is the original, not a
+            translation of its translation. BERTScore is rescaled by the score of unrelated text in the
+            language translated into, so its values don't compare across directions either.
+          </p>
+        </div>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Name</TableHead>
+              <TableHead>Shown as</TableHead>
+              <TableHead>What it is</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {scoreRows().map((row, i) => (
+              <TableRow key={i}>
+                <TableCell className="align-top font-mono">{row.name}</TableCell>
+                <TableCell className="align-top">{row.values}</TableCell>
+                <TableCell className="align-top whitespace-normal">{row.text}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+        <p className="text-sm text-muted-foreground">
+          The scores listed are those in the score files, as score.R describes them (score_info).
+          BERTScore (bertscore_f1) shows once a run is scored with bert = TRUE.
+        </p>
+      </CardContent>
+    </Card>
+  )
+}
+
 function Reference({
   title,
   description,
@@ -183,6 +291,7 @@ export default function Docs() {
         description="Filled in for each request in the system prompt and the part, options and item prompts; the system prompt has no {context}, {part} or {text}. A literal brace is written doubled: {{ }}."
         rows={placeholders}
       />
+      <Scores />
     </>
   )
 }

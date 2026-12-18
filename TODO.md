@@ -5,12 +5,18 @@ The reasons behind these tasks, and what the runs so far found:
 
 ## Next
 
-1. **Rerun gemma-4-12b and gemma-4-26b** on own nl-en, whole items; what to
+1. **Word diff in the corpus view**: with a run in one column and its reference
+   in the other, mark the words that differ (dropped, added), computed in the
+   dashboard, so a small change such as "Volledig" for "Helemaal tevreden" or
+   "uren" for "uur" stands out while reading. Scores stay on the Runs page: a
+   score per field next to the text (tried as a rail at the card's edge) was
+   dropped, since on short fields it doesn't tell a synonym from an error.
+2. **Rerun gemma-4-12b and gemma-4-26b** on own nl-en, whole items; what to
    check is under "Translating for fielding".
-2. **gemma-4-26b won't load** on the PC: LM Studio says it needs 34.6 GB, though
+3. **gemma-4-26b won't load** on the PC: LM Studio says it needs 34.6 GB, though
    it loaded on 2026-10-12. Check its context length.
-3. **Items not tuned on**: a run on `gm` nl-en, for a go/no-go on a model.
-4. **Dedicated translation models** (TranslateGemma, Hunyuan-MT), each with its
+4. **Items not tuned on**: a run on `gm` nl-en, for a go/no-go on a model.
+5. **Dedicated translation models** (TranslateGemma, Hunyuan-MT), each with its
    own prompt format.
 
 ## Translation runs
@@ -31,8 +37,10 @@ The reasons behind these tasks, and what the runs so far found:
       `<translator_notes>` tag, saved in the run and shown in the dashboard.
 - [ ] **Default programs**: add `gm` and `own` to `run_translation()`'s default
       `programs` in `translate.R` and the Docs page.
-- [ ] **Scoring**: `scripts/score.R` has exact match, a normalized match and ditto's
-      similarity scores per field and option; what's next is under "Measuring".
+- [ ] **Scoring**: `scripts/score.R` saves exact match, a normalized match, BLEU,
+      chrF, TER and (with the server) BERTScore per field and option to
+      `scores/<run_id>.json`, shown on the dashboard's Runs page. Score each new
+      run; COMET joins when ditto has it. What's next is under "Measuring".
 
 ## Corpus
 

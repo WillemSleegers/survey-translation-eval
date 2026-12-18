@@ -1,6 +1,7 @@
 # Score a run's translations against the references, field by field and option by
-# option. Source this file and call score_runs() with run files; see the bottom of the
-# file for an example. Paths are relative to the repo root.
+# option, and save them to scores/<run_id>.json for the dashboard. Source this file and
+# call score_runs() with run files, then save_scores(); see the bottom of the file for
+# an example. Paths are relative to the repo root.
 #
 # Each translated field is compared with the same field of the reference: an intro's
 # text and instructions, a question's stem, question, instructions and each response
@@ -14,23 +15,32 @@
 #              translation has it), so a missing or extra option is counted, not
 #              dropped
 #
-# and, where both sides have the field, the similarity scores of the ditto package's
-# compare_strings() (https://github.com/WillemSleegers/ditto), each 0 to 1: levenshtein,
-# jaccard_char and cosine (character-based), jaccard_word, bleu, chrf, rouge_1, rouge_l,
-# meteor (in the language translated into), and ter and wer, for which lower is better.
-# Fields only one side has get NA there. METEOR's fragmentation penalty gives an
-# identical one-word text 0.5, so it says little about options and scale points.
+# and, where both sides have the field, the scores in score_info: BLEU, chrF and TER
+# from the ditto package's compare_strings() (https://github.com/WillemSleegers/ditto),
+# BLEU and chrF 0 to 1, TER 0 or more (above 1 when the edits outnumber the reference's
+# words), lower is better. Fields only one side has get NA there. The table
+# score_runs() returns also keeps the rest of what compare_strings() gives (ROUGE, WER,
+# METEOR, edit distance, Jaccard, character cosine), but those aren't saved: they add
+# nothing to chrF and TER, and METEOR gives an identical one-word text 0.5.
 #
-# With bert = TRUE, two embedding scores too, from a llama.cpp server with a
-# multilingual embedding model (see ditto::start_llama_server(); bge-m3 needs no task
-# prefix): bertscore_f1, BERTScore rescaled by the score of unrelated questions in the
-# same language (see embedding_baseline()), so unrelated text is near 0, and cosine_emb,
-# the cosine of the two texts' mean-pooled embeddings, unrescaled.
+# With bert = TRUE, BERTScore F1 too, from a llama.cpp server with a multilingual
+# embedding model (see ditto::start_llama_server(); bge-m3 needs no task prefix),
+# rescaled by the score of unrelated questions in the same language (see
+# embedding_baseline()), so unrelated text is near 0. The rescaling differs by
+# language, so BERTScore doesn't compare across directions.
 #
 # The reference is the pair's other side, as read_pairs() builds it: the English source
 # with its placeholders filled for nl-en, the Dutch (its faithful version where adapted)
 # for en-nl. Report the two directions separately: the English is the original, not a
 # translation of the Dutch.
+#
+# save_scores() writes one file per run, replacing the one there: a run scored without
+# bert loses an earlier BERTScore. The file has the run's id and direction, when and
+# with what it was scored (the corpus commit, ditto's version and build time, and with
+# BERTScore the embedding model and the baseline), what each score is (score_info), and
+# one row per field: input_id, reference_id, field, option (its position, null for
+# other fields), status, exact, match, both texts, and the scores. The texts let the
+# dashboard tell a row whose reference has changed since it was scored.
 
 source("scripts/translate.R")
 
@@ -107,9 +117,9 @@ embedding_baseline <- function(language, host, n = 400, seed = 1) {
   ditto::bertscore_baseline(texts, host = host, n = n, seed = seed)
 }
 
-# ditto's similarity scores (see the top of the file) added to the rows where both
-# sides have the field; language is the language translated into, for METEOR; with
-# bert, the embedding scores too, from the server at host, rescaled by baseline
+# What ditto's compare_strings() gives added to the rows where both sides have the
+# field; language is the language translated into, for METEOR; with bert, BERTScore
+# (and the embedding cosine) too, from the server at host, rescaled by baseline
 add_similarity <- function(rows, language, bert = FALSE, host = NULL, baseline = NULL) {
   both <- rows$status == "both"
   embedding <- if (bert) list(bert = TRUE, host = host, baseline = baseline) else list()
@@ -128,10 +138,11 @@ add_similarity <- function(rows, language, bert = FALSE, host = NULL, baseline =
 
 # One row per field of every translation of the runs: the run's id, model and
 # direction, the item, the field, both texts and the scores (see the top of the file).
-# bert = TRUE adds the embedding scores, from a llama.cpp embedding server at host.
+# bert = TRUE adds BERTScore, from a llama.cpp embedding server at host; the model and
+# the baseline of each language are kept in the attribute "bert", for save_scores().
 score_runs <- function(run_files, bert = FALSE, host = "http://localhost:8080") {
   baselines <- list()
-  map(run_files, \(file) {
+  scores <- map(run_files, \(file) {
     run <- read_json(file)
     language <- language_code(str_split_1(run$direction, "-")[2])
     if (bert && is.null(baselines[[language]])) {
@@ -163,12 +174,41 @@ score_runs <- function(run_files, bert = FALSE, host = "http://localhost:8080") 
       mutate(run_id = run$run_id, model = run$model, direction = run$direction, .before = 1)
   }) |>
     list_rbind()
+  if (bert) {
+    attr(scores, "bert") <- list(
+      model = basename(fromJSON(str_c(host, "/v1/models"))$data$id[1]),
+      baselines = baselines
+    )
+  }
+  scores
 }
 
-# The similarity scores of compare_strings(), as named in a score table
-similarity_scores <- c(
-  "levenshtein", "jaccard_char", "cosine", "jaccard_word", "bleu", "chrf", "rouge_1",
-  "rouge_l", "ter", "wer", "meteor", "bertscore_f1", "cosine_emb"
+# The scores saved, as named in a score table, and what the dashboard shows of each:
+# its label, a line on what it is, whether higher or lower is better, and its range
+# where it has one
+score_info <- list(
+  chrf = list(
+    label = "chrF",
+    description = "Character n-gram F-score: how many character sequences the two share.",
+    better = "higher",
+    range = c(0, 1)
+  ),
+  ter = list(
+    label = "TER",
+    description = "Translation edit rate: the word edits needed to turn the translation into the reference, per reference word; 0 or more, above 1 when the edits outnumber the reference's words.",
+    better = "lower"
+  ),
+  bleu = list(
+    label = "BLEU",
+    description = "Word n-gram precision with a brevity penalty; low for short texts by design.",
+    better = "higher",
+    range = c(0, 1)
+  ),
+  bertscore_f1 = list(
+    label = "BERTScore",
+    description = "F1 of matched token embeddings, rescaled so unrelated text in the language scores near 0.",
+    better = "higher"
+  )
 )
 
 # The scores summed up by run and field: how many fields, how many exact and
@@ -191,6 +231,78 @@ summarize_scores <- function(
     )
 }
 
+# Save each run's scores to <dir>/<run_id>.json (see the top of the file), replacing
+# the file there. scores is what score_runs() returned, with its "bert" attribute.
+save_scores <- function(scores, dir = "scores") {
+  dir.create(dir, showWarnings = FALSE)
+  bert <- attr(scores, "bert")
+  saved <- intersect(names(score_info), names(scores))
+  ditto <- packageDescription("ditto")
+  scored <- format(Sys.time(), "%Y-%m-%d %H:%M")
+  commit <- system("git rev-parse HEAD", intern = TRUE)
+
+  files <- scores |>
+    split(~run_id) |>
+    map(\(run) {
+      direction <- run$direction[1]
+      language <- language_code(str_split_1(direction, "-")[2])
+      info <- score_info[saved]
+      if ("bertscore_f1" %in% saved) {
+        baseline <- bert$baselines[[language]]
+        info$bertscore_f1 <- c(
+          info$bertscore_f1,
+          list(
+            model = bert$model,
+            baseline = list(
+              language = language,
+              precision = baseline[["precision"]],
+              recall = baseline[["recall"]],
+              f1 = baseline[["f1"]],
+              n = 400,
+              seed = 1,
+              texts = "Random pairs of the corpus's questions and intros in the language"
+            )
+          )
+        )
+      }
+      rows <- pmap(run, \(...) {
+        row <- list(...)
+        values <- row[saved] |> discard(is.na)
+        list(
+          input_id = row$input_id,
+          reference_id = row$reference_id,
+          field = row$field,
+          option = if (is.na(row$option)) NULL else row$option,
+          status = row$status,
+          exact = row$exact,
+          match = row$match,
+          translation = row$translation,
+          reference = row$reference,
+          scores = if (length(values)) values else setNames(list(), character())
+        )
+      })
+      file <- file.path(dir, str_c(run$run_id[1], ".json"))
+      write_json(
+        list(
+          run_id = run$run_id[1],
+          direction = direction,
+          scored = scored,
+          corpus_commit = commit,
+          ditto = list(version = ditto$Version, built = ditto$Built),
+          scores = info,
+          rows = rows
+        ),
+        file,
+        auto_unbox = TRUE,
+        pretty = TRUE,
+        digits = 4,
+        null = "null"
+      )
+      file
+    })
+  invisible(unlist(files, use.names = FALSE))
+}
+
 # Example -----------------------------------------------------------------------------
 
 if (sys.nframe() == 0) {
@@ -198,10 +310,12 @@ if (sys.nframe() == 0) {
   scores <- score_runs(runs)
   print(summarize_scores(scores), n = Inf)
   print(summarize_scores(scores, c("direction", "model")), n = Inf)
+  save_scores(scores)
 
-  # With embeddings: start the server first, with a multilingual model
+  # With BERTScore: start the server first, with a multilingual model
   # ditto::start_llama_server(model = "path/to/bge-m3-f16.gguf")
   # scores <- score_runs(runs, bert = TRUE)
-  # summarize_scores(scores, similarity = c("chrf", "ter", "bertscore_f1", "cosine_emb"))
+  # summarize_scores(scores, similarity = c("chrf", "ter", "bertscore_f1"))
+  # save_scores(scores)
   # ditto::stop_llama_server()
 }

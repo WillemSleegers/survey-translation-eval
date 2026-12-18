@@ -253,6 +253,18 @@ const runTranslations: Record<string, Map<string, RunTranslation>> = Object.from
 // The language a run translated into, e.g. 'en' for 'nl-en'.
 export const runLanguage = (run: Run) => run.direction.split('-')[1]
 
+// A run is named by its model, whether it translated whole items, and its date when
+// another run used the same model.
+export const runLabel = (run: Run) => {
+  const shared = Object.values(runs).filter((r) => r.model === run.model).length > 1
+  return [
+    languageName(runLanguage(run)),
+    run.model,
+    ...(run.unit === 'item' ? ['whole item'] : []),
+    ...(shared ? [run.date] : []),
+  ].join(' ')
+}
+
 export type Pair = { item: Item; translation: Translation }
 
 // What a column can show for a source → target pair. A translation without a faithful
