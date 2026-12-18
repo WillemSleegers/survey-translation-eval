@@ -1433,13 +1433,16 @@ run_translation <- function(
   invisible(results)
 }
 
-# The model's question next to the reference's, to read through
+# The model's question, or an intro's text, next to the reference's, to read through
 compare_translations <- function(results, programs = c("ess", "eb", "issp")) {
   references <- read_pairs(programs) |>
     map(\(pair) {
       tibble(
         id = c(pair$source_id, pair$target_id),
-        reference = c(pair$source$question, pair$target$question)
+        reference = c(
+          pair$source$question %||% pair$source$text,
+          pair$target$question %||% pair$target$text
+        )
       )
     }) |>
     list_rbind()
