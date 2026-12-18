@@ -1,4 +1,10 @@
-import { useEffect, useMemo, useState, type MouseEvent as ReactMouseEvent } from 'react'
+import {
+  useEffect,
+  useMemo,
+  useState,
+  type MouseEvent as ReactMouseEvent,
+  type ReactNode,
+} from 'react'
 import { ChevronLeft, ChevronRight, Download, SearchX, SlidersHorizontal } from 'lucide-react'
 import {
   items,
@@ -341,10 +347,73 @@ function BlockHeader({
   )
 }
 
+// What each kind of context gives, in short; the Docs page has the full explanations.
+const contextKindNames: Record<string, string> = {
+  preceding: 'the elements just before the item',
+  block: 'the other elements of the item’s block',
+  page: 'the other elements on the item’s page',
+  memory: 'the block’s earlier items with the run’s translations of them',
+  guidance: 'the item’s notes on meaning',
+  item: 'the item’s other parts, untranslated',
+  translated: 'the item’s parts translated so far',
+}
+
 // How a run was set up: the model and its settings. The prompts it sent are in the cards'
 // prompt dialogs.
 function RunSettings({ run }: { run: Run }) {
-  const params = Object.entries({ ...run.params, ...run.api_args }).map(([k, v]) => `${k} ${v}`)
+  const [from, to] = run.direction.split('-')
+  const kinds = [run.context ?? []].flat().filter((kind) => kind !== 'none')
+  // Runs from before unit was a setting: those with a prompt per part went part by part.
+  const byPart = (run.unit ?? (run.part_prompt ? 'part' : 'item')) === 'part'
+  const settings: { label: string; value: ReactNode; note?: string }[] = [
+    { label: 'Direction', value: `${languageName(from)} → ${languageName(to)}` },
+    {
+      label: 'Unit',
+      value: byPart ? 'Part by part' : 'Whole item',
+      note: byPart
+        ? 'The stem, question, instructions and response options each in their own request.'
+        : 'The whole item in one request.',
+    },
+    {
+      label: 'Context',
+      value: kinds.length ? (
+        <ul className="list-disc pl-4">
+          {kinds.map((kind) => (
+            <li key={kind}>
+              <span className="font-medium">{kind}</span>
+              {contextKindNames[kind] && `: ${contextKindNames[kind]}`}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        'None'
+      ),
+      note: kinds.length ? 'Shown in the prompt before the text to translate.' : undefined,
+    },
+    ...(byPart
+      ? [
+          {
+            label: 'Reuse',
+            value: run.reuse ? 'Yes' : 'No',
+            note: 'Whether a stem, question or response options translated before in the run got that translation again.',
+          },
+        ]
+      : []),
+    {
+      label: 'Checks',
+      value: run.checks ? 'Yes' : 'No',
+      note: 'Whether each translation was checked for problems and, with problems, retried once.',
+    },
+    ...Object.entries(run.params).map(([name, value]) => ({
+      label: name === 'temperature' ? 'Temperature' : name,
+      value: String(value),
+    })),
+    ...Object.entries(run.api_args ?? {}).map(([name, value]) => ({
+      label: name === 'reasoning_effort' ? 'Reasoning effort' : name,
+      value: String(value),
+      note: name === 'reasoning_effort' && value === 'none' ? 'Thinking off.' : undefined,
+    })),
+  ]
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -356,16 +425,23 @@ function RunSettings({ run }: { run: Run }) {
         <PopoverHeader>
           <PopoverTitle>{run.model}</PopoverTitle>
           <PopoverDescription>
-            {[
-              run.provider,
-              run.date,
-              ...params,
-              `context ${[run.context ?? 'none'].flat().join(' + ') || 'none'}`,
-              ...(run.unit === 'item' ? ['whole item'] : []),
-              ...(run.reuse ? ['reuse'] : []),
-            ].join(', ')}
+            Run {run.date} with {run.provider}
           </PopoverDescription>
         </PopoverHeader>
+        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
+          {settings.map(({ label, value, note }) => (
+            <div key={label} className="col-span-2 grid grid-cols-subgrid">
+              <dt className="text-muted-foreground">{label}</dt>
+              <dd>
+                {value}
+                {note && <p className="text-muted-foreground text-xs">{note}</p>}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <a href="#docs" className="text-muted-foreground text-xs underline underline-offset-4">
+          What the settings do, in the Docs
+        </a>
       </PopoverContent>
     </Popover>
   )
