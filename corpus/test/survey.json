@@ -1,0 +1,269 @@
+{
+  "survey_id": "test",
+  "title": "Test survey",
+  "license": "CC BY 4.0",
+  "source_language": "en-GB",
+  "blocks": [
+    {
+      "block_id": "test_wellbeing",
+      "title": "Wellbeing",
+      "items": [
+        {
+          "item_id": "test_intro_wellbeing_en",
+          "kind": "intro",
+          "text": "The first questions are about how you have been feeling lately.",
+          "topic": "Wellbeing",
+          "translations": [
+            {
+              "item_id": "test_intro_wellbeing_nl",
+              "language": "nl",
+              "text": "De eerste vragen gaan over hoe u zich de laatste tijd voelt."
+            }
+          ]
+        },
+        {
+          "item_id": "test_life_satisfaction_en",
+          "kind": "question",
+          "question_number": "1",
+          "question_text": "Taking everything into account, how satisfied are you with your life at the moment?",
+          "response_options": ["0 – Not at all satisfied", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Completely satisfied"],
+          "answer_type": "choice",
+          "instructions": "Choose a number from 0 to 10.",
+          "topic": "Wellbeing",
+          "translations": [
+            {
+              "item_id": "test_life_satisfaction_nl",
+              "language": "nl",
+              "question_text": "Als u alles bij elkaar neemt, hoe tevreden bent u op dit moment met uw leven?",
+              "response_options": ["0 – Helemaal niet tevreden", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Helemaal tevreden"],
+              "instructions": "Kies een getal van 0 tot en met 10."
+            }
+          ]
+        },
+        {
+          "item_id": "test_cheerful_en",
+          "kind": "question",
+          "question_number": "2a",
+          "stem": "In the past week, how often did you …",
+          "question_text": "… feel cheerful?",
+          "response_options": ["Never", "Rarely", "Sometimes", "Often"],
+          "answer_type": "choice",
+          "topic": "Wellbeing",
+          "translations": [
+            {
+              "item_id": "test_cheerful_nl",
+              "language": "nl",
+              "stem": "Hoe vaak heeft u in de afgelopen week …",
+              "question_text": "… zich vrolijk gevoeld?",
+              "response_options": ["Nooit", "Zelden", "Soms", "Vaak"]
+            }
+          ]
+        },
+        {
+          "item_id": "test_concentrate_en",
+          "kind": "question",
+          "question_number": "2b",
+          "stem": "In the past week, how often did you …",
+          "question_text": "… find it hard to concentrate?",
+          "response_options": ["Never", "Rarely", "Sometimes", "Often"],
+          "answer_type": "choice",
+          "topic": "Wellbeing",
+          "translations": [
+            {
+              "item_id": "test_concentrate_nl",
+              "language": "nl",
+              "stem": "Hoe vaak heeft u in de afgelopen week …",
+              "question_text": "… moeite gehad om zich te concentreren?",
+              "response_options": ["Nooit", "Zelden", "Soms", "Vaak"]
+            }
+          ]
+        },
+        {
+          "item_id": "test_lonely_en",
+          "kind": "question",
+          "question_number": "2c",
+          "stem": "In the past week, how often did you …",
+          "question_text": "… feel lonely?",
+          "response_options": ["Never", "Rarely", "Sometimes", "Often"],
+          "answer_type": "choice",
+          "topic": "Wellbeing",
+          "translations": [
+            {
+              "item_id": "test_lonely_nl",
+              "language": "nl",
+              "stem": "Hoe vaak heeft u in de afgelopen week …",
+              "question_text": "… zich eenzaam gevoeld?",
+              "response_options": ["Nooit", "Zelden", "Soms", "Vaak"]
+            }
+          ]
+        },
+        {
+          "item_id": "test_feel_down_en",
+          "kind": "question",
+          "question_number": "2d",
+          "stem": "In the past week, how often did you …",
+          "question_text": "… feel down?",
+          "response_options": ["Never", "Rarely", "Sometimes", "Often"],
+          "answer_type": "choice",
+          "translator_guidance": "'Feel down': feel sad or low in spirits.",
+          "topic": "Wellbeing",
+          "translations": [
+            {
+              "item_id": "test_feel_down_nl",
+              "language": "nl",
+              "stem": "Hoe vaak heeft u in de afgelopen week …",
+              "question_text": "… zich somber gevoeld?",
+              "response_options": ["Nooit", "Zelden", "Soms", "Vaak"]
+            }
+          ]
+        },
+        {
+          "item_id": "test_gp_talk_en",
+          "kind": "question",
+          "question_number": "3",
+          "question_text": "In the past 12 months, have you talked to your GP about how you were feeling?",
+          "response_options": ["Yes", "No", "I'd rather not say"],
+          "answer_type": "choice",
+          "topic": "Wellbeing",
+          "translations": [
+            {
+              "item_id": "test_gp_talk_nl",
+              "language": "nl",
+              "question_text": "Heeft u in de afgelopen 12 maanden met uw huisarts gepraat over hoe u zich voelde?",
+              "response_options": ["Ja", "Nee", "Dat zeg ik liever niet"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "block_id": "test_daily_life",
+      "title": "Daily life",
+      "items": [
+        {
+          "item_id": "test_intro_daily_life_en",
+          "kind": "intro",
+          "text": "Now some questions about your daily life.",
+          "topic": "Daily life",
+          "translations": [
+            {
+              "item_id": "test_intro_daily_life_nl",
+              "language": "nl",
+              "text": "Nu volgen enkele vragen over uw dagelijks leven."
+            }
+          ]
+        },
+        {
+          "item_id": "test_sleep_en",
+          "kind": "question",
+          "question_number": "4",
+          "question_text": "How long do you usually sleep on a weeknight?",
+          "response_options": ["hours", "minutes"],
+          "answer_type": "numeric",
+          "topic": "Daily life",
+          "translations": [
+            {
+              "item_id": "test_sleep_nl",
+              "language": "nl",
+              "question_text": "Hoe lang slaapt u meestal op een doordeweekse nacht?",
+              "response_options": ["uur", "minuten"]
+            }
+          ]
+        },
+        {
+          "item_id": "test_outdoors_en",
+          "kind": "question",
+          "question_number": "5",
+          "question_text": "On how many days in the past week did you spend at least half an hour outdoors?",
+          "response_options": ["None", "1 or 2 days", "3 or 4 days", "5 or 6 days", "Every day"],
+          "answer_type": "choice",
+          "topic": "Daily life",
+          "translations": [
+            {
+              "item_id": "test_outdoors_nl",
+              "language": "nl",
+              "question_text": "Op hoeveel dagen was u in de afgelopen week minstens een half uur buiten?",
+              "response_options": ["Geen enkele dag", "1 of 2 dagen", "3 of 4 dagen", "5 of 6 dagen", "Elke dag"]
+            }
+          ]
+        },
+        {
+          "item_id": "test_screen_time_en",
+          "kind": "question",
+          "question_number": "6",
+          "question_text": "Apart from work or study, how much time do you spend looking at a screen on a typical day?",
+          "response_options": ["Less than an hour", "1 to 2 hours", "3 to 4 hours", "5 hours or more"],
+          "answer_type": "choice",
+          "instructions": "Include phones, computers and television.",
+          "topic": "Daily life",
+          "translations": [
+            {
+              "item_id": "test_screen_time_nl",
+              "language": "nl",
+              "question_text": "Hoeveel tijd kijkt u op een gewone dag naar een scherm, werk of studie niet meegerekend?",
+              "response_options": ["Minder dan een uur", "1 tot 2 uur", "3 tot 4 uur", "5 uur of meer"],
+              "instructions": "Tel telefoons, computers en televisie mee."
+            }
+          ]
+        },
+        {
+          "item_id": "test_news_en",
+          "kind": "question",
+          "question_number": "7",
+          "question_text": "How often do you follow the news about [country]?",
+          "response_options": ["Every day", "A few times a week", "Once a week or less", "Never"],
+          "answer_type": "choice",
+          "instructions": "Include news on television, radio, websites and social media.",
+          "topic": "Daily life",
+          "translations": [
+            {
+              "item_id": "test_news_nl",
+              "language": "nl",
+              "question_text": "Hoe vaak volgt u het nieuws over Nederland?",
+              "response_options": ["Elke dag", "Een paar keer per week", "Eén keer per week of minder", "Nooit"],
+              "instructions": "Tel nieuws op televisie, radio, websites en sociale media mee."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "block_id": "test_closing",
+      "title": "Closing",
+      "items": [
+        {
+          "item_id": "test_good_week_en",
+          "kind": "question",
+          "question_number": "8",
+          "question_text": "Looking back on the past week, what made it a good week for you?",
+          "response_options": [],
+          "answer_type": "open",
+          "instructions": "Please answer in your own words.",
+          "topic": "Closing",
+          "translations": [
+            {
+              "item_id": "test_good_week_nl",
+              "language": "nl",
+              "question_text": "Als u terugkijkt op de afgelopen week, wat maakte het voor u een goede week?",
+              "response_options": [],
+              "instructions": "Geef uw antwoord in uw eigen woorden."
+            }
+          ]
+        },
+        {
+          "item_id": "test_intro_end_en",
+          "kind": "intro",
+          "text": "That was the last question. Thank you for taking part!",
+          "topic": "Closing",
+          "translations": [
+            {
+              "item_id": "test_intro_end_nl",
+              "language": "nl",
+              "text": "Dit was de laatste vraag. Bedankt voor uw deelname!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

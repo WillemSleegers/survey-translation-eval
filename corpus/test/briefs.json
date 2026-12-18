@@ -1,0 +1,17 @@
+[
+  {
+    "target_language": "nl",
+    "respondent_country": "NL",
+    "register": "formal (u)",
+    "reading_level": "B1",
+    "glossary": [
+      {
+        "term": "GP",
+        "translation": "huisarts"
+      }
+    ],
+    "placeholders": {
+      "[country]": "the Netherlands"
+    }
+  }
+]

@@ -6,7 +6,7 @@ source("scripts/translate.R")
 # Settings ----------------------------------------------------------------------------
 
 direction <- "nl-en" # or "en-nl"
-programs <- "own" # any of ess, eb, issp, gm and own
+programs <- "own" # any of ess, eb, issp, gm, own and test
 unit <- "item" # or "part": each part in its own request
 # The kinds of context to give: any of preceding, block, page, memory, guidance, item
 # and translated (see context_kinds in scripts/translate.R)

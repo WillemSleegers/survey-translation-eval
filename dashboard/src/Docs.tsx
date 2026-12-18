@@ -22,8 +22,8 @@ const settings: Row[] = [
   },
   {
     name: 'programs',
-    values: 'ess, eb, issp, gm, own',
-    text: 'The corpus programs whose pairs are translated. Default ess, eb and issp.',
+    values: 'ess, eb, issp, gm, own, test',
+    text: 'The corpus programs whose pairs are translated. Default ess, eb and issp. test is a 14-element survey of our own, English with a Dutch translation, for a quick try of a model or a prompt change in either direction.',
   },
   {
     name: 'unit',

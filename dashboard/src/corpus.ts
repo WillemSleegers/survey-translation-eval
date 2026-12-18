@@ -97,11 +97,11 @@ export const surveys: Record<string, Survey> = Object.fromEntries(
   ]),
 )
 
-// The own survey, which we wrote: its translation was never fielded but written for the
-// corpus, as the reference.
+// The own and test surveys, which we wrote: their translation was never fielded but
+// written for the corpus, as the reference.
 const ownSurveys = new Set(
   Object.entries(surveyFiles)
-    .filter(([path]) => programFromPath(path) === 'own')
+    .filter(([path]) => ['own', 'test'].includes(programFromPath(path)))
     .map(([, s]) => s.survey_id),
 )
 export const isOwn = (survey?: Survey) => ownSurveys.has(survey?.survey_id ?? '')

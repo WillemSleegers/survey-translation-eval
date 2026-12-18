@@ -1,10 +1,10 @@
 # Corpus
 
 Survey questionnaires and their translations, one folder per program (`ess/`,
-`eb/`, `issp/`, `gm/`, `own/`). `schema.yaml` lists the fields of each file.
-`python3 scripts/corpus.py` checks every folder against it; `--format` rewrites
-the files in their canonical formatting and numbers the own survey's questions.
-It needs PyYAML.
+`eb/`, `issp/`, `gm/`, `own/`, `test/`). `schema.yaml` lists the fields of each
+file. `python3 scripts/corpus.py` checks every folder against it; `--format`
+rewrites the files in their canonical formatting and numbers the own survey's
+questions. It needs PyYAML.
 
 ## Files
 
@@ -41,6 +41,18 @@ a new ID, and no other element's ID changes. `corpus.py --format` numbers its
 questions in order; consecutive questions with the same stem are one battery,
 with one number and a letter per item (`58a`). A new question can leave out its
 `question_number`.
+
+## Test survey
+
+The test survey (`test/`) is a short survey of our own on wellbeing and daily
+life, in English with a Dutch translation, for trying a model or a prompt change
+in a few minutes, in either direction, before a full run. Like the own survey it
+was written for the corpus, so `OWN` in `scripts/corpus.py` lists it too. Its 14
+elements cover each kind: intros, a 0–10 scale, a battery whose items continue
+the stem in lowercase, an idiom with translator guidance, a numeric question
+with two units, an open question, and the brief's glossary term (`GP`) and
+placeholder (`[country]`). Keep it small: add an element only for a kind it
+doesn't cover yet.
 
 ## Glossary
 

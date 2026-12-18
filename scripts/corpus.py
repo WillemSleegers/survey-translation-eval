@@ -14,14 +14,24 @@ from pathlib import Path
 
 import yaml
 
+
+# The corpus files are UTF-8 with LF line endings, whatever the platform's default
+def read(path):
+    return Path(path).read_text(encoding='utf-8')
+
+
+def write(path, text):
+    Path(path).write_text(text, encoding='utf-8', newline='\n')
+
+
 ROOT = Path(__file__).resolve().parent.parent / 'corpus'
-SCHEMA = yaml.safe_load((ROOT / 'schema.yaml').read_text())
+SCHEMA = yaml.safe_load(read(ROOT / 'schema.yaml'))
 PLACEHOLDER = re.compile(r'\[[^\]]+\]')
 KINDS = set(SCHEMA['records']['element']['fields']['kind']['values'])
-# Programs whose questionnaire we write ourselves, the own survey. We add and move their
-# elements, so --format numbers their questions; they have no source document; and their
-# translations are references written for the corpus.
-OWN = {'own'}
+# Programs whose questionnaire we write ourselves: the own survey and the test survey. We
+# add and move their elements, so --format numbers their questions; they have no source
+# document; and their translations are references written for the corpus.
+OWN = {'own', 'test'}
 
 
 def dumps(obj):
@@ -33,7 +43,7 @@ def dumps(obj):
 
 
 def dump(obj, path):
-    Path(path).write_text(dumps(obj))
+    write(path, dumps(obj))
 
 
 def programs():
@@ -104,13 +114,13 @@ def load_briefs(program):
     """The program's briefs: for each version translated into, what a translation into
     it is given. A program without any has no briefs.json."""
     path = program / 'briefs.json'
-    return json.loads(path.read_text()) if path.exists() else []
+    return json.loads(read(path)) if path.exists() else []
 
 
 def validate(program):
     errors = []
     err = lambda where, msg: errors.append(f'{program.name}/{where}: {msg}')
-    survey = json.loads((program / 'survey.json').read_text())
+    survey = json.loads(read(program / 'survey.json'))
     sid = survey.get('survey_id', '?')
     blocks = survey.get('blocks', [])
     items = [item for block in blocks for item in block.get('items', [])]
@@ -220,7 +230,7 @@ def main():
             files.append(('briefs.json', briefs))
         for name, data in files:
             path = program / name
-            if not path.exists() or path.read_text() != dumps(data):
+            if not path.exists() or read(path) != dumps(data):
                 if fix:
                     dump(data, path)
                 else:
