@@ -1,0 +1,238 @@
+{
+  "run_id": "2026-12-18-1103_nl-en_item_qwen-qwen4-35b-a3b",
+  "date": "2026-12-18 11:03",
+  "corpus_commit": "b5f75ab16932706ba5b2126ab808ccbf60b33f0d",
+  "provider": "LM Studio",
+  "model": "qwen/qwen4-35b-a3b",
+  "params": {
+    "temperature": 0
+  },
+  "api_args": {
+    "reasoning_effort": "none"
+  },
+  "direction": "nl-en",
+  "programs": ["test"],
+  "unit": "item",
+  "context": ["memory", "guidance"],
+  "reuse": false,
+  "checks": false,
+  "system_prompt": "You are a professional survey translator. You translate a survey item: its stem, its question, its instructions and its response options together. Translate for meaning, not word for word, and restructure a sentence where the target language needs it. The translation has to measure the same thing as the source, so keep the meaning, the tone, every qualifier and hedge, and the response scale: its number of points, its balance and its order. Where a word's closest counterpart means something else, choose the word that carries the meaning. Add nothing and leave nothing out, except what the glossary asks for. Keep emphasis, such as words in capitals. Follow the target language's conventions for numbers, currency amounts and quotation marks, and translate a unit label as it reads after a number.\n\n{fielding}",
+  "item_prompt": "{context}\n\n<translate>\n{text}\n<\/translate>\n\nTranslate the survey item between the <translate> tags from {from} into {to}. Use what comes before it to understand the item, and to keep the wording consistent with any translations given there. Reply with the translation only: each part between the same tags as in the item, and each response option on its own line after the same number.",
+  "item_prompts": [
+    {
+      "survey_id": "test",
+      "version_id": "test_nl",
+      "system_prompt": "You are a professional survey translator. You translate a survey item: its stem, its question, its instructions and its response options together. Translate for meaning, not word for word, and restructure a sentence where the target language needs it. The translation has to measure the same thing as the source, so keep the meaning, the tone, every qualifier and hedge, and the response scale: its number of points, its balance and its order. Where a word's closest counterpart means something else, choose the word that carries the meaning. Add nothing and leave nothing out, except what the glossary asks for. Keep emphasis, such as words in capitals. Follow the target language's conventions for numbers, currency amounts and quotation marks, and translate a unit label as it reads after a number.",
+      "item_prompt": "{context}\n\n<translate>\n{text}\n<\/translate>\n\nTranslate the survey item between the <translate> tags from Dutch into British English. Use what comes before it to understand the item, and to keep the wording consistent with any translations given there. Reply with the translation only: each part between the same tags as in the item, and each response option on its own line after the same number."
+    }
+  ],
+  "fielding_sentences": {
+    "respondent_country": "The translation will be answered by respondents in {respondent_country}.",
+    "register": "Address the respondent in the {register} form.",
+    "reading_level": "Write in plain language, at CEFR level {reading_level}.",
+    "glossary": "The glossary gives the translation to use for terms and phrases in this item: use it wherever the term occurs, including the original in parentheses where the glossary gives one, since respondents know some terms, such as the names of benefits, institutions and levels of education, by their original names, from letters and websites. Where the term is inflected or part of a compound, adapt the translation to fit the sentence.\n\nGlossary:\n{glossary}"
+  },
+  "context_headings": {
+    "preceding": "Directly before this item in the questionnaire:",
+    "block_before": "Before this item in its block of questions:",
+    "block_after": "After this item in its block of questions:",
+    "page_before": "Before this item on its page:",
+    "page_after": "After this item on its page:",
+    "memory": "Earlier items in this block and their translations:",
+    "guidance": "Notes on the meaning of this item:",
+    "item": "The other parts of this survey item, untranslated:",
+    "translated": "The parts of this survey item translated so far:"
+  },
+  "translations": [
+    {
+      "input_id": "test_intro_wellbeing_nl",
+      "reference_id": "test_intro_wellbeing_en",
+      "adapted": false,
+      "text": "The first questions are about how you have been feeling recently.",
+      "instructions": "",
+      "notes": "",
+      "system_prompt": "You are a professional survey translator. You translate a survey item: its stem, its question, its instructions and its response options together. Translate for meaning, not word for word, and restructure a sentence where the target language needs it. The translation has to measure the same thing as the source, so keep the meaning, the tone, every qualifier and hedge, and the response scale: its number of points, its balance and its order. Where a word's closest counterpart means something else, choose the word that carries the meaning. Add nothing and leave nothing out, except what the glossary asks for. Keep emphasis, such as words in capitals. Follow the target language's conventions for numbers, currency amounts and quotation marks, and translate a unit label as it reads after a number.",
+      "replies": {
+        "item": "<translate>\n<intro>The first questions are about how you have been feeling recently.<\/intro>\n<\/translate>"
+      }
+    },
+    {
+      "input_id": "test_life_satisfaction_nl",
+      "reference_id": "test_life_satisfaction_en",
+      "adapted": false,
+      "stem": "",
+      "question": "Overall, how satisfied are you with your life as a whole these days?",
+      "instructions": "Please choose a number from 0 to 10.",
+      "options": ["0 – Not at all satisfied", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Completely satisfied"],
+      "notes": "",
+      "system_prompt": "You are a professional survey translator. You translate a survey item: its stem, its question, its instructions and its response options together. Translate for meaning, not word for word, and restructure a sentence where the target language needs it. The translation has to measure the same thing as the source, so keep the meaning, the tone, every qualifier and hedge, and the response scale: its number of points, its balance and its order. Where a word's closest counterpart means something else, choose the word that carries the meaning. Add nothing and leave nothing out, except what the glossary asks for. Keep emphasis, such as words in capitals. Follow the target language's conventions for numbers, currency amounts and quotation marks, and translate a unit label as it reads after a number.",
+      "replies": {
+        "item": "<question>Overall, how satisfied are you with your life as a whole these days?<\/question>\n<instructions>Please choose a number from 0 to 10.<\/instructions>\n<options>\n1. 0 – Not at all satisfied\n2. 1\n3. 2\n4. 3\n5. 4\n6. 5\n7. 6\n8. 7\n9. 8\n10. 9\n11. 10 – Completely satisfied\n<\/options>"
+      }
+    },
+    {
+      "input_id": "test_cheerful_nl",
+      "reference_id": "test_cheerful_en",
+      "adapted": false,
+      "stem": "How often in the past week have you …",
+      "question": "… felt cheerful?",
+      "instructions": "",
+      "options": ["Never", "Rarely", "Sometimes", "Often"],
+      "notes": "",
+      "system_prompt": "You are a professional survey translator. You translate a survey item: its stem, its question, its instructions and its response options together. Translate for meaning, not word for word, and restructure a sentence where the target language needs it. The translation has to measure the same thing as the source, so keep the meaning, the tone, every qualifier and hedge, and the response scale: its number of points, its balance and its order. Where a word's closest counterpart means something else, choose the word that carries the meaning. Add nothing and leave nothing out, except what the glossary asks for. Keep emphasis, such as words in capitals. Follow the target language's conventions for numbers, currency amounts and quotation marks, and translate a unit label as it reads after a number.",
+      "replies": {
+        "item": "<stem>How often in the past week have you …<\/stem>\n<question>… felt cheerful?<\/question>\n<options>\n1. Never\n2. Rarely\n3. Sometimes\n4. Often\n<\/options>"
+      }
+    },
+    {
+      "input_id": "test_concentrate_nl",
+      "reference_id": "test_concentrate_en",
+      "adapted": false,
+      "stem": "How often in the past week have you …",
+      "question": "… found it difficult to concentrate?",
+      "instructions": "",
+      "options": ["Never", "Rarely", "Sometimes", "Often"],
+      "notes": "",
+      "system_prompt": "You are a professional survey translator. You translate a survey item: its stem, its question, its instructions and its response options together. Translate for meaning, not word for word, and restructure a sentence where the target language needs it. The translation has to measure the same thing as the source, so keep the meaning, the tone, every qualifier and hedge, and the response scale: its number of points, its balance and its order. Where a word's closest counterpart means something else, choose the word that carries the meaning. Add nothing and leave nothing out, except what the glossary asks for. Keep emphasis, such as words in capitals. Follow the target language's conventions for numbers, currency amounts and quotation marks, and translate a unit label as it reads after a number.",
+      "replies": {
+        "item": "<stem>How often in the past week have you …<\/stem>\n<question>… found it difficult to concentrate?<\/question>\n<options>\n1. Never\n2. Rarely\n3. Sometimes\n4. Often\n<\/options>"
+      }
+    },
+    {
+      "input_id": "test_lonely_nl",
+      "reference_id": "test_lonely_en",
+      "adapted": false,
+      "stem": "How often in the past week have you …",
+      "question": "… felt lonely?",
+      "instructions": "",
+      "options": ["Never", "Rarely", "Sometimes", "Often"],
+      "notes": "",
+      "system_prompt": "You are a professional survey translator. You translate a survey item: its stem, its question, its instructions and its response options together. Translate for meaning, not word for word, and restructure a sentence where the target language needs it. The translation has to measure the same thing as the source, so keep the meaning, the tone, every qualifier and hedge, and the response scale: its number of points, its balance and its order. Where a word's closest counterpart means something else, choose the word that carries the meaning. Add nothing and leave nothing out, except what the glossary asks for. Keep emphasis, such as words in capitals. Follow the target language's conventions for numbers, currency amounts and quotation marks, and translate a unit label as it reads after a number.",
+      "replies": {
+        "item": "<stem>How often in the past week have you …<\/stem>\n<question>… felt lonely?<\/question>\n<options>\n1. Never\n2. Rarely\n3. Sometimes\n4. Often\n<\/options>"
+      }
+    },
+    {
+      "input_id": "test_feel_down_nl",
+      "reference_id": "test_feel_down_en",
+      "adapted": false,
+      "stem": "How often in the past week have you …",
+      "question": "… felt down?",
+      "instructions": "",
+      "options": ["Never", "Rarely", "Sometimes", "Often"],
+      "notes": "",
+      "system_prompt": "You are a professional survey translator. You translate a survey item: its stem, its question, its instructions and its response options together. Translate for meaning, not word for word, and restructure a sentence where the target language needs it. The translation has to measure the same thing as the source, so keep the meaning, the tone, every qualifier and hedge, and the response scale: its number of points, its balance and its order. Where a word's closest counterpart means something else, choose the word that carries the meaning. Add nothing and leave nothing out, except what the glossary asks for. Keep emphasis, such as words in capitals. Follow the target language's conventions for numbers, currency amounts and quotation marks, and translate a unit label as it reads after a number.",
+      "replies": {
+        "item": "<stem>How often in the past week have you …<\/stem>\n<question>… felt down?<\/question>\n<options>\n1. Never\n2. Rarely\n3. Sometimes\n4. Often\n<\/options>"
+      }
+    },
+    {
+      "input_id": "test_gp_talk_nl",
+      "reference_id": "test_gp_talk_en",
+      "adapted": false,
+      "stem": "",
+      "question": "In the past 12 months, have you talked to your GP about how you were feeling?",
+      "instructions": "",
+      "options": ["Yes", "No", "Prefer not to say"],
+      "notes": "",
+      "system_prompt": "You are a professional survey translator. You translate a survey item: its stem, its question, its instructions and its response options together. Translate for meaning, not word for word, and restructure a sentence where the target language needs it. The translation has to measure the same thing as the source, so keep the meaning, the tone, every qualifier and hedge, and the response scale: its number of points, its balance and its order. Where a word's closest counterpart means something else, choose the word that carries the meaning. Add nothing and leave nothing out, except what the glossary asks for. Keep emphasis, such as words in capitals. Follow the target language's conventions for numbers, currency amounts and quotation marks, and translate a unit label as it reads after a number.",
+      "replies": {
+        "item": "<question>In the past 12 months, have you talked to your GP about how you were feeling?<\/question>\n<options>\n1. Yes\n2. No\n3. Prefer not to say\n<\/options>"
+      }
+    },
+    {
+      "input_id": "test_intro_daily_life_nl",
+      "reference_id": "test_intro_daily_life_en",
+      "adapted": false,
+      "text": "The following are a few questions about your daily life.",
+      "instructions": "",
+      "notes": "",
+      "system_prompt": "You are a professional survey translator. You translate a survey item: its stem, its question, its instructions and its response options together. Translate for meaning, not word for word, and restructure a sentence where the target language needs it. The translation has to measure the same thing as the source, so keep the meaning, the tone, every qualifier and hedge, and the response scale: its number of points, its balance and its order. Where a word's closest counterpart means something else, choose the word that carries the meaning. Add nothing and leave nothing out, except what the glossary asks for. Keep emphasis, such as words in capitals. Follow the target language's conventions for numbers, currency amounts and quotation marks, and translate a unit label as it reads after a number.",
+      "replies": {
+        "item": "<translate>\n<intro>The following are a few questions about your daily life.<\/intro>\n<\/translate>"
+      }
+    },
+    {
+      "input_id": "test_sleep_nl",
+      "reference_id": "test_sleep_en",
+      "adapted": false,
+      "stem": "",
+      "question": "How long do you usually sleep on a weeknight?",
+      "instructions": "",
+      "options": ["hours", "minutes"],
+      "notes": "",
+      "system_prompt": "You are a professional survey translator. You translate a survey item: its stem, its question, its instructions and its response options together. Translate for meaning, not word for word, and restructure a sentence where the target language needs it. The translation has to measure the same thing as the source, so keep the meaning, the tone, every qualifier and hedge, and the response scale: its number of points, its balance and its order. Where a word's closest counterpart means something else, choose the word that carries the meaning. Add nothing and leave nothing out, except what the glossary asks for. Keep emphasis, such as words in capitals. Follow the target language's conventions for numbers, currency amounts and quotation marks, and translate a unit label as it reads after a number.",
+      "replies": {
+        "item": "<question>How long do you usually sleep on a weeknight?<\/question>\n<options>\n1. hours\n2. minutes\n<\/options>"
+      }
+    },
+    {
+      "input_id": "test_outdoors_nl",
+      "reference_id": "test_outdoors_en",
+      "adapted": false,
+      "stem": "",
+      "question": "On how many days in the past week were you outside for at least half an hour?",
+      "instructions": "",
+      "options": ["No days", "1 or 2 days", "3 or 4 days", "5 or 6 days", "Every day"],
+      "notes": "",
+      "system_prompt": "You are a professional survey translator. You translate a survey item: its stem, its question, its instructions and its response options together. Translate for meaning, not word for word, and restructure a sentence where the target language needs it. The translation has to measure the same thing as the source, so keep the meaning, the tone, every qualifier and hedge, and the response scale: its number of points, its balance and its order. Where a word's closest counterpart means something else, choose the word that carries the meaning. Add nothing and leave nothing out, except what the glossary asks for. Keep emphasis, such as words in capitals. Follow the target language's conventions for numbers, currency amounts and quotation marks, and translate a unit label as it reads after a number.",
+      "replies": {
+        "item": "<question>On how many days in the past week were you outside for at least half an hour?<\/question>\n<options>\n1. No days\n2. 1 or 2 days\n3. 3 or 4 days\n4. 5 or 6 days\n5. Every day\n<\/options>"
+      }
+    },
+    {
+      "input_id": "test_screen_time_nl",
+      "reference_id": "test_screen_time_en",
+      "adapted": false,
+      "stem": "",
+      "question": "How much time do you spend looking at a screen on a typical day, excluding work or study?",
+      "instructions": "Include phones, computers and television.",
+      "options": ["Less than an hour", "1 to 2 hours", "3 to 4 hours", "5 hours or more"],
+      "notes": "",
+      "system_prompt": "You are a professional survey translator. You translate a survey item: its stem, its question, its instructions and its response options together. Translate for meaning, not word for word, and restructure a sentence where the target language needs it. The translation has to measure the same thing as the source, so keep the meaning, the tone, every qualifier and hedge, and the response scale: its number of points, its balance and its order. Where a word's closest counterpart means something else, choose the word that carries the meaning. Add nothing and leave nothing out, except what the glossary asks for. Keep emphasis, such as words in capitals. Follow the target language's conventions for numbers, currency amounts and quotation marks, and translate a unit label as it reads after a number.",
+      "replies": {
+        "item": "<question>How much time do you spend looking at a screen on a typical day, excluding work or study?<\/question>\n<instructions>Include phones, computers and television.<\/instructions>\n<options>\n1. Less than an hour\n2. 1 to 2 hours\n3. 3 to 4 hours\n4. 5 hours or more\n<\/options>"
+      }
+    },
+    {
+      "input_id": "test_news_nl",
+      "reference_id": "test_news_en",
+      "adapted": false,
+      "stem": "",
+      "question": "How often do you follow the news about the Netherlands?",
+      "instructions": "Include news on television, radio, websites and social media.",
+      "options": ["Every day", "A few times a week", "Once a week or less", "Never"],
+      "notes": "",
+      "system_prompt": "You are a professional survey translator. You translate a survey item: its stem, its question, its instructions and its response options together. Translate for meaning, not word for word, and restructure a sentence where the target language needs it. The translation has to measure the same thing as the source, so keep the meaning, the tone, every qualifier and hedge, and the response scale: its number of points, its balance and its order. Where a word's closest counterpart means something else, choose the word that carries the meaning. Add nothing and leave nothing out, except what the glossary asks for. Keep emphasis, such as words in capitals. Follow the target language's conventions for numbers, currency amounts and quotation marks, and translate a unit label as it reads after a number.",
+      "replies": {
+        "item": "<question>How often do you follow the news about the Netherlands?<\/question>\n<instructions>Include news on television, radio, websites and social media.<\/instructions>\n<options>\n1. Every day\n2. A few times a week\n3. Once a week or less\n4. Never\n<\/options>"
+      }
+    },
+    {
+      "input_id": "test_good_week_nl",
+      "reference_id": "test_good_week_en",
+      "adapted": false,
+      "stem": "",
+      "question": "Looking back on the past week, what made it a good week for you?",
+      "instructions": "Please give your answer in your own words.",
+      "options": [],
+      "notes": "",
+      "system_prompt": "You are a professional survey translator. You translate a survey item: its stem, its question, its instructions and its response options together. Translate for meaning, not word for word, and restructure a sentence where the target language needs it. The translation has to measure the same thing as the source, so keep the meaning, the tone, every qualifier and hedge, and the response scale: its number of points, its balance and its order. Where a word's closest counterpart means something else, choose the word that carries the meaning. Add nothing and leave nothing out, except what the glossary asks for. Keep emphasis, such as words in capitals. Follow the target language's conventions for numbers, currency amounts and quotation marks, and translate a unit label as it reads after a number.",
+      "replies": {
+        "item": "<question>Looking back on the past week, what made it a good week for you?<\/question>\n<instructions>Please give your answer in your own words.<\/instructions>"
+      }
+    },
+    {
+      "input_id": "test_intro_end_nl",
+      "reference_id": "test_intro_end_en",
+      "adapted": false,
+      "text": "This was the last question. Thank you for taking part!",
+      "instructions": "",
+      "notes": "",
+      "system_prompt": "You are a professional survey translator. You translate a survey item: its stem, its question, its instructions and its response options together. Translate for meaning, not word for word, and restructure a sentence where the target language needs it. The translation has to measure the same thing as the source, so keep the meaning, the tone, every qualifier and hedge, and the response scale: its number of points, its balance and its order. Where a word's closest counterpart means something else, choose the word that carries the meaning. Add nothing and leave nothing out, except what the glossary asks for. Keep emphasis, such as words in capitals. Follow the target language's conventions for numbers, currency amounts and quotation marks, and translate a unit label as it reads after a number.",
+      "replies": {
+        "item": "<intro>This was the last question. Thank you for taking part!<\/intro>"
+      }
+    }
+  ]
+}

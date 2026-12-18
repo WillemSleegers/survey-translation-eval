@@ -32,7 +32,6 @@ The reasons behind these tasks, and what the runs so far found:
 - [ ] **Default programs**: add `gm` and `own` to `run_translation()`'s default
       `programs` in `translate.R` and the Docs page.
 - [ ] **Scoring**: see "Measuring".
-- [ ] Decide whether `runs/` goes into git.
 
 ## Corpus
 

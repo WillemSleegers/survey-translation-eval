@@ -1,0 +1,238 @@
+{
+  "run_id": "2026-12-18-1104_en-nl_item_qwen-qwen4-35b-a3b",
+  "date": "2026-12-18 11:04",
+  "corpus_commit": "b5f75ab16932706ba5b2126ab808ccbf60b33f0d",
+  "provider": "LM Studio",
+  "model": "qwen/qwen4-35b-a3b",
+  "params": {
+    "temperature": 0
+  },
+  "api_args": {
+    "reasoning_effort": "none"
+  },
+  "direction": "en-nl",
+  "programs": ["test"],
+  "unit": "item",
+  "context": ["memory", "guidance"],
+  "reuse": false,
+  "checks": false,
+  "system_prompt": "You are a professional survey translator. You translate a survey item: its stem, its question, its instructions and its response options together. Translate for meaning, not word for word, and restructure a sentence where the target language needs it. The translation has to measure the same thing as the source, so keep the meaning, the tone, every qualifier and hedge, and the response scale: its number of points, its balance and its order. Where a word's closest counterpart means something else, choose the word that carries the meaning. Add nothing and leave nothing out, except what the glossary asks for. Keep emphasis, such as words in capitals. Follow the target language's conventions for numbers, currency amounts and quotation marks, and translate a unit label as it reads after a number.\n\n{fielding}",
+  "item_prompt": "{context}\n\n<translate>\n{text}\n<\/translate>\n\nTranslate the survey item between the <translate> tags from {from} into {to}. Use what comes before it to understand the item, and to keep the wording consistent with any translations given there. Reply with the translation only: each part between the same tags as in the item, and each response option on its own line after the same number.",
+  "item_prompts": [
+    {
+      "survey_id": "test",
+      "version_id": "test_nl",
+      "system_prompt": "You are a professional survey translator. You translate a survey item: its stem, its question, its instructions and its response options together. Translate for meaning, not word for word, and restructure a sentence where the target language needs it. The translation has to measure the same thing as the source, so keep the meaning, the tone, every qualifier and hedge, and the response scale: its number of points, its balance and its order. Where a word's closest counterpart means something else, choose the word that carries the meaning. Add nothing and leave nothing out, except what the glossary asks for. Keep emphasis, such as words in capitals. Follow the target language's conventions for numbers, currency amounts and quotation marks, and translate a unit label as it reads after a number.\n\nThe translation will be answered by respondents in the Netherlands. Address the respondent in the formal (u) form. Write in plain language, at CEFR level B1.\n\nThe glossary gives the translation to use for terms and phrases in this item: use it wherever the term occurs, including the original in parentheses where the glossary gives one, since respondents know some terms, such as the names of benefits, institutions and levels of education, by their original names, from letters and websites. Where the term is inflected or part of a compound, adapt the translation to fit the sentence.\n\nGlossary:\nGP: huisarts",
+      "item_prompt": "{context}\n\n<translate>\n{text}\n<\/translate>\n\nTranslate the survey item between the <translate> tags from British English into Dutch. Use what comes before it to understand the item, and to keep the wording consistent with any translations given there. Reply with the translation only: each part between the same tags as in the item, and each response option on its own line after the same number."
+    }
+  ],
+  "fielding_sentences": {
+    "respondent_country": "The translation will be answered by respondents in {respondent_country}.",
+    "register": "Address the respondent in the {register} form.",
+    "reading_level": "Write in plain language, at CEFR level {reading_level}.",
+    "glossary": "The glossary gives the translation to use for terms and phrases in this item: use it wherever the term occurs, including the original in parentheses where the glossary gives one, since respondents know some terms, such as the names of benefits, institutions and levels of education, by their original names, from letters and websites. Where the term is inflected or part of a compound, adapt the translation to fit the sentence.\n\nGlossary:\n{glossary}"
+  },
+  "context_headings": {
+    "preceding": "Directly before this item in the questionnaire:",
+    "block_before": "Before this item in its block of questions:",
+    "block_after": "After this item in its block of questions:",
+    "page_before": "Before this item on its page:",
+    "page_after": "After this item on its page:",
+    "memory": "Earlier items in this block and their translations:",
+    "guidance": "Notes on the meaning of this item:",
+    "item": "The other parts of this survey item, untranslated:",
+    "translated": "The parts of this survey item translated so far:"
+  },
+  "translations": [
+    {
+      "input_id": "test_intro_wellbeing_en",
+      "reference_id": "test_intro_wellbeing_nl",
+      "adapted": false,
+      "text": "De eerste vragen gaan over hoe u de laatste tijd heeft gevoeld.",
+      "instructions": "",
+      "notes": "",
+      "system_prompt": "You are a professional survey translator. You translate a survey item: its stem, its question, its instructions and its response options together. Translate for meaning, not word for word, and restructure a sentence where the target language needs it. The translation has to measure the same thing as the source, so keep the meaning, the tone, every qualifier and hedge, and the response scale: its number of points, its balance and its order. Where a word's closest counterpart means something else, choose the word that carries the meaning. Add nothing and leave nothing out, except what the glossary asks for. Keep emphasis, such as words in capitals. Follow the target language's conventions for numbers, currency amounts and quotation marks, and translate a unit label as it reads after a number.\n\nThe translation will be answered by respondents in the Netherlands. Address the respondent in the formal (u) form. Write in plain language, at CEFR level B1.",
+      "replies": {
+        "item": "<intro>De eerste vragen gaan over hoe u de laatste tijd heeft gevoeld.<\/intro>"
+      }
+    },
+    {
+      "input_id": "test_life_satisfaction_en",
+      "reference_id": "test_life_satisfaction_nl",
+      "adapted": false,
+      "stem": "",
+      "question": "Als u alles in ogenschouw neemt: hoe tevreden bent u op dit moment met uw leven?",
+      "instructions": "Kies een getal van 0 tot en met 10.",
+      "options": ["0 – Helemaal niet tevreden", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10 – Volledig tevreden"],
+      "notes": "",
+      "system_prompt": "You are a professional survey translator. You translate a survey item: its stem, its question, its instructions and its response options together. Translate for meaning, not word for word, and restructure a sentence where the target language needs it. The translation has to measure the same thing as the source, so keep the meaning, the tone, every qualifier and hedge, and the response scale: its number of points, its balance and its order. Where a word's closest counterpart means something else, choose the word that carries the meaning. Add nothing and leave nothing out, except what the glossary asks for. Keep emphasis, such as words in capitals. Follow the target language's conventions for numbers, currency amounts and quotation marks, and translate a unit label as it reads after a number.\n\nThe translation will be answered by respondents in the Netherlands. Address the respondent in the formal (u) form. Write in plain language, at CEFR level B1.",
+      "replies": {
+        "item": "<question>Als u alles in ogenschouw neemt: hoe tevreden bent u op dit moment met uw leven?<\/question>\n<instructions>Kies een getal van 0 tot en met 10.<\/instructions>\n<options>\n1. 0 – Helemaal niet tevreden\n2. 1\n3. 2\n4. 3\n5. 4\n6. 5\n7. 6\n8. 7\n9. 8\n10. 9\n11. 10 – Volledig tevreden\n<\/options>"
+      }
+    },
+    {
+      "input_id": "test_cheerful_en",
+      "reference_id": "test_cheerful_nl",
+      "adapted": false,
+      "stem": "In de afgelopen week: hoe vaak ...",
+      "question": "... voelde u zich vrolijk?",
+      "instructions": "",
+      "options": ["Nooit", "Zelden", "Soms", "Vaak"],
+      "notes": "",
+      "system_prompt": "You are a professional survey translator. You translate a survey item: its stem, its question, its instructions and its response options together. Translate for meaning, not word for word, and restructure a sentence where the target language needs it. The translation has to measure the same thing as the source, so keep the meaning, the tone, every qualifier and hedge, and the response scale: its number of points, its balance and its order. Where a word's closest counterpart means something else, choose the word that carries the meaning. Add nothing and leave nothing out, except what the glossary asks for. Keep emphasis, such as words in capitals. Follow the target language's conventions for numbers, currency amounts and quotation marks, and translate a unit label as it reads after a number.\n\nThe translation will be answered by respondents in the Netherlands. Address the respondent in the formal (u) form. Write in plain language, at CEFR level B1.",
+      "replies": {
+        "item": "<stem>In de afgelopen week: hoe vaak ...<\/stem>\n<question>... voelde u zich vrolijk?<\/question>\n<options>\n1. Nooit\n2. Zelden\n3. Soms\n4. Vaak\n<\/options>"
+      }
+    },
+    {
+      "input_id": "test_concentrate_en",
+      "reference_id": "test_concentrate_nl",
+      "adapted": false,
+      "stem": "In de afgelopen week: hoe vaak ...",
+      "question": "... had u het moeilijk om zich te concentreren?",
+      "instructions": "",
+      "options": ["Nooit", "Zelden", "Soms", "Vaak"],
+      "notes": "",
+      "system_prompt": "You are a professional survey translator. You translate a survey item: its stem, its question, its instructions and its response options together. Translate for meaning, not word for word, and restructure a sentence where the target language needs it. The translation has to measure the same thing as the source, so keep the meaning, the tone, every qualifier and hedge, and the response scale: its number of points, its balance and its order. Where a word's closest counterpart means something else, choose the word that carries the meaning. Add nothing and leave nothing out, except what the glossary asks for. Keep emphasis, such as words in capitals. Follow the target language's conventions for numbers, currency amounts and quotation marks, and translate a unit label as it reads after a number.\n\nThe translation will be answered by respondents in the Netherlands. Address the respondent in the formal (u) form. Write in plain language, at CEFR level B1.",
+      "replies": {
+        "item": "<stem>In de afgelopen week: hoe vaak ...<\/stem>\n<question>... had u het moeilijk om zich te concentreren?<\/question>\n<options>\n1. Nooit\n2. Zelden\n3. Soms\n4. Vaak\n<\/options>"
+      }
+    },
+    {
+      "input_id": "test_lonely_en",
+      "reference_id": "test_lonely_nl",
+      "adapted": false,
+      "stem": "In de afgelopen week: hoe vaak ...",
+      "question": "... voelde u zich eenzaam?",
+      "instructions": "",
+      "options": ["Nooit", "Zelden", "Soms", "Vaak"],
+      "notes": "",
+      "system_prompt": "You are a professional survey translator. You translate a survey item: its stem, its question, its instructions and its response options together. Translate for meaning, not word for word, and restructure a sentence where the target language needs it. The translation has to measure the same thing as the source, so keep the meaning, the tone, every qualifier and hedge, and the response scale: its number of points, its balance and its order. Where a word's closest counterpart means something else, choose the word that carries the meaning. Add nothing and leave nothing out, except what the glossary asks for. Keep emphasis, such as words in capitals. Follow the target language's conventions for numbers, currency amounts and quotation marks, and translate a unit label as it reads after a number.\n\nThe translation will be answered by respondents in the Netherlands. Address the respondent in the formal (u) form. Write in plain language, at CEFR level B1.",
+      "replies": {
+        "item": "<stem>In de afgelopen week: hoe vaak ...<\/stem>\n<question>... voelde u zich eenzaam?<\/question>\n<options>\n1. Nooit\n2. Zelden\n3. Soms\n4. Vaak\n<\/options>"
+      }
+    },
+    {
+      "input_id": "test_feel_down_en",
+      "reference_id": "test_feel_down_nl",
+      "adapted": false,
+      "stem": "In de afgelopen week: hoe vaak ...",
+      "question": "... voelde u zich neerslachtig?",
+      "instructions": "",
+      "options": ["Nooit", "Zelden", "Soms", "Vaak"],
+      "notes": "",
+      "system_prompt": "You are a professional survey translator. You translate a survey item: its stem, its question, its instructions and its response options together. Translate for meaning, not word for word, and restructure a sentence where the target language needs it. The translation has to measure the same thing as the source, so keep the meaning, the tone, every qualifier and hedge, and the response scale: its number of points, its balance and its order. Where a word's closest counterpart means something else, choose the word that carries the meaning. Add nothing and leave nothing out, except what the glossary asks for. Keep emphasis, such as words in capitals. Follow the target language's conventions for numbers, currency amounts and quotation marks, and translate a unit label as it reads after a number.\n\nThe translation will be answered by respondents in the Netherlands. Address the respondent in the formal (u) form. Write in plain language, at CEFR level B1.",
+      "replies": {
+        "item": "<stem>In de afgelopen week: hoe vaak ...<\/stem>\n<question>... voelde u zich neerslachtig?<\/question>\n<options>\n1. Nooit\n2. Zelden\n3. Soms\n4. Vaak\n<\/options>"
+      }
+    },
+    {
+      "input_id": "test_gp_talk_en",
+      "reference_id": "test_gp_talk_nl",
+      "adapted": false,
+      "stem": "",
+      "question": "Heeft u in de afgelopen 12 maanden met uw huisarts gepraat over hoe u zich voelde?",
+      "instructions": "",
+      "options": ["Ja", "Nee", "Liever niet zeggen"],
+      "notes": "",
+      "system_prompt": "You are a professional survey translator. You translate a survey item: its stem, its question, its instructions and its response options together. Translate for meaning, not word for word, and restructure a sentence where the target language needs it. The translation has to measure the same thing as the source, so keep the meaning, the tone, every qualifier and hedge, and the response scale: its number of points, its balance and its order. Where a word's closest counterpart means something else, choose the word that carries the meaning. Add nothing and leave nothing out, except what the glossary asks for. Keep emphasis, such as words in capitals. Follow the target language's conventions for numbers, currency amounts and quotation marks, and translate a unit label as it reads after a number.\n\nThe translation will be answered by respondents in the Netherlands. Address the respondent in the formal (u) form. Write in plain language, at CEFR level B1.\n\nThe glossary gives the translation to use for terms and phrases in this item: use it wherever the term occurs, including the original in parentheses where the glossary gives one, since respondents know some terms, such as the names of benefits, institutions and levels of education, by their original names, from letters and websites. Where the term is inflected or part of a compound, adapt the translation to fit the sentence.\n\nGlossary:\nGP: huisarts",
+      "replies": {
+        "item": "<question>Heeft u in de afgelopen 12 maanden met uw huisarts gepraat over hoe u zich voelde?<\/question>\n<options>\n1. Ja\n2. Nee\n3. Liever niet zeggen\n<\/options>"
+      }
+    },
+    {
+      "input_id": "test_intro_daily_life_en",
+      "reference_id": "test_intro_daily_life_nl",
+      "adapted": false,
+      "text": "Nu een paar vragen over uw dagelijks leven.",
+      "instructions": "",
+      "notes": "",
+      "system_prompt": "You are a professional survey translator. You translate a survey item: its stem, its question, its instructions and its response options together. Translate for meaning, not word for word, and restructure a sentence where the target language needs it. The translation has to measure the same thing as the source, so keep the meaning, the tone, every qualifier and hedge, and the response scale: its number of points, its balance and its order. Where a word's closest counterpart means something else, choose the word that carries the meaning. Add nothing and leave nothing out, except what the glossary asks for. Keep emphasis, such as words in capitals. Follow the target language's conventions for numbers, currency amounts and quotation marks, and translate a unit label as it reads after a number.\n\nThe translation will be answered by respondents in the Netherlands. Address the respondent in the formal (u) form. Write in plain language, at CEFR level B1.",
+      "replies": {
+        "item": "<translate>\n<intro>Nu een paar vragen over uw dagelijks leven.<\/intro>\n<\/translate>"
+      }
+    },
+    {
+      "input_id": "test_sleep_en",
+      "reference_id": "test_sleep_nl",
+      "adapted": false,
+      "stem": "",
+      "question": "hoe lang slaapt u meestal op doordeweekse avonden?",
+      "instructions": "",
+      "options": ["uren", "minuten"],
+      "notes": "",
+      "system_prompt": "You are a professional survey translator. You translate a survey item: its stem, its question, its instructions and its response options together. Translate for meaning, not word for word, and restructure a sentence where the target language needs it. The translation has to measure the same thing as the source, so keep the meaning, the tone, every qualifier and hedge, and the response scale: its number of points, its balance and its order. Where a word's closest counterpart means something else, choose the word that carries the meaning. Add nothing and leave nothing out, except what the glossary asks for. Keep emphasis, such as words in capitals. Follow the target language's conventions for numbers, currency amounts and quotation marks, and translate a unit label as it reads after a number.\n\nThe translation will be answered by respondents in the Netherlands. Address the respondent in the formal (u) form. Write in plain language, at CEFR level B1.",
+      "replies": {
+        "item": "<question>hoe lang slaapt u meestal op doordeweekse avonden?<\/question>\n<options>\n1. uren\n2. minuten\n<\/options>"
+      }
+    },
+    {
+      "input_id": "test_outdoors_en",
+      "reference_id": "test_outdoors_nl",
+      "adapted": false,
+      "stem": "",
+      "question": "Op hoeveel dagen in de afgelopen week heeft u minstens een half uur buiten doorgebracht?",
+      "instructions": "",
+      "options": ["Geen", "1 of 2 dagen", "3 of 4 dagen", "5 of 6 dagen", "Elke dag"],
+      "notes": "",
+      "system_prompt": "You are a professional survey translator. You translate a survey item: its stem, its question, its instructions and its response options together. Translate for meaning, not word for word, and restructure a sentence where the target language needs it. The translation has to measure the same thing as the source, so keep the meaning, the tone, every qualifier and hedge, and the response scale: its number of points, its balance and its order. Where a word's closest counterpart means something else, choose the word that carries the meaning. Add nothing and leave nothing out, except what the glossary asks for. Keep emphasis, such as words in capitals. Follow the target language's conventions for numbers, currency amounts and quotation marks, and translate a unit label as it reads after a number.\n\nThe translation will be answered by respondents in the Netherlands. Address the respondent in the formal (u) form. Write in plain language, at CEFR level B1.",
+      "replies": {
+        "item": "<question>Op hoeveel dagen in de afgelopen week heeft u minstens een half uur buiten doorgebracht?<\/question>\n<options>\n1. Geen\n2. 1 of 2 dagen\n3. 3 of 4 dagen\n4. 5 of 6 dagen\n5. Elke dag\n<\/options>"
+      }
+    },
+    {
+      "input_id": "test_screen_time_en",
+      "reference_id": "test_screen_time_nl",
+      "adapted": false,
+      "stem": "",
+      "question": "Naast werk of studie, hoeveel tijd besteedt u op een gemiddelde dag aan het kijken naar een scherm?",
+      "instructions": "Reken hier ook telefoons, computers en televisie bij.",
+      "options": ["Minder dan een uur", "1 tot 2 uur", "3 tot 4 uur", "5 uur of meer"],
+      "notes": "",
+      "system_prompt": "You are a professional survey translator. You translate a survey item: its stem, its question, its instructions and its response options together. Translate for meaning, not word for word, and restructure a sentence where the target language needs it. The translation has to measure the same thing as the source, so keep the meaning, the tone, every qualifier and hedge, and the response scale: its number of points, its balance and its order. Where a word's closest counterpart means something else, choose the word that carries the meaning. Add nothing and leave nothing out, except what the glossary asks for. Keep emphasis, such as words in capitals. Follow the target language's conventions for numbers, currency amounts and quotation marks, and translate a unit label as it reads after a number.\n\nThe translation will be answered by respondents in the Netherlands. Address the respondent in the formal (u) form. Write in plain language, at CEFR level B1.",
+      "replies": {
+        "item": "<question>Naast werk of studie, hoeveel tijd besteedt u op een gemiddelde dag aan het kijken naar een scherm?<\/question>\n<instructions>Reken hier ook telefoons, computers en televisie bij.<\/instructions>\n<options>\n1. Minder dan een uur\n2. 1 tot 2 uur\n3. 3 tot 4 uur\n4. 5 uur of meer\n<\/options>"
+      }
+    },
+    {
+      "input_id": "test_news_en",
+      "reference_id": "test_news_nl",
+      "adapted": false,
+      "stem": "",
+      "question": "Hoe vaak volgt u het nieuws over Nederland?",
+      "instructions": "Reken hier ook het nieuws op televisie, radio, websites en social media bij.",
+      "options": ["Elke dag", "Een paar keer per week", "Een keer per week of minder", "Nooit"],
+      "notes": "",
+      "system_prompt": "You are a professional survey translator. You translate a survey item: its stem, its question, its instructions and its response options together. Translate for meaning, not word for word, and restructure a sentence where the target language needs it. The translation has to measure the same thing as the source, so keep the meaning, the tone, every qualifier and hedge, and the response scale: its number of points, its balance and its order. Where a word's closest counterpart means something else, choose the word that carries the meaning. Add nothing and leave nothing out, except what the glossary asks for. Keep emphasis, such as words in capitals. Follow the target language's conventions for numbers, currency amounts and quotation marks, and translate a unit label as it reads after a number.\n\nThe translation will be answered by respondents in the Netherlands. Address the respondent in the formal (u) form. Write in plain language, at CEFR level B1.",
+      "replies": {
+        "item": "<question>Hoe vaak volgt u het nieuws over Nederland?<\/question>\n<instructions>Reken hier ook het nieuws op televisie, radio, websites en social media bij.<\/instructions>\n<options>\n1. Elke dag\n2. Een paar keer per week\n3. Een keer per week of minder\n4. Nooit\n<\/options>"
+      }
+    },
+    {
+      "input_id": "test_good_week_en",
+      "reference_id": "test_good_week_nl",
+      "adapted": false,
+      "stem": "",
+      "question": "Als u terugkijkt op de afgelopen week: wat maakte voor u een goede week?",
+      "instructions": "Antwoord in uw eigen woorden.",
+      "options": [],
+      "notes": "",
+      "system_prompt": "You are a professional survey translator. You translate a survey item: its stem, its question, its instructions and its response options together. Translate for meaning, not word for word, and restructure a sentence where the target language needs it. The translation has to measure the same thing as the source, so keep the meaning, the tone, every qualifier and hedge, and the response scale: its number of points, its balance and its order. Where a word's closest counterpart means something else, choose the word that carries the meaning. Add nothing and leave nothing out, except what the glossary asks for. Keep emphasis, such as words in capitals. Follow the target language's conventions for numbers, currency amounts and quotation marks, and translate a unit label as it reads after a number.\n\nThe translation will be answered by respondents in the Netherlands. Address the respondent in the formal (u) form. Write in plain language, at CEFR level B1.",
+      "replies": {
+        "item": "<question>Als u terugkijkt op de afgelopen week: wat maakte voor u een goede week?<\/question>\n<instructions>Antwoord in uw eigen woorden.<\/instructions>"
+      }
+    },
+    {
+      "input_id": "test_intro_end_en",
+      "reference_id": "test_intro_end_nl",
+      "adapted": false,
+      "text": "Dat was de laatste vraag. Bedankt voor uw deelname!",
+      "instructions": "",
+      "notes": "",
+      "system_prompt": "You are a professional survey translator. You translate a survey item: its stem, its question, its instructions and its response options together. Translate for meaning, not word for word, and restructure a sentence where the target language needs it. The translation has to measure the same thing as the source, so keep the meaning, the tone, every qualifier and hedge, and the response scale: its number of points, its balance and its order. Where a word's closest counterpart means something else, choose the word that carries the meaning. Add nothing and leave nothing out, except what the glossary asks for. Keep emphasis, such as words in capitals. Follow the target language's conventions for numbers, currency amounts and quotation marks, and translate a unit label as it reads after a number.\n\nThe translation will be answered by respondents in the Netherlands. Address the respondent in the formal (u) form. Write in plain language, at CEFR level B1.",
+      "replies": {
+        "item": "<intro>Dat was de laatste vraag. Bedankt voor uw deelname!<\/intro>"
+      }
+    }
+  ]
+}
