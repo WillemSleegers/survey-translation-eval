@@ -1,13 +1,14 @@
-import { type CSSProperties, type ReactNode } from 'react'
+import { Fragment, type CSSProperties, type ReactNode } from 'react'
 import {
   isRunVersion,
-  PLACEHOLDER,
   versionTexts,
   type Pair,
   type Texts,
   type VersionId,
 } from '@/corpus'
 import PromptDialog from '@/PromptDialog'
+import { wordDiff, type Range } from '@/diff'
+import { fillPieces, type FilledPiece } from '@/pairs'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -54,45 +55,73 @@ function Highlight({ text, query }: { text: string; query: string }) {
   )
 }
 
-// The source item is shared by every fielding, so placeholders like [country] are filled in
+// A field's text in pieces (see fillPieces): the source column's placeholders are filled in
 // from the direction's brief (in the source language) and marked, so they can't be mistaken
-// for source wording. Odd indices of the capturing split are the placeholders.
-function SourceText({
-  text,
-  placeholders,
+// for source wording; a placeholder without a fill shows as its name. With a word diff, the
+// words the other column's field doesn't have are marked (diff, ranges into the joined text).
+function FieldText({
+  pieces,
+  marks,
   query,
 }: {
-  text: string
-  placeholders?: Record<string, string>
+  pieces: FilledPiece[]
+  marks: Range[]
   query: string
 }) {
-  const parts = text.split(PLACEHOLDER)
-  return parts.map((part, i) => {
-    if (i % 2 === 0) return <Highlight key={i} text={part} query={query} />
-    const fill = placeholders?.[part]
-    if (!fill)
+  let offset = 0
+  return pieces.map((piece, i) => {
+    const start = offset
+    offset += piece.text.length
+    if (piece.placeholder && !piece.filled)
       return (
         <Badge key={i} variant="secondary">
-          {part}
+          {piece.text}
         </Badge>
       )
-    const atStart = parts.slice(0, i).join('').trim() === ''
+    const content = <Marked text={piece.text} start={start} marks={marks} query={query} />
+    if (!piece.placeholder) return <Fragment key={i}>{content}</Fragment>
     return (
       <Tooltip key={i}>
         <TooltipTrigger asChild>
-          <span className="underline decoration-dotted underline-offset-4">
-            <Highlight
-              text={atStart ? fill[0].toUpperCase() + fill.slice(1) : fill}
-              query={query}
-            />
-          </span>
+          <span className="underline decoration-dotted underline-offset-4">{content}</span>
         </TooltipTrigger>
         <TooltipContent>
-          Fills in <code className="font-mono">{part}</code>
+          Fills in <code className="font-mono">{piece.placeholder}</code>
         </TooltipContent>
       </Tooltip>
     )
   })
+}
+
+// A piece of text that starts at start in its field, with the parts of the diff's ranges
+// that fall in it marked
+function Marked({
+  text,
+  start,
+  marks,
+  query,
+}: {
+  text: string
+  start: number
+  marks: Range[]
+  query: string
+}) {
+  const out: ReactNode[] = []
+  let pos = 0
+  for (const [from, to] of marks) {
+    const s = Math.max(from - start, 0)
+    const e = Math.min(to - start, text.length)
+    if (e <= s) continue
+    if (s > pos) out.push(<Highlight key={`t${pos}`} text={text.slice(pos, s)} query={query} />)
+    out.push(
+      <span key={`d${s}`} className="diff">
+        <Highlight text={text.slice(s, e)} query={query} />
+      </span>,
+    )
+    pos = e
+  }
+  if (pos < text.length) out.push(<Highlight key={`t${pos}`} text={text.slice(pos)} query={query} />)
+  return out
 }
 
 // The card title: the item's number, a battery's shared prefix (D71 for D71.1–D71.3), or the
@@ -133,27 +162,38 @@ export default function QuestionCard({
   columns,
   placeholders,
   query,
+  diff,
 }: {
   pairs: Pair[]
   columns: [Column, Column]
   placeholders?: Record<string, string>
   query: string
+  // Mark the words in which the two columns differ (columns in the same language)
+  diff: boolean
 }) {
   const [first] = pairs
   // Hover keys pair a row or option with its counterpart in the other column.
   const key = first.translation.item_id
   const texts = (pair: Pair, side: 0 | 1) => versionTexts(pair, columns[side].version)
-  const render = (text: string | undefined, side: 0 | 1) =>
-    columns[side].version === 'source' ? (
-      <SourceText text={text ?? ''} placeholders={placeholders} query={query} />
-    ) : (
-      <Highlight text={text ?? ''} query={query} />
-    )
+  const otherSide = (side: 0 | 1) => (1 - side) as 0 | 1
+  const pieces = (text: string, side: 0 | 1): FilledPiece[] =>
+    columns[side].version === 'source' ? fillPieces(text, placeholders ?? {}) : [{ text }]
+  // A field's text in a column; with the diff on, marked where other, the same field in the
+  // other column, differs (all of it when the other column doesn't have the field)
+  const render = (side: 0 | 1, text = '', other = '') => {
+    const own = pieces(text, side)
+    const joined = (ps: FilledPiece[]) => ps.map((p) => p.text).join('')
+    const marks = diff && text ? wordDiff(joined(own), joined(pieces(other, otherSide(side))))[0] : []
+    return <FieldText pieces={own} marks={marks} query={query} />
+  }
+  // A field of a pair in a column, against the same field in the other column
+  const field = (side: 0 | 1, get: (t: Texts) => string | undefined, pair = first) =>
+    render(side, get(texts(pair, side)), get(texts(pair, otherSide(side))))
   // The instructions under a question or intro, muted; one per line, as printed.
   const instructions = (t: Texts, side: 0 | 1) =>
     t.instructions && (
       <p data-k={`${key}:i`} className="mt-1 whitespace-pre-line text-pretty text-muted-foreground">
-        {render(t.instructions, side)}
+        {field(side, (t) => t.instructions)}
       </p>
     )
   const sides = (make: (side: 0 | 1) => ReactNode): Row => [make(0), make(1)]
@@ -178,7 +218,7 @@ export default function QuestionCard({
     return (
       <div data-k={`${key}:o${i}`} className="flex h-full gap-2.5 py-1">
         <Mark marker={marker} />
-        <span>{render(text, side)}</span>
+        <span>{render(side, text, options[otherSide(side)][i])}</span>
       </div>
     )
   }
@@ -202,7 +242,7 @@ export default function QuestionCard({
     rows.push(
       both((t, side) => (
         <>
-          <p>{render(t.text, side)}</p>
+          <p>{field(side, (t) => t.text)}</p>
           {instructions(t, side)}
         </>
       )),
@@ -213,7 +253,7 @@ export default function QuestionCard({
         // The first item's instructions are the stem's.
         <>
           <p data-k={`${key}:stem`} className="-my-1 py-1 font-medium text-pretty">
-            {render(t.stem, side)}
+            {field(side, (t) => t.stem)}
           </p>
           {instructions(t, side)}
         </>
@@ -239,7 +279,8 @@ export default function QuestionCard({
               // the next label.
               <span key={i} className="flex justify-center px-2 pb-1">
                 <span data-k={`${key}:o${i}`} className="py-1 text-center leading-snug">
-                  {options[side][i] !== undefined && render(options[side][i], side)}
+                  {options[side][i] !== undefined &&
+                    render(side, options[side][i], options[otherSide(side)][i])}
                 </span>
               </span>
             ))}
@@ -257,7 +298,7 @@ export default function QuestionCard({
                 style={style(side)}
               >
                 <span className="py-1 pr-2">
-                  {render(texts(pair, side).question_text, side)}
+                  {field(side, (t) => t.question_text, pair)}
                 </span>
                 {Array.from({ length: n }, (_, i) => (
                   <span key={i} className="flex items-center justify-center">
@@ -275,7 +316,7 @@ export default function QuestionCard({
           sides((side) => (
             <div className={cn('h-full border-t py-1', i === pairs.length - 1 && 'mb-3 border-b')}>
               <p data-k={`${pair.translation.item_id}:q`} className="h-full py-1">
-                {render(texts(pair, side).question_text, side)}
+                {field(side, (t) => t.question_text, pair)}
               </p>
             </div>
           )),
@@ -288,7 +329,7 @@ export default function QuestionCard({
       both((t, side) => (
         <>
           <p data-k={`${key}:q`} className="-my-1 py-1 font-medium text-pretty">
-            {render(t.question_text, side)}
+            {field(side, (t) => t.question_text)}
           </p>
           {instructions(t, side)}
         </>

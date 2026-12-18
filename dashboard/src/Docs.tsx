@@ -124,7 +124,7 @@ const placeholders: Row[] = [
   },
 ]
 
-// What the rail and the runs page show for each field: the comparisons score.R makes for
+// What the runs page shows for each field: the comparisons score.R makes for
 // every field, then each score the score files describe, so a score added to score.R shows
 // here without a change.
 const comparisons: Row[] = [
@@ -231,6 +231,43 @@ function Scores() {
   )
 }
 
+function WordDiff() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Word diff</CardTitle>
+        <CardDescription>
+          With two columns of the corpus view in the same language, such as a run and its
+          reference, the words in which they differ are marked, so a small change stands out while
+          reading.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-2 text-sm">
+        <p>
+          The dashboard compares the two texts shown, field by field: an intro's text, a question's
+          stem, question and instructions, and each response option by its position. A word one
+          column has and the other doesn't is marked in that column: in the reference's, a word
+          the run dropped; in the run's, a word it added; a word changed, as “uren” for “uur”, is
+          marked in both. The source column is compared with its placeholders filled, the text
+          score.R scores against; a run that translated the sources is compared with the
+          translation picked in the other column, so for an adapted item pick the faithful
+          version, as opening a field from the Runs page does.
+        </p>
+        <p>
+          Words and punctuation marks are compared whole, ignoring what the normalized match
+          ignores: whitespace, the case of the field's first letter, and typographic quotes,
+          apostrophes, dashes and ellipses. A field the Runs page counts as a match has no marks.
+          A word that moved is marked where it left and where it arrived.
+        </p>
+        <p>
+          A mark says the texts differ there, not that the run is wrong: a synonym is marked like
+          an error. The Show differences switch next to the block's title turns them off.
+        </p>
+      </CardContent>
+    </Card>
+  )
+}
+
 function Reference({
   title,
   description,
@@ -291,6 +328,7 @@ export default function Docs() {
         description="Filled in for each request in the system prompt and the part, options and item prompts; the system prompt has no {context}, {part} or {text}. A literal brace is written doubled: {{ }}."
         rows={placeholders}
       />
+      <WordDiff />
       <Scores />
     </>
   )

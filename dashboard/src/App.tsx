@@ -41,6 +41,7 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover'
 import { Input } from '@/components/ui/input'
+import { Switch } from '@/components/ui/switch'
 import {
   Select,
   SelectContent,
@@ -238,7 +239,7 @@ function VersionSelect({
 }) {
   return (
     <Select value={value} onValueChange={(v) => onChange(v as VersionId)}>
-      <SelectTrigger aria-label={label}>
+      <SelectTrigger aria-label={label} className="min-w-0">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
@@ -266,18 +267,30 @@ const downloadPairs = (versionId: string) => {
   URL.revokeObjectURL(link.href)
 }
 
-// The page title: the survey's title above the block title, with the download of the
-// version's pairs and the previous and next block on the right.
+// The word diff applies to two columns in the same language, whatever its region (a run
+// into en against the en-GB source).
+const sameLanguage = ({ left, right }: Choice, group: Group) => {
+  const language = (version: VersionId) => versionLang(version, group)?.split('-')[0]
+  return language(left) === language(right)
+}
+
+// The page title: the survey's title above the block title, with on the right the switch
+// for the word diff (with both columns in the same language), the download of the version's
+// pairs and the previous and next block.
 function BlockHeader({
   page: { group, block },
   current,
   count,
   onPage,
+  diff,
+  onDiff,
 }: {
   page: Page
   current: number
   count: number
   onPage: (page: number) => void
+  diff?: boolean
+  onDiff: (diff: boolean) => void
 }) {
   const survey = group.survey
   return (
@@ -289,6 +302,12 @@ function BlockHeader({
         </h2>
       </div>
       <div className="flex shrink-0 items-center gap-2">
+        {diff !== undefined && (
+          <label className="mr-2 flex cursor-pointer items-center gap-2 text-sm">
+            <Switch checked={diff} onCheckedChange={onDiff} />
+            Show differences
+          </label>
+        )}
         <Button
           variant="outline"
           size="icon"
@@ -391,7 +410,7 @@ function ColumnPickers({
   return (
     <Card>
       {/* Split like the cards' content; the selects meet at the divider. */}
-      <CardContent className="grid grid-cols-2 max-md:flex max-md:gap-2">
+      <CardContent className="grid grid-cols-2 max-md:flex max-md:flex-wrap max-md:gap-2">
         <div className="flex justify-end gap-2 pr-4 max-md:pr-0">
           {isRunVersion(choice.left) && <RunPrompt run={runOf(choice.left)} group={group} />}
           <VersionSelect
@@ -402,7 +421,7 @@ function ColumnPickers({
             group={group}
           />
         </div>
-        <div className="flex gap-2 border-l pl-4 max-md:border-l-0 max-md:pl-0">
+        <div className="flex min-w-0 gap-2 border-l pl-4 max-md:border-l-0 max-md:pl-0">
           <VersionSelect
             label="Right column"
             value={choice.right}
@@ -514,11 +533,14 @@ function BlockPage({
   choice,
   onChoice,
   query,
+  diff,
 }: {
   page: Page
   choice: Choice
   onChoice: (choice: Choice) => void
   query: string
+  // Mark the differences between the columns (they are in the same language)
+  diff: boolean
 }) {
   const versions = groupVersions(group)
   const column = (version: VersionId): Column => ({
@@ -542,6 +564,7 @@ function BlockPage({
             columns={[column(choice.left), column(choice.right)]}
             placeholders={briefFor(group.target)?.placeholders}
             query={query}
+            diff={diff}
           />
         ))}
       </div>
@@ -556,6 +579,7 @@ export default function App() {
   const [survey, setSurvey] = useState('all')
   const [choices, setChoices] = useState<Record<string, Choice>>({})
   const [page, setPage] = useState(0)
+  const [diff, setDiff] = useState(true)
   const view = useView()
   useLinkedHover()
 
@@ -581,6 +605,8 @@ export default function App() {
   const pages = useMemo(() => paginate(groupByVersion(visible)), [visible])
   const q = query.trim()
   const current = Math.min(page, pages.length - 1)
+  const choice = (pages[current] && choices[pages[current].group.key]) ?? DEFAULT_CHOICE
+  const comparable = pages[current] ? sameLanguage(choice, pages[current].group) : false
 
   // Changing a filter starts again at the first page.
   const filter =
@@ -712,12 +738,15 @@ export default function App() {
               current={current}
               count={pages.length}
               onPage={goToPage}
+              diff={comparable ? diff : undefined}
+              onDiff={setDiff}
             />
             <BlockPage
               page={pages[current]}
-              choice={choices[pages[current].group.key] ?? DEFAULT_CHOICE}
+              choice={choice}
               onChoice={(c) => setChoices((prev) => ({ ...prev, [pages[current].group.key]: c }))}
               query={q}
+              diff={comparable && diff}
             />
             <PageNav count={pages.length} current={current} onPage={goToPage} />
           </>

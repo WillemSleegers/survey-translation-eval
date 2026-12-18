@@ -132,6 +132,24 @@
     }
 }
 
+/* Word diff: a word one column has and the other doesn't, the same mark in both columns
+   (dropped in the reference's, added in the run's), in a hue neither the search highlight
+   (yellow) nor the linked hover (primary blue) uses, and not as right or wrong. The shadow
+   reaches a little past the word without moving the text. */
+:root {
+    --diff: oklch(0.7 0.18 330 / 30%);
+}
+.dark {
+    --diff: oklch(0.66 0.2 330 / 38%);
+}
+.diff {
+    background-color: var(--diff);
+    box-shadow: 0 0 0 1.5px var(--diff);
+    border-radius: 2px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
 /* Linked hover: a question, option, battery row or scale label and its counterpart in the other
    column. The highlight reaches 0.5rem past the element on both sides through its shadow, so it
    never moves the text or the row lines. */

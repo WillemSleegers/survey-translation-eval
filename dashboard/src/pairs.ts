@@ -53,15 +53,26 @@ export type PairGroup = {
 // How many earlier elements a pair's context.preceding lists
 const PRECEDING = 5
 
-// Fill the [placeholders] of a text (a placeholder without a fill stays), capitalising a
-// fill that starts a sentence
-const fillPlaceholders = (text: string, fills: Record<string, string>) =>
-  text.replace(/\[[^\]]+\]/g, (placeholder, offset: number) => {
-    const value = fills[placeholder] ?? placeholder
-    const before = text.slice(0, offset)
+// A text in pieces, its [placeholders] filled (a placeholder without a fill stays), with a
+// fill that starts a sentence capitalised. A filled piece names its placeholder, so the
+// corpus view can mark it.
+export type FilledPiece = { text: string; placeholder?: string; filled?: boolean }
+
+export const fillPieces = (text: string, fills: Record<string, string>): FilledPiece[] =>
+  text.split(/(\[[^\]]+\])/).flatMap((part, i, parts) => {
+    if (i % 2 === 0) return part ? [{ text: part }] : []
+    const value = fills[part]
+    if (value === undefined) return [{ text: part, placeholder: part, filled: false }]
+    const before = parts.slice(0, i).join('')
     const atStart = !before.trim() || /[.?!…]\s+$/.test(before)
-    return atStart ? value.charAt(0).toUpperCase() + value.slice(1) : value
+    const fill = atStart ? value.charAt(0).toUpperCase() + value.slice(1) : value
+    return [{ text: fill, placeholder: part, filled: true }]
   })
+
+const fillPlaceholders = (text: string, fills: Record<string, string>) =>
+  fillPieces(text, fills)
+    .map((piece) => piece.text)
+    .join('')
 
 const pairSide = (
   record: Texts & { page?: string },
