@@ -109,8 +109,54 @@ literal, with terms specific to the country in the form respondents know them
 
 ## Measuring
 
-Nothing compares translations with references yet. Exact match per field and
+How to compare a translation with its reference? Exact match per field and
 option catches scale changes but counts synonyms as errors; a similarity metric
 (chrF, COMET, embeddings) tolerates wording but may miss a change in meaning;
 judgement by people or a model is closest to the purpose but slow or itself
 uncertain. Report the two directions separately: the English is the original.
+
+`scripts/score.R` scores each field (intro text, stem, question, instructions)
+and each option, by position, with exact match, a match ignoring whitespace,
+the first letter's case and typographic quotes, dashes and ellipses, and the
+similarity scores of the ditto package's `compare_strings()` (chrF, TER, BLEU,
+ROUGE, METEOR, edit distance), 0 to 1. A field or option only one side has is
+counted as missing or added. METEOR gives an identical one-word text 0.5 (its
+fragmentation penalty), so it says little about options. With `bert = TRUE` it
+adds embedding scores from a llama.cpp server (bge-m3): BERTScore F1, rescaled
+by the score of 400 random pairs of corpus questions in the target language,
+and the cosine of the mean-pooled embeddings.
+
+- The two qwen4-35b-a3b runs on the test survey (whole items, 67 fields each,
+  none missing or added):
+
+  | Direction | Exact (of 67) | Options (of 45) | Questions (of 11) | Stems (of 4) | Mean chrF | Mean TER | Mean BERTScore |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | nl-en | 49 | 43 | 4 | 0 | 0.90 | 0.13 | 0.97 |
+  | en-nl | 43 | 40 | 2 | 0 | 0.87 | 0.22 | 0.94 |
+
+- The normalized match found nothing exact match missed.
+- Exact match works for options, where the reference wording is what counts;
+  for questions and stems it fails on almost every acceptable rewording ("How
+  often in the past week have you …" against "In the past week, how often did
+  you …").
+- chrF on short fields doesn't separate errors from synonyms: "uren" for "uur"
+  (a unit label after a number) scores 0.36, "Prefer not to say" for "I'd rather
+  not say" 0.28, "neerslachtig" for "somber" 0.27.
+- BERTScore tolerates rewording that chrF punishes, more in English than in
+  Dutch: "Prefer not to say" 0.80 (chrF 0.28), "… felt down?" for "… feel
+  down?" 0.95 (0.44), the nl-en stems 0.96 (0.59); but "neerslachtig" for
+  "somber" 0.57, the en-nl stems 0.84. The rescaling uses a baseline per
+  language, so BERTScore doesn't compare across directions.
+- On short options embeddings are no better: the three lowest of either score
+  are "No days" for "None" (0.17), "Geen" for "Geen enkele dag" (0.24), both
+  fine, and "uren" for "uur" (0.36), an error. The cosine of mean-pooled
+  embeddings sits at 0.95–1 for nearly everything.
+- The errors found by reading the differences, none flagged by a score: en-nl
+  `sleep` started in lowercase (BERTScore 0.93) and gave "uren"; "Volledig
+  tevreden" for "Helemaal tevreden" is a fair but different scale label. These
+  runs have no change of meaning, so whether a score catches one is untested.
+- **Next:** test whether the scores catch a change of meaning, with
+  translations altered on purpose (a negation, a scale label swapped, a
+  qualifier dropped) next to rewordings that keep it; a judgement per field by
+  a model (equivalent / different meaning / error), checked against our reading
+  of these two runs; then the same on a larger set (own, EB).

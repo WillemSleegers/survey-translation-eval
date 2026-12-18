@@ -2,7 +2,7 @@
 
 Real survey questions with their fielded translations, scripts that translate
 them with a language model, and a dashboard that shows a run's translations next
-to the reference. Nothing scores them yet.
+to the reference, and a script that scores them against it.
 
 The corpus has English sources with their Dutch translations (`ess`, `eb`,
 `issp`) and Dutch sources with their English translations (`gm`, and `own`,
@@ -44,6 +44,12 @@ Before a run:
 The dashboard rebuilds a run's prompts from its settings and the corpus
 (`dashboard/src/prompts.ts`, `pairs.ts`); after changing how `translate.R`
 builds them, run `Rscript scripts/check_prompts.R`.
+
+`scripts/score.R` scores runs against the references, field by field and option
+by option: exact match, a normalized match, and the similarity scores of the
+[ditto](https://github.com/WillemSleegers/ditto) package (chrF, TER, BLEU and
+others, and with a local llama.cpp server, BERTScore). Report the two directions
+separately.
 
 `scripts/claude_code_run.R` has Claude Code subagents translate instead of an
 API. Such a run isn't comparable with an API run, since each subagent works

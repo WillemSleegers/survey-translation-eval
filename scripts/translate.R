@@ -53,8 +53,8 @@
 #   change to how a prompt or a pair is built here needs the same change there;
 #   scripts/check_prompts.R checks that the two agree.
 #
-# Scoring is left to whoever reads the output. Report the two directions separately: the
-# English is the original, not a translation of the Dutch.
+# scripts/score.R scores a run against the references. Report the two directions
+# separately: the English is the original, not a translation of the Dutch.
 
 library(tidyverse)
 library(jsonlite)

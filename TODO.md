@@ -31,7 +31,8 @@ The reasons behind these tasks, and what the runs so far found:
       `<translator_notes>` tag, saved in the run and shown in the dashboard.
 - [ ] **Default programs**: add `gm` and `own` to `run_translation()`'s default
       `programs` in `translate.R` and the Docs page.
-- [ ] **Scoring**: see "Measuring".
+- [ ] **Scoring**: `scripts/score.R` has exact match, a normalized match and ditto's
+      similarity scores per field and option; what's next is under "Measuring".
 
 ## Corpus
 
