@@ -85,6 +85,10 @@ const collectSourceSurveys = () =>
     .filter((s): s is Survey => Boolean(s))
     .sort((a, b) => a.title.localeCompare(b.title))
 
+// The filters keep one width, whatever is selected, so the header doesn't shift; a long
+// topic is cut off instead.
+const FILTER_TRIGGER = 'w-56 bg-background *:data-[slot=select-value]:min-w-0'
+
 // Languages one survey's items are translated into — these drive the filter.
 const collectTargetLanguages = (surveyId: string) => {
   const codes = new Set<string>()
@@ -727,7 +731,7 @@ export default function App() {
                 onChange={(e) => filter(setQuery)(e.target.value)}
               />
               <Select value={survey} onValueChange={chooseSurvey}>
-                <SelectTrigger aria-label="Survey" className="bg-background">
+                <SelectTrigger aria-label="Survey" className={FILTER_TRIGGER}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -741,8 +745,14 @@ export default function App() {
                 </SelectContent>
               </Select>
               <Select value={topic} onValueChange={filter(setTopic)}>
-                <SelectTrigger aria-label="Topic" className="bg-background">
-                  <SelectValue />
+                <SelectTrigger
+                  aria-label="Topic"
+                  title={topic === 'all' ? undefined : topic}
+                  className={FILTER_TRIGGER}
+                >
+                  <SelectValue>
+                    <span className="truncate">{topic === 'all' ? 'All topics' : topic}</span>
+                  </SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
@@ -756,15 +766,15 @@ export default function App() {
                 </SelectContent>
               </Select>
               <Select value={language} onValueChange={filter(setLanguage)}>
-                <SelectTrigger aria-label="Language" className="bg-background">
+                <SelectTrigger aria-label="Translated into" className={FILTER_TRIGGER}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
-                    <SelectItem value="all">All languages</SelectItem>
+                    <SelectItem value="all">All translations</SelectItem>
                     {languages.map((code) => (
                       <SelectItem key={code} value={code}>
-                        {languageName(code)}
+                        {languageName(code)} translations
                       </SelectItem>
                     ))}
                   </SelectGroup>
