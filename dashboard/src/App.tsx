@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type MouseEvent as ReactMouseEvent } from 'react'
-import { ChevronLeft, ChevronRight, Download, ScrollText, SearchX } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Download, MessageSquareText, SearchX } from 'lucide-react'
 import {
   items,
   surveys,
@@ -363,7 +363,7 @@ function RunPrompt({ run, group }: { run: Run; group: Group }) {
     <Popover>
       <PopoverTrigger asChild>
         <Button variant="outline" size="icon" aria-label="Prompt">
-          <ScrollText />
+          <MessageSquareText />
         </Button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-md max-w-[calc(100vw-2rem)]">

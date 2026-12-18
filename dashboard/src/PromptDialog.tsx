@@ -1,4 +1,4 @@
-import { ScrollText } from 'lucide-react'
+import { MessageSquareText } from 'lucide-react'
 import { runRows, runs, type Pair } from '@/corpus'
 import { itemPrompts } from '@/prompts'
 import { Button } from '@/components/ui/button'
@@ -46,7 +46,7 @@ export default function PromptDialog({
     <Dialog>
       <DialogTrigger asChild>
         <Button variant="outline" size="icon" aria-label={`Prompt: ${label}`}>
-          <ScrollText />
+          <MessageSquareText />
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-3xl">
